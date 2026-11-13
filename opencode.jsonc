@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Модель по умолчанию для этого проекта.
+  // Не угадывай ID: выбери модель в /models и вставь сюда точный provider/model.
+  // "model": "anthropic/claude-sonnet-5-5",
+
+  // Не реагировать на бинарники, логи и артефакты 1С:
+  // они большие и только засоряют контекст.
+  "watcher": {
+    "ignore": [
+      "**/*.dt",
+      "**/*.cf",
+      "**/*.cfe",
+      "**/*.1CD",
+      "**/*.epf",
+      "**/*.erf",
+      "**/*.log",
+      "**/1Cv8Log/**",
+      "**/DumpFiles/**",
+      "out/**"
+    ]
+  },
+
+  // Подстраховка для новичка: спрашивать перед действиями,
+  // которые меняют базу или уходят наружу.
+  "permissions": [
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "*LoadConfigFromFiles*", "effect": "ask" },
+    { "action": "shell", "resource": "*UpdateDBCfg*", "effect": "ask" }
+  ]
+}
