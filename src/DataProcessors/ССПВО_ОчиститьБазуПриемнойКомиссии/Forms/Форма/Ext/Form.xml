@@ -1,0 +1,440 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ОчиститьБазу" id="1">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.ОчиститьБазу</CommandName>
+				<ExtendedTooltip name="ОчиститьБазуРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="РазрешитьВыгрузкуПриемнойКампанииВССПВО" id="93">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.РазрешитьВыгрузкуПриемнойКампанииВССПВО</CommandName>
+				<ExtendedTooltip name="РазрешитьВыгрузкуПриемнойКампанииВССПВОРасширеннаяПодсказка" id="94"/>
+			</Button>
+			<Button name="ФормаСнятьФлажки" id="95">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СнятьФлажки</CommandName>
+				<ExtendedTooltip name="ФормаСнятьФлажкиРасширеннаяПодсказка" id="96"/>
+			</Button>
+			<Button name="ФормаУстановитьФлажки" id="97">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.УстановитьФлажки</CommandName>
+				<ExtendedTooltip name="ФормаУстановитьФлажкиРасширеннаяПодсказка" id="98"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<LabelDecoration name="ДекорацияЗапрещеноОчищатьДанные" id="90">
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Title formatted="true">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>&lt;fontsize 14&gt;&lt;b&gt;&lt;color #ff0000&gt;Запрещено очищать данные. Ведётся приём!&lt;/&gt;&lt;/&gt;&lt;/&gt;</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ДекорацияЗапрещеноОчищатьДанныеКонтекстноеМеню" id="91"/>
+			<ExtendedTooltip name="ДекорацияЗапрещеноОчищатьДанныеРасширеннаяПодсказка" id="92"/>
+		</LabelDecoration>
+		<CheckBoxField name="ОчиститьЗаявку" id="78">
+			<DataPath>ОчиститьЗаявку</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ОчиститьЗаявкуКонтекстноеМеню" id="79"/>
+			<ExtendedTooltip name="ОчиститьЗаявкуРасширеннаяПодсказка" id="80"/>
+		</CheckBoxField>
+		<UsualGroup name="Группа2" id="73">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="74"/>
+		</UsualGroup>
+		<UsualGroup name="Группа1" id="25">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="26"/>
+			<ChildItems>
+				<Table name="ТЗСправочники" id="3">
+					<Representation>List</Representation>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>ТЗСправочники</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ТЗСправочникиКонтекстноеМеню" id="4"/>
+					<AutoCommandBar name="ТЗСправочникиКоманднаяПанель" id="5">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ТЗСправочникиРасширеннаяПодсказка" id="6"/>
+					<SearchStringAddition name="ТЗСправочникиСтрокаПоиска" id="7">
+						<AdditionSource>
+							<Item>ТЗСправочники</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗСправочникиСтрокаПоискаКонтекстноеМеню" id="8"/>
+						<ExtendedTooltip name="ТЗСправочникиСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ТЗСправочникиСостояниеПросмотра" id="10">
+						<AdditionSource>
+							<Item>ТЗСправочники</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗСправочникиСостояниеПросмотраКонтекстноеМеню" id="11"/>
+						<ExtendedTooltip name="ТЗСправочникиСостояниеПросмотраРасширеннаяПодсказка" id="12"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ТЗСправочникиУправлениеПоиском" id="13">
+						<AdditionSource>
+							<Item>ТЗСправочники</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗСправочникиУправлениеПоискомКонтекстноеМеню" id="14"/>
+						<ExtendedTooltip name="ТЗСправочникиУправлениеПоискомРасширеннаяПодсказка" id="15"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<LabelField name="ТЗСправочникиНомер" id="16">
+							<DataPath>ТЗСправочники.Номер</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗСправочникиНомерКонтекстноеМеню" id="17"/>
+							<ExtendedTooltip name="ТЗСправочникиНомерРасширеннаяПодсказка" id="18"/>
+						</LabelField>
+						<LabelField name="ТЗСправочникиСправочник" id="19">
+							<DataPath>ТЗСправочники.Справочник</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗСправочникиСправочникКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="ТЗСправочникиСправочникРасширеннаяПодсказка" id="21"/>
+						</LabelField>
+						<CheckBoxField name="ТЗСправочникиОчистить" id="22">
+							<DataPath>ТЗСправочники.Очистить</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ТЗСправочникиОчиститьКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="ТЗСправочникиОчиститьРасширеннаяПодсказка" id="24"/>
+						</CheckBoxField>
+					</ChildItems>
+				</Table>
+				<Table name="ТЗРегистр" id="49">
+					<Representation>List</Representation>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>ТЗРегистр</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ТЗРегистрКонтекстноеМеню" id="50"/>
+					<AutoCommandBar name="ТЗРегистрКоманднаяПанель" id="51">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ТЗРегистрРасширеннаяПодсказка" id="52"/>
+					<SearchStringAddition name="ТЗРегистрСтрокаПоиска" id="53">
+						<AdditionSource>
+							<Item>ТЗРегистр</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗРегистрСтрокаПоискаКонтекстноеМеню" id="54"/>
+						<ExtendedTooltip name="ТЗРегистрСтрокаПоискаРасширеннаяПодсказка" id="55"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ТЗРегистрСостояниеПросмотра" id="56">
+						<AdditionSource>
+							<Item>ТЗРегистр</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗРегистрСостояниеПросмотраКонтекстноеМеню" id="57"/>
+						<ExtendedTooltip name="ТЗРегистрСостояниеПросмотраРасширеннаяПодсказка" id="58"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ТЗРегистрУправлениеПоиском" id="59">
+						<AdditionSource>
+							<Item>ТЗРегистр</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗРегистрУправлениеПоискомКонтекстноеМеню" id="60"/>
+						<ExtendedTooltip name="ТЗРегистрУправлениеПоискомРасширеннаяПодсказка" id="61"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="ТЗРегистрНомер" id="62">
+							<DataPath>ТЗРегистр.Номер</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗРегистрНомерКонтекстноеМеню" id="63"/>
+							<ExtendedTooltip name="ТЗРегистрНомерРасширеннаяПодсказка" id="64"/>
+						</InputField>
+						<InputField name="ТЗРегистрРегистр" id="65">
+							<DataPath>ТЗРегистр.Регистр</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗРегистрРегистрКонтекстноеМеню" id="66"/>
+							<ExtendedTooltip name="ТЗРегистрРегистрРасширеннаяПодсказка" id="67"/>
+						</InputField>
+						<CheckBoxField name="ТЗРегистрОчистить" id="68">
+							<DataPath>ТЗРегистр.Очистить</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ТЗРегистрОчиститьКонтекстноеМеню" id="69"/>
+							<ExtendedTooltip name="ТЗРегистрОчиститьРасширеннаяПодсказка" id="70"/>
+						</CheckBoxField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ССПВО_ОчиститьБазуПриемнойКомиссии</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ОчиститьЗаявку" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить документы "Заявка (ЛКА)"  и справочник "Пользователи Внешних систем" с источником ССПВО (необязательно)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТЗСправочники" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Справочники</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Номер" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>3</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Справочник" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Справочники</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>100</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Очистить" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Очистить</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТЗДокументы" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Номер" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>3</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Документ" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документы</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>100</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Очистить" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Очистить</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТЗРегистр" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Регистры Сведений</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Номер" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>3</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Регистр" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Регистры Сведений</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>100</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Очистить" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Очистить</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОчиститьБазу" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить базу</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить базу</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОчиститьБазу</Action>
+		</Command>
+		<Command name="РазрешитьВыгрузкуПриемнойКампанииВССПВО" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Разрешить выгрузку приемной кампании в ССПВО</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Разрешить выгрузку приемной кампании ВССПВО</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>РазрешитьВыгрузкуПриемнойКампанииВССПВО</Action>
+		</Command>
+		<Command name="УстановитьФлажки" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>УстановитьФлажки</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="СнятьФлажки" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СнятьФлажки</Action>
+			<Representation>Picture</Representation>
+		</Command>
+	</Commands>
+</Form>

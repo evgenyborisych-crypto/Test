@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="49">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="64"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="65"/>
+				</InputField>
+				<InputField name="Дата" id="4">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="66"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Факультет" id="60">
+			<DataPath>Объект.Факультет</DataPath>
+			<ContextMenu name="ФакультетКонтекстноеМеню" id="61"/>
+			<ExtendedTooltip name="ФакультетРасширеннаяПодсказка" id="68"/>
+		</InputField>
+		<InputField name="Кафедра" id="62">
+			<DataPath>Объект.Кафедра</DataPath>
+			<ContextMenu name="КафедраКонтекстноеМеню" id="63"/>
+			<ExtendedTooltip name="КафедраРасширеннаяПодсказка" id="69"/>
+		</InputField>
+		<Table name="СписокСлушателей" id="10">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.СписокСлушателей</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СписокСлушателейКонтекстноеМеню" id="11"/>
+			<AutoCommandBar name="СписокСлушателейКоманднаяПанель" id="12">
+				<ChildItems>
+					<Button name="СписокСлушателейЗаполнить" id="47">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.Заполнить</CommandName>
+						<ExtendedTooltip name="СписокСлушателейЗаполнитьРасширеннаяПодсказка" id="70"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокСлушателейРасширеннаяПодсказка" id="71"/>
+			<SearchStringAddition name="СписокСлушателейСтрокаПоиска" id="72">
+				<AdditionSource>
+					<Item>СписокСлушателей</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСлушателейСтрокаПоискаКонтекстноеМеню" id="73"/>
+				<ExtendedTooltip name="СписокСлушателейСтрокаПоискаРасширеннаяПодсказка" id="74"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСлушателейСостояниеПросмотра" id="75">
+				<AdditionSource>
+					<Item>СписокСлушателей</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСлушателейСостояниеПросмотраКонтекстноеМеню" id="76"/>
+				<ExtendedTooltip name="СписокСлушателейСостояниеПросмотраРасширеннаяПодсказка" id="77"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокСлушателейУправлениеПоиском" id="78">
+				<AdditionSource>
+					<Item>СписокСлушателей</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСлушателейУправлениеПоискомКонтекстноеМеню" id="79"/>
+				<ExtendedTooltip name="СписокСлушателейУправлениеПоискомРасширеннаяПодсказка" id="80"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="СписокСлушателейНомерСтроки" id="29">
+					<DataPath>Объект.СписокСлушателей.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСлушателейНомерСтрокиКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="СписокСлушателейНомерСтрокиРасширеннаяПодсказка" id="81"/>
+				</LabelField>
+				<ColumnGroup name="СписокСлушателейГруппа1" id="53">
+					<Group>InCell</Group>
+					<ExtendedTooltip name="СписокСлушателейГруппа1РасширеннаяПодсказка" id="82"/>
+					<ChildItems>
+						<InputField name="СписокСлушателейСлушатель" id="32">
+							<DataPath>Объект.СписокСлушателей.Слушатель</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СписокСлушателейСлушательКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="СписокСлушателейСлушательРасширеннаяПодсказка" id="83"/>
+							<Events>
+								<Event name="OnChange">СписокСлушателейСлушательПриИзменении</Event>
+							</Events>
+						</InputField>
+						<LabelField name="СписокСлушателейСлушательКод" id="54">
+							<DataPath>Объект.СписокСлушателей.Слушатель.Code</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СписокСлушателейСлушательКодКонтекстноеМеню" id="55"/>
+							<ExtendedTooltip name="СписокСлушателейСлушательКодРасширеннаяПодсказка" id="84"/>
+						</LabelField>
+					</ChildItems>
+				</ColumnGroup>
+				<InputField name="СписокСлушателейПрограммаОбучения" id="51">
+					<DataPath>Объект.СписокСлушателей.ПрограммаОбучения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСлушателейПрограммаОбученияКонтекстноеМеню" id="52"/>
+					<ExtendedTooltip name="СписокСлушателейПрограммаОбученияРасширеннаяПодсказка" id="85"/>
+				</InputField>
+				<InputField name="СписокСлушателейДатаНачала" id="35">
+					<DataPath>Объект.СписокСлушателей.ДатаНачала</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСлушателейДатаНачалаКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="СписокСлушателейДатаНачалаРасширеннаяПодсказка" id="86"/>
+				</InputField>
+				<InputField name="СписокСлушателейДатаОкончания" id="38">
+					<DataPath>Объект.СписокСлушателей.ДатаОкончания</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСлушателейДатаОкончанияКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="СписокСлушателейДатаОкончанияРасширеннаяПодсказка" id="87"/>
+				</InputField>
+				<InputField name="СписокСлушателейМестоПрохожденияСтажировки" id="41">
+					<DataPath>Объект.СписокСлушателей.МестоПрохожденияСтажировки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСлушателейМестоПрохожденияСтажировкиКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="СписокСлушателейМестоПрохожденияСтажировкиРасширеннаяПодсказка" id="88"/>
+				</InputField>
+				<InputField name="СписокСлушателейПримечание" id="44">
+					<DataPath>Объект.СписокСлушателей.Примечание</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСлушателейПримечаниеКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="СписокСлушателейПримечаниеРасширеннаяПодсказка" id="89"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="Ответственный" id="56">
+			<DataPath>Объект.Ответственный</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="57"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="90"/>
+		</InputField>
+		<InputField name="Комментарий" id="7">
+			<DataPath>Объект.Комментарий</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="91"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.Стажировка</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Заполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

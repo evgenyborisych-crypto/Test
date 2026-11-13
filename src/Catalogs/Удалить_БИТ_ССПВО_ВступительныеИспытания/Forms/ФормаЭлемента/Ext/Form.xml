@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбновитьДанные" id="21">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОбновитьДанные</CommandName>
+				<Picture>
+					<xr:Ref>StdPicture.Refresh</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ФормаОбновитьДанныеРасширеннаяПодсказка" id="22"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Владелец" id="1">
+			<DataPath>Объект.Owner</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ВладелецКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Дисциплина" id="4">
+			<DataPath>Объект.Дисциплина</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДисциплинаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ДисциплинаРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ТипВИ" id="7">
+			<DataPath>Объект.ТипВИ</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ТипВИКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ТипВИРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="РодительскоеВИ" id="26">
+			<DataPath>Объект.РодительскоеВИ</DataPath>
+			<ContextMenu name="РодительскоеВИКонтекстноеМеню" id="27"/>
+			<ExtendedTooltip name="РодительскоеВИРасширеннаяПодсказка" id="28"/>
+		</InputField>
+		<CheckBoxField name="ЭтоРодитель" id="10">
+			<DataPath>Объект.ЭтоРодитель</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ЭтоРодительКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ЭтоРодительРасширеннаяПодсказка" id="12"/>
+		</CheckBoxField>
+		<UsualGroup name="ГруппаДанныеВРегистрах" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Данные в регистрах</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа данные в регистрах</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="ГруппаДанныеВРегистрахРасширеннаяПодсказка" id="14"/>
+			<ChildItems>
+				<InputField name="Статус" id="18">
+					<DataPath>Статус</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="СтатусКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="20"/>
+				</InputField>
+				<CheckBoxField name="Опубликован" id="15">
+					<DataPath>Опубликован</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ОпубликованКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ОпубликованРасширеннаяПодсказка" id="17"/>
+				</CheckBoxField>
+				<InputField name="УИД" id="23">
+					<DataPath>УИД</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="УИДКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="УИДРасширеннаяПодсказка" id="25"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.Удалить_БИТ_ССПВО_ВступительныеИспытания</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="Статус" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.Удалить_БИТ_ССПВО_СтатусыОбъекта</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Опубликован" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Опубликован</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="УИД" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>УИД</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОбновитьДанные" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьДанные</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="44">
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="45"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерExtendedTooltip" id="24"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаExtendedTooltip" id="25"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Факультет" id="22">
+			<DataPath>Объект.Факультет</DataPath>
+			<ContextMenu name="ФакультетКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="ФакультетExtendedTooltip" id="26"/>
+		</InputField>
+		<Table name="СписокСерийНомеров" id="7">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.СписокСерийНомеров</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СписокСерийНомеровКонтекстноеМеню" id="8"/>
+			<AutoCommandBar name="СписокСерийНомеровКоманднаяПанель" id="9"/>
+			<ExtendedTooltip name="СписокСерийНомеровExtendedTooltip" id="27"/>
+			<SearchStringAddition name="СписокСерийНомеровСтрокаПоиска" id="35">
+				<AdditionSource>
+					<Item>СписокСерийНомеров</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСерийНомеровСтрокаПоискаКонтекстноеМеню" id="36"/>
+				<ExtendedTooltip name="СписокСерийНомеровСтрокаПоискаРасширеннаяПодсказка" id="37"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСерийНомеровСостояниеПросмотра" id="38">
+				<AdditionSource>
+					<Item>СписокСерийНомеров</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСерийНомеровСостояниеПросмотраКонтекстноеМеню" id="39"/>
+				<ExtendedTooltip name="СписокСерийНомеровСостояниеПросмотраРасширеннаяПодсказка" id="40"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокСерийНомеровУправлениеПоиском" id="41">
+				<AdditionSource>
+					<Item>СписокСерийНомеров</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСерийНомеровУправлениеПоискомКонтекстноеМеню" id="42"/>
+				<ExtendedTooltip name="СписокСерийНомеровУправлениеПоискомРасширеннаяПодсказка" id="43"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeDeleteRow">СписокСерийНомеровПередУдалением</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="СписокСерийНомеровНомерСтроки" id="10">
+					<DataPath>Объект.СписокСерийНомеров.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСерийНомеровНомерСтрокиКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="СписокСерийНомеровНомерСтрокиExtendedTooltip" id="28"/>
+				</LabelField>
+				<InputField name="СписокСерийНомеровСерия" id="12">
+					<DataPath>Объект.СписокСерийНомеров.Серия</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСерийНомеровСерияКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="СписокСерийНомеровСерияExtendedTooltip" id="29"/>
+				</InputField>
+				<InputField name="СписокСерийНомеровНомерС" id="14">
+					<DataPath>Объект.СписокСерийНомеров.НомерС</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСерийНомеровНомерСКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="СписокСерийНомеровНомерСExtendedTooltip" id="30"/>
+				</InputField>
+				<InputField name="СписокСерийНомеровНомерПо" id="16">
+					<DataPath>Объект.СписокСерийНомеров.НомерПо</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСерийНомеровНомерПоКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="СписокСерийНомеровНомерПоExtendedTooltip" id="31"/>
+				</InputField>
+				<InputField name="СписокСерийНомеровДлинаНомера" id="18">
+					<DataPath>Объект.СписокСерийНомеров.ДлинаНомера</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СписокСерийНомеровДлинаНомераКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="СписокСерийНомеровДлинаНомераExtendedTooltip" id="32"/>
+				</InputField>
+				<CheckBoxField name="СписокСерийНомеровСОтличием" id="20">
+					<DataPath>Объект.СписокСерийНомеров.СОтличием</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СписокСерийНомеровСОтличиемКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="СписокСерийНомеровСОтличиемExtendedTooltip" id="33"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+		<InputField name="Ответственный" id="5">
+			<DataPath>Объект.Ответственный</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ОтветственныйExtendedTooltip" id="34"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ФиксацияСерийНомеровДипломов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+</Form>

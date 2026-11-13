@@ -1,0 +1,330 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>ОсновнойНаборДанных</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>БазовоеОбразование</dataPath>
+			<field>БазовоеОбразование</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Бюджет</dataPath>
+			<field>Бюджет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВАкадемическомОтпуске</dataPath>
+			<field>ВАкадемическомОтпуске</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидДокументаВС</dataPath>
+			<field>ВидДокументаВС</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидФинансирования</dataPath>
+			<field>ВидФинансирования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Военкомат</dataPath>
+			<field>Военкомат</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаРождения</dataPath>
+			<field>ДатаРождения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерКурса</dataPath>
+			<field>НомерКурса</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Отчислено</dataPath>
+			<field>Отчислено</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрограммаОбучения</dataPath>
+			<field>ПрограммаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СОплатойОбучения</dataPath>
+			<field>СОплатойОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Состояние</dataPath>
+			<field>Состояние</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специализация</dataPath>
+			<field>Специализация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специальность</dataPath>
+			<field>Специальность</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Студент</dataPath>
+			<field>Студент</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтудентСсылка</dataPath>
+			<field>СтудентСсылка</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Факультет</dataPath>
+			<field>Факультет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Целевики</dataPath>
+			<field>Целевики</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФизЛицо</dataPath>
+			<field>ФизЛицо</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ОбучениеСрезПоследних.Факультет КАК Факультет,
+	ОбучениеСрезПоследних.ФормаОбучения КАК ФормаОбучения,
+	ОбучениеСрезПоследних.НомерКурса КАК НомерКурса,
+	СУММА(ВЫБОР
+			КОГДА СостояниеСтудентаСрезПоследних.Состояние = ЗНАЧЕНИЕ(Перечисление.СостоянияСтудента.Отчислен)
+				ТОГДА 1
+			ИНАЧЕ 0
+		КОНЕЦ) КАК Отчислено,
+	СУММА(ВЫБОР
+			КОГДА ОбучениеСрезПоследних.ВидФинансирования = ЗНАЧЕНИЕ(Перечисление.ВидыФинансирования.Бюджетное)
+				ТОГДА 1
+			ИНАЧЕ 0
+		КОНЕЦ) КАК Бюджет,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ОбучениеСрезПоследних.Студент) КАК Студент,
+	СУММА(ВЫБОР
+			КОГДА СостояниеСтудентаСрезПоследних.Состояние = ЗНАЧЕНИЕ(Перечисление.СостоянияСтудента.ВАкадемическомОтпуске)
+				ТОГДА 1
+			ИНАЧЕ 0
+		КОНЕЦ) КАК ВАкадемическомОтпуске,
+	СУММА(ВЫБОР
+			КОГДА ОбучениеСрезПоследних.ВидФинансирования = ЗНАЧЕНИЕ(Перечисление.ВидыФинансирования.СОплатойОбучения)
+				ТОГДА 1
+			ИНАЧЕ 0
+		КОНЕЦ) КАК СОплатойОбучения,
+	СУММА(ВЫБОР
+			КОГДА ЕСТЬNULL(СведенияОНаправленииСрезПоследних.Студент, 0) &lt;&gt; 0
+					И ОбучениеСрезПоследних.ВидФинансирования = ЗНАЧЕНИЕ(Перечисление.ВидыФинансирования.Бюджетное)
+				ТОГДА 1
+			ИНАЧЕ 0
+		КОНЕЦ) КАК Целевики,
+	ОбучениеСрезПоследних.Студент.ФизЛицо.ДатаРождения КАК ДатаРождения,
+	ОбучениеСрезПоследних.Студент.Ссылка КАК СтудентСсылка,
+	ЕСТЬNULL(ВоинскийУчетСрезПоследних.Военкомат, "Без военкомата") КАК Военкомат,
+	ВоинскийУчетСрезПоследних.ВидДокументаВС КАК ВидДокументаВС
+{ВЫБРАТЬ
+	Факультет.*}
+ИЗ
+	РегистрСведений.Обучение.СрезПоследних(, ) КАК ОбучениеСрезПоследних
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СостояниеСтудента.СрезПоследних КАК СостояниеСтудентаСрезПоследних
+		ПО ОбучениеСрезПоследних.Студент = СостояниеСтудентаСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СведенияОНаправлении.СрезПоследних КАК СведенияОНаправленииСрезПоследних
+		ПО ОбучениеСрезПоследних.Студент = СведенияОНаправленииСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ДанныеОбОбразовании КАК ДанныеОбОбразовании
+		ПО ОбучениеСрезПоследних.Студент.ФизЛицо = ДанныеОбОбразовании.ФизЛицо
+			И ОбучениеСрезПоследних.Студент.ПредыдущийДокументОбОбразовании = ДанныеОбОбразовании.Документ
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ВоинскийУчет.СрезПоследних(, ) КАК ВоинскийУчетСрезПоследних
+		ПО ОбучениеСрезПоследних.Студент.ФизЛицо = ВоинскийУчетСрезПоследних.ФизЛицо
+ГДЕ
+	ОбучениеСрезПоследних.Студент.ФизЛицо.Пол.Ссылка = &amp;Пол
+{ГДЕ
+	ОбучениеСрезПоследних.Факультет.*,
+	ОбучениеСрезПоследних.Специальность.*,
+	ОбучениеСрезПоследних.Специализация.*,
+	ОбучениеСрезПоследних.ПрограммаОбучения.*,
+	ОбучениеСрезПоследних.ФормаОбучения.*,
+	ОбучениеСрезПоследних.ВидФинансирования.*,
+	СостояниеСтудентаСрезПоследних.Состояние.*,
+	ОбучениеСрезПоследних.Студент.ФизЛицо.ДатаРождения КАК ДатаРождения,
+	ДанныеОбОбразовании.БазовоеОбразование.*,
+	ВоинскийУчетСрезПоследних.Военкомат.*,
+	ВоинскийУчетСрезПоследних.ВидДокументаВС.*}
+
+СГРУППИРОВАТЬ ПО
+	ОбучениеСрезПоследних.Факультет,
+	ОбучениеСрезПоследних.ФормаОбучения,
+	ОбучениеСрезПоследних.НомерКурса,
+	ОбучениеСрезПоследних.Студент.ФизЛицо.ДатаРождения,
+	ОбучениеСрезПоследних.Студент.Ссылка,
+	ЕСТЬNULL(ВоинскийУчетСрезПоследних.Военкомат, "Без военкомата"),
+	ВоинскийУчетСрезПоследних.ВидДокументаВС
+
+УПОРЯДОЧИТЬ ПО
+	Военкомат,
+	Факультет,
+	ФормаОбучения,
+	НомерКурса УБЫВ</query>
+	</dataSet>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Старше17Лет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Старше 17 лет</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:decimal</v8:Type>
+			<v8:NumberQualifiers>
+				<v8:Digits>0</v8:Digits>
+				<v8:FractionDigits>0</v8:FractionDigits>
+				<v8:AllowedSign>Any</v8:AllowedSign>
+			</v8:NumberQualifiers>
+		</valueType>
+		<value xsi:type="xs:decimal">2</value>
+		<useRestriction>false</useRestriction>
+		<availableValue>
+			<value xsi:type="xs:decimal">1</value>
+			<presentation xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Старше</v8:content>
+				</v8:item>
+			</presentation>
+		</availableValue>
+		<availableValue>
+			<value xsi:type="xs:decimal">2</value>
+			<presentation xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Младше</v8:content>
+				</v8:item>
+			</presentation>
+		</availableValue>
+		<availableValue>
+			<value xsi:type="xs:decimal">3</value>
+			<presentation xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Все</v8:content>
+				</v8:item>
+			</presentation>
+		</availableValue>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>Пол</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Пол</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.Пол</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.Пол.Мужской</value>
+		<useRestriction>false</useRestriction>
+		<availableValue>
+			<value xsi:type="dcscor:DesignTimeValue">Перечисление.Пол.Мужской</value>
+			<presentation xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Мужской</v8:content>
+				</v8:item>
+			</presentation>
+		</availableValue>
+		<availableValue>
+			<value xsi:type="dcscor:DesignTimeValue">Перечисление.Пол.Женский</value>
+			<presentation xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Женский</v8:content>
+				</v8:item>
+			</presentation>
+		</availableValue>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>СписокПоВоенкоматам</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Список по военкоматам</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Бюджет</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВАкадемическомОтпуске</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидДокументаВС</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Военкомат</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаРождения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НомерКурса</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Отчислено</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СОплатойОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Студент</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтудентСсылка</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Факультет</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Целевики</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПараметрыДанных.Старше17Лет</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

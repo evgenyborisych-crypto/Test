@@ -1,0 +1,1300 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<CommandSet>
+		<ExcludedCommand>WriteAndClose</ExcludedCommand>
+	</CommandSet>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаКнопкаЗаписатьИЗакрыть" id="260" DisplayImportance="VeryHigh">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+				<CommandName>Form.Command.ЗаписатьИЗакрыть</CommandName>
+				<ExtendedTooltip name="ФормаКнопкаЗаписатьИЗакрытьРасширеннаяПодсказка" id="261"/>
+			</Button>
+			<ButtonGroup name="ФормаГруппаКомманд" id="262">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Форма группа комманд</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Форма группа комманд</v8:content>
+					</v8:item>
+				</ToolTip>
+				<CommandSource>Form</CommandSource>
+				<ExtendedTooltip name="ФормаГруппаКоммандРасширеннаяПодсказка" id="263"/>
+			</ButtonGroup>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаШапка1" id="336">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка1</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка1</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапка1РасширеннаяПодсказка" id="337"/>
+			<ChildItems>
+				<InputField name="Наименование" id="4">
+					<DataPath>Объект.Description</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="83"/>
+				</InputField>
+				<InputField name="Код" id="1">
+					<DataPath>Объект.Code</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="82"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Владелец" id="7">
+			<DataPath>Объект.Owner</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ВладелецКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="84"/>
+			<Events>
+				<Event name="OnChange">ВладелецПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="ПриемнаяКампанияФИС" id="32">
+			<DataPath>Объект.ПриемнаяКампанияФИС</DataPath>
+			<ClearButton>true</ClearButton>
+			<ContextMenu name="ПриемнаяКампанияФИСКонтекстноеМеню" id="33"/>
+			<ExtendedTooltip name="ПриемнаяКампанияФИСРасширеннаяПодсказка" id="85"/>
+		</InputField>
+		<InputField name="Специальность" id="366">
+			<DataPath>Объект.Специальность</DataPath>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="СпециальностьКонтекстноеМеню" id="367"/>
+			<ExtendedTooltip name="СпециальностьРасширеннаяПодсказка" id="368"/>
+		</InputField>
+		<InputField name="УсловиеПредоставленияЛьготы" id="10">
+			<EditMode>EnterOnInput</EditMode>
+			<ClearButton>true</ClearButton>
+			<ContextMenu name="УсловиеПредоставленияЛьготыКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="УсловиеПредоставленияЛьготыРасширеннаяПодсказка" id="86"/>
+		</InputField>
+		<InputField name="СхемаРанжированияЗаявлений" id="66">
+			<DataPath>Объект.СхемаРанжированияЗаявлений</DataPath>
+			<ContextMenu name="СхемаРанжированияЗаявленийКонтекстноеМеню" id="67"/>
+			<ExtendedTooltip name="СхемаРанжированияЗаявленийРасширеннаяПодсказка" id="87"/>
+			<Events>
+				<Event name="ChoiceProcessing">СхемаРанжированияЗаявленийОбработкаВыбора</Event>
+			</Events>
+		</InputField>
+		<InputField name="НаборДокументовАбитуриента" id="154">
+			<DataPath>Объект.НаборДокументовАбитуриента</DataPath>
+			<ContextMenu name="НаборДокументовАбитуриентаКонтекстноеМеню" id="155"/>
+			<ExtendedTooltip name="НаборДокументовАбитуриентаРасширеннаяПодсказка" id="156"/>
+		</InputField>
+		<InputField name="ДействующиеИндивидуальныеДостижения" id="372">
+			<DataPath>Объект.ДействующиеИндивидуальныеДостижения</DataPath>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ДействующиеИндивидуальныеДостиженияКонтекстноеМеню" id="373"/>
+			<ExtendedTooltip name="ДействующиеИндивидуальныеДостиженияРасширеннаяПодсказка" id="374"/>
+		</InputField>
+		<InputField name="СписокВИ" id="369">
+			<DataPath>Объект.СписокВИ</DataPath>
+			<Enabled>false</Enabled>
+			<ContextMenu name="СписокВИКонтекстноеМеню" id="370"/>
+			<ExtendedTooltip name="СписокВИРасширеннаяПодсказка" id="371"/>
+		</InputField>
+		<Pages name="ГруппаСтраницы" id="41">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="88"/>
+			<ChildItems>
+				<Page name="ГруппаВступительныеИспытания" id="43">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вступительные испытания</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа вступительные испытания</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаВступительныеИспытанияРасширеннаяПодсказка" id="102"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаВИДисциплины" id="181">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа ВИДисциплины</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа ВИДисциплины</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаВИДисциплиныРасширеннаяПодсказка" id="182"/>
+							<ChildItems>
+								<Table name="Дисциплины" id="183">
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<DataPath>Объект.Дисциплины</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ДисциплиныКонтекстноеМеню" id="184"/>
+									<AutoCommandBar name="ДисциплиныКоманднаяПанель" id="185"/>
+									<ExtendedTooltip name="ДисциплиныРасширеннаяПодсказка" id="186"/>
+									<SearchStringAddition name="ДисциплиныСтрокаПоиска" id="187">
+										<AdditionSource>
+											<Item>Дисциплины</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ДисциплиныСтрокаПоискаКонтекстноеМеню" id="188"/>
+										<ExtendedTooltip name="ДисциплиныСтрокаПоискаРасширеннаяПодсказка" id="189"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ДисциплиныСостояниеПросмотра" id="190">
+										<AdditionSource>
+											<Item>Дисциплины</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ДисциплиныСостояниеПросмотраКонтекстноеМеню" id="191"/>
+										<ExtendedTooltip name="ДисциплиныСостояниеПросмотраРасширеннаяПодсказка" id="192"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ДисциплиныУправлениеПоиском" id="193">
+										<AdditionSource>
+											<Item>Дисциплины</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ДисциплиныУправлениеПоискомКонтекстноеМеню" id="194"/>
+										<ExtendedTooltip name="ДисциплиныУправлениеПоискомРасширеннаяПодсказка" id="195"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="OnEditEnd">ДисциплиныПриОкончанииРедактирования</Event>
+										<Event name="BeforeDeleteRow">ДисциплиныПередУдалением</Event>
+										<Event name="OnActivateRow">ДисциплиныПриАктивизацииСтроки</Event>
+										<Event name="OnStartEdit">ДисциплиныПриНачалеРедактирования</Event>
+										<Event name="OnChange">ДисциплиныПриИзменении</Event>
+									</Events>
+									<ChildItems>
+										<InputField name="ДисциплиныКлючСтроки" id="363">
+											<DataPath>Объект.Дисциплины.КлючСтроки</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДисциплиныКлючСтрокиКонтекстноеМеню" id="364"/>
+											<ExtendedTooltip name="ДисциплиныКлючСтрокиРасширеннаяПодсказка" id="365"/>
+										</InputField>
+										<InputField name="ДисциплиныПриоритет" id="352">
+											<DataPath>Объект.Дисциплины.Приоритет</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДисциплиныПриоритетКонтекстноеМеню" id="353"/>
+											<ExtendedTooltip name="ДисциплиныПриоритетРасширеннаяПодсказка" id="354"/>
+										</InputField>
+										<InputField name="ДисциплиныДисциплина" id="202">
+											<DataPath>Объект.Дисциплины.Дисциплина</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДисциплиныДисциплинаКонтекстноеМеню" id="203"/>
+											<ExtendedTooltip name="ДисциплиныДисциплинаРасширеннаяПодсказка" id="204"/>
+											<Events>
+												<Event name="OnChange">ДисциплиныДисциплинаПриИзменении</Event>
+												<Event name="ChoiceProcessing">ДисциплиныДисциплинаОбработкаВыбора</Event>
+											</Events>
+										</InputField>
+										<InputField name="ДисциплиныТипВступительногоИспытания" id="349">
+											<DataPath>Объект.Дисциплины.ТипВступительногоИспытания</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДисциплиныТипВступительногоИспытанияКонтекстноеМеню" id="350"/>
+											<ExtendedTooltip name="ДисциплиныТипВступительногоИспытанияРасширеннаяПодсказка" id="351"/>
+											<Events>
+												<Event name="OnChange">ДисциплиныТипВступительногоИспытанияПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="ДисциплиныМинимальныйБалл" id="205">
+											<DataPath>Объект.Дисциплины.МинимальныйБалл</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Мин.</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДисциплиныМинимальныйБаллКонтекстноеМеню" id="206"/>
+											<ExtendedTooltip name="ДисциплиныМинимальныйБаллРасширеннаяПодсказка" id="207"/>
+										</InputField>
+										<InputField name="ДисциплиныМаксимальныйБалл" id="432">
+											<DataPath>Объект.Дисциплины.МаксимальныйБалл</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Макс.</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="ДисциплиныМаксимальныйБаллКонтекстноеМеню" id="433"/>
+											<ExtendedTooltip name="ДисциплиныМаксимальныйБаллРасширеннаяПодсказка" id="434"/>
+										</InputField>
+										<InputField name="ДисциплиныФормаВступительногоИспытания" id="304">
+											<DataPath>Объект.Дисциплины.ФормаВИ</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Форма</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДисциплиныФормаВступительногоИспытанияКонтекстноеМеню" id="305"/>
+											<ExtendedTooltip name="ДисциплиныФормаВступительногоИспытанияРасширеннаяПодсказка" id="306"/>
+										</InputField>
+										<InputField name="ДисциплиныФорматПроведения" id="307">
+											<DataPath>Объект.Дисциплины.ФорматВИ</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Формат</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДисциплиныФорматПроведенияКонтекстноеМеню" id="308"/>
+											<ExtendedTooltip name="ДисциплиныФорматПроведенияРасширеннаяПодсказка" id="309"/>
+										</InputField>
+										<ColumnGroup name="ДисциплиныГруппаПризнакиВИ" id="338">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа признаков дисциплин ВИ</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Дисциплины группа признаки ВИ</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Horizontal</Group>
+											<ExtendedTooltip name="ДисциплиныГруппаПризнакиВИРасширеннаяПодсказка" id="339"/>
+											<ChildItems>
+												<CheckBoxField name="ДисциплиныЕГЭ" id="333">
+													<DataPath>Объект.Дисциплины.ЕГЭ</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>ЕГЭ</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="ДисциплиныЕГЭКонтекстноеМеню" id="334"/>
+													<ExtendedTooltip name="ДисциплиныЕГЭРасширеннаяПодсказка" id="335"/>
+												</CheckBoxField>
+												<CheckBoxField name="ДисциплиныЦТ" id="327">
+													<DataPath>Объект.Дисциплины.ЦТ</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>ЦТ</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="ДисциплиныЦТКонтекстноеМеню" id="328"/>
+													<ExtendedTooltip name="ДисциплиныЦТРасширеннаяПодсказка" id="329"/>
+													<Events>
+														<Event name="OnChange">ДисциплиныЦТПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<CheckBoxField name="ДисциплиныВВИ" id="324">
+													<DataPath>Объект.Дисциплины.ВВИ</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>ВВИ</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="ДисциплиныВВИКонтекстноеМеню" id="325"/>
+													<ExtendedTooltip name="ДисциплиныВВИРасширеннаяПодсказка" id="326"/>
+												</CheckBoxField>
+												<CheckBoxField name="ДисциплиныНаБазеСПО" id="264">
+													<DataPath>Объект.Дисциплины.НаБазеСПО</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>СПО</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="ДисциплиныНаБазеСПОКонтекстноеМеню" id="265"/>
+													<ExtendedTooltip name="ДисциплиныНаБазеСПОРасширеннаяПодсказка" id="266"/>
+												</CheckBoxField>
+												<CheckBoxField name="ДисциплиныДляВО" id="292">
+													<DataPath>Объект.Дисциплины.ДляВО</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>ВО</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="ДисциплиныДляВОКонтекстноеМеню" id="293"/>
+													<ExtendedTooltip name="ДисциплиныДляВОРасширеннаяПодсказка" id="294"/>
+												</CheckBoxField>
+												<CheckBoxField name="ДисциплиныДляИностранцев" id="270">
+													<DataPath>Объект.Дисциплины.ДляИностранцев</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>ИГ</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="ДисциплиныДляИностранцевКонтекстноеМеню" id="271"/>
+													<ExtendedTooltip name="ДисциплиныДляИностранцевРасширеннаяПодсказка" id="272"/>
+												</CheckBoxField>
+												<CheckBoxField name="ДисциплиныНовыеРегионыРФ" id="330">
+													<DataPath>Объект.Дисциплины.НовыеРегионыРФ</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Нов. рег.</v8:content>
+														</v8:item>
+													</Title>
+													<EditMode>EnterOnInput</EditMode>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="ДисциплиныНовыеРегионыРФКонтекстноеМеню" id="331"/>
+													<ExtendedTooltip name="ДисциплиныНовыеРегионыРФРасширеннаяПодсказка" id="332"/>
+												</CheckBoxField>
+											</ChildItems>
+										</ColumnGroup>
+									</ChildItems>
+								</Table>
+								<UsualGroup name="Группа1" id="355">
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="356"/>
+									<ChildItems>
+										<Table name="ЯзыкиВИ" id="273">
+											<Representation>List</Representation>
+											<ReadOnly>true</ReadOnly>
+											<HeightInTableRows>2</HeightInTableRows>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>ЯзыкиВИ</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="ЯзыкиВИКонтекстноеМеню" id="274"/>
+											<AutoCommandBar name="ЯзыкиВИКоманднаяПанель" id="275"/>
+											<ExtendedTooltip name="ЯзыкиВИРасширеннаяПодсказка" id="276"/>
+											<SearchStringAddition name="ЯзыкиВИСтрокаПоиска" id="277">
+												<AdditionSource>
+													<Item>ЯзыкиВИ</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ЯзыкиВИСтрокаПоискаКонтекстноеМеню" id="278"/>
+												<ExtendedTooltip name="ЯзыкиВИСтрокаПоискаРасширеннаяПодсказка" id="279"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ЯзыкиВИСостояниеПросмотра" id="280">
+												<AdditionSource>
+													<Item>ЯзыкиВИ</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ЯзыкиВИСостояниеПросмотраКонтекстноеМеню" id="281"/>
+												<ExtendedTooltip name="ЯзыкиВИСостояниеПросмотраРасширеннаяПодсказка" id="282"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ЯзыкиВИУправлениеПоиском" id="283">
+												<AdditionSource>
+													<Item>ЯзыкиВИ</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ЯзыкиВИУправлениеПоискомКонтекстноеМеню" id="284"/>
+												<ExtendedTooltip name="ЯзыкиВИУправлениеПоискомРасширеннаяПодсказка" id="285"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="OnStartEdit">ЯзыкиВИПриНачалеРедактирования</Event>
+												<Event name="OnChange">ЯзыкиВИПриИзменении</Event>
+											</Events>
+											<ChildItems>
+												<InputField name="ЯзыкиВИДисциплина" id="357">
+													<DataPath>ЯзыкиВИ.Дисциплина</DataPath>
+													<Visible>false</Visible>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ЯзыкиВИДисциплинаКонтекстноеМеню" id="358"/>
+													<ExtendedTooltip name="ЯзыкиВИДисциплинаРасширеннаяПодсказка" id="359"/>
+												</InputField>
+												<InputField name="ЯзыкиВИЯзык" id="289">
+													<DataPath>ЯзыкиВИ.Язык</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ЯзыкиВИЯзыкКонтекстноеМеню" id="290"/>
+													<ExtendedTooltip name="ЯзыкиВИЯзыкРасширеннаяПодсказка" id="291"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+										<Table name="УсловияПредоставленияЛьготПоВступительнымИспытаниям" id="57">
+											<Visible>false</Visible>
+											<HeightInTableRows>3</HeightInTableRows>
+											<AutoAddIncomplete>false</AutoAddIncomplete>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<FileDragMode>AsFile</FileDragMode>
+											<DataPath>Объект.УсловияПредоставленияЛьготПоВступительнымИспытаниям</DataPath>
+											<SearchStringLocation>None</SearchStringLocation>
+											<ViewStatusLocation>None</ViewStatusLocation>
+											<SearchControlLocation>None</SearchControlLocation>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="УсловияПредоставленияЛьготПоВступительнымИспытаниямКонтекстноеМеню" id="58"/>
+											<AutoCommandBar name="УсловияПредоставленияЛьготПоВступительнымИспытаниямКоманднаяПанель" id="59"/>
+											<ExtendedTooltip name="УсловияПредоставленияЛьготПоВступительнымИспытаниямРасширеннаяПодсказка" id="119"/>
+											<SearchStringAddition name="УсловияПредоставленияЛьготПоВступительнымИспытаниямСтрокаПоиска" id="120">
+												<AdditionSource>
+													<Item>УсловияПредоставленияЛьготПоВступительнымИспытаниям</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="УсловияПредоставленияЛьготПоВступительнымИспытаниямСтрокаПоискаКонтекстноеМеню" id="121"/>
+												<ExtendedTooltip name="УсловияПредоставленияЛьготПоВступительнымИспытаниямСтрокаПоискаРасширеннаяПодсказка" id="122"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="УсловияПредоставленияЛьготПоВступительнымИспытаниямСостояниеПросмотра" id="123">
+												<AdditionSource>
+													<Item>УсловияПредоставленияЛьготПоВступительнымИспытаниям</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="УсловияПредоставленияЛьготПоВступительнымИспытаниямСостояниеПросмотраКонтекстноеМеню" id="124"/>
+												<ExtendedTooltip name="УсловияПредоставленияЛьготПоВступительнымИспытаниямСостояниеПросмотраРасширеннаяПодсказка" id="125"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="УсловияПредоставленияЛьготПоВступительнымИспытаниямУправлениеПоиском" id="126">
+												<AdditionSource>
+													<Item>УсловияПредоставленияЛьготПоВступительнымИспытаниям</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="УсловияПредоставленияЛьготПоВступительнымИспытаниямУправлениеПоискомКонтекстноеМеню" id="127"/>
+												<ExtendedTooltip name="УсловияПредоставленияЛьготПоВступительнымИспытаниямУправлениеПоискомРасширеннаяПодсказка" id="128"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="BeforeAddRow">УсловияПредоставленияЛьготПоВступительнымИспытаниямПередНачаломДобавления</Event>
+												<Event name="OnStartEdit">УсловияПредоставленияЛьготПоВступительнымИспытаниямПриНачалеРедактирования</Event>
+											</Events>
+											<ChildItems>
+												<InputField name="УсловияПредоставленияЛьготПоВступительнымИспытаниямКлючСтроки" id="360">
+													<DataPath>Объект.УсловияПредоставленияЛьготПоВступительнымИспытаниям.КлючСтроки</DataPath>
+													<Visible>false</Visible>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="УсловияПредоставленияЛьготПоВступительнымИспытаниямКлючСтрокиКонтекстноеМеню" id="361"/>
+													<ExtendedTooltip name="УсловияПредоставленияЛьготПоВступительнымИспытаниямКлючСтрокиРасширеннаяПодсказка" id="362"/>
+												</InputField>
+												<InputField name="УсловияПредоставленияЛьготПоВступительнымИспытаниямУсловиеПредоставленияЛьгот" id="64">
+													<DataPath>Объект.УсловияПредоставленияЛьготПоВступительнымИспытаниям.УсловиеПредоставленияЛьгот</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="УсловияПредоставленияЛьготПоВступительнымИспытаниямУсловиеПредоставленияЛьготКонтекстноеМеню" id="65"/>
+													<ExtendedTooltip name="УсловияПредоставленияЛьготПоВступительнымИспытаниямУсловиеПредоставленияЛьготРасширеннаяПодсказка" id="129"/>
+												</InputField>
+												<InputField name="УсловияПредоставленияЛьготПоВступительнымИспытаниямДисциплина" id="267">
+													<DataPath>Объект.УсловияПредоставленияЛьготПоВступительнымИспытаниям.Дисциплина</DataPath>
+													<Visible>false</Visible>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="УсловияПредоставленияЛьготПоВступительнымИспытаниямДисциплинаКонтекстноеМеню" id="268"/>
+													<ExtendedTooltip name="УсловияПредоставленияЛьготПоВступительнымИспытаниямДисциплинаРасширеннаяПодсказка" id="269"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаОбщиеЛьготы" id="45">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Льготы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа общие льготы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаОбщиеЛьготыРасширеннаяПодсказка" id="89"/>
+					<ChildItems>
+						<Table name="ТЧУсловияПредоставленияЛьгот" id="375">
+							<Representation>Tree</Representation>
+							<ReadOnly>true</ReadOnly>
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<UseAlternationRowColor>true</UseAlternationRowColor>
+							<DataPath>ТЧУсловияПредоставленияЛьгот</DataPath>
+							<RowPictureDataPath>ТЧУсловияПредоставленияЛьгот.DefaultPicture</RowPictureDataPath>
+							<CommandSet>
+								<ExcludedCommand>Change</ExcludedCommand>
+								<ExcludedCommand>ChangeHistory</ExcludedCommand>
+								<ExcludedCommand>CopyToClipboard</ExcludedCommand>
+							</CommandSet>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="ТЧУсловияПредоставленияЛьготКонтекстноеМеню" id="376"/>
+							<AutoCommandBar name="ТЧУсловияПредоставленияЛьготКоманднаяПанель" id="377">
+								<ChildItems>
+									<Button name="ТЧУсловияПредоставленияЛьготПерейтиКПомощникуНастройкиЛьготПоОлимпиадам" id="430">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ПерейтиКПомощникуНастройкиЛьготПоОлимпиадам</CommandName>
+										<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготПерейтиКПомощникуНастройкиЛьготПоОлимпиадамРасширеннаяПодсказка" id="431"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготРасширеннаяПодсказка" id="378"/>
+							<SearchStringAddition name="ТЧУсловияПредоставленияЛьготСтрокаПоиска" id="379">
+								<AdditionSource>
+									<Item>ТЧУсловияПредоставленияЛьгот</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТЧУсловияПредоставленияЛьготСтрокаПоискаКонтекстноеМеню" id="380"/>
+								<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготСтрокаПоискаРасширеннаяПодсказка" id="381"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ТЧУсловияПредоставленияЛьготСостояниеПросмотра" id="382">
+								<AdditionSource>
+									<Item>ТЧУсловияПредоставленияЛьгот</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТЧУсловияПредоставленияЛьготСостояниеПросмотраКонтекстноеМеню" id="383"/>
+								<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготСостояниеПросмотраРасширеннаяПодсказка" id="384"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ТЧУсловияПредоставленияЛьготУправлениеПоиском" id="385">
+								<AdditionSource>
+									<Item>ТЧУсловияПредоставленияЛьгот</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ТЧУсловияПредоставленияЛьготУправлениеПоискомКонтекстноеМеню" id="386"/>
+								<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготУправлениеПоискомРасширеннаяПодсказка" id="387"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="BeforeDeleteRow">ТЧУсловияПредоставленияЛьготПередУдалением</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="ТЧУсловияПредоставленияЛьготВидЛьготы" id="388">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.ВидЛьготы</DataPath>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготВидЛьготыКонтекстноеМеню" id="389"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготВидЛьготыРасширеннаяПодсказка" id="390"/>
+								</LabelField>
+								<LabelField name="ТЧУсловияПредоставленияЛьготУровень" id="391">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.Уровень</DataPath>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготУровеньКонтекстноеМеню" id="392"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготУровеньРасширеннаяПодсказка" id="393"/>
+								</LabelField>
+								<LabelField name="ТЧУсловияПредоставленияЛьготКласс" id="397">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.Класс</DataPath>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготКлассКонтекстноеМеню" id="398"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготКлассРасширеннаяПодсказка" id="399"/>
+								</LabelField>
+								<LabelField name="ТЧУсловияПредоставленияЛьготТипДиплома" id="400">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.ТипДиплома</DataPath>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготТипДипломаКонтекстноеМеню" id="401"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготТипДипломаРасширеннаяПодсказка" id="402"/>
+								</LabelField>
+								<LabelField name="ТЧУсловияПредоставленияЛьготОлимпиада" id="394">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.Олимпиада</DataPath>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготОлимпиадаКонтекстноеМеню" id="395"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготОлимпиадаРасширеннаяПодсказка" id="396"/>
+								</LabelField>
+								<LabelField name="ТЧУсловияПредоставленияЛьготПрофиль" id="403">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.Профиль</DataPath>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготПрофильКонтекстноеМеню" id="404"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготПрофильРасширеннаяПодсказка" id="405"/>
+								</LabelField>
+								<LabelField name="ТЧУсловияПредоставленияЛьготПредмет" id="406">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.Предмет</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дисциплина</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготПредметКонтекстноеМеню" id="407"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготПредметРасширеннаяПодсказка" id="408"/>
+								</LabelField>
+								<LabelField name="ТЧУсловияПредоставленияЛьготПредметЕГЭ" id="409">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.ПредметЕГЭ</DataPath>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготПредметЕГЭКонтекстноеМеню" id="410"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготПредметЕГЭРасширеннаяПодсказка" id="411"/>
+								</LabelField>
+								<LabelField name="ТЧУсловияПредоставленияЛьготМинимальныйБаллЕГЭ" id="412">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.МинимальныйБаллЕГЭ</DataPath>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготМинимальныйБаллЕГЭКонтекстноеМеню" id="413"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготМинимальныйБаллЕГЭРасширеннаяПодсказка" id="414"/>
+								</LabelField>
+								<LabelField name="ТЧУсловияПредоставленияЛьготИндивидуальноеДостижение" id="415">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.ИндивидуальноеДостижение</DataPath>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготИндивидуальноеДостижениеКонтекстноеМеню" id="416"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготИндивидуальноеДостижениеРасширеннаяПодсказка" id="417"/>
+								</LabelField>
+								<LabelField name="ТЧУсловияПредоставленияЛьготБаллИД" id="418">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.БаллИД</DataPath>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготБаллИДКонтекстноеМеню" id="419"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготБаллИДРасширеннаяПодсказка" id="420"/>
+								</LabelField>
+								<CheckBoxField name="ТЧУсловияПредоставленияЛьготДействуетДляВсехОлимпиад" id="421">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.ДействуетДляВсехОлимпиад</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Всех</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Действует для всех олимпиад</v8:content>
+										</v8:item>
+									</ToolTip>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготДействуетДляВсехОлимпиадКонтекстноеМеню" id="422"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготДействуетДляВсехОлимпиадРасширеннаяПодсказка" id="423"/>
+								</CheckBoxField>
+								<CheckBoxField name="ТЧУсловияПредоставленияЛьготТворческиеОлимпиады" id="424">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.ТворческиеОлимпиады</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Творческие</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Творческие олимпиады</v8:content>
+										</v8:item>
+									</ToolTip>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготТворческиеОлимпиадыКонтекстноеМеню" id="425"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготТворческиеОлимпиадыРасширеннаяПодсказка" id="426"/>
+								</CheckBoxField>
+								<CheckBoxField name="ТЧУсловияПредоставленияЛьготОлимпиадыВОбластиСпорта" id="427">
+									<DataPath>ТЧУсловияПредоставленияЛьгот.ОлимпиадыВОбластиСпорта</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Спорт</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Олимпиады в области спорта</v8:content>
+										</v8:item>
+									</ToolTip>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ТЧУсловияПредоставленияЛьготОлимпиадыВОбластиСпортаКонтекстноеМеню" id="428"/>
+									<ExtendedTooltip name="ТЧУсловияПредоставленияЛьготОлимпиадыВОбластиСпортаРасширеннаяПодсказка" id="429"/>
+								</CheckBoxField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаИндивидуальныеДостижения" id="68">
+					<Visible>false</Visible>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Индивидуальные достижения</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа индивидуальные достижения</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаИндивидуальныеДостиженияРасширеннаяПодсказка" id="130"/>
+					<ChildItems>
+						<Table name="ИндивидуальныеДостижения" id="69">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ИндивидуальныеДостижения</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ИндивидуальныеДостиженияКонтекстноеМеню" id="70"/>
+							<AutoCommandBar name="ИндивидуальныеДостиженияКоманднаяПанель" id="71"/>
+							<ExtendedTooltip name="ИндивидуальныеДостиженияРасширеннаяПодсказка" id="131"/>
+							<SearchStringAddition name="ИндивидуальныеДостиженияСтрокаПоиска" id="132">
+								<AdditionSource>
+									<Item>ИндивидуальныеДостижения</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ИндивидуальныеДостиженияСтрокаПоискаКонтекстноеМеню" id="133"/>
+								<ExtendedTooltip name="ИндивидуальныеДостиженияСтрокаПоискаРасширеннаяПодсказка" id="134"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ИндивидуальныеДостиженияСостояниеПросмотра" id="135">
+								<AdditionSource>
+									<Item>ИндивидуальныеДостижения</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ИндивидуальныеДостиженияСостояниеПросмотраКонтекстноеМеню" id="136"/>
+								<ExtendedTooltip name="ИндивидуальныеДостиженияСостояниеПросмотраРасширеннаяПодсказка" id="137"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ИндивидуальныеДостиженияУправлениеПоиском" id="138">
+								<AdditionSource>
+									<Item>ИндивидуальныеДостижения</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ИндивидуальныеДостиженияУправлениеПоискомКонтекстноеМеню" id="139"/>
+								<ExtendedTooltip name="ИндивидуальныеДостиженияУправлениеПоискомРасширеннаяПодсказка" id="140"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ИндивидуальныеДостиженияНомерСтроки" id="72">
+									<DataPath>Объект.ИндивидуальныеДостижения.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИндивидуальныеДостиженияНомерСтрокиКонтекстноеМеню" id="73"/>
+									<ExtendedTooltip name="ИндивидуальныеДостиженияНомерСтрокиРасширеннаяПодсказка" id="141"/>
+								</LabelField>
+								<InputField name="ИндивидуальныеДостиженияИндивидуальноеДостижение" id="74">
+									<DataPath>Объект.ИндивидуальныеДостижения.ИндивидуальноеДостижение</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИндивидуальныеДостиженияИндивидуальноеДостижениеКонтекстноеМеню" id="75"/>
+									<ExtendedTooltip name="ИндивидуальныеДостиженияИндивидуальноеДостижениеРасширеннаяПодсказка" id="142"/>
+								</InputField>
+								<InputField name="ИндивидуальныеДостиженияБалл" id="343">
+									<DataPath>Объект.ИндивидуальныеДостижения.Балл</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИндивидуальныеДостиженияБаллКонтекстноеМеню" id="344"/>
+									<ExtendedTooltip name="ИндивидуальныеДостиженияБаллРасширеннаяПодсказка" id="345"/>
+								</InputField>
+								<InputField name="ИндивидуальныеДостиженияДатаНачалаДействия" id="346">
+									<DataPath>Объект.ИндивидуальныеДостижения.ДатаНачалаДействия</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИндивидуальныеДостиженияДатаНачалаДействияКонтекстноеМеню" id="347"/>
+									<ExtendedTooltip name="ИндивидуальныеДостиженияДатаНачалаДействияРасширеннаяПодсказка" id="348"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаССПВО" id="310">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ССПВО</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница ССПВО</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаССПВОРасширеннаяПодсказка" id="311"/>
+					<ChildItems>
+						<CheckBoxField name="ТолькоДляИностранныхГраждан" id="298">
+							<DataPath>Объект.ТолькоДляИностранныхГраждан</DataPath>
+							<Visible>false</Visible>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ТолькоДляИностранныхГражданКонтекстноеМеню" id="299"/>
+							<ExtendedTooltip name="ТолькоДляИностранныхГражданРасширеннаяПодсказка" id="300"/>
+							<Events>
+								<Event name="OnChange">ТолькоДляИностранныхГражданПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<CheckBoxField name="ТолькоДляГражданРФ" id="340">
+							<DataPath>Объект.ТолькоДляГражданРФ</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ТолькоДляГражданРФКонтекстноеМеню" id="341"/>
+							<ExtendedTooltip name="ТолькоДляГражданРФРасширеннаяПодсказка" id="342"/>
+							<Events>
+								<Event name="OnChange">ТолькоДляГражданРФПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<CheckBoxField name="ПредварительныеПрослушивания" id="315">
+							<DataPath>Объект.ПредварительныеПрослушивания</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПредварительныеПрослушиванияКонтекстноеМеню" id="316"/>
+							<ExtendedTooltip name="ПредварительныеПрослушиванияРасширеннаяПодсказка" id="317"/>
+						</CheckBoxField>
+						<CheckBoxField name="ПрикреплятьПортфолио" id="318">
+							<DataPath>Объект.ПрикреплятьПортфолио</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПрикреплятьПортфолиоКонтекстноеМеню" id="319"/>
+							<ExtendedTooltip name="ПрикреплятьПортфолиоРасширеннаяПодсказка" id="320"/>
+						</CheckBoxField>
+						<CheckBoxField name="ВтороеВысшееВОбластиИскусств" id="312">
+							<DataPath>Объект.ВтороеВысшееВОбластиИскусств</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ВтороеВысшееВОбластиИскусствКонтекстноеМеню" id="313"/>
+							<ExtendedTooltip name="ВтороеВысшееВОбластиИскусствРасширеннаяПодсказка" id="314"/>
+						</CheckBoxField>
+						<CheckBoxField name="ПредварительныйМедицинскийОсмотр" id="321">
+							<DataPath>Объект.ПредварительныйМедицинскийОсмотр</DataPath>
+							<Visible>false</Visible>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПредварительныйМедицинскийОсмотрКонтекстноеМеню" id="322"/>
+							<ExtendedTooltip name="ПредварительныйМедицинскийОсмотрРасширеннаяПодсказка" id="323"/>
+						</CheckBoxField>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.КонкурсныеГруппыФИС</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<Columns>
+				<AdditionalColumns table="Объект.ВступительныеИспытания">
+					<Column name="ЗаменяемоеВИ" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Заменяемое ВИ</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>0</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+					<Column name="ДисциплиныСтрока" id="2">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Дисциплины строка</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>0</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="КлючСтроки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ключ строки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ЯзыкиВИ" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Языки ВИ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Дисциплина" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дисциплина</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Дисциплины</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Язык" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Язык</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ЯзыкиНародовМира</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТЧУсловияПредоставленияЛьгот" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ТЧУсловия предоставления льгот</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	УсловияПредоставленияЛьгот.Олимпиада КАК Олимпиада,
+	УсловияПредоставленияЛьгот.Профиль КАК Профиль,
+	УсловияПредоставленияЛьгот.Предмет КАК Предмет,
+	УсловияПредоставленияЛьгот.ТипДиплома КАК ТипДиплома,
+	УсловияПредоставленияЛьгот.Класс КАК Класс,
+	УсловияПредоставленияЛьгот.ВидЛьготы КАК ВидЛьготы,
+	УсловияПредоставленияЛьгот.ПредметЕГЭ КАК ПредметЕГЭ,
+	УсловияПредоставленияЛьгот.МинимальныйБаллЕГЭ КАК МинимальныйБаллЕГЭ,
+	УсловияПредоставленияЛьгот.ИндивидуальноеДостижение КАК ИндивидуальноеДостижение,
+	УсловияПредоставленияЛьгот.ДействуетДляВсехОлимпиад КАК ДействуетДляВсехОлимпиад,
+	УсловияПредоставленияЛьгот.ТворческиеОлимпиады КАК ТворческиеОлимпиады,
+	УсловияПредоставленияЛьгот.ОлимпиадыВОбластиСпорта КАК ОлимпиадыВОбластиСпорта,
+	УсловияПредоставленияЛьгот.Уровень КАК Уровень,
+	УсловияПредоставленияЛьгот.БаллИД КАК БаллИД
+ИЗ
+	РегистрСведений.УсловияПредоставленияЛьгот КАК УсловияПредоставленияЛьгот
+ГДЕ
+	УсловияПредоставленияЛьгот.КонкурснаяГруппаФИС = &amp;КонкурснаяГруппаФИС
+	И УсловияПредоставленияЛьгот.ПриемнаяКампания = &amp;ПриемнаяКампания</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПредметЕГЭ</dcssch:dataPath>
+					<dcssch:field>ПредметЕГЭ</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Профиль</dcssch:dataPath>
+					<dcssch:field>Профиль</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Олимпиада</dcssch:dataPath>
+					<dcssch:field>Олимпиада</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Класс</dcssch:dataPath>
+					<dcssch:field>Класс</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Предмет</dcssch:dataPath>
+					<dcssch:field>Предмет</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МинимальныйБаллЕГЭ</dcssch:dataPath>
+					<dcssch:field>МинимальныйБаллЕГЭ</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТипДиплома</dcssch:dataPath>
+					<dcssch:field>ТипДиплома</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИндивидуальноеДостижение</dcssch:dataPath>
+					<dcssch:field>ИндивидуальноеДостижение</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидЛьготы</dcssch:dataPath>
+					<dcssch:field>ВидЛьготы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДействуетДляВсехОлимпиад</dcssch:dataPath>
+					<dcssch:field>ДействуетДляВсехОлимпиад</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТворческиеОлимпиады</dcssch:dataPath>
+					<dcssch:field>ТворческиеОлимпиады</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОлимпиадыВОбластиСпорта</dcssch:dataPath>
+					<dcssch:field>ОлимпиадыВОбластиСпорта</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Уровень</dcssch:dataPath>
+					<dcssch:field>Уровень</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>БаллИД</dcssch:dataPath>
+					<dcssch:field>БаллИД</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПриемнаяКампания</dcssch:dataPath>
+					<dcssch:field>ПриемнаяКампания</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УИД</dcssch:dataPath>
+					<dcssch:field>УИД</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УИДСтрока</dcssch:dataPath>
+					<dcssch:field>УИДСтрока</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УдалитьУсловиеПредоставленияЛьгот</dcssch:dataPath>
+					<dcssch:field>УдалитьУсловиеПредоставленияЛьгот</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КонкурснаяГруппаФИС</dcssch:dataPath>
+					<dcssch:field>КонкурснаяГруппаФИС</dcssch:field>
+				</Field>
+				<Parameter>
+					<dcssch:name>КонкурснаяГруппаФИС</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Конкурсная группа ФИС</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>cfg:CatalogRef.КонкурсныеГруппыФИС</v8:Type>
+					</dcssch:valueType>
+					<dcssch:value xsi:nil="true"/>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
+				<Parameter>
+					<dcssch:name>ПриемнаяКампания</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приемная кампания</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>cfg:CatalogRef.ПриемныеКампании</v8:Type>
+					</dcssch:valueType>
+					<dcssch:value xsi:nil="true"/>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
+				<MainTable>InformationRegister.УсловияПредоставленияЛьгот</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ВидЛьготы</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:StructureItemGroup">
+							<dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>Уровень</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+							</dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:StructureItemGroup">
+								<dcsset:groupItems>
+									<dcsset:item xsi:type="dcsset:GroupItemField">
+										<dcsset:field>Класс</dcsset:field>
+										<dcsset:groupType>Items</dcsset:groupType>
+										<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+										<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+										<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+									</dcsset:item>
+								</dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:StructureItemGroup">
+									<dcsset:groupItems>
+										<dcsset:item xsi:type="dcsset:GroupItemField">
+											<dcsset:field>ТипДиплома</dcsset:field>
+											<dcsset:groupType>Items</dcsset:groupType>
+											<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+											<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+											<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+										</dcsset:item>
+									</dcsset:groupItems>
+								</dcsset:item>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДисциплиныЕГЭ</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДисциплиныЦТ</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДисциплиныВВИ</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДисциплиныДляВО</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДисциплиныДляИностранцев</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДисциплиныНовыеРегионыРФ</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ГруппаШапка1</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДисциплиныНаБазеСПО</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Дисциплины.ТипВступительногоИспытания</dcsset:left>
+						<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыВступительныхИспытаний.ВступительныеИспытания</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>Видимость</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Отображать</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаписатьИЗакрыть" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и закрыть</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаписатьИЗакрыть</Action>
+		</Command>
+		<Command name="ЗаполнитьНаОснованииВИ" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить на основании ВИ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить на основании Вступительных Испытаний</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьНаОснованииВИ</Action>
+		</Command>
+		<Command name="ПерейтиКПомощникуНастройкиЛьготПоОлимпиадам" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить льготы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перейти к помощнику настройки льгот по олимпиадам</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПерейтиКПомощникуНастройкиЛьготПоОлимпиадам</Action>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>0:8547b94c-d5e6-46dc-b13c-7583539251ab</Command>
+				<Type>Added</Type>
+				<Attribute>Объект.Ref</Attribute>
+				<CommandGroup>FormCommandBarImportant</CommandGroup>
+				<Index>2</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

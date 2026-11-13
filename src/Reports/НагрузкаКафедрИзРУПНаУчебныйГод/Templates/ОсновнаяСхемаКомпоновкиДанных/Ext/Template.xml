@@ -1,0 +1,1114 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Часов</dataPath>
+			<field>Часов</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Семестр</dataPath>
+			<field>Семестр</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Семестр</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специализация</dataPath>
+			<field>Специализация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Дисциплина</dataPath>
+			<field>Дисциплина</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дисциплина</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидНагрузки</dataPath>
+			<field>ВидНагрузки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Кафедра</dataPath>
+			<field>Кафедра</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГодНабора</dataPath>
+			<field>ГодНабора</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Год набора</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Полугодие</dataPath>
+			<field>Полугодие</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидФинансирования</dataPath>
+			<field>ВидФинансирования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГодОбучения</dataPath>
+			<field>ГодОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Группа</dataPath>
+			<field>Группа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СпециализацияДисциплины</dataPath>
+			<field>СпециализацияДисциплины</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специальность</dataPath>
+			<field>Специальность</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УровеньОбразования</dataPath>
+			<field>УровеньОбразования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УчебныйГод</dataPath>
+			<field>УчебныйГод</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Факультет</dataPath>
+			<field>Факультет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Семестр1</dataPath>
+			<field>Семестр1</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Семестр2</dataPath>
+			<field>Семестр2</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГруппаВыходногоДня</dataPath>
+			<field>ГруппаВыходногоДня</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПотокГруппа</dataPath>
+			<field>ПотокГруппа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РУП</dataPath>
+			<field>РУП</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СозданПоток</dataPath>
+			<field>СозданПоток</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КолСтудентов</dataPath>
+			<field>КолСтудентов</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Семестр0</dataPath>
+			<field>Семестр0</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>План</dataPath>
+			<field>План</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	РабочийУчебныйПланДисциплины.Дисциплина,
+	РабочийУчебныйПланДисциплины.ИДДляСвязи,
+	РабочийУчебныйПланДисциплины.Специализация КАК СпециализацияДисциплины,
+	РабочийУчебныйПлан.Факультет,
+	РабочийУчебныйПлан.ФормаОбучения,
+	РабочийУчебныйПлан.УчебныйГод,
+	РабочийУчебныйПлан.ГодОбучения,
+	РабочийУчебныйПлан.Специальность,
+	РабочийУчебныйПлан.АкадемическийУчебныйПлан КАК АУП,
+	РабочийУчебныйПлан.Ссылка КАК РУП,
+	&amp;ГодНабора КАК ГодНабора,
+	РабочийУчебныйПлан.УровеньОбразования,
+	РабочийУчебныйПлан.ГруппаВыходногоДня,
+	РабочийУчебныйПланДисциплины.Кафедра КАК Кафедра
+ПОМЕСТИТЬ Дисциплины
+ИЗ
+	Документ.РабочийУчебныйПлан.Дисциплины КАК РабочийУчебныйПланДисциплины
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан КАК РабочийУчебныйПлан
+		ПО РабочийУчебныйПланДисциплины.Ссылка = РабочийУчебныйПлан.Ссылка
+			И (РабочийУчебныйПлан.УчебныйГод = &amp;УчебныйГод)
+			И (РабочийУчебныйПланДисциплины.ПоВыбору = ЛОЖЬ)
+			И (РабочийУчебныйПлан.Проведен = ИСТИНА)
+{ГДЕ
+	РабочийУчебныйПлан.Факультет.*,
+	РабочийУчебныйПлан.ФормаОбучения.*,
+	РабочийУчебныйПлан.УчебныйГод.*,
+	РабочийУчебныйПлан.Специальность.*,
+	РабочийУчебныйПлан.УровеньОбразования.*,
+	РабочийУчебныйПлан.ГодОбучения.*,
+	РабочийУчебныйПланДисциплины.Дисциплина.*,
+	РабочийУчебныйПланДисциплины.Специализация.* КАК СпециализацияДисциплины,
+	РабочийУчебныйПлан.ГруппаВыходногоДня,
+	РабочийУчебныйПланДисциплины.Кафедра.*}
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	РабочийУчебныйПланДисциплиныПоВыбору.Дисциплина,
+	РабочийУчебныйПланДисциплиныПоВыбору.ИДДляСвязи,
+	РабочийУчебныйПланДисциплины.Специализация,
+	РабочийУчебныйПлан.Факультет,
+	РабочийУчебныйПлан.ФормаОбучения,
+	РабочийУчебныйПлан.УчебныйГод,
+	РабочийУчебныйПлан.ГодОбучения,
+	РабочийУчебныйПлан.Специальность,
+	РабочийУчебныйПлан.АкадемическийУчебныйПлан,
+	РабочийУчебныйПлан.Ссылка,
+	&amp;ГодНабора,
+	РабочийУчебныйПлан.УровеньОбразования,
+	РабочийУчебныйПлан.ГруппаВыходногоДня,
+	РабочийУчебныйПланДисциплины.Кафедра
+ИЗ
+	Документ.РабочийУчебныйПлан.ДисциплиныПоВыбору КАК РабочийУчебныйПланДисциплиныПоВыбору
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан.Дисциплины КАК РабочийУчебныйПланДисциплины
+		ПО РабочийУчебныйПланДисциплиныПоВыбору.Ссылка = РабочийУчебныйПланДисциплины.Ссылка
+			И РабочийУчебныйПланДисциплиныПоВыбору.ИДДляСвязи = РабочийУчебныйПланДисциплины.ИДДляСвязи
+			И (РабочийУчебныйПланДисциплины.ПоВыбору = ИСТИНА)
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан КАК РабочийУчебныйПлан
+		ПО РабочийУчебныйПланДисциплиныПоВыбору.Ссылка = РабочийУчебныйПлан.Ссылка
+			И (РабочийУчебныйПлан.УчебныйГод = &amp;УчебныйГод)
+			И (РабочийУчебныйПлан.Проведен = ИСТИНА)
+{ГДЕ
+	РабочийУчебныйПлан.Факультет.*,
+	РабочийУчебныйПлан.ФормаОбучения.*,
+	РабочийУчебныйПлан.УчебныйГод.*,
+	РабочийУчебныйПлан.Специальность.*,
+	РабочийУчебныйПланДисциплиныПоВыбору.Дисциплина.*,
+	РабочийУчебныйПлан.ГодОбучения.*,
+	РабочийУчебныйПлан.УровеньОбразования.*,
+	РабочийУчебныйПлан.ГруппаВыходногоДня,
+	РабочийУчебныйПланДисциплины.Кафедра.*}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	РабочийУчебныйПланПервыйСеместр.СтрокаДисциплины,
+	РабочийУчебныйПланПервыйСеместр.ВидНагрузки,
+	РабочийУчебныйПланПервыйСеместр.Часов КАК Часов,
+	РабочийУчебныйПлан.Семестр1 КАК Семестр,
+	1 КАК Полугодие,
+	РабочийУчебныйПлан.Ссылка,
+	РабочийУчебныйПлан.АкадемическийУчебныйПлан,
+	РабочийУчебныйПлан.ГодОбучения,
+	РабочийУчебныйПлан.Специальность,
+	РабочийУчебныйПлан.Факультет,
+	РабочийУчебныйПлан.ФормаОбучения,
+	РабочийУчебныйПлан.УчебныйГод,
+	ДисциплиныВТ.СпециализацияДисциплины КАК СпециализацияДисциплины,
+	РабочийУчебныйПлан.Ссылка КАК РУП,
+	ДисциплиныВТ.Дисциплина КАК Дисциплина,
+	РабочийУчебныйПлан.УровеньОбразования,
+	РабочийУчебныйПлан.ГруппаВыходногоДня,
+	ДисциплиныВТ.Кафедра
+ПОМЕСТИТЬ Нагрузки
+ИЗ
+	Документ.РабочийУчебныйПлан.ПервыйСеместр КАК РабочийУчебныйПланПервыйСеместр
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан КАК РабочийУчебныйПлан
+		ПО РабочийУчебныйПланПервыйСеместр.Ссылка = РабочийУчебныйПлан.Ссылка
+			И (РабочийУчебныйПланПервыйСеместр.ВидНагрузки &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ВидыНагрузкиУчебногоПлана.ПустаяСсылка))
+			И (РабочийУчебныйПланПервыйСеместр.ВидНагрузки &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ВидыНагрузкиУчебногоПлана.СРС))
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Дисциплины КАК ДисциплиныВТ
+		ПО РабочийУчебныйПланПервыйСеместр.Ссылка = ДисциплиныВТ.РУП
+			И РабочийУчебныйПланПервыйСеместр.СтрокаДисциплины = ДисциплиныВТ.ИДДляСвязи
+{ГДЕ
+	РабочийУчебныйПлан.ГодОбучения.*,
+	РабочийУчебныйПлан.Специальность.*,
+	РабочийУчебныйПлан.Факультет.*,
+	РабочийУчебныйПлан.ФормаОбучения.*,
+	РабочийУчебныйПлан.УчебныйГод.*,
+	РабочийУчебныйПлан.Специализация.*,
+	РабочийУчебныйПланПервыйСеместр.ВидНагрузки.*,
+	РабочийУчебныйПлан.УровеньОбразования.*,
+	РабочийУчебныйПлан.ГруппаВыходногоДня,
+	РабочийУчебныйПлан.Семестр1.*}
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	РабочийУчебныйПланВторойСеместр.СтрокаДисциплины,
+	РабочийУчебныйПланВторойСеместр.ВидНагрузки,
+	РабочийУчебныйПланВторойСеместр.Часов,
+	РабочийУчебныйПлан.Семестр2,
+	2,
+	РабочийУчебныйПлан.Ссылка,
+	РабочийУчебныйПлан.АкадемическийУчебныйПлан,
+	РабочийУчебныйПлан.ГодОбучения,
+	РабочийУчебныйПлан.Специальность,
+	РабочийУчебныйПлан.Факультет,
+	РабочийУчебныйПлан.ФормаОбучения,
+	РабочийУчебныйПлан.УчебныйГод,
+	ДисциплиныВТ.СпециализацияДисциплины,
+	РабочийУчебныйПлан.Ссылка,
+	ДисциплиныВТ.Дисциплина,
+	РабочийУчебныйПлан.УровеньОбразования,
+	РабочийУчебныйПлан.ГруппаВыходногоДня,
+	ДисциплиныВТ.Кафедра
+ИЗ
+	Документ.РабочийУчебныйПлан.ВторойСеместр КАК РабочийУчебныйПланВторойСеместр
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан КАК РабочийУчебныйПлан
+		ПО РабочийУчебныйПланВторойСеместр.Ссылка = РабочийУчебныйПлан.Ссылка
+			И (РабочийУчебныйПланВторойСеместр.ВидНагрузки &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ВидыНагрузкиУчебногоПлана.СРС))
+			И (РабочийУчебныйПланВторойСеместр.ВидНагрузки &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ВидыНагрузкиУчебногоПлана.ПустаяСсылка))
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Дисциплины КАК ДисциплиныВТ
+		ПО РабочийУчебныйПланВторойСеместр.Ссылка = ДисциплиныВТ.РУП
+			И РабочийУчебныйПланВторойСеместр.СтрокаДисциплины = ДисциплиныВТ.ИДДляСвязи
+{ГДЕ
+	РабочийУчебныйПлан.ГодОбучения.*,
+	РабочийУчебныйПлан.Специальность.*,
+	РабочийУчебныйПлан.Факультет.*,
+	РабочийУчебныйПлан.ФормаОбучения.*,
+	РабочийУчебныйПлан.УчебныйГод.*,
+	РабочийУчебныйПлан.Специализация.*,
+	РабочийУчебныйПланВторойСеместр.ВидНагрузки.*,
+	РабочийУчебныйПлан.УровеньОбразования.*,
+	РабочийУчебныйПлан.ГруппаВыходногоДня,
+	РабочийУчебныйПлан.Семестр2.*}
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	РабочийУчебныйПланНулевойСеместр.СтрокаДисциплины,
+	РабочийУчебныйПланНулевойСеместр.ВидНагрузки,
+	РабочийУчебныйПланНулевойСеместр.Часов,
+	РабочийУчебныйПлан.Семестр0,
+	1,
+	РабочийУчебныйПлан.Ссылка,
+	РабочийУчебныйПлан.АкадемическийУчебныйПлан,
+	РабочийУчебныйПлан.ГодОбучения,
+	РабочийУчебныйПлан.Специальность,
+	РабочийУчебныйПлан.Факультет,
+	РабочийУчебныйПлан.ФормаОбучения,
+	РабочийУчебныйПлан.УчебныйГод,
+	ДисциплиныВТ.СпециализацияДисциплины,
+	РабочийУчебныйПлан.Ссылка,
+	ДисциплиныВТ.Дисциплина,
+	РабочийУчебныйПлан.УровеньОбразования,
+	РабочийУчебныйПлан.ГруппаВыходногоДня,
+	ДисциплиныВТ.Кафедра
+ИЗ
+	Документ.РабочийУчебныйПлан.НулевойСеместр КАК РабочийУчебныйПланНулевойСеместр
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан КАК РабочийУчебныйПлан
+		ПО РабочийУчебныйПланНулевойСеместр.Ссылка = РабочийУчебныйПлан.Ссылка
+			И (РабочийУчебныйПланНулевойСеместр.ВидНагрузки &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ВидыНагрузкиУчебногоПлана.СРС))
+			И (РабочийУчебныйПланНулевойСеместр.ВидНагрузки &lt;&gt; ЗНАЧЕНИЕ(Перечисление.ВидыНагрузкиУчебногоПлана.ПустаяСсылка))
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Дисциплины КАК ДисциплиныВТ
+		ПО РабочийУчебныйПланНулевойСеместр.Ссылка = ДисциплиныВТ.РУП
+			И РабочийУчебныйПланНулевойСеместр.СтрокаДисциплины = ДисциплиныВТ.ИДДляСвязи
+{ГДЕ
+	РабочийУчебныйПлан.ГодОбучения.*,
+	РабочийУчебныйПлан.Специальность.*,
+	РабочийУчебныйПлан.Факультет.*,
+	РабочийУчебныйПлан.ФормаОбучения.*,
+	РабочийУчебныйПлан.УчебныйГод.*,
+	РабочийУчебныйПлан.Специализация.*,
+	РабочийУчебныйПланНулевойСеместр.ВидНагрузки.*,
+	РабочийУчебныйПлан.УровеньОбразования.*,
+	РабочийУчебныйПлан.ГруппаВыходногоДня,
+	РабочийУчебныйПлан.Семестр0.*}
+
+ОБЪЕДИНИТЬ
+
+ВЫБРАТЬ
+	МАКСИМУМ(ПланПоСеместрам.НомерСтроки),
+	МАКСИМУМ(ПланПоСеместрам.АттестацияПоПрактике),
+	МАКСИМУМ(0),
+	МАКСИМУМ(ПланПоСеместрам.Семестр),
+	МАКСИМУМ(0),
+	ДисциплиныВТ.РУП,
+	МАКСИМУМ(ДисциплиныВТ.АУП),
+	МАКСИМУМ(ДисциплиныВТ.ГодОбучения),
+	МАКСИМУМ(ДисциплиныВТ.Специальность),
+	МАКСИМУМ(ДисциплиныВТ.Факультет),
+	МАКСИМУМ(ДисциплиныВТ.ФормаОбучения),
+	МАКСИМУМ(ДисциплиныВТ.УчебныйГод),
+	МАКСИМУМ(ДисциплиныВТ.СпециализацияДисциплины),
+	ДисциплиныВТ.РУП,
+	ДисциплиныВТ.Дисциплина,
+	МАКСИМУМ(ДисциплиныВТ.УровеньОбразования),
+	МАКСИМУМ(ДисциплиныВТ.ГруппаВыходногоДня),
+	МАКСИМУМ(ПланПоСеместрам.КафедраАттестацииПоПрактике)
+ИЗ
+	Дисциплины КАК ДисциплиныВТ
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан КАК РабочийУчебныйПлан
+		ПО ДисциплиныВТ.РУП = РабочийУчебныйПлан.Ссылка
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ПланПоСеместрам КАК ПланПоСеместрам
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ Справочник.ПериодыУчебногоПроцесса КАК ПериодыУчебногоПроцессаСпр
+			ПО ПланПоСеместрам.Дисциплина = ПериодыУчебногоПроцессаСпр.Ссылка
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ Перечисление.ВидыНагрузкиУчебногоПлана КАК ВидыНагрузкиУчебногоПланаПер
+			ПО ПланПоСеместрам.АттестацияПоПрактике = ВидыНагрузкиУчебногоПланаПер.Ссылка
+		ПО ДисциплиныВТ.Дисциплина = ПланПоСеместрам.Дисциплина
+			И ДисциплиныВТ.РУП = ПланПоСеместрам.Регистратор
+ГДЕ
+	РабочийУчебныйПлан.Семестр0 = ПланПоСеместрам.Семестр
+
+СГРУППИРОВАТЬ ПО
+	ДисциплиныВТ.Дисциплина,
+	ДисциплиныВТ.РУП,
+	ДисциплиныВТ.РУП
+
+ОБЪЕДИНИТЬ
+
+ВЫБРАТЬ
+	МАКСИМУМ(ПланПоСеместрам.НомерСтроки),
+	МАКСИМУМ(ПланПоСеместрам.АттестацияПоПрактике),
+	МАКСИМУМ(0),
+	МАКСИМУМ(ПланПоСеместрам.Семестр),
+	МАКСИМУМ(1),
+	ДисциплиныВТ.РУП,
+	МАКСИМУМ(ДисциплиныВТ.АУП),
+	МАКСИМУМ(ДисциплиныВТ.ГодОбучения),
+	МАКСИМУМ(ДисциплиныВТ.Специальность),
+	МАКСИМУМ(ДисциплиныВТ.Факультет),
+	МАКСИМУМ(ДисциплиныВТ.ФормаОбучения),
+	МАКСИМУМ(ДисциплиныВТ.УчебныйГод),
+	МАКСИМУМ(ДисциплиныВТ.СпециализацияДисциплины),
+	ДисциплиныВТ.РУП,
+	ДисциплиныВТ.Дисциплина,
+	МАКСИМУМ(ДисциплиныВТ.УровеньОбразования),
+	МАКСИМУМ(ДисциплиныВТ.ГруппаВыходногоДня),
+	МАКСИМУМ(ПланПоСеместрам.КафедраАттестацииПоПрактике)
+ИЗ
+	Дисциплины КАК ДисциплиныВТ
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан КАК РабочийУчебныйПлан
+		ПО ДисциплиныВТ.РУП = РабочийУчебныйПлан.Ссылка
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ПланПоСеместрам КАК ПланПоСеместрам
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ Справочник.ПериодыУчебногоПроцесса КАК ПериодыУчебногоПроцессаСпр
+			ПО ПланПоСеместрам.Дисциплина = ПериодыУчебногоПроцессаСпр.Ссылка
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ Перечисление.ВидыНагрузкиУчебногоПлана КАК ВидыНагрузкиУчебногоПланаПер
+			ПО ПланПоСеместрам.АттестацияПоПрактике = ВидыНагрузкиУчебногоПланаПер.Ссылка
+		ПО ДисциплиныВТ.Дисциплина = ПланПоСеместрам.Дисциплина
+			И ДисциплиныВТ.РУП = ПланПоСеместрам.Регистратор
+ГДЕ
+	РабочийУчебныйПлан.Семестр1 = ПланПоСеместрам.Семестр
+
+СГРУППИРОВАТЬ ПО
+	ДисциплиныВТ.Дисциплина,
+	ДисциплиныВТ.РУП,
+	ДисциплиныВТ.РУП
+
+ОБЪЕДИНИТЬ
+
+ВЫБРАТЬ
+	МАКСИМУМ(ПланПоСеместрам.НомерСтроки),
+	МАКСИМУМ(ПланПоСеместрам.АттестацияПоПрактике),
+	МАКСИМУМ(0),
+	МАКСИМУМ(ПланПоСеместрам.Семестр),
+	МАКСИМУМ(2),
+	ДисциплиныВТ.РУП,
+	МАКСИМУМ(ДисциплиныВТ.АУП),
+	МАКСИМУМ(ДисциплиныВТ.ГодОбучения),
+	МАКСИМУМ(ДисциплиныВТ.Специальность),
+	МАКСИМУМ(ДисциплиныВТ.Факультет),
+	МАКСИМУМ(ДисциплиныВТ.ФормаОбучения),
+	МАКСИМУМ(ДисциплиныВТ.УчебныйГод),
+	МАКСИМУМ(ДисциплиныВТ.СпециализацияДисциплины),
+	ДисциплиныВТ.РУП,
+	ДисциплиныВТ.Дисциплина,
+	МАКСИМУМ(ДисциплиныВТ.УровеньОбразования),
+	МАКСИМУМ(ДисциплиныВТ.ГруппаВыходногоДня),
+	МАКСИМУМ(ПланПоСеместрам.КафедраАттестацииПоПрактике)
+ИЗ
+	Дисциплины КАК ДисциплиныВТ
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан КАК РабочийУчебныйПлан
+		ПО ДисциплиныВТ.РУП = РабочийУчебныйПлан.Ссылка
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ПланПоСеместрам КАК ПланПоСеместрам
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ Справочник.ПериодыУчебногоПроцесса КАК ПериодыУчебногоПроцессаСпр
+			ПО ПланПоСеместрам.Дисциплина = ПериодыУчебногоПроцессаСпр.Ссылка
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ Перечисление.ВидыНагрузкиУчебногоПлана КАК ВидыНагрузкиУчебногоПланаПер
+			ПО ПланПоСеместрам.АттестацияПоПрактике = ВидыНагрузкиУчебногоПланаПер.Ссылка
+		ПО ДисциплиныВТ.Дисциплина = ПланПоСеместрам.Дисциплина
+			И ДисциплиныВТ.РУП = ПланПоСеместрам.Регистратор
+ГДЕ
+	РабочийУчебныйПлан.Семестр2 = ПланПоСеместрам.Семестр
+
+СГРУППИРОВАТЬ ПО
+	ДисциплиныВТ.Дисциплина,
+	ДисциплиныВТ.РУП,
+	ДисциплиныВТ.РУП
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ПотокиИГруппы.ПотокГруппа,
+	ПотокиИГруппы.Группа,
+	ПотокиИГруппы.РУП,
+	ПотокиИДисциплины.Дисциплина,
+	ПотокиИДисциплины.ВидНагрузки,
+	ПотокиИДисциплины.ВидДисциплины,
+	ПотокиИДисциплины.НомерСеместраУчГода КАК Полугодие,
+	ПотокиИДисциплины.Кафедра
+ПОМЕСТИТЬ Потоки
+ИЗ
+	РегистрСведений.ПотокиИГруппы КАК ПотокиИГруппы
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ПотокиИДисциплины КАК ПотокиИДисциплины
+		ПО ПотокиИГруппы.Регистратор = ПотокиИДисциплины.Регистратор
+			И ПотокиИГруппы.ПотокГруппа = ПотокиИДисциплины.ПотокГруппа
+			И (ПотокиИДисциплины.УчебныйГод = &amp;УчебныйГод)
+			И (ПотокиИГруппы.ВидДокумента = &amp;ВидДокумента)
+{ГДЕ
+	ПотокиИДисциплины.Дисциплина.*,
+	ПотокиИДисциплины.ВидНагрузки.*,
+	ПотокиИГруппы.ПотокГруппа.*,
+	ПотокиИГруппы.Группа.*,
+	ПотокиИДисциплины.Кафедра.*}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	Нагрузки.Полугодие,
+	Нагрузки.Семестр КАК Семестр,
+	Дисциплины.Дисциплина КАК Дисциплина,
+	Нагрузки.ВидНагрузки КАК ВидНагрузки,
+	МАКСИМУМ(Нагрузки.Часов) КАК Часов,
+	Дисциплины.Кафедра КАК Кафедра,
+	Дисциплины.Факультет,
+	Дисциплины.ФормаОбучения,
+	Дисциплины.УчебныйГод,
+	Дисциплины.ГодОбучения,
+	Дисциплины.Специальность,
+	Дисциплины.СпециализацияДисциплины,
+	Дисциплины.ГодНабора,
+	ЕСТЬNULL(Потоки.ПотокГруппа, ЗНАЧЕНИЕ(Справочник.ПотокиИГруппы.ПустаяСсылка)) КАК Поток,
+	Дисциплины.УровеньОбразования,
+	Дисциплины.ГруппаВыходногоДня,
+	Нагрузки.РУП,
+	Дисциплины.АУП,
+	Потоки.Группа
+ПОМЕСТИТЬ Врем
+ИЗ
+	Нагрузки КАК Нагрузки
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Дисциплины КАК Дисциплины
+		ПО Нагрузки.СтрокаДисциплины = Дисциплины.ИДДляСвязи
+			И Нагрузки.РУП = Дисциплины.РУП
+		ЛЕВОЕ СОЕДИНЕНИЕ Потоки КАК Потоки
+		ПО Нагрузки.РУП = Потоки.РУП
+			И Нагрузки.Полугодие = Потоки.Полугодие
+			И Нагрузки.ВидНагрузки = Потоки.ВидНагрузки
+			И Нагрузки.Дисциплина = Потоки.Дисциплина
+			И Нагрузки.Кафедра = Потоки.Кафедра,
+	РегистрСведений.УстановкаДисциплинНаКафедре.СрезПоследних(, ) КАК УстановкаДисциплинНаКафедреСрезПоследних
+
+СГРУППИРОВАТЬ ПО
+	Нагрузки.Полугодие,
+	Нагрузки.Семестр,
+	Дисциплины.Дисциплина,
+	Нагрузки.ВидНагрузки,
+	Дисциплины.Факультет,
+	Дисциплины.ФормаОбучения,
+	Дисциплины.УчебныйГод,
+	Дисциплины.ГодОбучения,
+	Дисциплины.Специальность,
+	Дисциплины.СпециализацияДисциплины,
+	Дисциплины.ГодНабора,
+	Дисциплины.УровеньОбразования,
+	Дисциплины.ГруппаВыходногоДня,
+	ЕСТЬNULL(Потоки.ПотокГруппа, ЗНАЧЕНИЕ(Справочник.ПотокиИГруппы.ПустаяСсылка)),
+	Нагрузки.РУП,
+	Дисциплины.АУП,
+	Потоки.Группа,
+	Дисциплины.Кафедра
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	Врем.Полугодие,
+	Врем.Семестр КАК Семестр,
+	Врем.Дисциплина КАК Дисциплина,
+	Врем.ВидНагрузки КАК ВидНагрузки,
+	МАКСИМУМ(Врем.Часов) КАК Часов,
+	Врем.Кафедра КАК Кафедра,
+	Врем.Факультет,
+	Врем.ФормаОбучения,
+	Врем.УчебныйГод,
+	Врем.ГодОбучения,
+	Врем.Специальность,
+	Врем.СпециализацияДисциплины,
+	Врем.ГодНабора,
+	Врем.УровеньОбразования,
+	Врем.ГруппаВыходногоДня,
+	Врем.РУП,
+	ЕСТЬNULL(ГруппаСтудентаСрезПоследних.Группа, ЗНАЧЕНИЕ(Справочник.Группы.пустаяСсылка)) КАК Группа,
+	ЕСТЬNULL(ОбучениеСрезПоследних.ВидФинансирования, ЗНАЧЕНИЕ(Перечисление.ВидыФинансирования.ПустаяСсылка)) КАК ВидФинансирования,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ОбучениеСрезПоследних.Студент) КАК КолСтудентовПоРУП,
+	МАКСИМУМ(ЕСТЬNULL(ГруппыИРУППланируемогоНабора.КоличествоСтудентов, 0)) КАК КоличествоСтудентовПлан,
+	ВЫБОР
+		КОГДА Врем.Поток &lt;&gt; ЗНАЧЕНИЕ(Справочник.ПотокиИГруппы.ПустаяСсылка)
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК СозданПоток,
+	ЕСТЬNULL(ГруппыИРУППланируемогоНабора.Группа, ЗНАЧЕНИЕ(Справочник.Группы.пустаяСсылка)) КАК ГруппаПлан
+ПОМЕСТИТЬ ВТ
+ИЗ
+	Врем КАК Врем
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.УчебныйПланСтудента.СрезПоследних КАК УчебныйПланСтудентаСрезПоследних
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.СостояниеСтудента.СрезПоследних КАК СостояниеСтудентаСрезПоследних
+			ПО УчебныйПланСтудентаСрезПоследних.Студент = СостояниеСтудентаСрезПоследних.Студент
+				И (СостояниеСтудентаСрезПоследних.Состояние В (&amp;мДопустимыхСостояний))
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.Обучение.СрезПоследних КАК ОбучениеСрезПоследних
+			ПО УчебныйПланСтудентаСрезПоследних.Студент = ОбучениеСрезПоследних.Студент
+			ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ГруппаСтудента.СрезПоследних КАК ГруппаСтудентаСрезПоследних
+			ПО УчебныйПланСтудентаСрезПоследних.Студент = ГруппаСтудентаСрезПоследних.Студент
+		ПО Врем.АУП = УчебныйПланСтудентаСрезПоследних.УчебныйПлан
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГруппыИРУППланируемогоНабора КАК ГруппыИРУППланируемогоНабора
+		ПО Врем.РУП = ГруппыИРУППланируемогоНабора.РУП
+			И (Врем.Полугодие = ГруппыИРУППланируемогоНабора.НомерСеместраУчГода
+				ИЛИ Врем.Полугодие = 1
+					И ГруппыИРУППланируемогоНабора.НомерСеместраУчГода = 0)
+ГДЕ
+	(ГруппаСтудентаСрезПоследних.Группа = Врем.Группа
+			ИЛИ Врем.Группа ЕСТЬ NULL)
+{ГДЕ
+	ОбучениеСрезПоследних.ВидФинансирования.*}
+
+СГРУППИРОВАТЬ ПО
+	Врем.Полугодие,
+	Врем.Семестр,
+	Врем.Дисциплина,
+	Врем.ВидНагрузки,
+	Врем.Кафедра,
+	Врем.Факультет,
+	Врем.ФормаОбучения,
+	Врем.УчебныйГод,
+	Врем.ГодОбучения,
+	Врем.Специальность,
+	Врем.СпециализацияДисциплины,
+	Врем.ГодНабора,
+	Врем.УровеньОбразования,
+	Врем.ГруппаВыходногоДня,
+	Врем.РУП,
+	ЕСТЬNULL(ГруппаСтудентаСрезПоследних.Группа, ЗНАЧЕНИЕ(Справочник.Группы.пустаяСсылка)),
+	ЕСТЬNULL(ГруппыИРУППланируемогоНабора.Группа, ЗНАЧЕНИЕ(Справочник.Группы.пустаяСсылка)),
+	ЕСТЬNULL(ОбучениеСрезПоследних.ВидФинансирования, ЗНАЧЕНИЕ(Перечисление.ВидыФинансирования.ПустаяСсылка)),
+	ВЫБОР
+		КОГДА Врем.Поток &lt;&gt; ЗНАЧЕНИЕ(Справочник.ПотокиИГруппы.ПустаяСсылка)
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ.Полугодие,
+	ВТ.Семестр,
+	ВТ.Дисциплина,
+	ВТ.ВидНагрузки,
+	ВТ.Часов,
+	ВТ.Кафедра,
+	ВТ.Факультет,
+	ВТ.ФормаОбучения,
+	ВТ.УчебныйГод,
+	ВТ.ГодОбучения,
+	ВТ.Специальность,
+	ВТ.СпециализацияДисциплины,
+	ВТ.ГодНабора,
+	ВТ.УровеньОбразования,
+	ВТ.ГруппаВыходногоДня,
+	ВТ.РУП,
+	ВЫБОР
+		КОГДА ВТ.КолСтудентовПоРУП = 0
+			ТОГДА ВТ.КоличествоСтудентовПлан
+		ИНАЧЕ ВТ.КолСтудентовПоРУП
+	КОНЕЦ КАК КолСтудентов,
+	ВТ.СозданПоток,
+	ВЫБОР
+		КОГДА ВТ.КолСтудентовПоРУП = 0
+				И ВТ.КоличествоСтудентовПлан &lt;&gt; 0
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК План,
+	ВЫБОР
+		КОГДА ВТ.КолСтудентовПоРУП = 0
+			ТОГДА ВТ.ГруппаПлан
+		ИНАЧЕ ВТ.Группа
+	КОНЕЦ КАК Группа
+ИЗ
+	ВТ КАК ВТ
+{ГДЕ
+	(ВЫБОР
+			КОГДА ВТ.КолСтудентовПоРУП = 0
+				ТОГДА ВТ.ГруппаПлан
+			ИНАЧЕ ВТ.Группа
+		КОНЕЦ).* КАК Группа}</query>
+	</dataSet>
+	<totalField>
+		<dataPath>Часов</dataPath>
+		<expression>Сумма(Часов)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>КолСтудентов</dataPath>
+		<expression>Сумма(КолСтудентов)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>План</dataPath>
+		<expression>Максимум(План)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СозданПоток</dataPath>
+		<expression>Максимум(СозданПоток)</expression>
+	</totalField>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>мДопустимыхСостояний</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>М допустимых состояний</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.СостоянияСтудента</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Учится</value>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ЗачисленБезПриказа</value>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Восстановлен</value>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ВернулсяИзАкадемическогоОтпуска</value>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ЗачисленБезПриказаПеревод</value>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ЗачисленБезПриказаВосстановление</value>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Задолжник</value>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.СессияПродлена</value>
+		<useRestriction>false</useRestriction>
+		<valueListAllowed>true</valueListAllowed>
+		<denyIncompleteValues>true</denyIncompleteValues>
+	</parameter>
+	<parameter>
+		<name>ВидДокумента</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Вид документа</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидДокументаПотокиГруппы</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>УчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.УчебныеГоды</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ГодНабора</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Год набора</v8:content>
+			</v8:item>
+		</title>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>НагрузкаКафИзРУПДетальныеЗаписи</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Нагрузка кафедр из РУП на учебный год</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Часов</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КолСтудентов</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>План</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Группа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ГодОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СозданПоток</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Специальность</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>УровеньОбразования</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ГодНабора</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Полугодие</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:string"/>
+					<dcsset:userSettingID>e206c1ea-a70e-41b7-aa8c-6633094f97a0</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Семестр</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>24234a60-c81c-481d-91cd-14e24c1508fb</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ГодОбучения</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>c0cdf12a-8201-417c-8749-5ee0b695f779</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Факультет</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>74778c88-afd9-48f2-a106-ce7f7724fadb</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Кафедра</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>332f6117-2f8c-4a0a-b5b3-f4a4661c7752</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Группа</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>9b8fdacd-a078-4667-a1c4-f0e9324a2439</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ФормаОбучения</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>17014b70-8584-41cf-b702-492a59ea0592</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">УровеньОбразования</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>b513e60f-0caf-4d30-b7b8-1d965d93b4f7</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Дисциплина</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>d36eb55e-8fd4-408d-bdbe-b912480b169e</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Специализация</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>b62976c0-a1ca-459b-94b4-21e3b39733f9</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидНагрузки</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>83b1a723-2f4d-4caa-8f86-fa9dee56ab1f</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидФинансирования</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>34f291a9-1bc7-4adb-932e-1b1e30e7add2</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ГодНабора</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>321c1d21-a16d-4568-9fc5-c99fbaee97df</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ГруппаВыходногоДня</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					<dcsset:userSettingID>31a308cb-2bd7-4a9e-82bf-0558527fb96d</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ПотокГруппа</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>2d83d7fb-b8b4-4bf8-992d-1a0a49c97d45</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">СозданПоток</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					<dcsset:userSettingID>8aa7993b-7ac8-4c5e-8a25-8b3265ea2775</dcsset:userSettingID>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Период</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>b1c9050a-8c50-48b2-b8a5-5d45f5886111</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>мДопустимыхСостояний</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Учится</dcscor:value>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ЗачисленБезПриказа</dcscor:value>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Восстановлен</dcscor:value>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ВернулсяИзАкадемическогоОтпуска</dcscor:value>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ЗачисленБезПриказаПеревод</dcscor:value>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ЗачисленБезПриказаВосстановление</dcscor:value>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Задолжник</dcscor:value>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.СессияПродлена</dcscor:value>
+					<dcsset:userSettingID>30eba510-47be-4d25-acfc-87377e701b90</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Состояние студента</v8:content>
+						</v8:item>
+					</dcsset:userSettingPresentation>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВидДокумента</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>29ee6471-91fc-4d0a-ae67-8bfb2cc75086</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>fe575437-eaee-45b8-846d-73e197a5256f</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ГодОбучения</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Семестр</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Дисциплина</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Кафедра</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>СозданПоток</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>ПланИлиФакт</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter/>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>Формат</dcscor:parameter>
+							<dcscor:value xsi:type="v8:LocalStringType">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>БЛ=; БИ=Да</v8:content>
+								</v8:item>
+							</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter/>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>Формат</dcscor:parameter>
+							<dcscor:value xsi:type="v8:LocalStringType">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>БЛ=; БИ=Есть</v8:content>
+								</v8:item>
+							</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:item xsi:type="dcsset:StructureItemTable">
+				<dcsset:column>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ВидНагрузки</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:column>
+				<dcsset:row>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>УчебныйГод</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item>
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Полугодие</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+						<dcsset:item>
+							<dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>Семестр</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+							</dcsset:groupItems>
+							<dcsset:order>
+								<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+							</dcsset:order>
+							<dcsset:selection>
+								<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+							</dcsset:selection>
+							<dcsset:item>
+								<dcsset:groupItems>
+									<dcsset:item xsi:type="dcsset:GroupItemField">
+										<dcsset:field>Кафедра</dcsset:field>
+										<dcsset:groupType>Items</dcsset:groupType>
+										<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+										<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+										<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+									</dcsset:item>
+								</dcsset:groupItems>
+								<dcsset:order>
+									<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+								</dcsset:order>
+								<dcsset:selection>
+									<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+								</dcsset:selection>
+								<dcsset:item>
+									<dcsset:groupItems>
+										<dcsset:item xsi:type="dcsset:GroupItemField">
+											<dcsset:field>Дисциплина</dcsset:field>
+											<dcsset:groupType>Items</dcsset:groupType>
+											<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+											<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+											<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+										</dcsset:item>
+									</dcsset:groupItems>
+									<dcsset:order>
+										<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+									</dcsset:order>
+									<dcsset:selection>
+										<dcsset:item xsi:type="dcsset:SelectedItemField">
+											<dcsset:field>Дисциплина</dcsset:field>
+										</dcsset:item>
+										<dcsset:item xsi:type="dcsset:SelectedItemField">
+											<dcsset:field>Часов</dcsset:field>
+										</dcsset:item>
+									</dcsset:selection>
+									<dcsset:item>
+										<dcsset:order>
+											<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+										</dcsset:order>
+										<dcsset:selection>
+											<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+										</dcsset:selection>
+									</dcsset:item>
+								</dcsset:item>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:row>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

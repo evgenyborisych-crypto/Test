@@ -1,0 +1,537 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаЗаполнить" id="1">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Заполнить</CommandName>
+				<ExtendedTooltip name="ФормаЗаполнитьРасширеннаяПодсказка" id="38"/>
+			</Button>
+			<Button name="ФормаПечать" id="4">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<Enabled>false</Enabled>
+				<CommandName>Form.Item.ТабДок.StandardCommand.Print</CommandName>
+				<ExtendedTooltip name="ФормаПечатьРасширеннаяПодсказка" id="39"/>
+			</Button>
+			<Button name="ФормаПредварительныйПросмотр" id="5">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<Enabled>false</Enabled>
+				<CommandName>Form.Item.ТабДок.StandardCommand.Preview</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаПредварительныйПросмотрРасширеннаяПодсказка" id="40"/>
+			</Button>
+			<Button name="ФормаПоказатьНастройки" id="7">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПоказатьНастройки</CommandName>
+				<ExtendedTooltip name="ФормаПоказатьНастройкиРасширеннаяПодсказка" id="41"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаНастройки" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ГруппаНастройкиРасширеннаяПодсказка" id="42"/>
+			<ChildItems>
+				<UsualGroup name="Группа1" id="8">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="43"/>
+					<ChildItems>
+						<InputField name="РасписаниеЗанятий" id="26">
+							<DataPath>РасписаниеЗанятий</DataPath>
+							<ChoiceParameters>
+								<app:item name="Отбор.ИзДокументовРасписаниеГруппы">
+									<app:value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xs:boolean">true</Value>
+									</app:value>
+								</app:item>
+							</ChoiceParameters>
+							<ContextMenu name="РасписаниеЗанятийКонтекстноеМеню" id="27"/>
+							<ExtendedTooltip name="РасписаниеЗанятийРасширеннаяПодсказка" id="44"/>
+						</InputField>
+						<InputField name="ПланЗвонков" id="18">
+							<DataPath>ПланЗвонков</DataPath>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ПланЗвонковКонтекстноеМеню" id="19"/>
+							<ExtendedTooltip name="ПланЗвонковРасширеннаяПодсказка" id="55"/>
+						</InputField>
+						<InputField name="Полугодие" id="59">
+							<DataPath>Полугодие</DataPath>
+							<ContextMenu name="ПолугодиеКонтекстноеМеню" id="60"/>
+							<ExtendedTooltip name="ПолугодиеРасширеннаяПодсказка" id="61"/>
+						</InputField>
+						<InputField name="ОтборПреподаватель" id="14">
+							<DataPath>ОтборПреподаватель</DataPath>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ОтборПреподавательКонтекстноеМеню" id="15"/>
+							<ExtendedTooltip name="ОтборПреподавательРасширеннаяПодсказка" id="45"/>
+						</InputField>
+						<InputField name="ОтборСписокГрупп" id="10">
+							<DataPath>ОтборСписокГрупп</DataPath>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ОтборСписокГруппКонтекстноеМеню" id="11"/>
+							<ExtendedTooltip name="ОтборСписокГруппРасширеннаяПодсказка" id="46"/>
+						</InputField>
+						<InputField name="ОтборГодОбучения" id="12">
+							<DataPath>ОтборГодОбучения</DataPath>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ОтборГодОбученияКонтекстноеМеню" id="13"/>
+							<ExtendedTooltip name="ОтборГодОбученияРасширеннаяПодсказка" id="53"/>
+						</InputField>
+						<InputField name="ОтборФормаОбучения" id="20">
+							<DataPath>ОтборФормаОбучения</DataPath>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ОтборФормаОбученияКонтекстноеМеню" id="21"/>
+							<ExtendedTooltip name="ОтборФормаОбученияРасширеннаяПодсказка" id="54"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа2" id="9">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="51"/>
+					<ChildItems>
+						<InputField name="МаксимальныйНомерДняНедели" id="32">
+							<DataPath>МаксимальныйНомерДняНедели</DataPath>
+							<Width>20</Width>
+							<DropListButton>true</DropListButton>
+							<ChoiceButton>false</ChoiceButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<TextEdit>false</TextEdit>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Пятидневка</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">5</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Шестидневка</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">6</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Полная неделя</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:decimal">7</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ChoiceListButton>true</ChoiceListButton>
+							<ContextMenu name="МаксимальныйНомерДняНеделиКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="МаксимальныйНомерДняНеделиРасширеннаяПодсказка" id="52"/>
+						</InputField>
+						<CheckBoxField name="ФлагНеОтображатьФронтальныеЗанятия" id="34">
+							<DataPath>ФлагНеОтображатьФронтальныеЗанятия</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ФлагНеОтображатьФронтальныеЗанятияКонтекстноеМеню" id="35"/>
+							<ExtendedTooltip name="ФлагНеОтображатьФронтальныеЗанятияРасширеннаяПодсказка" id="56"/>
+						</CheckBoxField>
+						<CheckBoxField name="ФлагНеОтображатьЦикловыеЗанятия" id="36">
+							<DataPath>ФлагНеОтображатьЦикловыеЗанятия</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ФлагНеОтображатьЦикловыеЗанятияКонтекстноеМеню" id="37"/>
+							<ExtendedTooltip name="ФлагНеОтображатьЦикловыеЗанятияРасширеннаяПодсказка" id="57"/>
+						</CheckBoxField>
+						<CheckBoxField name="ФлагНеОтображатьЗанятияДругогоПланаЗвонков" id="24">
+							<DataPath>ФлагНеОтображатьЗанятияДругогоПланаЗвонков</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ФлагНеОтображатьЗанятияДругогоПланаЗвонковКонтекстноеМеню" id="25"/>
+							<ExtendedTooltip name="ФлагНеОтображатьЗанятияДругогоПланаЗвонковРасширеннаяПодсказка" id="47"/>
+						</CheckBoxField>
+						<CheckBoxField name="ФлагНеОтображатьЗанятияПроизвольногоПланаЗвонков" id="22">
+							<DataPath>ФлагНеОтображатьЗанятияПроизвольногоПланаЗвонков</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ФлагНеОтображатьЗанятияПроизвольногоПланаЗвонковКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="ФлагНеОтображатьЗанятияПроизвольногоПланаЗвонковРасширеннаяПодсказка" id="48"/>
+						</CheckBoxField>
+						<CheckBoxField name="ФлагНеВыводитьСписокГруппЗанятия" id="28">
+							<DataPath>ФлагНеВыводитьСписокГруппЗанятия</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ФлагНеВыводитьСписокГруппЗанятияКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ФлагНеВыводитьСписокГруппЗанятияРасширеннаяПодсказка" id="49"/>
+						</CheckBoxField>
+						<CheckBoxField name="ФлагНеВыводитьПреподавателя" id="30">
+							<DataPath>ФлагНеВыводитьПреподавателя</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ФлагНеВыводитьПреподавателяКонтекстноеМеню" id="31"/>
+							<ExtendedTooltip name="ФлагНеВыводитьПреподавателяРасширеннаяПодсказка" id="50"/>
+						</CheckBoxField>
+						<CheckBoxField name="ФлагНеОтображатьНМО" id="62">
+							<DataPath>ФлагНеОтображатьНМО</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ФлагНеОтображатьНМОКонтекстноеМеню" id="63"/>
+							<ExtendedTooltip name="ФлагНеОтображатьНМОРасширеннаяПодсказка" id="64"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<SpreadSheetDocumentField name="ТабДок" id="2">
+			<DataPath>ТабДок</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<VerticalScrollBar>true</VerticalScrollBar>
+			<HorizontalScrollBar>true</HorizontalScrollBar>
+			<ContextMenu name="ТабДокКонтекстноеМеню" id="3"/>
+			<ExtendedTooltip name="ТабДокРасширеннаяПодсказка" id="58"/>
+		</SpreadSheetDocumentField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПечатнаяФормаРасписанияИзДокументов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ТабДок" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таб док</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборГодОбучения" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Год обучения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.НомераКурсов</v8:Type>
+			</Type>
+			<Save>
+				<Field>ОтборГодОбучения</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ОтборПреподаватель" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Преподаватель</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Сотрудники</v8:Type>
+			</Type>
+			<Save>
+				<Field>ОтборПреподаватель</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ОтборСписокГрупп" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список Групп</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Save>
+				<Field>ОтборСписокГрупп</Field>
+			</Save>
+			<Settings xsi:type="v8:TypeDescription">
+				<v8:Type>cfg:CatalogRef.Группы</v8:Type>
+			</Settings>
+		</Attribute>
+		<Attribute name="ПланЗвонков" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>План звонков</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ПланЗвонков</v8:Type>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+			<Save>
+				<Field>ПланЗвонков</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ОтборФормаОбучения" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма обучения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ФормыОбучения</v8:Type>
+			</Type>
+			<Save>
+				<Field>ОтборФормаОбучения</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ФлагНеОтображатьЗанятияПроизвольногоПланаЗвонков" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не отображать занятия произвольного плана звонков</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ФлагНеОтображатьЗанятияПроизвольногоПланаЗвонков</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ФлагНеОтображатьЗанятияДругогоПланаЗвонков" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не отображать занятия другого плана звонков</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ФлагНеОтображатьЗанятияДругогоПланаЗвонков</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="РасписаниеЗанятий" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расписание занятий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Расписание</v8:Type>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+			<Save>
+				<Field>РасписаниеЗанятий</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ФлагНеВыводитьСписокГруппЗанятия" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не выводить список групп занятия</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ФлагНеВыводитьСписокГруппЗанятия</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ФлагНеВыводитьПреподавателя" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не выводить преподавателя</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ФлагНеВыводитьПреподавателя</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="МаксимальныйНомерДняНедели" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Максимальный номер дня недели</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+			<Save>
+				<Field>МаксимальныйНомерДняНедели</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ОтборСпециальность" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Специальность</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Специальности</v8:Type>
+			</Type>
+			<Save>
+				<Field>ОтборСпециальность</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ФлагНеОтображатьЦикловыеЗанятия" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не отображать цикловые занятия</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ФлагНеОтображатьЦикловыеЗанятия</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ФлагНеОтображатьФронтальныеЗанятия" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не отображать фронтальные занятия</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ФлагНеОтображатьФронтальныеЗанятия</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ВходныеПараметры" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Входные параметры</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="Полугодие" id="18">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Полугодие</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+			<Save>
+				<Field>Полугодие</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ФлагНеОтображатьНМО" id="19">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не отображать неучебные мероприятия обучающихся</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ФлагНеОтображатьНМО</Field>
+			</Save>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Заполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.GenerateReport</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>Заполнить</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПоказатьНастройки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПоказатьНастройки</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

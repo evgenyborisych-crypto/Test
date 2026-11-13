@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Номер" id="1">
+			<DataPath>Объект.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="25"/>
+		</InputField>
+		<InputField name="Дата" id="3">
+			<DataPath>Объект.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="26"/>
+		</InputField>
+		<InputField name="Филиал" id="19">
+			<DataPath>Объект.Филиал</DataPath>
+			<ContextMenu name="ФилиалКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="27"/>
+		</InputField>
+		<Table name="ВидыРабот" id="7">
+			<Representation>List</Representation>
+			<AutoAddIncomplete>false</AutoAddIncomplete>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ВидыРабот</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ВидыРаботКонтекстноеМеню" id="8"/>
+			<AutoCommandBar name="ВидыРаботКоманднаяПанель" id="9">
+				<ChildItems>
+					<Button name="ВидыЗанятийКомандаЗаполнить" id="16">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.КомандаЗаполнить</CommandName>
+						<ExtendedTooltip name="ВидыЗанятийКомандаЗаполнитьРасширеннаяПодсказка" id="28"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ВидыРаботРасширеннаяПодсказка" id="31"/>
+			<SearchStringAddition name="ВидыРаботСтрокаПоиска" id="32">
+				<AdditionSource>
+					<Item>ВидыРабот</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыРаботСтрокаПоискаКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="ВидыРаботСтрокаПоискаРасширеннаяПодсказка" id="34"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ВидыРаботСостояниеПросмотра" id="35">
+				<AdditionSource>
+					<Item>ВидыРабот</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыРаботСостояниеПросмотраКонтекстноеМеню" id="36"/>
+				<ExtendedTooltip name="ВидыРаботСостояниеПросмотраРасширеннаяПодсказка" id="37"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ВидыРаботУправлениеПоиском" id="38">
+				<AdditionSource>
+					<Item>ВидыРабот</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыРаботУправлениеПоискомКонтекстноеМеню" id="39"/>
+				<ExtendedTooltip name="ВидыРаботУправлениеПоискомРасширеннаяПодсказка" id="40"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeDeleteRow">ВидыРаботПередУдалением</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ВидыРаботНомерСтроки" id="10">
+					<DataPath>Объект.ВидыРабот.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ВидыРаботНомерСтрокиКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ВидыРаботНомерСтрокиРасширеннаяПодсказка" id="41"/>
+				</LabelField>
+				<InputField name="ВидыРаботВидработы" id="12">
+					<DataPath>Объект.ВидыРабот.ВидРаботы</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ВидыРаботВидработыКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ВидыРаботВидработыРасширеннаяПодсказка" id="42"/>
+					<Events>
+						<Event name="StartChoice">ВидыРаботВидработыНачалоВыбора</Event>
+						<Event name="ChoiceProcessing">ВидыРаботВидработыОбработкаВыбора</Event>
+					</Events>
+				</InputField>
+				<LabelField name="ВидыРаботВидРаботыЕдиницаИзмерения" id="45">
+					<DataPath>Объект.ВидыРабот.ВидРаботы.ЕдиницаИзмерения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ВидыРаботВидРаботыЕдиницаИзмеренияКонтекстноеМеню" id="46"/>
+					<ExtendedTooltip name="ВидыРаботВидРаботыЕдиницаИзмеренияРасширеннаяПодсказка" id="47"/>
+				</LabelField>
+				<InputField name="ВидыРаботЧасов" id="48">
+					<DataPath>Объект.ВидыРабот.Часов</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ВидыРаботЧасовКонтекстноеМеню" id="49"/>
+					<ExtendedTooltip name="ВидыРаботЧасовРасширеннаяПодсказка" id="50"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="Ответственный" id="5">
+			<DataPath>Объект.Ответственный</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="44"/>
+		</InputField>
+		<InputField name="Комментарий" id="51">
+			<DataPath>Объект.Комментарий</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="52"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="53"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.УстановкаЧасовЗаЕдиницуВидаРабот</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="КомандаЗаполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаЗаполнить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

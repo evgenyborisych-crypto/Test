@@ -1,0 +1,2163 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Popup name="ФормаГруппа1" id="143">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Обновить данные</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ФормаГруппа1ExtendedTooltip" id="481"/>
+				<ChildItems>
+					<Button name="ФормаОбновитьВсеДанныеПоСтуденту" id="121">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОбновитьВсеДанныеПоСтуденту</CommandName>
+						<ExtendedTooltip name="ФормаОбновитьВсеДанныеПоСтудентуExtendedTooltip" id="482"/>
+					</Button>
+					<Button name="ФормаОбновитьОсновныеДанныеПоСтуденту" id="144">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОбновитьОсновныеДанныеПоСтуденту</CommandName>
+						<ExtendedTooltip name="ФормаОбновитьОсновныеДанныеПоСтудентуExtendedTooltip" id="483"/>
+					</Button>
+				</ChildItems>
+			</Popup>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="51">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1ExtendedTooltip" id="492"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерExtendedTooltip" id="493"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаExtendedTooltip" id="494"/>
+				</InputField>
+				<InputField name="Статус" id="49">
+					<DataPath>Объект.Статус</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СтатусКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="СтатусExtendedTooltip" id="495"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа13" id="187">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа13ExtendedTooltip" id="496"/>
+			<ChildItems>
+				<InputField name="Студент" id="5">
+					<DataPath>Объект.Студент</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<ChooseType>false</ChooseType>
+					<ContextMenu name="СтудентКонтекстноеМеню" id="6"/>
+					<ExtendedTooltip name="СтудентExtendedTooltip" id="497"/>
+					<Events>
+						<Event name="OnChange">СтудентПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ДатаРождения" id="185">
+					<DataPath>Объект.ДатаРождения</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ДатаРожденияКонтекстноеМеню" id="186"/>
+					<ExtendedTooltip name="ДатаРожденияExtendedTooltip" id="498"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ТипДокумента" id="7">
+			<DataPath>Объект.ТипДокумента</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ТипДокументаКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ТипДокументаExtendedTooltip" id="499"/>
+			<Events>
+				<Event name="OnChange">ТипДокументаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="ПредседательГАК" id="479">
+			<DataPath>Объект.ПредседательГАК</DataPath>
+			<ContextMenu name="ПредседательГАККонтекстноеМеню" id="480"/>
+			<ExtendedTooltip name="ПредседательГАКExtendedTooltip" id="500"/>
+		</InputField>
+		<InputField name="Ответственный" id="9">
+			<DataPath>Объект.Ответственный</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="ОтветственныйExtendedTooltip" id="501"/>
+		</InputField>
+		<Pages name="Страницы" id="52">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыExtendedTooltip" id="502"/>
+			<ChildItems>
+				<Page name="ДанныеПоДиплому" id="224">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные по диплому</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные по диплому</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ДанныеПоДипломуExtendedTooltip" id="503"/>
+					<ChildItems>
+						<UsualGroup name="ПараметрыДиплома" id="227">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Параметры диплома</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Параметры диплома</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ПараметрыДипломаExtendedTooltip" id="504"/>
+							<ChildItems>
+								<UsualGroup name="Группа19" id="230">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа19ExtendedTooltip" id="505"/>
+									<ChildItems>
+										<InputField name="Выпуск" id="222">
+											<DataPath>Объект.Выпуск</DataPath>
+											<ContextMenu name="ВыпускКонтекстноеМеню" id="223"/>
+											<ExtendedTooltip name="ВыпускExtendedTooltip" id="506"/>
+											<Events>
+												<Event name="OnChange">ВыпускПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="Филиал" id="721">
+											<DataPath>Объект.Филиал</DataPath>
+											<ContextMenu name="ФилиалКонтекстноеМеню" id="722"/>
+											<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="723"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ДанныеПоСтуденту" id="240">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Данные по студенту</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Данные по студенту</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ДанныеПоСтудентуExtendedTooltip" id="507"/>
+							<ChildItems>
+								<InputField name="ФИОСтудента" id="241">
+									<DataPath>Объект.ФИОСтудента</DataPath>
+									<ContextMenu name="ФИОСтудентаКонтекстноеМеню" id="242"/>
+									<ExtendedTooltip name="ФИОСтудентаExtendedTooltip" id="508"/>
+								</InputField>
+								<InputField name="ФИОСтудентаДп" id="243">
+									<DataPath>Объект.ФИОСтудентаДп</DataPath>
+									<ContextMenu name="ФИОСтудентаДпКонтекстноеМеню" id="244"/>
+									<ExtendedTooltip name="ФИОСтудентаДпExtendedTooltip" id="509"/>
+								</InputField>
+								<UsualGroup name="Группа20" id="249">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа20ExtendedTooltip" id="510"/>
+									<ChildItems>
+										<InputField name="НомерПриказаОбОтчислении" id="247">
+											<DataPath>Объект.НомерПриказаОбОтчислении</DataPath>
+											<ContextMenu name="НомерПриказаОбОтчисленииКонтекстноеМеню" id="248"/>
+											<ExtendedTooltip name="НомерПриказаОбОтчисленииExtendedTooltip" id="511"/>
+										</InputField>
+										<InputField name="ДатаПриказаОбОтчислении" id="245">
+											<DataPath>Объект.ДатаПриказаОбОтчислении</DataPath>
+											<ContextMenu name="ДатаПриказаОбОтчисленииКонтекстноеМеню" id="246"/>
+											<ExtendedTooltip name="ДатаПриказаОбОтчисленииExtendedTooltip" id="512"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ИнформацияОДипломе" id="59">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Информация о дипломе</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Информация о дипломе</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ИнформацияОДипломеExtendedTooltip" id="513"/>
+							<ChildItems>
+								<UsualGroup name="Группа7" id="62">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа7ExtendedTooltip" id="514"/>
+									<ChildItems>
+										<UsualGroup name="Группа5" id="60">
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="Группа5ExtendedTooltip" id="515"/>
+											<ChildItems>
+												<InputField name="СерияДиплома" id="35">
+													<DataPath>Объект.СерияДиплома</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<HorizontalStretch>true</HorizontalStretch>
+													<DropListButton>true</DropListButton>
+													<ChoiceButton>false</ChoiceButton>
+													<ClearButton>true</ClearButton>
+													<SpinButton>false</SpinButton>
+													<OpenButton>false</OpenButton>
+													<ListChoiceMode>true</ListChoiceMode>
+													<ChooseType>false</ChooseType>
+													<ChoiceListButton>true</ChoiceListButton>
+													<ChoiceListHeight>4</ChoiceListHeight>
+													<ContextMenu name="СерияДипломаКонтекстноеМеню" id="36"/>
+													<ExtendedTooltip name="СерияДипломаExtendedTooltip" id="516"/>
+													<Events>
+														<Event name="EditTextChange">СерияДипломаИзменениеТекстаРедактирования</Event>
+														<Event name="StartChoice">СерияДипломаНачалоВыбора</Event>
+														<Event name="StartListChoice">СерияДипломаНачалоВыбораИзСписка</Event>
+														<Event name="TextEditEnd">СерияДипломаОкончаниеВводаТекста</Event>
+													</Events>
+												</InputField>
+												<InputField name="СерияПриложенияКДиплому" id="410">
+													<DataPath>Объект.СерияПриложенияКДиплому</DataPath>
+													<ContextMenu name="СерияПриложенияКДипломуКонтекстноеМеню" id="411"/>
+													<ExtendedTooltip name="СерияПриложенияКДипломуExtendedTooltip" id="517"/>
+												</InputField>
+												<InputField name="РегистрационныйНомерДиплома" id="39">
+													<DataPath>Объект.РегистрационныйНомерДиплома</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<HorizontalStretch>true</HorizontalStretch>
+													<ContextMenu name="РегистрационныйНомерДипломаКонтекстноеМеню" id="40"/>
+													<ExtendedTooltip name="РегистрационныйНомерДипломаExtendedTooltip" id="518"/>
+												</InputField>
+												<InputField name="НомерПротоколаКомиссии" id="45">
+													<DataPath>Объект.НомерПротоколаКомиссии</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="НомерПротоколаКомиссииКонтекстноеМеню" id="46"/>
+													<ExtendedTooltip name="НомерПротоколаКомиссииExtendedTooltip" id="519"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="Группа6" id="61">
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="Группа6ExtendedTooltip" id="520"/>
+											<ChildItems>
+												<InputField name="НомерДиплома" id="37">
+													<DataPath>Объект.НомерДиплома</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<HorizontalStretch>true</HorizontalStretch>
+													<DropListButton>true</DropListButton>
+													<ChoiceButton>false</ChoiceButton>
+													<ClearButton>true</ClearButton>
+													<SpinButton>false</SpinButton>
+													<OpenButton>false</OpenButton>
+													<ListChoiceMode>true</ListChoiceMode>
+													<ChoiceListButton>true</ChoiceListButton>
+													<ContextMenu name="НомерДипломаКонтекстноеМеню" id="38"/>
+													<ExtendedTooltip name="НомерДипломаExtendedTooltip" id="521"/>
+													<Events>
+														<Event name="EditTextChange">НомерДипломаИзменениеТекстаРедактирования</Event>
+														<Event name="StartChoice">НомерДипломаНачалоВыбора</Event>
+														<Event name="StartListChoice">НомерДипломаНачалоВыбораИзСписка</Event>
+														<Event name="TextEditEnd">НомерДипломаОкончаниеВводаТекста</Event>
+													</Events>
+												</InputField>
+												<InputField name="НомерПриложенияКДиплому" id="413">
+													<DataPath>Объект.НомерПриложенияКДиплому</DataPath>
+													<ContextMenu name="НомерПриложенияКДипломуКонтекстноеМеню" id="414"/>
+													<ExtendedTooltip name="НомерПриложенияКДипломуExtendedTooltip" id="522"/>
+												</InputField>
+												<UsualGroup name="Группа14" id="190">
+													<Group>Horizontal</Group>
+													<Behavior>Usual</Behavior>
+													<Representation>None</Representation>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="Группа14ExtendedTooltip" id="523"/>
+													<ChildItems>
+														<InputField name="ДатаВыдачи" id="41">
+															<DataPath>Объект.ДатаВыдачи</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ДатаВыдачиКонтекстноеМеню" id="42"/>
+															<ExtendedTooltip name="ДатаВыдачиExtendedTooltip" id="524"/>
+														</InputField>
+														<CheckBoxField name="ВыводитьДатуИНомерНаПечать" id="188">
+															<DataPath>Объект.ВыводитьДатуИНомерНаПечать</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Печатать дату и рег номер</v8:content>
+																</v8:item>
+															</Title>
+															<TitleLocation>Right</TitleLocation>
+															<CheckBoxType>Auto</CheckBoxType>
+															<ContextMenu name="ВыводитьДатуИНомерНаПечатьКонтекстноеМеню" id="189"/>
+															<ExtendedTooltip name="ВыводитьДатуИНомерНаПечатьExtendedTooltip" id="525"/>
+														</CheckBoxField>
+													</ChildItems>
+												</UsualGroup>
+												<InputField name="ДатаПротоколаКомиссии" id="43">
+													<DataPath>Объект.ДатаПротоколаКомиссии</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ДатаПротоколаКомиссииКонтекстноеМеню" id="44"/>
+													<ExtendedTooltip name="ДатаПротоколаКомиссииExtendedTooltip" id="526"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Прочее" id="63">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Прочее</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Прочее</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ПрочееExtendedTooltip" id="527"/>
+							<ChildItems>
+								<CheckBoxField name="ДипломСОтличием" id="47">
+									<DataPath>Объект.ДипломСОтличием</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ДипломСОтличиемКонтекстноеМеню" id="48"/>
+									<ExtendedTooltip name="ДипломСОтличиемExtendedTooltip" id="528"/>
+									<Events>
+										<Event name="OnChange">ДипломСОтличиемПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<CheckBoxField name="БланкИспорчен" id="225">
+									<DataPath>Объект.БланкИспорчен</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="БланкИспорченКонтекстноеМеню" id="226"/>
+									<ExtendedTooltip name="БланкИспорченExtendedTooltip" id="529"/>
+								</CheckBoxField>
+								<CheckBoxField name="Дубликат" id="252">
+									<DataPath>Объект.Дубликат</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ДубликатКонтекстноеМеню" id="253"/>
+									<ExtendedTooltip name="ДубликатExtendedTooltip" id="530"/>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ОсновныеДанные" id="53">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основные данные</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основные данные</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ОсновныеДанныеExtendedTooltip" id="531"/>
+					<ChildItems>
+						<UsualGroup name="ДанныеОбОбразовании" id="54">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Данные об образовании</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Данные об образовании</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ДанныеОбОбразованииExtendedTooltip" id="532"/>
+							<ChildItems>
+								<UsualGroup name="Группа2" id="55">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа2ExtendedTooltip" id="533"/>
+									<ChildItems>
+										<InputField name="ПредыдущийДокументОбОбразовании" id="11">
+											<DataPath>Объект.ПредыдущийДокументОбОбразовании</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ПредыдущийДокументОбОбразованииКонтекстноеМеню" id="12"/>
+											<ExtendedTooltip name="ПредыдущийДокументОбОбразованииExtendedTooltip" id="534"/>
+										</InputField>
+										<InputField name="Выданный" id="254">
+											<DataPath>Объект.Выданный</DataPath>
+											<TitleLocation>None</TitleLocation>
+											<ContextMenu name="ВыданныйКонтекстноеМеню" id="255"/>
+											<ExtendedTooltip name="ВыданныйExtendedTooltip" id="535"/>
+										</InputField>
+										<InputField name="ГодВыдачиДокументаобОбразовании" id="13">
+											<DataPath>Объект.ГодВыдачиДокументаОбОбразовании</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<EditFormat>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ЧГ=0</v8:content>
+												</v8:item>
+											</EditFormat>
+											<ContextMenu name="ГодВыдачиДокументаобОбразованииКонтекстноеМеню" id="14"/>
+											<ExtendedTooltip name="ГодВыдачиДокументаобОбразованииExtendedTooltip" id="536"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<InputField name="ПредыдущийДокументОбОбразованииСтрана" id="416">
+									<DataPath>Объект.ПредыдущийДокументОбОбразованииСтрана</DataPath>
+									<ContextMenu name="ПредыдущийДокументОбОбразованииСтранаКонтекстноеМеню" id="417"/>
+									<ExtendedTooltip name="ПредыдущийДокументОбОбразованииСтранаExtendedTooltip" id="537"/>
+								</InputField>
+								<InputField name="ВступительныеИспытания" id="15">
+									<DataPath>Объект.ВступительныеИспытания</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="ВступительныеИспытанияКонтекстноеМеню" id="16"/>
+									<ExtendedTooltip name="ВступительныеИспытанияExtendedTooltip" id="538"/>
+								</InputField>
+								<UsualGroup name="Группа3" id="56">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа3ExtendedTooltip" id="539"/>
+									<ChildItems>
+										<InputField name="ПоступилВ" id="17">
+											<DataPath>Объект.ПоступилВ</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<ContextMenu name="ПоступилВКонтекстноеМеню" id="18"/>
+											<ExtendedTooltip name="ПоступилВExtendedTooltip" id="540"/>
+										</InputField>
+										<InputField name="ГодПоступления" id="19">
+											<DataPath>Объект.ГодПоступления</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<EditFormat>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ЧГ=0</v8:content>
+												</v8:item>
+											</EditFormat>
+											<ContextMenu name="ГодПоступленияКонтекстноеМеню" id="20"/>
+											<ExtendedTooltip name="ГодПоступленияExtendedTooltip" id="541"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<InputField name="ФормаОбученияНачалаОбучения" id="250">
+									<DataPath>Объект.ФормаОбученияНачалаОбучения</DataPath>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="ФормаОбученияНачалаОбученияКонтекстноеМеню" id="251"/>
+									<ExtendedTooltip name="ФормаОбученияНачалаОбученияExtendedTooltip" id="542"/>
+								</InputField>
+								<UsualGroup name="Группа4" id="57">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа4ExtendedTooltip" id="543"/>
+									<ChildItems>
+										<InputField name="ЗавершилВ" id="21">
+											<DataPath>Объект.ЗавершилВ</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<ContextMenu name="ЗавершилВКонтекстноеМеню" id="22"/>
+											<ExtendedTooltip name="ЗавершилВExtendedTooltip" id="544"/>
+										</InputField>
+										<InputField name="ГодОкончания" id="23">
+											<DataPath>Объект.ГодЗавершения</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<EditFormat>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ЧГ=0</v8:content>
+												</v8:item>
+											</EditFormat>
+											<ContextMenu name="ГодОкончанияКонтекстноеМеню" id="24"/>
+											<ExtendedTooltip name="ГодОкончанияExtendedTooltip" id="545"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа11" id="157">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа11ExtendedTooltip" id="546"/>
+									<ChildItems>
+										<LabelDecoration name="Декорация2" id="158">
+											<HorizontalStretch>true</HorizontalStretch>
+											<ContextMenu name="Декорация2КонтекстноеМеню" id="159"/>
+											<ExtendedTooltip name="Декорация2ExtendedTooltip" id="547"/>
+										</LabelDecoration>
+										<CheckBoxField name="ПродолжаетОбучение" id="136">
+											<DataPath>Объект.ПродолжаетОбучение</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПродолжаетОбучениеКонтекстноеМеню" id="137"/>
+											<ExtendedTooltip name="ПродолжаетОбучениеExtendedTooltip" id="548"/>
+											<Events>
+												<Event name="OnChange">ПродолжаетОбучениеПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ДанныеОбОбучении" id="58">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Данные об обучении</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Данные об обучении</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ДанныеОбОбученииExtendedTooltip" id="549"/>
+							<ChildItems>
+								<InputField name="УровеньОбразования" id="25">
+									<DataPath>Объект.УровеньОбразования</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="УровеньОбразованияКонтекстноеМеню" id="26"/>
+									<ExtendedTooltip name="УровеньОбразованияExtendedTooltip" id="550"/>
+								</InputField>
+								<InputField name="ФормаОбучения" id="200">
+									<DataPath>Объект.ФормаОбучения</DataPath>
+									<ContextMenu name="ФормаОбученияКонтекстноеМеню" id="201"/>
+									<ExtendedTooltip name="ФормаОбученияExtendedTooltip" id="551"/>
+								</InputField>
+								<InputField name="СтепеньКвалификация" id="27">
+									<DataPath>Объект.СтепеньКвалификация</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтепеньКвалификацияКонтекстноеМеню" id="28"/>
+									<ExtendedTooltip name="СтепеньКвалификацияExtendedTooltip" id="552"/>
+								</InputField>
+								<UsualGroup name="Группа18" id="214">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа18ExtendedTooltip" id="553"/>
+									<ChildItems>
+										<InputField name="Специальность" id="29">
+											<DataPath>Объект.Специальность</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Направление</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="СпециальностьКонтекстноеМеню" id="30"/>
+											<ExtendedTooltip name="СпециальностьExtendedTooltip" id="554"/>
+										</InputField>
+										<InputField name="КодСпециальности" id="212">
+											<DataPath>Объект.КодСпециальности</DataPath>
+											<ContextMenu name="КодСпециальностиКонтекстноеМеню" id="213"/>
+											<ExtendedTooltip name="КодСпециальностиExtendedTooltip" id="555"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа17" id="209">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа17ExtendedTooltip" id="556"/>
+									<ChildItems>
+										<InputField name="Специализация" id="31">
+											<DataPath>Объект.Специализация</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Профиль</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="СпециализацияКонтекстноеМеню" id="32"/>
+											<ExtendedTooltip name="СпециализацияExtendedTooltip" id="557"/>
+										</InputField>
+										<CheckBoxField name="СпециализацияНеВыбирал" id="207">
+											<DataPath>Объект.СпециализацияНеВыбирал</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Не выбирал(а)</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СпециализацияНеВыбиралКонтекстноеМеню" id="208"/>
+											<ExtendedTooltip name="СпециализацияНеВыбиралExtendedTooltip" id="558"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа10" id="154">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа10ExtendedTooltip" id="559"/>
+									<ChildItems>
+										<InputField name="СрокОбучения" id="33">
+											<DataPath>Объект.СрокОбучения</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<HorizontalStretch>true</HorizontalStretch>
+											<ContextMenu name="СрокОбученияКонтекстноеМеню" id="34"/>
+											<ExtendedTooltip name="СрокОбученияExtendedTooltip" id="560"/>
+										</InputField>
+										<LabelDecoration name="Декорация1" id="155">
+											<HorizontalStretch>true</HorizontalStretch>
+											<ContextMenu name="Декорация1КонтекстноеМеню" id="156"/>
+											<ExtendedTooltip name="Декорация1ExtendedTooltip" id="561"/>
+										</LabelDecoration>
+										<CheckBoxField name="ПрограммаОсвоенаПоСокращеннойПрограмме" id="152">
+											<DataPath>Объект.ПрограммаОсвоенаПоСокращеннойПрограмме</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПрограммаОсвоенаПоСокращеннойПрограммеКонтекстноеМеню" id="153"/>
+											<ExtendedTooltip name="ПрограммаОсвоенаПоСокращеннойПрограммеExtendedTooltip" id="562"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаКурсовыеРаботы" id="78">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Курсовые работы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа курсовые работы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаКурсовыеРаботыExtendedTooltip" id="563"/>
+					<ChildItems>
+						<UsualGroup name="Группа16" id="204">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа16ExtendedTooltip" id="564"/>
+							<ChildItems>
+								<CheckBoxField name="КурсовуюНеВыполнял" id="130">
+									<DataPath>Объект.КурсовуюНеВыполнял</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Курсовую работу не выполнял</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Right</TitleLocation>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="КурсовуюНеВыполнялКонтекстноеМеню" id="131"/>
+									<ExtendedTooltip name="КурсовуюНеВыполнялExtendedTooltip" id="565"/>
+								</CheckBoxField>
+								<LabelDecoration name="Декорация4" id="205">
+									<HorizontalStretch>true</HorizontalStretch>
+									<ContextMenu name="Декорация4КонтекстноеМеню" id="206"/>
+									<ExtendedTooltip name="Декорация4ExtendedTooltip" id="566"/>
+								</LabelDecoration>
+								<InputField name="ШрифтКурсовыхРабот" id="202">
+									<DataPath>ШрифтКурсовыхРабот</DataPath>
+									<ContextMenu name="ШрифтКурсовыхРаботКонтекстноеМеню" id="203"/>
+									<ExtendedTooltip name="ШрифтКурсовыхРаботExtendedTooltip" id="567"/>
+									<Events>
+										<Event name="OnChange">ШрифтКурсовыхРаботПриИзменении</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="СписокКурсовыхРабот" id="79">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.КурсовыеРаботы</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СписокКурсовыхРаботКонтекстноеМеню" id="80"/>
+							<AutoCommandBar name="СписокКурсовыхРаботКоманднаяПанель" id="81">
+								<ChildItems>
+									<Button name="СписокКурсовыхРаботОбновитьКурсовыеРаботы" id="145">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ОбновитьКурсовыеРаботы</CommandName>
+										<ExtendedTooltip name="СписокКурсовыхРаботОбновитьКурсовыеРаботыExtendedTooltip" id="568"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СписокКурсовыхРаботExtendedTooltip" id="569"/>
+							<SearchStringAddition name="СписокКурсовыхРаботСтрокаПоиска" id="658">
+								<AdditionSource>
+									<Item>СписокКурсовыхРабот</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокКурсовыхРаботСтрокаПоискаКонтекстноеМеню" id="659"/>
+								<ExtendedTooltip name="СписокКурсовыхРаботСтрокаПоискаРасширеннаяПодсказка" id="660"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СписокКурсовыхРаботСостояниеПросмотра" id="661">
+								<AdditionSource>
+									<Item>СписокКурсовыхРабот</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокКурсовыхРаботСостояниеПросмотраКонтекстноеМеню" id="662"/>
+								<ExtendedTooltip name="СписокКурсовыхРаботСостояниеПросмотраРасширеннаяПодсказка" id="663"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СписокКурсовыхРаботУправлениеПоиском" id="664">
+								<AdditionSource>
+									<Item>СписокКурсовыхРабот</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокКурсовыхРаботУправлениеПоискомКонтекстноеМеню" id="665"/>
+								<ExtendedTooltip name="СписокКурсовыхРаботУправлениеПоискомРасширеннаяПодсказка" id="666"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="СписокКурсовыхРаботНомерСтроки" id="82">
+									<DataPath>Объект.КурсовыеРаботы.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокКурсовыхРаботНомерСтрокиКонтекстноеМеню" id="83"/>
+									<ExtendedTooltip name="СписокКурсовыхРаботНомерСтрокиExtendedTooltip" id="570"/>
+								</LabelField>
+								<InputField name="СписокКурсовыхРаботТемаКурсовойРаботы" id="84">
+									<DataPath>Объект.КурсовыеРаботы.ТемаКурсовойРаботы</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокКурсовыхРаботТемаКурсовойРаботыКонтекстноеМеню" id="85"/>
+									<ExtendedTooltip name="СписокКурсовыхРаботТемаКурсовойРаботыExtendedTooltip" id="571"/>
+								</InputField>
+								<InputField name="СписокКурсовыхРаботКоличествоНедель" id="86">
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокКурсовыхРаботКоличествоНедельКонтекстноеМеню" id="87"/>
+									<ExtendedTooltip name="СписокКурсовыхРаботКоличествоНедельExtendedTooltip" id="572"/>
+								</InputField>
+								<InputField name="СписокКурсовыхРаботДисциплинаНаПечать" id="232">
+									<DataPath>Объект.КурсовыеРаботы.ДисциплинаНаПечать</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокКурсовыхРаботДисциплинаНаПечатьКонтекстноеМеню" id="233"/>
+									<ExtendedTooltip name="СписокКурсовыхРаботДисциплинаНаПечатьExtendedTooltip" id="573"/>
+								</InputField>
+								<InputField name="СписокКурсовыхРаботДисциплина" id="210">
+									<DataPath>Объект.КурсовыеРаботы.Дисциплина</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокКурсовыхРаботДисциплинаКонтекстноеМеню" id="211"/>
+									<ExtendedTooltip name="СписокКурсовыхРаботДисциплинаExtendedTooltip" id="574"/>
+									<Events>
+										<Event name="OnChange">СписокКурсовыхРаботДисциплинаПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="СписокКурсовыхРаботЗЕТ" id="419">
+									<DataPath>Объект.КурсовыеРаботы.ЗЕТ</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокКурсовыхРаботЗЕТКонтекстноеМеню" id="420"/>
+									<ExtendedTooltip name="СписокКурсовыхРаботЗЕТExtendedTooltip" id="575"/>
+								</InputField>
+								<InputField name="СписокКурсовыхРаботЧасов" id="422">
+									<DataPath>Объект.КурсовыеРаботы.Часов</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокКурсовыхРаботЧасовКонтекстноеМеню" id="423"/>
+									<ExtendedTooltip name="СписокКурсовыхРаботЧасовExtendedTooltip" id="576"/>
+								</InputField>
+								<InputField name="СписокКурсовыхРаботОценка" id="88">
+									<DataPath>Объект.КурсовыеРаботы.Оценка</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокКурсовыхРаботОценкаКонтекстноеМеню" id="89"/>
+									<ExtendedTooltip name="СписокКурсовыхРаботОценкаExtendedTooltip" id="577"/>
+								</InputField>
+								<CheckBoxField name="СписокКурсовыхРаботПереаттестована" id="139">
+									<DataPath>Объект.КурсовыеРаботы.Переаттестована</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокКурсовыхРаботПереаттестованаКонтекстноеМеню" id="140"/>
+									<ExtendedTooltip name="СписокКурсовыхРаботПереаттестованаExtendedTooltip" id="578"/>
+								</CheckBoxField>
+								<InputField name="СписокКурсовыхРаботВУЗПерезачет" id="256">
+									<DataPath>Объект.КурсовыеРаботы.ВУЗПерезачет</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокКурсовыхРаботВУЗПерезачетКонтекстноеМеню" id="257"/>
+									<ExtendedTooltip name="СписокКурсовыхРаботВУЗПерезачетExtendedTooltip" id="579"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаПрактика" id="90">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Практика</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница практика</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаПрактикаExtendedTooltip" id="580"/>
+					<ChildItems>
+						<CheckBoxField name="ПрактикуНеПроходил" id="124">
+							<DataPath>Объект.ПрактикуНеПроходил</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПрактикуНеПроходилКонтекстноеМеню" id="125"/>
+							<ExtendedTooltip name="ПрактикуНеПроходилExtendedTooltip" id="581"/>
+						</CheckBoxField>
+						<Table name="Практика" id="91">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Практика</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПрактикаКонтекстноеМеню" id="92"/>
+							<AutoCommandBar name="ПрактикаКоманднаяПанель" id="93">
+								<ChildItems>
+									<Button name="ПрактикаОбновитьПрактику" id="146">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ОбновитьПрактику</CommandName>
+										<ExtendedTooltip name="ПрактикаОбновитьПрактикуExtendedTooltip" id="582"/>
+									</Button>
+									<Button name="РассчитатьЗЕТПрактик" id="656">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.РассчитатьЗЕТПрактик</CommandName>
+										<ExtendedTooltip name="РассчитатьЗЕТПрактикРасширеннаяПодсказка" id="657"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ПрактикаExtendedTooltip" id="583"/>
+							<SearchStringAddition name="ПрактикаСтрокаПоиска" id="667">
+								<AdditionSource>
+									<Item>Практика</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПрактикаСтрокаПоискаКонтекстноеМеню" id="668"/>
+								<ExtendedTooltip name="ПрактикаСтрокаПоискаРасширеннаяПодсказка" id="669"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПрактикаСостояниеПросмотра" id="670">
+								<AdditionSource>
+									<Item>Практика</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПрактикаСостояниеПросмотраКонтекстноеМеню" id="671"/>
+								<ExtendedTooltip name="ПрактикаСостояниеПросмотраРасширеннаяПодсказка" id="672"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПрактикаУправлениеПоиском" id="673">
+								<AdditionSource>
+									<Item>Практика</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПрактикаУправлениеПоискомКонтекстноеМеню" id="674"/>
+								<ExtendedTooltip name="ПрактикаУправлениеПоискомРасширеннаяПодсказка" id="675"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ПрактикаНомерСтроки" id="94">
+									<DataPath>Объект.Практика.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПрактикаНомерСтрокиКонтекстноеМеню" id="95"/>
+									<ExtendedTooltip name="ПрактикаНомерСтрокиExtendedTooltip" id="584"/>
+								</LabelField>
+								<InputField name="ПрактикаПрактикаНаПечать" id="234">
+									<DataPath>Объект.Практика.ПрактикаНаПечать</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПрактикаПрактикаНаПечатьКонтекстноеМеню" id="235"/>
+									<ExtendedTooltip name="ПрактикаПрактикаНаПечатьExtendedTooltip" id="585"/>
+								</InputField>
+								<InputField name="ПрактикаВидПрактики" id="96">
+									<DataPath>Объект.Практика.Практика</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПрактикаВидПрактикиКонтекстноеМеню" id="97"/>
+									<ExtendedTooltip name="ПрактикаВидПрактикиExtendedTooltip" id="586"/>
+									<Events>
+										<Event name="OnChange">ПрактикаВидПрактикиПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="ПрактикаКоличествоНедель" id="98">
+									<DataPath>Объект.Практика.КоличествоНедель</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПрактикаКоличествоНедельКонтекстноеМеню" id="99"/>
+									<ExtendedTooltip name="ПрактикаКоличествоНедельExtendedTooltip" id="587"/>
+								</InputField>
+								<InputField name="ПрактикаЗЕТ" id="425">
+									<DataPath>Объект.Практика.ЗЕТ</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПрактикаЗЕТКонтекстноеМеню" id="426"/>
+									<ExtendedTooltip name="ПрактикаЗЕТExtendedTooltip" id="588"/>
+								</InputField>
+								<InputField name="ПрактикаОценка" id="100">
+									<DataPath>Объект.Практика.Оценка</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПрактикаОценкаКонтекстноеМеню" id="101"/>
+									<ExtendedTooltip name="ПрактикаОценкаExtendedTooltip" id="589"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаИГА" id="102">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Государственные экзамены</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница ИГА</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаИГАExtendedTooltip" id="590"/>
+					<ChildItems>
+						<CheckBoxField name="ИГАНеСдавал" id="126">
+							<DataPath>Объект.ИГАНеСдавал</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Государственные экзамены не сдавал</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ИГАНеСдавалКонтекстноеМеню" id="127"/>
+							<ExtendedTooltip name="ИГАНеСдавалExtendedTooltip" id="591"/>
+						</CheckBoxField>
+						<Table name="ИГА" id="103">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ИГА</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ИГАКонтекстноеМеню" id="104"/>
+							<AutoCommandBar name="ИГАКоманднаяПанель" id="105">
+								<ChildItems>
+									<Button name="ИГАОбновитьГосударственныеЭкзамены" id="147">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ОбновитьГосударственныеЭкзамены</CommandName>
+										<ExtendedTooltip name="ИГАОбновитьГосударственныеЭкзаменыExtendedTooltip" id="592"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ИГАExtendedTooltip" id="593"/>
+							<SearchStringAddition name="ИГАСтрокаПоиска" id="676">
+								<AdditionSource>
+									<Item>ИГА</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ИГАСтрокаПоискаКонтекстноеМеню" id="677"/>
+								<ExtendedTooltip name="ИГАСтрокаПоискаРасширеннаяПодсказка" id="678"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ИГАСостояниеПросмотра" id="679">
+								<AdditionSource>
+									<Item>ИГА</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ИГАСостояниеПросмотраКонтекстноеМеню" id="680"/>
+								<ExtendedTooltip name="ИГАСостояниеПросмотраРасширеннаяПодсказка" id="681"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ИГАУправлениеПоиском" id="682">
+								<AdditionSource>
+									<Item>ИГА</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ИГАУправлениеПоискомКонтекстноеМеню" id="683"/>
+								<ExtendedTooltip name="ИГАУправлениеПоискомРасширеннаяПодсказка" id="684"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ИГАНомерСтроки" id="106">
+									<DataPath>Объект.ИГА.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИГАНомерСтрокиКонтекстноеМеню" id="107"/>
+									<ExtendedTooltip name="ИГАНомерСтрокиExtendedTooltip" id="594"/>
+								</LabelField>
+								<InputField name="ИГАДисциплинаНаПечать" id="236">
+									<DataPath>Объект.ИГА.ДисциплинаНаПечать</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИГАДисциплинаНаПечатьКонтекстноеМеню" id="237"/>
+									<ExtendedTooltip name="ИГАДисциплинаНаПечатьExtendedTooltip" id="595"/>
+								</InputField>
+								<InputField name="ИГАДисциплина" id="108">
+									<DataPath>Объект.ИГА.Дисциплина</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИГАДисциплинаКонтекстноеМеню" id="109"/>
+									<ExtendedTooltip name="ИГАДисциплинаExtendedTooltip" id="596"/>
+									<Events>
+										<Event name="OnChange">ИГАДисциплинаПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="ИГАОценка" id="110">
+									<DataPath>Объект.ИГА.Оценка</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИГАОценкаКонтекстноеМеню" id="111"/>
+									<ExtendedTooltip name="ИГАОценкаExtendedTooltip" id="597"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаВыпускнаяРабота" id="112">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выпускная работа</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница выпускная работа</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаВыпускнаяРаботаExtendedTooltip" id="598"/>
+					<ChildItems>
+						<UsualGroup name="Группа9" id="149">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа9ExtendedTooltip" id="599"/>
+							<ChildItems>
+								<CheckBoxField name="ДипломНеВыполнял" id="128">
+									<DataPath>Объект.ДипломНеВыполнял</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выпускную работу не выполнял</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Right</TitleLocation>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ДипломНеВыполнялКонтекстноеМеню" id="129"/>
+									<ExtendedTooltip name="ДипломНеВыполнялExtendedTooltip" id="600"/>
+								</CheckBoxField>
+								<Button name="ОбновитьВыпускнуюРаботу" id="148">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ОбновитьВыпускнуюРаботу</CommandName>
+									<ExtendedTooltip name="ОбновитьВыпускнуюРаботуExtendedTooltip" id="601"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ДипломТема" id="113">
+							<DataPath>Объект.ДипломТема</DataPath>
+							<ContextMenu name="ДипломТемаКонтекстноеМеню" id="114"/>
+							<ExtendedTooltip name="ДипломТемаExtendedTooltip" id="602"/>
+						</InputField>
+						<UsualGroup name="Группа8" id="119">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа8ExtendedTooltip" id="603"/>
+							<ChildItems>
+								<InputField name="ДипломОценка" id="117">
+									<DataPath>Объект.ДипломОценка</DataPath>
+									<ContextMenu name="ДипломОценкаКонтекстноеМеню" id="118"/>
+									<ExtendedTooltip name="ДипломОценкаExtendedTooltip" id="604"/>
+								</InputField>
+								<InputField name="ДипломКоличествоНедель" id="115">
+									<DataPath>Объект.ДипломКоличествоНедель</DataPath>
+									<ContextMenu name="ДипломКоличествоНедельКонтекстноеМеню" id="116"/>
+									<ExtendedTooltip name="ДипломКоличествоНедельExtendedTooltip" id="605"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаФакультативныеДисциплины" id="428">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Факультативные дисциплины</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница факультативные дисциплины</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаФакультативныеДисциплиныExtendedTooltip" id="606"/>
+					<ChildItems>
+						<CheckBoxField name="ВыводитьФакультативныеДисциплины" id="430">
+							<DataPath>Объект.ВыводитьФакультативныеДисциплины</DataPath>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ВыводитьФакультативныеДисциплиныКонтекстноеМеню" id="431"/>
+							<ExtendedTooltip name="ВыводитьФакультативныеДисциплиныExtendedTooltip" id="607"/>
+						</CheckBoxField>
+						<Table name="ФакультативныеДисциплины" id="433">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ФакультативныеДисциплины</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ФакультативныеДисциплиныКонтекстноеМеню" id="434"/>
+							<AutoCommandBar name="ФакультативныеДисциплиныКоманднаяПанель" id="435"/>
+							<ExtendedTooltip name="ФакультативныеДисциплиныExtendedTooltip" id="608"/>
+							<SearchStringAddition name="ФакультативныеДисциплиныСтрокаПоиска" id="685">
+								<AdditionSource>
+									<Item>ФакультативныеДисциплины</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ФакультативныеДисциплиныСтрокаПоискаКонтекстноеМеню" id="686"/>
+								<ExtendedTooltip name="ФакультативныеДисциплиныСтрокаПоискаРасширеннаяПодсказка" id="687"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ФакультативныеДисциплиныСостояниеПросмотра" id="688">
+								<AdditionSource>
+									<Item>ФакультативныеДисциплины</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ФакультативныеДисциплиныСостояниеПросмотраКонтекстноеМеню" id="689"/>
+								<ExtendedTooltip name="ФакультативныеДисциплиныСостояниеПросмотраРасширеннаяПодсказка" id="690"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ФакультативныеДисциплиныУправлениеПоиском" id="691">
+								<AdditionSource>
+									<Item>ФакультативныеДисциплины</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ФакультативныеДисциплиныУправлениеПоискомКонтекстноеМеню" id="692"/>
+								<ExtendedTooltip name="ФакультативныеДисциплиныУправлениеПоискомРасширеннаяПодсказка" id="693"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ФакультативныеДисциплиныНомерСтроки" id="437">
+									<DataPath>Объект.ФакультативныеДисциплины.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ФакультативныеДисциплиныНомерСтрокиКонтекстноеМеню" id="438"/>
+									<ExtendedTooltip name="ФакультативныеДисциплиныНомерСтрокиExtendedTooltip" id="609"/>
+								</LabelField>
+								<InputField name="ФакультативныеДисциплиныДисциплинаНаПечать" id="440">
+									<DataPath>Объект.ФакультативныеДисциплины.ДисциплинаНаПечать</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ФакультативныеДисциплиныДисциплинаНаПечатьКонтекстноеМеню" id="441"/>
+									<ExtendedTooltip name="ФакультативныеДисциплиныДисциплинаНаПечатьExtendedTooltip" id="610"/>
+								</InputField>
+								<InputField name="ФакультативныеДисциплиныДисциплина" id="443">
+									<DataPath>Объект.ФакультативныеДисциплины.Дисциплина</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ФакультативныеДисциплиныДисциплинаКонтекстноеМеню" id="444"/>
+									<ExtendedTooltip name="ФакультативныеДисциплиныДисциплинаExtendedTooltip" id="611"/>
+								</InputField>
+								<InputField name="ФакультативныеДисциплиныЗЕТ" id="446">
+									<DataPath>Объект.ФакультативныеДисциплины.ЗЕТ</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ФакультативныеДисциплиныЗЕТКонтекстноеМеню" id="447"/>
+									<ExtendedTooltip name="ФакультативныеДисциплиныЗЕТExtendedTooltip" id="612"/>
+								</InputField>
+								<InputField name="ФакультативныеДисциплиныЧасов" id="449">
+									<DataPath>Объект.ФакультативныеДисциплины.Часов</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ФакультативныеДисциплиныЧасовКонтекстноеМеню" id="450"/>
+									<ExtendedTooltip name="ФакультативныеДисциплиныЧасовExtendedTooltip" id="613"/>
+								</InputField>
+								<InputField name="ФакультативныеДисциплиныОценка" id="452">
+									<DataPath>Объект.ФакультативныеДисциплины.Оценка</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ФакультативныеДисциплиныОценкаКонтекстноеМеню" id="453"/>
+									<ExtendedTooltip name="ФакультативныеДисциплиныОценкаExtendedTooltip" id="614"/>
+								</InputField>
+								<InputField name="ФакультативныеДисциплиныАудиторныхЧасов" id="455">
+									<DataPath>Объект.ФакультативныеДисциплины.АудиторныхЧасов</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ФакультативныеДисциплиныАудиторныхЧасовКонтекстноеМеню" id="456"/>
+									<ExtendedTooltip name="ФакультативныеДисциплиныАудиторныхЧасовExtendedTooltip" id="615"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаСписокДисциплин" id="64">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дисциплины</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа список дисциплин</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаСписокДисциплинExtendedTooltip" id="616"/>
+					<ChildItems>
+						<UsualGroup name="Группа15" id="199">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа15ExtendedTooltip" id="617"/>
+							<ChildItems>
+								<UsualGroup name="Группа22" id="466">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа22ExtendedTooltip" id="618"/>
+									<ChildItems>
+										<InputField name="Трудоемкость" id="217">
+											<DataPath>Объект.ТрудоемкостьЗЕТ</DataPath>
+											<ContextMenu name="ТрудоемкостьКонтекстноеМеню" id="218"/>
+											<ExtendedTooltip name="ТрудоемкостьExtendedTooltip" id="619"/>
+										</InputField>
+										<InputField name="ЧасовАудиторных" id="193">
+											<DataPath>Объект.ЧасовАудиторных</DataPath>
+											<ContextMenu name="ЧасовАудиторныхКонтекстноеМеню" id="194"/>
+											<ExtendedTooltip name="ЧасовАудиторныхExtendedTooltip" id="620"/>
+										</InputField>
+										<InputField name="ШрифтДисциплин" id="195">
+											<DataPath>ШрифтДисциплин</DataPath>
+											<ContextMenu name="ШрифтДисциплинКонтекстноеМеню" id="196"/>
+											<ExtendedTooltip name="ШрифтДисциплинExtendedTooltip" id="621"/>
+											<Events>
+												<Event name="OnChange">ШрифтДисциплинПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="ШрифтИтоговДисциплин" id="197">
+											<DataPath>ШрифтИтоговДисциплин</DataPath>
+											<ContextMenu name="ШрифтИтоговДисциплинКонтекстноеМеню" id="198"/>
+											<ExtendedTooltip name="ШрифтИтоговДисциплинExtendedTooltip" id="622"/>
+											<Events>
+												<Event name="OnChange">ШрифтИтоговДисциплинПриИзменении</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа21" id="458">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа21ExtendedTooltip" id="623"/>
+									<ChildItems>
+										<InputField name="ЧасовВсего" id="191">
+											<DataPath>Объект.ЧасовВсего</DataPath>
+											<ContextMenu name="ЧасовВсегоКонтекстноеМеню" id="192"/>
+											<ExtendedTooltip name="ЧасовВсегоExtendedTooltip" id="624"/>
+										</InputField>
+										<InputField name="НедельВсего" id="463">
+											<DataPath>Объект.НедельВсего</DataPath>
+											<ContextMenu name="НедельВсегоКонтекстноеМеню" id="464"/>
+											<ExtendedTooltip name="НедельВсегоExtendedTooltip" id="625"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="СписокДисциплин" id="65">
+							<Footer>true</Footer>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Дисциплины</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СписокДисциплинКонтекстноеМеню" id="66"/>
+							<AutoCommandBar name="СписокДисциплинКоманднаяПанель" id="67">
+								<ChildItems>
+									<Button name="СписокДисциплинОбновитьДисциплины" id="150">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ОбновитьДисциплины</CommandName>
+										<ExtendedTooltip name="СписокДисциплинОбновитьДисциплиныExtendedTooltip" id="626"/>
+									</Button>
+									<Button name="СписокДисциплинПересчитатьКоличествоЗЕТ" id="654">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ПересчитатьКоличествоЗЕТ</CommandName>
+										<ExtendedTooltip name="СписокДисциплинПересчитатьКоличествоЗЕТРасширеннаяПодсказка" id="655"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СписокДисциплинExtendedTooltip" id="627"/>
+							<SearchStringAddition name="СписокДисциплинСтрокаПоиска" id="694">
+								<AdditionSource>
+									<Item>СписокДисциплин</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокДисциплинСтрокаПоискаКонтекстноеМеню" id="695"/>
+								<ExtendedTooltip name="СписокДисциплинСтрокаПоискаРасширеннаяПодсказка" id="696"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СписокДисциплинСостояниеПросмотра" id="697">
+								<AdditionSource>
+									<Item>СписокДисциплин</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокДисциплинСостояниеПросмотраКонтекстноеМеню" id="698"/>
+								<ExtendedTooltip name="СписокДисциплинСостояниеПросмотраРасширеннаяПодсказка" id="699"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СписокДисциплинУправлениеПоиском" id="700">
+								<AdditionSource>
+									<Item>СписокДисциплин</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокДисциплинУправлениеПоискомКонтекстноеМеню" id="701"/>
+								<ExtendedTooltip name="СписокДисциплинУправлениеПоискомРасширеннаяПодсказка" id="702"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnChange">СписокДисциплинПриИзменении</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="СписокДисциплинНомерСтроки" id="68">
+									<DataPath>Объект.Дисциплины.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокДисциплинНомерСтрокиКонтекстноеМеню" id="69"/>
+									<ExtendedTooltip name="СписокДисциплинНомерСтрокиExtendedTooltip" id="628"/>
+								</LabelField>
+								<InputField name="СписокДисциплинДисциплинаНаПечать" id="238">
+									<DataPath>Объект.Дисциплины.ДисциплинаНаПечать</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокДисциплинДисциплинаНаПечатьКонтекстноеМеню" id="239"/>
+									<ExtendedTooltip name="СписокДисциплинДисциплинаНаПечатьExtendedTooltip" id="629"/>
+								</InputField>
+								<InputField name="СписокДисциплинДисциплина" id="70">
+									<DataPath>Объект.Дисциплины.Дисциплина</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<FooterText>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Итого:</v8:content>
+										</v8:item>
+									</FooterText>
+									<FooterFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<FooterHorizontalAlign>Right</FooterHorizontalAlign>
+									<ContextMenu name="СписокДисциплинДисциплинаКонтекстноеМеню" id="71"/>
+									<ExtendedTooltip name="СписокДисциплинДисциплинаExtendedTooltip" id="630"/>
+									<Events>
+										<Event name="OnChange">СписокДисциплинДисциплинаПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="СписокДисциплинЗЕТ" id="215">
+									<DataPath>Объект.Дисциплины.ЗЕТ</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<FooterDataPath>Объект.Дисциплины.TotalЗЕТ</FooterDataPath>
+									<ContextMenu name="СписокДисциплинЗЕТКонтекстноеМеню" id="216"/>
+									<ExtendedTooltip name="СписокДисциплинЗЕТExtendedTooltip" id="631"/>
+								</InputField>
+								<InputField name="СписокДисциплинЧасов" id="72">
+									<DataPath>Объект.Дисциплины.Часов</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<FooterDataPath>Объект.Дисциплины.TotalЧасов</FooterDataPath>
+									<FooterFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<ContextMenu name="СписокДисциплинЧасовКонтекстноеМеню" id="73"/>
+									<ExtendedTooltip name="СписокДисциплинЧасовExtendedTooltip" id="632"/>
+								</InputField>
+								<InputField name="СписокДисциплинАудиторныхЧасов" id="74">
+									<DataPath>Объект.Дисциплины.АудиторныхЧасов</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<FooterDataPath>Объект.Дисциплины.TotalАудиторныхЧасов</FooterDataPath>
+									<FooterFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<ContextMenu name="СписокДисциплинАудиторныхЧасовКонтекстноеМеню" id="75"/>
+									<ExtendedTooltip name="СписокДисциплинАудиторныхЧасовExtendedTooltip" id="633"/>
+								</InputField>
+								<InputField name="СписокДисциплинОценка" id="76">
+									<DataPath>Объект.Дисциплины.Оценка</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокДисциплинОценкаКонтекстноеМеню" id="77"/>
+									<ExtendedTooltip name="СписокДисциплинОценкаExtendedTooltip" id="634"/>
+								</InputField>
+								<CheckBoxField name="СписокДисциплинПереаттестована" id="141">
+									<DataPath>Объект.Дисциплины.Переаттестована</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокДисциплинПереаттестованаКонтекстноеМеню" id="142"/>
+									<ExtendedTooltip name="СписокДисциплинПереаттестованаExtendedTooltip" id="635"/>
+								</CheckBoxField>
+								<InputField name="СписокДисциплинВУЗПерезачет" id="258">
+									<DataPath>Объект.Дисциплины.ВУЗПерезачет</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокДисциплинВУЗПерезачетКонтекстноеМеню" id="259"/>
+									<ExtendedTooltip name="СписокДисциплинВУЗПерезачетExtendedTooltip" id="636"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаДополнительно" id="132">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дополнительно</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа дополнительно</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаДополнительноExtendedTooltip" id="637"/>
+					<ChildItems>
+						<UsualGroup name="Группа12" id="162">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа12ExtendedTooltip" id="638"/>
+							<ChildItems>
+								<CheckBoxField name="ВыводитьТекстПриказаОПереименованииОбразовательногоУчреждения" id="160">
+									<DataPath>Объект.ВыводитьТекстПриказаОПереименованииОбразовательногоУчреждения</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ВыводитьТекстПриказаОПереименованииОбразовательногоУчрежденияКонтекстноеМеню" id="161"/>
+									<ExtendedTooltip name="ВыводитьТекстПриказаОПереименованииОбразовательногоУчрежденияExtendedTooltip" id="639"/>
+								</CheckBoxField>
+								<Button name="ОбновитьПримечания" id="151">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ОбновитьПримечания</CommandName>
+									<ExtendedTooltip name="ОбновитьПримечанияExtendedTooltip" id="640"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="Примечания" id="165">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПримечанияКонтекстноеМеню" id="166"/>
+							<AutoCommandBar name="ПримечанияКоманднаяПанель" id="167"/>
+							<ExtendedTooltip name="ПримечанияExtendedTooltip" id="641"/>
+							<SearchStringAddition name="ПримечанияСтрокаПоиска" id="703">
+								<AdditionSource>
+									<Item>Примечания</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПримечанияСтрокаПоискаКонтекстноеМеню" id="704"/>
+								<ExtendedTooltip name="ПримечанияСтрокаПоискаРасширеннаяПодсказка" id="705"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПримечанияСостояниеПросмотра" id="706">
+								<AdditionSource>
+									<Item>Примечания</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПримечанияСостояниеПросмотраКонтекстноеМеню" id="707"/>
+								<ExtendedTooltip name="ПримечанияСостояниеПросмотраРасширеннаяПодсказка" id="708"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПримечанияУправлениеПоиском" id="709">
+								<AdditionSource>
+									<Item>Примечания</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПримечанияУправлениеПоискомКонтекстноеМеню" id="710"/>
+								<ExtendedTooltip name="ПримечанияУправлениеПоискомРасширеннаяПодсказка" id="711"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ПримечанияНомерСтроки" id="168">
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПримечанияНомерСтрокиКонтекстноеМеню" id="169"/>
+									<ExtendedTooltip name="ПримечанияНомерСтрокиExtendedTooltip" id="642"/>
+								</LabelField>
+								<InputField name="ПримечанияОписаниеПримечания" id="170">
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПримечанияОписаниеПримечанияКонтекстноеМеню" id="171"/>
+									<ExtendedTooltip name="ПримечанияОписаниеПримечанияExtendedTooltip" id="643"/>
+								</InputField>
+								<InputField name="ШрифтПримечания" id="174">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Шрифт примечания</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ШрифтПримечанияКонтекстноеМеню" id="175"/>
+									<ExtendedTooltip name="ШрифтПримечанияExtendedTooltip" id="644"/>
+								</InputField>
+								<InputField name="ПримечанияТекстПримечания" id="172">
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПримечанияТекстПримечанияКонтекстноеМеню" id="173"/>
+									<ExtendedTooltip name="ПримечанияТекстПримечанияExtendedTooltip" id="645"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+						<UsualGroup name="Группа23" id="468">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Вывод по желанию студента</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>StrongSeparation</Representation>
+							<ExtendedTooltip name="Группа23ExtendedTooltip" id="646"/>
+							<ChildItems>
+								<CheckBoxField name="ВыводитьФормуОбучения" id="470">
+									<DataPath>Объект.ВыводитьФормуОбучения</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выводить форму обучения</v8:content>
+										</v8:item>
+									</Title>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ВыводитьФормуОбученияКонтекстноеМеню" id="471"/>
+									<ExtendedTooltip name="ВыводитьФормуОбученияExtendedTooltip" id="647"/>
+								</CheckBoxField>
+								<CheckBoxField name="ВыводитьУскоренноеОбучениеНаПечать" id="473">
+									<DataPath>Объект.ВыводитьУскоренноеОбучениеНаПечать</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выводить ускоренное обучение</v8:content>
+										</v8:item>
+									</Title>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ВыводитьУскоренноеОбучениеНаПечатьКонтекстноеМеню" id="474"/>
+									<ExtendedTooltip name="ВыводитьУскоренноеОбучениеНаПечатьExtendedTooltip" id="648"/>
+								</CheckBoxField>
+								<CheckBoxField name="ВыводитьПрофильНаПечать" id="476">
+									<DataPath>Объект.ВыводитьПрофильНаПечать</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выводить профиль\магистерскую программу\специализацию </v8:content>
+										</v8:item>
+									</Title>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ВыводитьПрофильНаПечатьКонтекстноеМеню" id="477"/>
+									<ExtendedTooltip name="ВыводитьПрофильНаПечатьExtendedTooltip" id="649"/>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="СписокПримечаний" id="176">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>СписокПримечаний</DataPath>
+							<CommandSet>
+								<ExcludedCommand>Copy</ExcludedCommand>
+							</CommandSet>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СписокПримечанийКонтекстноеМеню" id="177">
+								<Autofill>false</Autofill>
+							</ContextMenu>
+							<AutoCommandBar name="СписокПримечанийКоманднаяПанель" id="178"/>
+							<ExtendedTooltip name="СписокПримечанийExtendedTooltip" id="650"/>
+							<SearchStringAddition name="СписокПримечанийСтрокаПоиска" id="712">
+								<AdditionSource>
+									<Item>СписокПримечаний</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокПримечанийСтрокаПоискаКонтекстноеМеню" id="713"/>
+								<ExtendedTooltip name="СписокПримечанийСтрокаПоискаРасширеннаяПодсказка" id="714"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СписокПримечанийСостояниеПросмотра" id="715">
+								<AdditionSource>
+									<Item>СписокПримечаний</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокПримечанийСостояниеПросмотраКонтекстноеМеню" id="716"/>
+								<ExtendedTooltip name="СписокПримечанийСостояниеПросмотраРасширеннаяПодсказка" id="717"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СписокПримечанийУправлениеПоиском" id="718">
+								<AdditionSource>
+									<Item>СписокПримечаний</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокПримечанийУправлениеПоискомКонтекстноеМеню" id="719"/>
+								<ExtendedTooltip name="СписокПримечанийУправлениеПоискомРасширеннаяПодсказка" id="720"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="BeforeAddRow">СписокПримечанийПередНачаломДобавления</Event>
+								<Event name="OnChange">СписокПримечанийПриИзменении</Event>
+							</Events>
+							<ChildItems>
+								<InputField name="СписокПримечанийНаименованиеПоля" id="179">
+									<DataPath>СписокПримечаний.НаименованиеПоля</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ChoiceButton>false</ChoiceButton>
+									<ClearButton>false</ClearButton>
+									<SpinButton>false</SpinButton>
+									<OpenButton>false</OpenButton>
+									<ListChoiceMode>true</ListChoiceMode>
+									<ChooseType>false</ChooseType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Приказ о переименовании образовательного учреждения</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">ПриказОПереименовании</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Переаттестованные дисциплины</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">ПереаттестованныеДисциплины</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Программа освоена по сокращенной программе</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">СокращеннаяПрограмма</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Приказ об отчислении</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">ПриказОбОтчислении</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Произвольный текст</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">ПроизвольныйТекст</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ChoiceListButton>false</ChoiceListButton>
+									<ContextMenu name="СписокПримечанийНаименованиеПоляКонтекстноеМеню" id="180"/>
+									<ExtendedTooltip name="СписокПримечанийНаименованиеПоляExtendedTooltip" id="651"/>
+									<Events>
+										<Event name="ChoiceProcessing">СписокПримечанийНаименованиеПоляОбработкаВыбора</Event>
+									</Events>
+								</InputField>
+								<InputField name="СписокПримечанийТекстПоля" id="181">
+									<DataPath>СписокПримечаний.ТекстПоля</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<MultiLine>false</MultiLine>
+									<OpenButton>true</OpenButton>
+									<ContextMenu name="СписокПримечанийТекстПоляКонтекстноеМеню" id="182"/>
+									<ExtendedTooltip name="СписокПримечанийТекстПоляExtendedTooltip" id="652"/>
+								</InputField>
+								<InputField name="СписокПримечанийШрифтПоля" id="183">
+									<DataPath>СписокПримечаний.ШрифтПоля</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокПримечанийШрифтПоляКонтекстноеМеню" id="184"/>
+									<ExtendedTooltip name="СписокПримечанийШрифтПоляExtendedTooltip" id="653"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.Диплом</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="СписокПримечаний" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список примечаний</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="НаименованиеПоля" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование поля</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ТекстПоля" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст поля</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ШрифтПоля" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Шрифт поля</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8ui:Font</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ШрифтДисциплин" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шрифт дисциплин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8ui:Font</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ШрифтИтоговДисциплин" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шрифт итогов дисциплин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8ui:Font</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ШрифтКурсовыхРабот" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шрифт курсовых работ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8ui:Font</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ШрифтПримечаний" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шрифт примечаний</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8ui:Font</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресВременногоХранилища" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес временного хранилища</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДокументОбОбразованииМестоВыдачи" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документ об образовании место выдачи</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ЕстьПереаттестация" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Есть переаттестация</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СоздаетсяНовыйДиплом" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создается новый диплом</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокКурсовыхРаботВУЗПерезачет</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.КурсовыеРаботы.Переаттестована</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокДисциплинВУЗПерезачет</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Дисциплины.Переаттестована</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ОбновитьВсеДанныеПоСтуденту" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить все данные по студенту</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить все данные по студенту</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьВсеДанныеПоСтуденту</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбновитьОсновныеДанныеПоСтуденту" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить основные данные по студенту</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить основные данные по студенту</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьОсновныеДанныеПоСтуденту</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбновитьКурсовыеРаботы" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить курсовые работы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить курсовые работы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьКурсовыеРаботы</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбновитьПрактику" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить практику</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить практику</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьПрактику1</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбновитьГосударственныеЭкзамены" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить государственные экзамены</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить государственные экзамены</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьГосударственныеЭкзамены</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбновитьВыпускнуюРаботу" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить выпускную работу</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить выпускную работу</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьВыпускнуюРаботу</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбновитьДисциплины" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить дисциплины</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить дисциплины</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьДисциплины1</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбновитьПримечания" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить примечания</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить примечания</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьПримечания</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПересчитатьКоличествоЗЕТ" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пересчитать количество ЗЕТ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пересчитать количество ЗЕТ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПересчитатьКоличествоЗЕТ</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="РассчитатьЗЕТПрактик" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Рассчитать ЗЕТ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Рассчитать ЗЕТПрактик</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>РассчитатьЗЕТПоПрактике</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<Parameters>
+		<Parameter name="ПараметрыДляСозданияДиплома">
+			<Type/>
+		</Parameter>
+	</Parameters>
+</Form>

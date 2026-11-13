@@ -1,0 +1,489 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаЗаписатьИЗакрыть" id="34">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.ЗаписатьИЗакрыть</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьИЗакрытьРасширеннаяПодсказка" id="47"/>
+			</Button>
+			<Button name="ФормаЗаписать" id="36">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Записать</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="48"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="СерверГУПМСРПользователь" id="12">
+			<DataPath>СерверГУПМСРПользователь</DataPath>
+			<ContextMenu name="СерверГУПМСРПользовательКонтекстноеМеню" id="13"/>
+			<ExtendedTooltip name="СерверГУПМСРПользовательРасширеннаяПодсказка" id="49"/>
+		</InputField>
+		<InputField name="СерверГУПМСРПароль" id="9">
+			<DataPath>СерверГУПМСРПароль</DataPath>
+			<PasswordMode>true</PasswordMode>
+			<OpenButton>true</OpenButton>
+			<ContextMenu name="СерверГУПМСРПарольКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="СерверГУПМСРПарольРасширеннаяПодсказка" id="50"/>
+			<Events>
+				<Event name="Opening">СерверГУПМСРПарольОткрытие</Event>
+			</Events>
+		</InputField>
+		<InputField name="КаталогФайловПакетов" id="45">
+			<DataPath>КаталогФайловПакетов</DataPath>
+			<TitleLocation>Top</TitleLocation>
+			<ChoiceButton>true</ChoiceButton>
+			<OpenButton>true</OpenButton>
+			<ContextMenu name="КаталогФайловПакетовКонтекстноеМеню" id="46"/>
+			<ExtendedTooltip name="КаталогФайловПакетовРасширеннаяПодсказка" id="51"/>
+			<Events>
+				<Event name="StartChoice">КаталогФайловПакетовНачалоВыбора</Event>
+				<Event name="Opening">КаталогФайловПакетовОткрытие</Event>
+			</Events>
+		</InputField>
+		<InputField name="КонтейнерКлюча" id="65">
+			<DataPath>КонтейнерКлюча</DataPath>
+			<TitleLocation>Top</TitleLocation>
+			<ChoiceButton>true</ChoiceButton>
+			<ContextMenu name="КонтейнерКлючаКонтекстноеМеню" id="66"/>
+			<ExtendedTooltip name="КонтейнерКлючаРасширеннаяПодсказка" id="67"/>
+			<Events>
+				<Event name="StartChoice">КонтейнерКлючаНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаСерверГУПМСР" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сервер ГУП МСР</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сервер ФИС</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ГруппаСерверГУПМСРРасширеннаяПодсказка" id="52"/>
+			<ChildItems>
+				<InputField name="СерверГУПМСРАдрес" id="3">
+					<DataPath>СерверГУПМСРАдрес</DataPath>
+					<ChoiceButton>true</ChoiceButton>
+					<ContextMenu name="СерверГУПМСРАдресКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="СерверГУПМСРАдресРасширеннаяПодсказка" id="53"/>
+					<Events>
+						<Event name="OnChange">СерверГУПМСРАдресПриИзменении</Event>
+						<Event name="AutoComplete">СерверГУПМСРАдресАвтоПодбор</Event>
+						<Event name="StartChoice">СерверГУПМСРАдресНачалоВыбора</Event>
+					</Events>
+				</InputField>
+				<InputField name="СерверГУПМСРАдресРесурса" id="62">
+					<DataPath>СерверГУПМСРАдресРесурса</DataPath>
+					<ChoiceButton>true</ChoiceButton>
+					<ContextMenu name="СерверГУПМСРАдресРесурсаКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="СерверГУПМСРАдресРесурсаРасширеннаяПодсказка" id="64"/>
+					<Events>
+						<Event name="OnChange">СерверГУПМСРАдресРесурсаПриИзменении</Event>
+						<Event name="AutoComplete">СерверГУПМСРАдресРесурсаАвтоПодбор</Event>
+						<Event name="StartChoice">СерверГУПМСРАдресРесурсаНачалоВыбора</Event>
+					</Events>
+				</InputField>
+				<InputField name="СерверГУПМСРПорт" id="6">
+					<DataPath>СерверГУПМСРПорт</DataPath>
+					<EditFormat>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧГ=</v8:content>
+						</v8:item>
+					</EditFormat>
+					<ContextMenu name="СерверГУПМСРПортКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="СерверГУПМСРПортРасширеннаяПодсказка" id="54"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаПрокси" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прокси</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа прокси</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ГруппаПроксиРасширеннаяПодсказка" id="55"/>
+			<ChildItems>
+				<CheckBoxField name="ПроксиИспользовать" id="17">
+					<DataPath>ПроксиИспользовать</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПроксиИспользоватьКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="ПроксиИспользоватьРасширеннаяПодсказка" id="56"/>
+					<Events>
+						<Event name="OnChange">ИспользоватьПроксиПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<UsualGroup name="ГруппаПараметрыПрокси" id="32">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа параметры прокси</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа параметры прокси</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаПараметрыПроксиРасширеннаяПодсказка" id="57"/>
+					<ChildItems>
+						<InputField name="ПроксиАдрес" id="20">
+							<DataPath>ПроксиАдрес</DataPath>
+							<ContextMenu name="ПроксиАдресКонтекстноеМеню" id="21"/>
+							<ExtendedTooltip name="ПроксиАдресРасширеннаяПодсказка" id="58"/>
+						</InputField>
+						<InputField name="ПроксиПорт" id="23">
+							<DataPath>ПроксиПорт</DataPath>
+							<EditFormat>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ЧГ=</v8:content>
+								</v8:item>
+							</EditFormat>
+							<ContextMenu name="ПроксиПортКонтекстноеМеню" id="24"/>
+							<ExtendedTooltip name="ПроксиПортРасширеннаяПодсказка" id="59"/>
+						</InputField>
+						<InputField name="ПроксиПользователь" id="26">
+							<DataPath>ПроксиПользователь</DataPath>
+							<ContextMenu name="ПроксиПользовательКонтекстноеМеню" id="27"/>
+							<ExtendedTooltip name="ПроксиПользовательРасширеннаяПодсказка" id="60"/>
+						</InputField>
+						<InputField name="ПроксиПароль" id="29">
+							<DataPath>ПроксиПароль</DataPath>
+							<PasswordMode>true</PasswordMode>
+							<OpenButton>true</OpenButton>
+							<ContextMenu name="ПроксиПарольКонтекстноеМеню" id="30"/>
+							<ExtendedTooltip name="ПроксиПарольРасширеннаяПодсказка" id="61"/>
+							<Events>
+								<Event name="Opening">ПроксиПарольОткрытие</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="СерверГУПМСРПароль" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пароль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>СерверГУПМСРПароль</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="СерверГУПМСРПоказатьПароль" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать пароль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="СерверГУПМСРПользователь" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пользователь</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>СерверГУПМСРПользователь</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ПроксиАдрес" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>ПроксиАдрес</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ПроксиПароль" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пароль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>ПроксиПароль</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ПроксиПоказатьПароль" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать пароль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ПроксиПользователь" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пользователь</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>ПроксиПользователь</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ПроксиПорт" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Порт</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>ПроксиПорт</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="СерверГУПМСРАдрес" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>СерверГУПМСРАдрес</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="СерверГУПМСРПорт" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Порт</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>СерверГУПМСРПорт</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ПроксиИспользовать" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>ПроксиИспользовать</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ОбменЧерезКаталог" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обмен через каталог</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="КаталогФайловПакетов" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Каталог файлов пакетов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СерверГУПМСРАдресРесурса" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес ресурса</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>СерверГУПМСРАдресРесурса</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="КонтейнерКлюча" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Путь к контейнеру ключа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаписатьИЗакрыть" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и закрыть</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаписатьИЗакрыть</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Записать" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Write</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>Записать</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

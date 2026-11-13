@@ -1,0 +1,631 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<CommandBarLocation>None</CommandBarLocation>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<ChildItems>
+		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа пользовательских настроек</v8:content>
+				</v8:item>
+			</Title>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="2"/>
+		</UsualGroup>
+		<CheckBoxField name="СкрытьОтклоненные" id="61">
+			<DataPath>СкрытьОтклоненные</DataPath>
+			<TitleLocation>Right</TitleLocation>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="СкрытьОтклоненныеКонтекстноеМеню" id="62"/>
+			<ExtendedTooltip name="СкрытьОтклоненныеРасширеннаяПодсказка" id="63"/>
+			<Events>
+				<Event name="OnChange">СкрытьОтклоненныеПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<Table name="Список" id="3">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="4">
+				<ChildItems>
+					<Button name="СписокКонтекстноеМенюУдалитьНавсегда" id="64">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УдалитьНавсегда</CommandName>
+						<ExtendedTooltip name="СписокКонтекстноеМенюУдалитьНавсегдаРасширеннаяПодсказка" id="65"/>
+					</Button>
+				</ChildItems>
+			</ContextMenu>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="8"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="10">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="11"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="12"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="13">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="14"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="15"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="Дата" id="16">
+					<DataPath>Список.Дата</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="18"/>
+				</LabelField>
+				<LabelField name="Номер" id="19">
+					<DataPath>Список.Номер</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="21"/>
+				</LabelField>
+				<LabelField name="Статус" id="22">
+					<DataPath>Список.Статус</DataPath>
+					<ContextMenu name="СтатусКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="24"/>
+				</LabelField>
+				<LabelField name="ФизическоеЛицо" id="25">
+					<DataPath>Список.ФизическоеЛицо</DataPath>
+					<ContextMenu name="ФизическоеЛицоКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="ФизическоеЛицоРасширеннаяПодсказка" id="27"/>
+				</LabelField>
+				<LabelField name="ПрограммаОбученияДПО" id="28">
+					<DataPath>Список.ПрограммаОбученияДПО</DataPath>
+					<ContextMenu name="ПрограммаОбученияДПОКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ПрограммаОбученияДПОРасширеннаяПодсказка" id="30"/>
+				</LabelField>
+				<LabelField name="ФИО" id="31">
+					<DataPath>Список.ФИО</DataPath>
+					<ContextMenu name="ФИОКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ФИОРасширеннаяПодсказка" id="33"/>
+				</LabelField>
+				<LabelField name="ДатаРождения" id="34">
+					<DataPath>Список.ДатаРождения</DataPath>
+					<ContextMenu name="ДатаРожденияКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="ДатаРожденияРасширеннаяПодсказка" id="36"/>
+				</LabelField>
+				<LabelField name="АдресЭлПочты" id="37">
+					<DataPath>Список.АдресЭлПочты</DataPath>
+					<ContextMenu name="АдресЭлПочтыКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="АдресЭлПочтыРасширеннаяПодсказка" id="39"/>
+				</LabelField>
+				<LabelField name="Слушатель" id="40">
+					<DataPath>Список.Слушатель</DataPath>
+					<ContextMenu name="СлушательКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="СлушательРасширеннаяПодсказка" id="42"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	ДокументЗаявкаДПО.Ссылка КАК Ссылка,
+	ДокументЗаявкаДПО.ПометкаУдаления КАК ПометкаУдаления,
+	ДокументЗаявкаДПО.Номер КАК Номер,
+	ДокументЗаявкаДПО.Дата КАК Дата,
+	ДокументЗаявкаДПО.Проведен КАК Проведен,
+	ДокументЗаявкаДПО.ФизическоеЛицо КАК ФизическоеЛицо,
+	ДокументЗаявкаДПО.ПрограммаОбученияДПО КАК ПрограммаОбученияДПО,
+	ДокументЗаявкаДПО.ФИО КАК ФИО,
+	ДокументЗаявкаДПО.Фамилия КАК Фамилия,
+	ДокументЗаявкаДПО.Имя КАК Имя,
+	ДокументЗаявкаДПО.Отчество КАК Отчество,
+	ДокументЗаявкаДПО.Пол КАК Пол,
+	ДокументЗаявкаДПО.ДатаРождения КАК ДатаРождения,
+	ДокументЗаявкаДПО.МестоРождения КАК МестоРождения,
+	ДокументЗаявкаДПО.ИНН КАК ИНН,
+	ДокументЗаявкаДПО.Снилс КАК Снилс,
+	ДокументЗаявкаДПО.Общежитие КАК Общежитие,
+	ДокументЗаявкаДПО.ТелефонКонтактный КАК ТелефонКонтактный,
+	ДокументЗаявкаДПО.ТелефонДомашний КАК ТелефонДомашний,
+	ДокументЗаявкаДПО.ТелефонРабочий КАК ТелефонРабочий,
+	ДокументЗаявкаДПО.АдресЭлПочты КАК АдресЭлПочты,
+	ДокументЗаявкаДПО.МестоРаботы КАК МестоРаботы,
+	ДокументЗаявкаДПО.Должность КАК Должность,
+	ДокументЗаявкаДПО.ПутьКФотографии КАК ПутьКФотографии,
+	ДокументЗаявкаДПО.АдресРегистрацииИндекс КАК АдресРегистрацииИндекс,
+	ДокументЗаявкаДПО.АдресРегистрацииСтрана КАК АдресРегистрацииСтрана,
+	ДокументЗаявкаДПО.АдресРегистрацииРегион КАК АдресРегистрацииРегион,
+	ДокументЗаявкаДПО.АдресРегистрацииРайон КАК АдресРегистрацииРайон,
+	ДокументЗаявкаДПО.АдресРегистрацииГород КАК АдресРегистрацииГород,
+	ДокументЗаявкаДПО.АдресРегистрацииНасПункт КАК АдресРегистрацииНасПункт,
+	ДокументЗаявкаДПО.АдресРегистрацииУлица КАК АдресРегистрацииУлица,
+	ДокументЗаявкаДПО.АдресРегистрацииДом КАК АдресРегистрацииДом,
+	ДокументЗаявкаДПО.АдресРегистрацииКорпус КАК АдресРегистрацииКорпус,
+	ДокументЗаявкаДПО.АдресРегистрацииКвартира КАК АдресРегистрацииКвартира,
+	ДокументЗаявкаДПО.АдресПроживанияИндекс КАК АдресПроживанияИндекс,
+	ДокументЗаявкаДПО.АдресПроживанияСтрана КАК АдресПроживанияСтрана,
+	ДокументЗаявкаДПО.АдресПроживанияРегион КАК АдресПроживанияРегион,
+	ДокументЗаявкаДПО.АдресПроживанияРайон КАК АдресПроживанияРайон,
+	ДокументЗаявкаДПО.АдресПроживанияГород КАК АдресПроживанияГород,
+	ДокументЗаявкаДПО.АдресПроживанияНасПункт КАК АдресПроживанияНасПункт,
+	ДокументЗаявкаДПО.АдресПроживанияУлица КАК АдресПроживанияУлица,
+	ДокументЗаявкаДПО.АдресПроживанияДом КАК АдресПроживанияДом,
+	ДокументЗаявкаДПО.АдресПроживанияКорпус КАК АдресПроживанияКорпус,
+	ДокументЗаявкаДПО.АдресПроживанияКвартира КАК АдресПроживанияКвартира,
+	ДокументЗаявкаДПО.Комментарий КАК Комментарий,
+	ДокументЗаявкаДПО.Ответственный КАК Ответственный,
+	ДокументЗаявкаДПО.ФайлСнилс КАК ФайлСнилс,
+	ДокументЗаявкаДПО.Слушатель КАК Слушатель,
+	ДокументЗаявкаДПО.Договор КАК Договор,
+	ДокументЗаявкаДПО.ТипДоговора КАК ТипДоговора,
+	ДокументЗаявкаДПО.НомерДоговора КАК НомерДоговора,
+	ДокументЗаявкаДПО.ДатаЗаключения КАК ДатаЗаключения,
+	ДокументЗаявкаДПО.ДатаОкончания КАК ДатаОкончания,
+	ДокументЗаявкаДПО.СуммаДоговора КАК СуммаДоговора,
+	ДокументЗаявкаДПО.СоздатьПлательщикаАвтоматически КАК СоздатьПлательщикаАвтоматически,
+	ДокументЗаявкаДПО.СПД КАК СПД,
+	ДокументЗаявкаДПО.ВидОплатыОбучения КАК ВидОплатыОбучения,
+	ДокументЗаявкаДПО.НазваниеНаправляющейОрганизации КАК НазваниеНаправляющейОрганизации,
+	ДокументЗаявкаДПО.ФИОНаправляющего КАК ФИОНаправляющего,
+	ДокументЗаявкаДПО.ДолжностьНаправляющего КАК ДолжностьНаправляющего,
+	ДокументЗаявкаДПО.КонтактныйТелефонНаправляющего КАК КонтактныйТелефонНаправляющего,
+	ДокументЗаявкаДПО.РуководительСотрудник КАК РуководительСотрудник,
+	ДокументЗаявкаДПО.РуководительСотрудникОбрОрг КАК РуководительСотрудникОбрОрг,
+	ДокументЗаявкаДПО.КомментарийДляПользователяЛК КАК КомментарийДляПользователяЛК,
+	ДокументЗаявкаДПО.СпособВозвратаДокументов КАК СпособВозвратаДокументов,
+	ДокументЗаявкаДПО.ШаблонКомментария КАК ШаблонКомментария,
+	ДокументЗаявкаДПО.РегионМестаРаботы КАК РегионМестаРаботы,
+	ДокументЗаявкаДПО.Руководитель КАК Руководитель,
+	ДокументЗаявкаДПО.КатегорияСлушателя КАК КатегорияСлушателя,
+	ДокументЗаявкаДПО.idUserLKS КАК idUserLKS,
+	ДокументЗаявкаДПО.ИдентификаторЛКС КАК ИдентификаторЛКС,
+	ДокументЗаявкаДПО.СогласиеНаОбработкуПДФайл КАК СогласиеНаОбработкуПДФайл,
+	ДокументЗаявкаДПО.СтоимостьНаМоментЗаявки КАК СтоимостьНаМоментЗаявки,
+	ДокументЗаявкаДПО.ГрафикОбучения КАК ГрафикОбучения,
+	ДПО_ИсторияСтатусовЗаявокДПОСрезПоследних.Статус КАК Статус
+ИЗ
+	Документ.ЗаявкаДПО КАК ДокументЗаявкаДПО
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ДПО_ИсторияСтатусовЗаявокДПО.СрезПоследних КАК ДПО_ИсторияСтатусовЗаявокДПОСрезПоследних
+		ПО ДокументЗаявкаДПО.Ссылка = ДПО_ИсторияСтатусовЗаявокДПОСрезПоследних.ЗаявкаДПО</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ссылка</dcssch:dataPath>
+					<dcssch:field>Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Номер</dcssch:dataPath>
+					<dcssch:field>Номер</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГрафикОбучения</dcssch:dataPath>
+					<dcssch:field>ГрафикОбучения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СуммаДоговора</dcssch:dataPath>
+					<dcssch:field>СуммаДоговора</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресРегистрацииУлица</dcssch:dataPath>
+					<dcssch:field>АдресРегистрацииУлица</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Проведен</dcssch:dataPath>
+					<dcssch:field>Проведен</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Дата</dcssch:dataPath>
+					<dcssch:field>Дата</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>_Статус</dcssch:dataPath>
+					<dcssch:field>_Статус</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФизическоеЛицо</dcssch:dataPath>
+					<dcssch:field>ФизическоеЛицо</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Договор</dcssch:dataPath>
+					<dcssch:field>Договор</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФИОНаправляющего</dcssch:dataPath>
+					<dcssch:field>ФИОНаправляющего</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресПроживанияСтрана</dcssch:dataPath>
+					<dcssch:field>АдресПроживанияСтрана</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПутьКФотографии</dcssch:dataPath>
+					<dcssch:field>ПутьКФотографии</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресЭлПочты</dcssch:dataPath>
+					<dcssch:field>АдресЭлПочты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрограммаОбученияДПО</dcssch:dataPath>
+					<dcssch:field>ПрограммаОбученияДПО</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МестоРождения</dcssch:dataPath>
+					<dcssch:field>МестоРождения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресПроживанияРегион</dcssch:dataPath>
+					<dcssch:field>АдресПроживанияРегион</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>СканыДокументов</dcssch:dataPath>
+					<dcssch:field>СканыДокументов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФИО</dcssch:dataPath>
+					<dcssch:field>ФИО</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресРегистрацииКорпус</dcssch:dataPath>
+					<dcssch:field>АдресРегистрацииКорпус</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Общежитие</dcssch:dataPath>
+					<dcssch:field>Общежитие</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Фамилия</dcssch:dataPath>
+					<dcssch:field>Фамилия</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресРегистрацииРайон</dcssch:dataPath>
+					<dcssch:field>АдресРегистрацииРайон</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Имя</dcssch:dataPath>
+					<dcssch:field>Имя</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Отчество</dcssch:dataPath>
+					<dcssch:field>Отчество</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Пол</dcssch:dataPath>
+					<dcssch:field>Пол</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтоимостьНаМоментЗаявки</dcssch:dataPath>
+					<dcssch:field>СтоимостьНаМоментЗаявки</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаРождения</dcssch:dataPath>
+					<dcssch:field>ДатаРождения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИНН</dcssch:dataPath>
+					<dcssch:field>ИНН</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресПроживанияКорпус</dcssch:dataPath>
+					<dcssch:field>АдресПроживанияКорпус</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресПроживанияГород</dcssch:dataPath>
+					<dcssch:field>АдресПроживанияГород</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Снилс</dcssch:dataPath>
+					<dcssch:field>Снилс</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресРегистрацииГород</dcssch:dataPath>
+					<dcssch:field>АдресРегистрацииГород</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресРегистрацииРегион</dcssch:dataPath>
+					<dcssch:field>АдресРегистрацииРегион</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТелефонКонтактный</dcssch:dataPath>
+					<dcssch:field>ТелефонКонтактный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДолжностьНаправляющего</dcssch:dataPath>
+					<dcssch:field>ДолжностьНаправляющего</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТелефонДомашний</dcssch:dataPath>
+					<dcssch:field>ТелефонДомашний</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Слушатель</dcssch:dataPath>
+					<dcssch:field>Слушатель</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТелефонРабочий</dcssch:dataPath>
+					<dcssch:field>ТелефонРабочий</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МестоРаботы</dcssch:dataPath>
+					<dcssch:field>МестоРаботы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Должность</dcssch:dataPath>
+					<dcssch:field>Должность</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресРегистрацииИндекс</dcssch:dataPath>
+					<dcssch:field>АдресРегистрацииИндекс</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КонтактныйТелефонНаправляющего</dcssch:dataPath>
+					<dcssch:field>КонтактныйТелефонНаправляющего</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресРегистрацииСтрана</dcssch:dataPath>
+					<dcssch:field>АдресРегистрацииСтрана</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаЗаключения</dcssch:dataPath>
+					<dcssch:field>ДатаЗаключения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресРегистрацииНасПункт</dcssch:dataPath>
+					<dcssch:field>АдресРегистрацииНасПункт</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресРегистрацииДом</dcssch:dataPath>
+					<dcssch:field>АдресРегистрацииДом</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидОплатыОбучения</dcssch:dataPath>
+					<dcssch:field>ВидОплатыОбучения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресРегистрацииКвартира</dcssch:dataPath>
+					<dcssch:field>АдресРегистрацииКвартира</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Комментарий</dcssch:dataPath>
+					<dcssch:field>Комментарий</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НазваниеНаправляющейОрганизации</dcssch:dataPath>
+					<dcssch:field>НазваниеНаправляющейОрганизации</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресПроживанияИндекс</dcssch:dataPath>
+					<dcssch:field>АдресПроживанияИндекс</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресПроживанияРайон</dcssch:dataPath>
+					<dcssch:field>АдресПроживанияРайон</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаОкончания</dcssch:dataPath>
+					<dcssch:field>ДатаОкончания</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресПроживанияНасПункт</dcssch:dataPath>
+					<dcssch:field>АдресПроживанияНасПункт</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресПроживанияУлица</dcssch:dataPath>
+					<dcssch:field>АдресПроживанияУлица</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресПроживанияДом</dcssch:dataPath>
+					<dcssch:field>АдресПроживанияДом</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>АдресПроживанияКвартира</dcssch:dataPath>
+					<dcssch:field>АдресПроживанияКвартира</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ответственный</dcssch:dataPath>
+					<dcssch:field>Ответственный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФайлСнилс</dcssch:dataPath>
+					<dcssch:field>ФайлСнилс</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СоздатьПлательщикаАвтоматически</dcssch:dataPath>
+					<dcssch:field>СоздатьПлательщикаАвтоматически</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТипДоговора</dcssch:dataPath>
+					<dcssch:field>ТипДоговора</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерДоговора</dcssch:dataPath>
+					<dcssch:field>НомерДоговора</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СПД</dcssch:dataPath>
+					<dcssch:field>СПД</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РуководительСотрудник</dcssch:dataPath>
+					<dcssch:field>РуководительСотрудник</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КомментарийДляПользователяЛК</dcssch:dataPath>
+					<dcssch:field>КомментарийДляПользователяЛК</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РуководительСотрудникОбрОрг</dcssch:dataPath>
+					<dcssch:field>РуководительСотрудникОбрОрг</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СпособВозвратаДокументов</dcssch:dataPath>
+					<dcssch:field>СпособВозвратаДокументов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ШаблонКомментария</dcssch:dataPath>
+					<dcssch:field>ШаблонКомментария</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РегионМестаРаботы</dcssch:dataPath>
+					<dcssch:field>РегионМестаРаботы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Руководитель</dcssch:dataPath>
+					<dcssch:field>Руководитель</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КатегорияСлушателя</dcssch:dataPath>
+					<dcssch:field>КатегорияСлушателя</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>idUserLKS</dcssch:dataPath>
+					<dcssch:field>idUserLKS</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИдентификаторЛКС</dcssch:dataPath>
+					<dcssch:field>ИдентификаторЛКС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СогласиеНаОбработкуПДФайл</dcssch:dataPath>
+					<dcssch:field>СогласиеНаОбработкуПДФайл</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>Документы</dcssch:dataPath>
+					<dcssch:field>Документы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>РеквизитыДокументов</dcssch:dataPath>
+					<dcssch:field>РеквизитыДокументов</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>ПрисоединенныеФайлы</dcssch:dataPath>
+					<dcssch:field>ПрисоединенныеФайлы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МоментВремени</dcssch:dataPath>
+					<dcssch:field>МоментВремени</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldNestedDataSet">
+					<dcssch:dataPath>Конфликты</dcssch:dataPath>
+					<dcssch:field>Конфликты</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Статус</dcssch:dataPath>
+					<dcssch:field>Статус</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЗаявкаДПО</dcssch:dataPath>
+					<dcssch:field>ЗаявкаДПО</dcssch:field>
+				</Field>
+				<Parameter>
+					<dcssch:name>Период</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</dcssch:valueType>
+					<dcssch:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcssch:value>
+					<dcssch:useRestriction>false</dcssch:useRestriction>
+				</Parameter>
+				<MainTable>Document.ЗаявкаДПО</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="СкрытьОтклоненные" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скрыть отклоненные</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="УдалитьНавсегда" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить навсегда</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.СерыйКрест</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>УдалитьНавсегда</Action>
+			<AssociatedTableElementId xsi:type="xs:string">Список</AssociatedTableElementId>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,440 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="OnClose">ПриЗакрытии</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="10">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="11"/>
+			<ChildItems>
+				<InputField name="АбитуриентСсылка" id="1">
+					<DataPath>АбитуриентСсылка</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Абитуриент</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="АбитуриентСсылкаКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="АбитуриентСсылкаРасширеннаяПодсказка" id="3"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="140">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="141"/>
+			<ChildItems>
+				<Button name="ОтправитьЗапрос" id="102">
+					<Type>UsualButton</Type>
+					<Representation>PictureAndText</Representation>
+					<CommandName>Form.Command.ОтправитьЗапрос</CommandName>
+					<Picture>
+						<xr:Ref>CommonPicture.ОбновлениеВнешнихКомпонентССайта</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Получить</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ОтправитьЗапросРасширеннаяПодсказка" id="103"/>
+				</Button>
+				<Button name="ДобавитьПроверенные" id="138">
+					<Type>UsualButton</Type>
+					<Representation>PictureAndText</Representation>
+					<Enabled>false</Enabled>
+					<CommandName>Form.Command.ДобавитьПроверенные</CommandName>
+					<Picture>
+						<xr:Ref>StdPicture.EndEdit</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сохранить</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ДобавитьПроверенныеРасширеннаяПодсказка" id="139"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="ГруппаСтраницыЕГЭ" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы ЕГЭ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы ЕГЭ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыЕГЭРасширеннаяПодсказка" id="13"/>
+			<ChildItems>
+				<Page name="ГруппаСтраницыЕГЭРезультат" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЕГЭ</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа страницы ЕГЭРезультат</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаСтраницыЕГЭРезультатРасширеннаяПодсказка" id="15"/>
+					<ChildItems>
+						<Table name="ТЧЕГЭ6" id="104">
+							<Representation>List</Representation>
+							<ReadOnly>true</ReadOnly>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>ТЧЕГЭ6</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ТЧЕГЭ6КонтекстноеМеню" id="105"/>
+							<AutoCommandBar name="ТЧЕГЭ6КоманднаяПанель" id="106">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ТЧЕГЭ6РасширеннаяПодсказка" id="107"/>
+							<SearchStringAddition name="ТЧЕГЭ6СтрокаПоиска" id="108">
+								<AdditionSource>
+									<Item>ТЧЕГЭ6</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТЧЕГЭ6СтрокаПоискаКонтекстноеМеню" id="109"/>
+								<ExtendedTooltip name="ТЧЕГЭ6СтрокаПоискаРасширеннаяПодсказка" id="110"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ТЧЕГЭ6СостояниеПросмотра" id="111">
+								<AdditionSource>
+									<Item>ТЧЕГЭ6</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТЧЕГЭ6СостояниеПросмотраКонтекстноеМеню" id="112"/>
+								<ExtendedTooltip name="ТЧЕГЭ6СостояниеПросмотраРасширеннаяПодсказка" id="113"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ТЧЕГЭ6УправлениеПоиском" id="114">
+								<AdditionSource>
+									<Item>ТЧЕГЭ6</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ТЧЕГЭ6УправлениеПоискомКонтекстноеМеню" id="115"/>
+								<ExtendedTooltip name="ТЧЕГЭ6УправлениеПоискомРасширеннаяПодсказка" id="116"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="ТЧЕГЭ6Дисциплина" id="117">
+									<DataPath>ТЧЕГЭ6.Дисциплина</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ТЧЕГЭ6ДисциплинаКонтекстноеМеню" id="118"/>
+									<ExtendedTooltip name="ТЧЕГЭ6ДисциплинаРасширеннаяПодсказка" id="119"/>
+								</InputField>
+								<InputField name="ТЧЕГЭ6Балл" id="120">
+									<DataPath>ТЧЕГЭ6.Балл</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ТЧЕГЭ6БаллКонтекстноеМеню" id="121"/>
+									<ExtendedTooltip name="ТЧЕГЭ6БаллРасширеннаяПодсказка" id="122"/>
+								</InputField>
+								<InputField name="ТЧЕГЭ6ГодВыдачи" id="123">
+									<DataPath>ТЧЕГЭ6.ГодВыдачи</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ТЧЕГЭ6ГодВыдачиКонтекстноеМеню" id="124"/>
+									<ExtendedTooltip name="ТЧЕГЭ6ГодВыдачиРасширеннаяПодсказка" id="125"/>
+								</InputField>
+								<InputField name="ТЧЕГЭ6ГодВыдачиЧисло" id="126">
+									<DataPath>ТЧЕГЭ6.ГодВыдачиЧисло</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Год</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<Format>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧГ=0</v8:content>
+										</v8:item>
+									</Format>
+									<EditFormat>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧГ=0</v8:content>
+										</v8:item>
+									</EditFormat>
+									<ContextMenu name="ТЧЕГЭ6ГодВыдачиЧислоКонтекстноеМеню" id="127"/>
+									<ExtendedTooltip name="ТЧЕГЭ6ГодВыдачиЧислоРасширеннаяПодсказка" id="128"/>
+								</InputField>
+								<CheckBoxField name="ТЧЕГЭ6Апелляция" id="129">
+									<DataPath>ТЧЕГЭ6.Апелляция</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ТЧЕГЭ6АпелляцияКонтекстноеМеню" id="130"/>
+									<ExtendedTooltip name="ТЧЕГЭ6АпелляцияРасширеннаяПодсказка" id="131"/>
+								</CheckBoxField>
+								<InputField name="ТЧЕГЭ6Статус" id="132">
+									<DataPath>ТЧЕГЭ6.Статус</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ТЧЕГЭ6СтатусКонтекстноеМеню" id="133"/>
+									<ExtendedTooltip name="ТЧЕГЭ6СтатусРасширеннаяПодсказка" id="134"/>
+								</InputField>
+								<InputField name="ТЧЕГЭ6СтатусПорядок" id="135">
+									<DataPath>ТЧЕГЭ6.СтатусПорядок</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ТЧЕГЭ6СтатусПорядокКонтекстноеМеню" id="136"/>
+									<ExtendedTooltip name="ТЧЕГЭ6СтатусПорядокРасширеннаяПодсказка" id="137"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаСтраницыЕГЭЗапрос" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Запрос</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа страницы ЕГЭЗапрос</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаСтраницыЕГЭЗапросРасширеннаяПодсказка" id="17"/>
+				</Page>
+				<Page name="ГруппаСтраницыЕГЭОтвет" id="18">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ответ</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа страницы ЕГЭОтвет</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаСтраницыЕГЭОтветРасширеннаяПодсказка" id="19"/>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПросмотрАбитуриента</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="АбитуриентСсылка" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Абитуриент ссылка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТЧЕГЭ6" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ТЧЕГЭ6</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Дисциплина" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дисциплина</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>30</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Балл" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Балл</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>4</v8:Digits>
+							<v8:FractionDigits>1</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ГодВыдачи" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Год выдачи</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ГодВыдачиЧисло" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Год выдачи число</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>4</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Апелляция" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Апелляция</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Статус" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ПроверкаРезультатовЕГЭ</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СтатусПорядок" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус порядок</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>2</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ОбновленыДанныеЕГЭ" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновлены данные ЕГЭ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПолученыДанныеЕГЭ" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновлены данные ЕГЭ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="РежимЗакрытия" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим закрытия</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОтправитьЗапрос" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить запрос</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать и отправить запрос ФИС</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтправитьЗапрос</Action>
+		</Command>
+		<Command name="ДобавитьПроверенные" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить проверенные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить добавленные дисциплины в ЕГЭ абитуриента</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДобавитьПроверенные</Action>
+		</Command>
+	</Commands>
+</Form>

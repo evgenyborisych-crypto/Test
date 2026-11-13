@@ -1,0 +1,228 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<ChildItems>
+		<InputField name="СправочникИС" id="1">
+			<DataPath>Объект.СправочникФИС</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="СправочникИСКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="СправочникИСРасширеннаяПодсказка" id="32"/>
+			<Events>
+				<Event name="OnChange">СправочникИСПриИзменении</Event>
+				<Event name="ChoiceProcessing">СправочникИСОбработкаВыбора</Event>
+			</Events>
+		</InputField>
+		<Table name="Соответствия" id="4">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.Соответствия</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СоответствияКонтекстноеМеню" id="5"/>
+			<AutoCommandBar name="СоответствияКоманднаяПанель" id="6">
+				<ChildItems>
+					<Button name="СоответствияОбновитьСписок" id="23">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОбновитьСписок</CommandName>
+						<ExtendedTooltip name="СоответствияОбновитьСписокРасширеннаяПодсказка" id="33"/>
+					</Button>
+					<Button name="СоответствияЗаполнить" id="26">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.Заполнить</CommandName>
+						<ExtendedTooltip name="СоответствияЗаполнитьРасширеннаяПодсказка" id="34"/>
+					</Button>
+					<Button name="СоответствияПодобрать" id="27">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.Подобрать</CommandName>
+						<ExtendedTooltip name="СоответствияПодобратьРасширеннаяПодсказка" id="35"/>
+					</Button>
+					<Button name="СоответствияЗаписать" id="25">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.Записать</CommandName>
+						<ExtendedTooltip name="СоответствияЗаписатьРасширеннаяПодсказка" id="36"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СоответствияРасширеннаяПодсказка" id="37"/>
+			<SearchStringAddition name="СоответствияСтрокаПоиска" id="38">
+				<AdditionSource>
+					<Item>Соответствия</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СоответствияСтрокаПоискаКонтекстноеМеню" id="39"/>
+				<ExtendedTooltip name="СоответствияСтрокаПоискаРасширеннаяПодсказка" id="40"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СоответствияСостояниеПросмотра" id="41">
+				<AdditionSource>
+					<Item>Соответствия</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СоответствияСостояниеПросмотраКонтекстноеМеню" id="42"/>
+				<ExtendedTooltip name="СоответствияСостояниеПросмотраРасширеннаяПодсказка" id="43"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СоответствияУправлениеПоиском" id="44">
+				<AdditionSource>
+					<Item>Соответствия</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СоответствияУправлениеПоискомКонтекстноеМеню" id="45"/>
+				<ExtendedTooltip name="СоответствияУправлениеПоискомРасширеннаяПодсказка" id="46"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnChange">СоответствияПриИзменении</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="СоответствияНомерСтроки" id="8">
+					<DataPath>Объект.Соответствия.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоответствияНомерСтрокиКонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="СоответствияНомерСтрокиРасширеннаяПодсказка" id="47"/>
+				</LabelField>
+				<InputField name="СоответствияСправочникИС" id="11">
+					<DataPath>Объект.Соответствия.СправочникИС</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоответствияСправочникИСКонтекстноеМеню" id="12"/>
+					<ExtendedTooltip name="СоответствияСправочникИСРасширеннаяПодсказка" id="48"/>
+					<Events>
+						<Event name="OnChange">СоответствияСправочникИСПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="СоответствияКод" id="30">
+					<DataPath>Объект.Соответствия.Код</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоответствияКодКонтекстноеМеню" id="31"/>
+					<ExtendedTooltip name="СоответствияКодРасширеннаяПодсказка" id="49"/>
+				</InputField>
+				<InputField name="СоответствияСправочникФИС" id="17">
+					<DataPath>Объект.Соответствия.СправочникФИС</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоответствияСправочникФИСКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="СоответствияСправочникФИСРасширеннаяПодсказка" id="50"/>
+					<Events>
+						<Event name="OnChange">СоответствияСправочникФИСПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="СоответствияКодФИС" id="20">
+					<DataPath>Объект.Соответствия.КодФИС</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоответствияКодФИСКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="СоответствияКодФИСРасширеннаяПодсказка" id="51"/>
+				</InputField>
+				<InputField name="СоответствияКомментарий" id="28">
+					<DataPath>Объект.Соответствия.Описание</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Описание</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоответствияКомментарийКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="СоответствияКомментарийРасширеннаяПодсказка" id="52"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ФИС_НастройкаСоответствияСправочников</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Columns>
+				<AdditionalColumns table="Объект.Соответствия"/>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОбновитьСписок" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОбновитьСписок</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Записать" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Write</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>Записать</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Заполнить" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Подобрать" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Подобрать</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

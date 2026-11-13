@@ -1,0 +1,80 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://localhost/wsreportschedulegroup">
+	<objectType name="День">
+		<property name="Значение" type="xs:date"/>
+	</objectType>
+	<objectType name="ВремяНачалаПары">
+		<property name="Значение" type="xs:time"/>
+	</objectType>
+	<objectType name="ВремяОкончанияПары">
+		<property name="Значение" type="xs:time"/>
+	</objectType>
+	<objectType name="Дисциплина">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDДисциплины" type="xs:string"/>
+	</objectType>
+	<objectType name="Преподаватель">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDПреподавателя" type="xs:string"/>
+	</objectType>
+	<objectType name="Аудитория">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDАудитории" type="xs:string"/>
+	</objectType>
+	<objectType name="Корпус">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDКорпуса" type="xs:string"/>
+	</objectType>
+	<objectType name="ВидНагрузки">
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="ВидЗанятий">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDВидаЗанятия" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыОтчета">
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="День" type="d3p1:День"/>
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="ВремяНачалаПары" type="d3p1:ВремяНачалаПары"/>
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="ВремяОкончанияПары" type="d3p1:ВремяОкончанияПары"/>
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="Дисциплина" type="d3p1:Дисциплина"/>
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="Преподаватель" type="d3p1:Преподаватель"/>
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="Аудитория" type="d3p1:Аудитория"/>
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="Корпус" type="d3p1:Корпус"/>
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="ВидНагрузки" type="d3p1:ВидНагрузки"/>
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="ВидЗанятий" type="d3p1:ВидЗанятий"/>
+		<property name="Полугодие" type="xs:integer"/>
+		<property name="НомерЗанятия" type="xs:integer"/>
+	</objectType>
+	<objectType name="ТаблицаОтчета">
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="Состав" type="d3p1:СтрокаТаблицыОтчета" upperBound="-1"/>
+	</objectType>
+	<objectType name="Расписание">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDРасписания" type="xs:string"/>
+	</objectType>
+	<objectType name="ПланЗвонковПоУмолчаниюРасписания">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDПланаЗвонковПоУмолчаниюРасписания" type="xs:string"/>
+	</objectType>
+	<objectType name="УчебныйГодРасписания">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDУчебногоГодаРасписания" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаСпискаРасписаний">
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="Расписание" type="d3p1:Расписание"/>
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="ПланЗвонковПоУмолчаниюРасписания" type="d3p1:ПланЗвонковПоУмолчаниюРасписания"/>
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="УчебныйГодРасписания" type="d3p1:УчебныйГодРасписания"/>
+	</objectType>
+	<objectType name="СписокРасписаний">
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="Состав" type="d3p1:СтрокаСпискаРасписаний" upperBound="-1"/>
+	</objectType>
+	<objectType name="ПланЗвонков">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDПланаЗвонков" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаСпискаПлановЗвонков">
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="ПланЗвонков" type="d3p1:ПланЗвонков"/>
+	</objectType>
+	<objectType name="СписокПлановЗвонков">
+		<property xmlns:d3p1="http://localhost/wsreportschedulegroup" name="Состав" type="d3p1:СтрокаСпискаПлановЗвонков" upperBound="-1"/>
+	</objectType>
+</package>

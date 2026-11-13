@@ -1,0 +1,224 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="51">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="52"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+				</InputField>
+				<InputField name="Дата" id="4">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Филиал" id="7">
+			<DataPath>Объект.Филиал</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ФилиалКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<Table name="НормыВремени" id="16">
+			<Representation>List</Representation>
+			<AutoAddIncomplete>false</AutoAddIncomplete>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.НормыВремени</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="НормыВремениКонтекстноеМеню" id="17"/>
+			<AutoCommandBar name="НормыВремениКоманднаяПанель" id="18">
+				<ChildItems>
+					<Button name="НормыВремениЗаполнитьДаннымиПредыдущегоДокумента" id="53">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ЗаполнитьДаннымиПредыдущегоДокумента</CommandName>
+						<ExtendedTooltip name="НормыВремениЗаполнитьДаннымиПредыдущегоДокументаРасширеннаяПодсказка" id="54"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="НормыВремениРасширеннаяПодсказка" id="19"/>
+			<SearchStringAddition name="НормыВремениСтрокаПоиска" id="20">
+				<AdditionSource>
+					<Item>НормыВремени</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="НормыВремениСтрокаПоискаКонтекстноеМеню" id="21"/>
+				<ExtendedTooltip name="НормыВремениСтрокаПоискаРасширеннаяПодсказка" id="22"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="НормыВремениСостояниеПросмотра" id="23">
+				<AdditionSource>
+					<Item>НормыВремени</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="НормыВремениСостояниеПросмотраКонтекстноеМеню" id="24"/>
+				<ExtendedTooltip name="НормыВремениСостояниеПросмотраРасширеннаяПодсказка" id="25"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="НормыВремениУправлениеПоиском" id="26">
+				<AdditionSource>
+					<Item>НормыВремени</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="НормыВремениУправлениеПоискомКонтекстноеМеню" id="27"/>
+				<ExtendedTooltip name="НормыВремениУправлениеПоискомРасширеннаяПодсказка" id="28"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeDeleteRow">НормыВремениПередУдалением</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="НормыВремениНомерСтроки" id="29">
+					<DataPath>Объект.НормыВремени.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НормыВремениНомерСтрокиКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="НормыВремениНомерСтрокиРасширеннаяПодсказка" id="31"/>
+				</LabelField>
+				<InputField name="НормыВремениДолжность" id="32">
+					<DataPath>Объект.НормыВремени.Должность</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НормыВремениДолжностьКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="НормыВремениДолжностьРасширеннаяПодсказка" id="34"/>
+					<Events>
+						<Event name="StartChoice">НормыВремениДолжностьНачалоВыбора</Event>
+						<Event name="ChoiceProcessing">НормыВремениДолжностьОбработкаВыбора</Event>
+					</Events>
+				</InputField>
+				<ColumnGroup name="НормыВремениГруппа1" id="47">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Нагрузка 1ой половины дня</v8:content>
+						</v8:item>
+					</Title>
+					<ShowInHeader>true</ShowInHeader>
+					<ExtendedTooltip name="НормыВремениГруппа1РасширеннаяПодсказка" id="48"/>
+					<ChildItems>
+						<InputField name="НормыВремениНагрузка1ПоловиныДняОт" id="35">
+							<DataPath>Объект.НормыВремени.Нагрузка1ПоловиныДняОт</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>от</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НормыВремениНагрузка1ПоловиныДняОтКонтекстноеМеню" id="36"/>
+							<ExtendedTooltip name="НормыВремениНагрузка1ПоловиныДняОтРасширеннаяПодсказка" id="37"/>
+						</InputField>
+						<InputField name="НормыВремениНагрузка1ПоловиныДняДо" id="38">
+							<DataPath>Объект.НормыВремени.Нагрузка1ПоловиныДняДо</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>до</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НормыВремениНагрузка1ПоловиныДняДоКонтекстноеМеню" id="39"/>
+							<ExtendedTooltip name="НормыВремениНагрузка1ПоловиныДняДоРасширеннаяПодсказка" id="40"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="НормыВремениГруппа2" id="49">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Нагрузка 2ой половины дня</v8:content>
+						</v8:item>
+					</Title>
+					<ShowInHeader>true</ShowInHeader>
+					<ExtendedTooltip name="НормыВремениГруппа2РасширеннаяПодсказка" id="50"/>
+					<ChildItems>
+						<InputField name="НормыВремениНагрузка2ПоловиныДняОт" id="41">
+							<DataPath>Объект.НормыВремени.Нагрузка2ПоловиныДняОт</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>от</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НормыВремениНагрузка2ПоловиныДняОтКонтекстноеМеню" id="42"/>
+							<ExtendedTooltip name="НормыВремениНагрузка2ПоловиныДняОтРасширеннаяПодсказка" id="43"/>
+						</InputField>
+						<InputField name="НормыВремениНагрузка2ПоловиныДняДо" id="44">
+							<DataPath>Объект.НормыВремени.Нагрузка2ПоловиныДняДо</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>до</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НормыВремениНагрузка2ПоловиныДняДоКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="НормыВремениНагрузка2ПоловиныДняДоРасширеннаяПодсказка" id="46"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+			</ChildItems>
+		</Table>
+		<InputField name="Ответственный" id="10">
+			<DataPath>Объект.Ответственный</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="Комментарий" id="13">
+			<DataPath>Объект.Комментарий</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="15"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.НормыВремениНаПреподавателей</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьДаннымиПредыдущегоДокумента" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить данными предыдущего документа</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить данными предыдущего документа</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ЗаполнитьФорму</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ЗаполнитьДаннымиПредыдущегоДокумента</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

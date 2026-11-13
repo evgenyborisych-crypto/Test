@@ -1,0 +1,182 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://kisbitvuz">
+	<objectType name="СписокСсылок">
+		<property name="Ссылки" type="xs:string" upperBound="-1"/>
+	</objectType>
+	<objectType name="Кафедра">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUID" type="xs:string"/>
+		<property name="НаименованиеПолное" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокКафедр">
+		<property xmlns:d3p1="http://kisbitvuz" name="Кафедры" type="d3p1:Кафедра" upperBound="-1"/>
+	</objectType>
+	<objectType name="Специальность">
+		<property name="Наименование" type="xs:string"/>
+		<property name="КодСпециальности" type="xs:string"/>
+		<property name="GUID" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокСпециальностей">
+		<property xmlns:d3p1="http://kisbitvuz" name="Специальности" type="d3p1:Специальность" upperBound="-1"/>
+	</objectType>
+	<objectType name="Факультет">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUID" type="xs:string"/>
+		<property name="НаименованиеПолное" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокФакультетов">
+		<property xmlns:d3p1="http://kisbitvuz" name="Факультеты" type="d3p1:Факультет" upperBound="-1"/>
+	</objectType>
+	<objectType name="ФормаОбучения">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUID" type="xs:string"/>
+		<property name="Префикс" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокФормОбучения">
+		<property xmlns:d3p1="http://kisbitvuz" name="ФормыОбучения" type="d3p1:ФормаОбучения" upperBound="-1"/>
+	</objectType>
+	<objectType name="УровеньОбразования">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUID" type="xs:string"/>
+		<property name="Префикс" type="xs:string"/>
+		<property name="ДопКодСпециальности" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокУровнейОбразования">
+		<property xmlns:d3p1="http://kisbitvuz" name="УровниОбразования" type="d3p1:УровеньОбразования" upperBound="-1"/>
+	</objectType>
+	<objectType name="Курс">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUID" type="xs:string"/>
+		<property name="Порядок" type="xs:int"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокКурсов">
+		<property xmlns:d3p1="http://kisbitvuz" name="Курсы" type="d3p1:Курс" upperBound="-1"/>
+	</objectType>
+	<objectType name="УчебныйГод">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUID" type="xs:string"/>
+		<property name="ДатаНачала" type="xs:date"/>
+		<property name="ДатаОкончания" type="xs:date"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокУчебныхГодов">
+		<property xmlns:d3p1="http://kisbitvuz" name="УчебныеГода" type="d3p1:УчебныйГод" upperBound="-1"/>
+	</objectType>
+	<objectType name="СостояниеОбучающегося">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUID" type="xs:string"/>
+		<property name="Порядок" type="xs:int"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокСостоянийОбучающихся">
+		<property xmlns:d3p1="http://kisbitvuz" name="СостоянияОбучающихся" type="d3p1:СостояниеОбучающегося" upperBound="-1"/>
+	</objectType>
+	<objectType name="Профиль">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUID" type="xs:string"/>
+		<property name="GUIDВладельца" type="xs:string"/>
+		<property name="Префикс" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокПрофилей">
+		<property xmlns:d3p1="http://kisbitvuz" name="Профили" type="d3p1:Профиль" upperBound="-1"/>
+	</objectType>
+	<objectType name="НазначениеПриказа">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUID" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+		<property name="ИзменяетКурс" type="xs:boolean"/>
+		<property name="ИзменяетПрофиль" type="xs:boolean"/>
+		<property name="ИзменяетСпециальность" type="xs:boolean"/>
+		<property name="ИзменяетУровеньОбразования" type="xs:boolean"/>
+		<property name="ИзменяетГодНабора" type="xs:boolean"/>
+		<property name="ИзменяетФакультет" type="xs:boolean"/>
+		<property name="ИзменяетФормаОбучения" type="xs:boolean"/>
+		<property name="ИзменяетСостояние" type="xs:boolean"/>
+		<property name="ПрисваиваетGUIDСостояние" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокНазначенийПриказов">
+		<property xmlns:d3p1="http://kisbitvuz" name="НазначенияПриказов" type="d3p1:НазначениеПриказа" upperBound="-1"/>
+	</objectType>
+	<objectType name="НДЗаписьФИО">
+		<property name="Период" type="xs:date"/>
+		<property name="ФИО" type="xs:string"/>
+		<property name="Фамилия" type="xs:string"/>
+		<property name="Имя" type="xs:string"/>
+		<property name="Отчество" type="xs:string"/>
+	</objectType>
+	<objectType name="НДЗаписьПаспорта">
+		<property name="Период" type="xs:date"/>
+		<property name="КодФНС" type="xs:string"/>
+		<property name="ДокументСерия" type="xs:string"/>
+		<property name="ДокументНомер" type="xs:string"/>
+		<property name="ДокументДатаВыдачи" type="xs:date"/>
+		<property name="ДатаРегистрацииПоМестуЖительства" type="xs:date"/>
+		<property name="ДокументКемВыдан" type="xs:string"/>
+		<property name="ДокументКодПодразделения" type="xs:string"/>
+	</objectType>
+	<objectType name="НДЗаписьСеместра">
+		<property name="ДатаНачалаСеместра" type="xs:date"/>
+		<property name="ДатаОкончанияСеместра" type="xs:date"/>
+		<property name="НомерСеместра" type="xs:int"/>
+	</objectType>
+	<objectType name="НДОбучающийся">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDСтудента" type="xs:string"/>
+		<property name="GUIDФизлица" type="xs:string"/>
+		<property xmlns:d3p1="http://kisbitvuz" name="ЗаписиФИО" type="d3p1:НДЗаписьФИО" upperBound="-1"/>
+		<property xmlns:d3p1="http://kisbitvuz" name="ЗаписиПаспорта" type="d3p1:НДЗаписьПаспорта" upperBound="-1"/>
+		<property xmlns:d3p1="http://kisbitvuz" name="ЗаписиСеместров" type="d3p1:НДЗаписьСеместра" upperBound="-1"/>
+		<property name="ГражданствоКод" type="xs:string"/>
+		<property name="ДатаРождения" type="xs:date"/>
+		<property name="ИНН" type="xs:string"/>
+		<property name="ПолПорядок" type="xs:int"/>
+		<property name="АдресПроживанияФизЛица" type="xs:string"/>
+		<property name="АдресРегистрацииФизЛица" type="xs:string"/>
+		<property name="EmailФизЛица" type="xs:string"/>
+		<property name="ТелефонФизЛицаДомашний" type="xs:string"/>
+		<property name="ТелефонФизЛицаКонтактный" type="xs:string"/>
+		<property name="ТелефонФизЛицаСлужебный" type="xs:string"/>
+		<property name="СОплатойОбучения" type="xs:boolean"/>
+		<property name="GUIDДоговора"/>
+		<property name="ДоговорДатаЗаключения" type="xs:date"/>
+		<property name="ДоговорДатаНачалаДействия" type="xs:date"/>
+		<property name="ДоговорСумма" type="xs:float"/>
+		<property name="НомерДоговора" type="xs:string"/>
+		<property name="ДоговорПлательщик" type="xs:string"/>
+		<property name="НомерЛичногоДела" type="xs:string"/>
+		<property name="Группа" type="xs:string"/>
+		<property name="GUIDСпециальности" type="xs:string"/>
+		<property name="GUIDФакультета" type="xs:string"/>
+		<property name="GUIDФормыОбучения" type="xs:string"/>
+		<property name="GUIDПрофиля" type="xs:string"/>
+		<property name="GUIDУровняОбразования" type="xs:string"/>
+		<property name="GUIDКурса" type="xs:string"/>
+		<property name="GUIDСостоянияОбучающегося" type="xs:string"/>
+		<property name="СрокОбученияС" type="xs:date"/>
+		<property name="СрокОбученияПо" type="xs:date"/>
+		<property name="ПриказОЗачисленииДата" type="xs:date"/>
+		<property name="ПриказОЗачисленииДатаНачалаДействия" type="xs:date"/>
+		<property name="ПриказОЗачисленииНомер"/>
+		<property name="GUIDПриказаОЗачислении" type="xs:string"/>
+		<property name="ЭтоАбитуриент" type="xs:boolean"/>
+	</objectType>
+	<objectType name="НДСписокОбучающихся">
+		<property xmlns:d3p1="http://kisbitvuz" name="Обучающиеся" type="d3p1:НДОбучающийся" upperBound="-1"/>
+	</objectType>
+</package>

@@ -1,0 +1,298 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="Наименование" id="3">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="16"/>
+			<Events>
+				<Event name="OnChange">НаименованиеПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="НаименованиеПолное" id="7">
+			<DataPath>Объект.НаименованиеПолное</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<DropListButton>true</DropListButton>
+			<ChoiceListButton>true</ChoiceListButton>
+			<ContextMenu name="НаименованиеПолноеКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="НаименованиеПолноеРасширеннаяПодсказка" id="17"/>
+		</InputField>
+		<InputField name="НаименованиеКраткое" id="39">
+			<DataPath>Объект.Аббревиатура</DataPath>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="НаименованиеКраткоеКонтекстноеМеню" id="40"/>
+			<ExtendedTooltip name="НаименованиеКраткоеРасширеннаяПодсказка" id="41"/>
+		</InputField>
+		<InputField name="Категория" id="13">
+			<DataPath>Объект.Категория</DataPath>
+			<ContextMenu name="КатегорияКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="КатегорияРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="Балл" id="11">
+			<DataPath>Объект.Балл</DataPath>
+			<Width>6</Width>
+			<ContextMenu name="БаллКонтекстноеМеню" id="12"/>
+			<ExtendedTooltip name="БаллРасширеннаяПодсказка" id="19"/>
+		</InputField>
+		<InputField name="ГруппаИндивидуальныхДостижений" id="27">
+			<ContextMenu name="ГруппаИндивидуальныхДостиженийКонтекстноеМеню" id="28"/>
+			<ExtendedTooltip name="ГруппаИндивидуальныхДостиженийРасширеннаяПодсказка" id="29"/>
+		</InputField>
+		<InputField name="ПунктПорядкаПриема" id="30">
+			<DataPath>Объект.ПунктПорядкаПриема</DataPath>
+			<ContextMenu name="ПунктПорядкаПриемаКонтекстноеМеню" id="31"/>
+			<ExtendedTooltip name="ПунктПорядкаПриемаРасширеннаяПодсказка" id="32"/>
+		</InputField>
+		<InputField name="Описание" id="9">
+			<DataPath>Объект.Описание</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="ОписаниеКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="ОписаниеРасширеннаяПодсказка" id="20"/>
+		</InputField>
+		<CheckBoxField name="УчитываетсяТолькоОдинРаз" id="24">
+			<DataPath>Объект.УчитываетсяТолькоОдинРаз</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="УчитываетсяТолькоОдинРазКонтекстноеМеню" id="25"/>
+			<ExtendedTooltip name="УчитываетсяТолькоОдинРазРасширеннаяПодсказка" id="26"/>
+		</CheckBoxField>
+		<CheckBoxField name="БИТС_ДокументОбОбразовании" id="36">
+			<DataPath>Объект.ДокументОбОбразовании</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="БИТС_ДокументОбОбразованииКонтекстноеМеню" id="37"/>
+			<ExtendedTooltip name="БИТС_ДокументОбОбразованииРасширеннаяПодсказка" id="38"/>
+		</CheckBoxField>
+		<InputField name="БИТС_НаименованиеДокумента" id="33">
+			<DataPath>1/0:b144423b-7042-41e5-b146-65b073249aba</DataPath>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="БИТС_НаименованиеДокументаКонтекстноеМеню" id="34"/>
+			<ExtendedTooltip name="БИТС_НаименованиеДокументаРасширеннаяПодсказка" id="35"/>
+		</InputField>
+		<CheckBoxField name="СкрытьДляВыбора" id="21">
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="СкрытьДляВыбораКонтекстноеМеню" id="22"/>
+			<ExtendedTooltip name="СкрытьДляВыбораРасширеннаяПодсказка" id="23"/>
+		</CheckBoxField>
+		<Table name="ТипыДФЛ" id="42">
+			<TitleLocation>Top</TitleLocation>
+			<ChangeRowSet>false</ChangeRowSet>
+			<ChangeRowOrder>false</ChangeRowOrder>
+			<HeightInTableRows>5</HeightInTableRows>
+			<AutoMaxRowsCount>false</AutoMaxRowsCount>
+			<MaxRowsCount>5</MaxRowsCount>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<DataPath>ТипыДФЛ</DataPath>
+			<RowPictureDataPath>~ТипыДФЛ.DefaultPicture</RowPictureDataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ТипыДФЛ</v8:content>
+				</v8:item>
+			</Title>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="ТипыДФЛКонтекстноеМеню" id="43"/>
+			<AutoCommandBar name="ТипыДФЛКоманднаяПанель" id="44">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ТипыДФЛРасширеннаяПодсказка" id="45"/>
+			<SearchStringAddition name="ТипыДФЛСтрокаПоиска" id="46">
+				<AdditionSource>
+					<Item>ТипыДФЛ</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТипыДФЛСтрокаПоискаКонтекстноеМеню" id="47"/>
+				<ExtendedTooltip name="ТипыДФЛСтрокаПоискаРасширеннаяПодсказка" id="48"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ТипыДФЛСостояниеПросмотра" id="49">
+				<AdditionSource>
+					<Item>ТипыДФЛ</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТипыДФЛСостояниеПросмотраКонтекстноеМеню" id="50"/>
+				<ExtendedTooltip name="ТипыДФЛСостояниеПросмотраРасширеннаяПодсказка" id="51"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ТипыДФЛУправлениеПоиском" id="52">
+				<AdditionSource>
+					<Item>ТипыДФЛ</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ТипыДФЛУправлениеПоискомКонтекстноеМеню" id="53"/>
+				<ExtendedTooltip name="ТипыДФЛУправлениеПоискомРасширеннаяПодсказка" id="54"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">ТипыДФЛВыбор</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ТипыДФЛТипДФЛ" id="61">
+					<DataPath>ТипыДФЛ.ТипДФЛ</DataPath>
+					<ContextMenu name="ТипыДФЛТипДФЛКонтекстноеМеню" id="62"/>
+					<ExtendedTooltip name="ТипыДФЛТипДФЛРасширеннаяПодсказка" id="63"/>
+				</LabelField>
+				<LabelField name="ТипыДФЛИД" id="55">
+					<DataPath>ТипыДФЛ.ИД</DataPath>
+					<ContextMenu name="ТипыДФЛИДКонтекстноеМеню" id="56"/>
+					<ExtendedTooltip name="ТипыДФЛИДРасширеннаяПодсказка" id="57"/>
+				</LabelField>
+				<LabelField name="ТипыДФЛКатегорияИД" id="58">
+					<DataPath>ТипыДФЛ.КатегорияИД</DataPath>
+					<ContextMenu name="ТипыДФЛКатегорияИДКонтекстноеМеню" id="59"/>
+					<ExtendedTooltip name="ТипыДФЛКатегорияИДРасширеннаяПодсказка" id="60"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.ИндивидуальныеДостижения</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ТипыДФЛ" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Типы ДФЛ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ТипыДокументовФизическихЛиц.Ссылка КАК ТипДФЛ,
+	ЕСТЬNULL(ТипыДокументовФизическихЛицРеквизитыИД.ЗначениеПоУмолчанию, ЗНАЧЕНИЕ(Справочник.ИндивидуальныеДостижения.)) КАК ИД,
+	ЕСТЬNULL(ТипыДокументовФизическихЛицРеквизитыКатегория.ЗначениеПоУмолчанию, ЗНАЧЕНИЕ(Справочник.КатегорииИндивидуальныхДостижений.)) КАК КатегорияИД
+ИЗ
+	Справочник.ТипыДокументовФизическихЛиц КАК ТипыДокументовФизическихЛиц
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ТипыДокументовФизическихЛиц.Реквизиты КАК ТипыДокументовФизическихЛицРеквизитыИД
+		ПО (ТипыДокументовФизическихЛицРеквизитыИД.Ссылка = ТипыДокументовФизическихЛиц.Ссылка)
+			И (ТипыДокументовФизическихЛицРеквизитыИД.ЗначениеПоУмолчанию = &amp;ИД)
+			И (ТипыДокументовФизическихЛицРеквизитыИД.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДОкументов.ИндивидуальноеДостижение))
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ТипыДокументовФизическихЛиц.Реквизиты КАК ТипыДокументовФизическихЛицРеквизитыКатегория
+		ПО (ТипыДокументовФизическихЛицРеквизитыКатегория.Ссылка = ТипыДокументовФизическихЛиц.Ссылка)
+			И (ТипыДокументовФизическихЛицРеквизитыКатегория.ЗначениеПоУмолчанию = &amp;Категория)
+			И (ТипыДокументовФизическихЛицРеквизитыКатегория.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДОкументов.КатегорияИД))
+ГДЕ
+	ТипыДокументовФизическихЛицРеквизитыИД.Реквизит ЕСТЬ НЕ NULL 
+	И НЕ ТипыДокументовФизическихЛиц.ЭтоГруппа
+	И НЕ ТипыДокументовФизическихЛиц.ПометкаУдаления</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТипДФЛ</dcssch:dataPath>
+					<dcssch:field>ТипДФЛ</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип ДФЛ</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИД</dcssch:dataPath>
+					<dcssch:field>ИД</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ИД</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КатегорияИД</dcssch:dataPath>
+					<dcssch:field>КатегорияИД</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Категория ИД</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Parameter>
+					<dcssch:name>ИД</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ИД</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:TypeSet>cfg:Characteristic.РеквизитыДокументов</v8:TypeSet>
+					</dcssch:valueType>
+					<dcssch:value xsi:nil="true"/>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
+				<Parameter>
+					<dcssch:name>Категория</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Категория</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:TypeSet>cfg:Characteristic.РеквизитыДокументов</v8:TypeSet>
+					</dcssch:valueType>
+					<dcssch:value xsi:nil="true"/>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>Catalog.ИндивидуальныеДостижения.Command.СоздатьТипДФЛ</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

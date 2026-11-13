@@ -1,0 +1,685 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="СтраницыФормы" id="61">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы формы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы формы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="СтраницыФормыРасширеннаяПодсказка" id="62"/>
+			<ChildItems>
+				<Page name="Выгрузка" id="63">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выгрузка</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выгрузка</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ВыгрузкаРасширеннаяПодсказка" id="64"/>
+					<ChildItems>
+						<InputField name="ПутьСохраненияНастроек" id="38">
+							<DataPath>ПутьСохраненияНастроек</DataPath>
+							<HorizontalStretch>true</HorizontalStretch>
+							<OpenButton>true</OpenButton>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ПутьСохраненияНастроекКонтекстноеМеню" id="39"/>
+							<ExtendedTooltip name="ПутьСохраненияНастроекРасширеннаяПодсказка" id="40"/>
+							<Events>
+								<Event name="Opening">ПутьСохраненияНастроекОткрытие</Event>
+							</Events>
+						</InputField>
+						<Button name="ВыгрузитьНастройки" id="41">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ВыгрузитьНастройки</CommandName>
+							<BackColor>style:ActivityColor</BackColor>
+							<ExtendedTooltip name="ВыгрузитьНастройкиРасширеннаяПодсказка" id="42"/>
+						</Button>
+						<UsualGroup name="Настройки" id="47">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Настройки</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Настройки</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>AlwaysHorizontal</Group>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="НастройкиРасширеннаяПодсказка" id="48"/>
+							<ChildItems>
+								<UsualGroup name="Лево" id="43">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Лево</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Лево</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ЛевоРасширеннаяПодсказка" id="44"/>
+									<ChildItems>
+										<CheckBoxField name="ВкылВыклВсеМинимальные" id="49">
+											<DataPath>ВкылВыклВсеМинимальные</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Включить базовые настройки</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Switcher</CheckBoxType>
+											<ContextMenu name="ВкылВыклВсеМинимальныеКонтекстноеМеню" id="50"/>
+											<ExtendedTooltip name="ВкылВыклВсеМинимальныеРасширеннаяПодсказка" id="51"/>
+											<Events>
+												<Event name="OnChange">ВкылВыклВсеМинимальныеПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+										<LabelDecoration name="Пустая" id="52">
+											<ContextMenu name="ПустаяКонтекстноеМеню" id="53"/>
+											<ExtendedTooltip name="ПустаяРасширеннаяПодсказка" id="54"/>
+										</LabelDecoration>
+										<UsualGroup name="МинимальныеНастройки" id="34">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Минимальные настройки</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Минимальные настройки</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="МинимальныеНастройкиРасширеннаяПодсказка" id="35"/>
+											<ChildItems>
+												<CheckBoxField name="ВыгружатьНастройкиСобытий" id="1">
+													<DataPath>ВыгружатьНастройкиСобытий</DataPath>
+													<TitleLocation>Right</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ВыгружатьНастройкиСобытийКонтекстноеМеню" id="2"/>
+													<ExtendedTooltip name="ВыгружатьНастройкиСобытийРасширеннаяПодсказка" id="3"/>
+													<Events>
+														<Event name="OnChange">ВыгружатьНастройкиСобытийПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<CheckBoxField name="ВыгружатьОчереди" id="4">
+													<DataPath>ВыгружатьОчереди</DataPath>
+													<TitleLocation>Right</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ВыгружатьОчередиКонтекстноеМеню" id="5"/>
+													<ExtendedTooltip name="ВыгружатьОчередиРасширеннаяПодсказка" id="6"/>
+													<Events>
+														<Event name="OnChange">ВыгружатьОчередиПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<CheckBoxField name="ВыгружатьСобытия" id="13">
+													<DataPath>ВыгружатьСобытия</DataPath>
+													<TitleLocation>Right</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ВыгружатьСобытияКонтекстноеМеню" id="14"/>
+													<ExtendedTooltip name="ВыгружатьСобытияРасширеннаяПодсказка" id="15"/>
+												</CheckBoxField>
+												<CheckBoxField name="ВыгружатьТипыОбъектов" id="19">
+													<DataPath>ВыгружатьТипыОбъектов</DataPath>
+													<TitleLocation>Right</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ВыгружатьТипыОбъектовКонтекстноеМеню" id="20"/>
+													<ExtendedTooltip name="ВыгружатьТипыОбъектовРасширеннаяПодсказка" id="21"/>
+													<Events>
+														<Event name="OnChange">ВыгружатьТипыОбъектовПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<CheckBoxField name="ВыгружатьТочкиПубликации" id="22">
+													<DataPath>ВыгружатьТочкиПубликации</DataPath>
+													<TitleLocation>Right</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ВыгружатьТочкиПубликацииКонтекстноеМеню" id="23"/>
+													<ExtendedTooltip name="ВыгружатьТочкиПубликацииРасширеннаяПодсказка" id="24"/>
+													<Events>
+														<Event name="OnChange">ВыгружатьТочкиПубликацииПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<CheckBoxField name="ВыгружатьСерверы" id="10">
+													<DataPath>ВыгружатьСерверы</DataPath>
+													<TitleLocation>Right</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ВыгружатьСерверыКонтекстноеМеню" id="11"/>
+													<ExtendedTooltip name="ВыгружатьСерверыРасширеннаяПодсказка" id="12"/>
+													<Events>
+														<Event name="OnChange">ВыгружатьСерверыПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Право" id="45">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Право</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Право</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ПравоРасширеннаяПодсказка" id="46"/>
+									<ChildItems>
+										<LabelDecoration name="Пустая2" id="58">
+											<ContextMenu name="Пустая2КонтекстноеМеню" id="59"/>
+											<ExtendedTooltip name="Пустая2РасширеннаяПодсказка" id="60"/>
+										</LabelDecoration>
+										<LabelDecoration name="Пустая1" id="55">
+											<ContextMenu name="Пустая1КонтекстноеМеню" id="56"/>
+											<ExtendedTooltip name="Пустая1РасширеннаяПодсказка" id="57"/>
+										</LabelDecoration>
+										<UsualGroup name="НастройкиДополнительные" id="36">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Настройки дополнительные</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Настройки дополнительные</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="НастройкиДополнительныеРасширеннаяПодсказка" id="37"/>
+											<ChildItems>
+												<CheckBoxField name="ВыгружатьСообщения" id="16">
+													<DataPath>ВыгружатьСообщения</DataPath>
+													<TitleLocation>Right</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ВыгружатьСообщенияКонтекстноеМеню" id="17"/>
+													<ExtendedTooltip name="ВыгружатьСообщенияРасширеннаяПодсказка" id="18"/>
+												</CheckBoxField>
+												<CheckBoxField name="ВыгружатьУИДы" id="25">
+													<DataPath>ВыгружатьУИДы</DataPath>
+													<TitleLocation>Right</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ВыгружатьУИДыКонтекстноеМеню" id="26"/>
+													<ExtendedTooltip name="ВыгружатьУИДыРасширеннаяПодсказка" id="27"/>
+												</CheckBoxField>
+												<CheckBoxField name="ВыгружатьКонстанты" id="28">
+													<DataPath>ВыгружатьКонстанты</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Выгружать значения констант</v8:content>
+														</v8:item>
+													</Title>
+													<TitleLocation>Right</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ВыгружатьКонстантыКонтекстноеМеню" id="29"/>
+													<ExtendedTooltip name="ВыгружатьКонстантыРасширеннаяПодсказка" id="30"/>
+												</CheckBoxField>
+												<CheckBoxField name="ВыгружатьОшибки" id="31">
+													<DataPath>ВыгружатьОшибки</DataPath>
+													<TitleLocation>Right</TitleLocation>
+													<CheckBoxType>Switcher</CheckBoxType>
+													<ContextMenu name="ВыгружатьОшибкиКонтекстноеМеню" id="32"/>
+													<ExtendedTooltip name="ВыгружатьОшибкиРасширеннаяПодсказка" id="33"/>
+												</CheckBoxField>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="Загрузка" id="65">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Загрузка</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Загрузка</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ЗагрузкаРасширеннаяПодсказка" id="66"/>
+					<ChildItems>
+						<Button name="ЗагрузитьНастройкиВБазу" id="101">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ЗагрузитьНастройкиВБазу</CommandName>
+							<BackColor>style:ActivityColor</BackColor>
+							<ExtendedTooltip name="ЗагрузитьНастройкиВБазуРасширеннаяПодсказка" id="102"/>
+						</Button>
+						<InputField name="ПутьЗагрузкиНастроек" id="67">
+							<DataPath>ПутьЗагрузкиНастроек</DataPath>
+							<ChoiceButton>false</ChoiceButton>
+							<OpenButton>true</OpenButton>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ПутьЗагрузкиНастроекКонтекстноеМеню" id="68"/>
+							<ExtendedTooltip name="ПутьЗагрузкиНастроекРасширеннаяПодсказка" id="69"/>
+							<Events>
+								<Event name="OnChange">ПутьЗагрузкиНастроекПриИзменении</Event>
+								<Event name="Opening">ПутьЗагрузкиНастроекОткрытие</Event>
+							</Events>
+						</InputField>
+						<CheckBoxField name="ПоказыватьПредпросмотрЗагрузки" id="86">
+							<DataPath>ПоказыватьПредпросмотрЗагрузки</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Показывать предпросмотр</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Switcher</CheckBoxType>
+							<ContextMenu name="ПоказыватьПредпросмотрЗагрузкиКонтекстноеМеню" id="87"/>
+							<ExtendedTooltip name="ПоказыватьПредпросмотрЗагрузкиРасширеннаяПодсказка" id="88"/>
+							<Events>
+								<Event name="OnChange">ПоказыватьПредпросмотрЗагрузкиПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+						<Table name="НастройкиФайла" id="70">
+							<Representation>Tree</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<InitialListView>Beginning</InitialListView>
+							<InitialTreeView>ExpandTopLevel</InitialTreeView>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>НастройкиФайла</DataPath>
+							<ContextMenu name="НастройкиФайлаКонтекстноеМеню" id="71"/>
+							<AutoCommandBar name="НастройкиФайлаКоманднаяПанель" id="72">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="НастройкиФайлаРасширеннаяПодсказка" id="73"/>
+							<SearchStringAddition name="НастройкиФайлаСтрокаПоиска" id="74">
+								<AdditionSource>
+									<Item>НастройкиФайла</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="НастройкиФайлаСтрокаПоискаКонтекстноеМеню" id="75"/>
+								<ExtendedTooltip name="НастройкиФайлаСтрокаПоискаРасширеннаяПодсказка" id="76"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="НастройкиФайлаСостояниеПросмотра" id="77">
+								<AdditionSource>
+									<Item>НастройкиФайла</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="НастройкиФайлаСостояниеПросмотраКонтекстноеМеню" id="78"/>
+								<ExtendedTooltip name="НастройкиФайлаСостояниеПросмотраРасширеннаяПодсказка" id="79"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="НастройкиФайлаУправлениеПоиском" id="80">
+								<AdditionSource>
+									<Item>НастройкиФайла</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="НастройкиФайлаУправлениеПоискомКонтекстноеМеню" id="81"/>
+								<ExtendedTooltip name="НастройкиФайлаУправлениеПоискомРасширеннаяПодсказка" id="82"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<CheckBoxField name="НастройкиФайлаИспользование" id="98">
+									<DataPath>НастройкиФайла.Использование</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="НастройкиФайлаИспользованиеКонтекстноеМеню" id="99"/>
+									<ExtendedTooltip name="НастройкиФайлаИспользованиеРасширеннаяПодсказка" id="100"/>
+									<Events>
+										<Event name="OnChange">НастройкиФайлаИспользованиеПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<InputField name="НастройкиФайлаНазваниеНастройки" id="89">
+									<DataPath>НастройкиФайла.НазваниеНастройки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="НастройкиФайлаНазваниеНастройкиКонтекстноеМеню" id="90"/>
+									<ExtendedTooltip name="НастройкиФайлаНазваниеНастройкиРасширеннаяПодсказка" id="91"/>
+								</InputField>
+								<InputField name="НастройкиФайлаНазваниеПоля" id="92">
+									<DataPath>НастройкиФайла.НазваниеПоля</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="НастройкиФайлаНазваниеПоляКонтекстноеМеню" id="93"/>
+									<ExtendedTooltip name="НастройкиФайлаНазваниеПоляРасширеннаяПодсказка" id="94"/>
+								</InputField>
+								<InputField name="НастройкиФайлаЗначениеПоля" id="95">
+									<DataPath>НастройкиФайла.ЗначениеПоля</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="НастройкиФайлаЗначениеПоляКонтекстноеМеню" id="96"/>
+									<ExtendedTooltip name="НастройкиФайлаЗначениеПоляРасширеннаяПодсказка" id="97"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПереносНастроекБИТ_СОД</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ВыгружатьОчереди" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгружать очереди</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыгружатьСерверы" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгружать серверы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыгружатьСобытия" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгружать события</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыгружатьТипыОбъектов" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгружать типы объектов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыгружатьТочкиПубликации" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгружать точки публикации</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыгружатьНастройкиСобытий" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгружать настройки событий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыгружатьСообщения" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгружать сообщения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыгружатьУИДы" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгружать УИДы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыгружатьОшибки" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгружать ошибки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыгружатьКонстанты" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгружать константы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПутьСохраненияНастроек" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Путь сохранения настроек</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВкылВыклВсеМинимальные" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вкыл выкл все минимальные</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПутьЗагрузкиНастроек" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Путь загрузки настроек</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="НастройкиФайла" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки файла</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTree</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="НазваниеНастройки" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Название настройки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НазваниеПоля" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Название поля</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЗначениеПоля" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значение поля</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НазваниеНастройкиСистемное" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Название настройки системное</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Использование" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Использование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ПоказыватьПредпросмотрЗагрузки" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показывать предпросмотр загрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ВыгрузитьНастройки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить настройки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыгрузитьНастройки</Action>
+		</Command>
+		<Command name="ЗагрузитьНастройкиВБазу" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить настройки в базу</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить настройки в базу</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗагрузитьНастройкиВБазу</Action>
+		</Command>
+	</Commands>
+</Form>

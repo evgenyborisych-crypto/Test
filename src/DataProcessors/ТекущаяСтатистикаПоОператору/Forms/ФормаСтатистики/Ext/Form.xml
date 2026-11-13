@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="Обновить" id="15">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.ОбновитьДанные</CommandName>
+				<Picture>
+					<xr:Ref>CommonPicture.СинхронизацияДанныхДлительнаяОперация</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Обновить данные</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ОбновитьРасширеннаяПодсказка" id="16"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ЗаявленияГр" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Моя статистика (за приемную кампанию)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заявления гр</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="ЗаявленияГрРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<LabelField name="Я" id="3">
+					<DataPath>Объект.Ответственный</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Оператор</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ЯКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ЯРасширеннаяПодсказка" id="5"/>
+				</LabelField>
+				<UsualGroup name="Группа2" id="26">
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="27"/>
+					<ChildItems>
+						<UsualGroup name="ЗаявленияЛ" id="22">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Зарегистрированные заявления</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Заявления Л</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ЗаявленияЛРасширеннаяПодсказка" id="23"/>
+							<ChildItems>
+								<InputField name="Заявления" id="12">
+									<DataPath>Объект.КоличествоЗаявлений</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Всего</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ЗаявленияКонтекстноеМеню" id="13"/>
+									<ExtendedTooltip name="ЗаявленияРасширеннаяПодсказка" id="14"/>
+								</InputField>
+								<InputField name="ЗаявленияМной" id="28">
+									<DataPath>Объект.ЗаявленийМной</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Мной</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ЗаявленияМнойКонтекстноеМеню" id="29"/>
+									<ExtendedTooltip name="ЗаявленияМнойРасширеннаяПодсказка" id="30"/>
+								</InputField>
+								<InputField name="ЗаявленийЗаДень" id="31">
+									<DataPath>Объект.МнойЗаявленийЗаСегодня</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Мной за сегодня</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ЗаявленийЗаДеньКонтекстноеМеню" id="32"/>
+									<ExtendedTooltip name="ЗаявленийЗаДеньРасширеннаяПодсказка" id="33"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа1" id="24">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Зарегистрированные физические лица</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="25"/>
+							<ChildItems>
+								<InputField name="ВсегоФизЛиц" id="6">
+									<DataPath>Объект.ВсегоФизЛиц</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Всего</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ВсегоФизЛицКонтекстноеМеню" id="7"/>
+									<ExtendedTooltip name="ВсегоФизЛицРасширеннаяПодсказка" id="8"/>
+								</InputField>
+								<InputField name="МоиАбитуриенты" id="9">
+									<DataPath>Объект.КоличествоФизЛицМои</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Мной</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="МоиАбитуриентыКонтекстноеМеню" id="10"/>
+									<ExtendedTooltip name="МоиАбитуриентыРасширеннаяПодсказка" id="11"/>
+								</InputField>
+								<InputField name="МнойЗаСегодня" id="17">
+									<DataPath>Объект.МнойЗаСегодня</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Мной за сегодня</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="МнойЗаСегодняКонтекстноеМеню" id="18"/>
+									<ExtendedTooltip name="МнойЗаСегодняРасширеннаяПодсказка" id="19"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ТекущаяСтатистикаПоОператору</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОбновитьДанные" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьДанные</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

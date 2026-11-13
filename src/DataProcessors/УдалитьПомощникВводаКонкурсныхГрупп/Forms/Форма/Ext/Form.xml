@@ -1,0 +1,295 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnLoadDataFromSettingsAtServer">ПриЗагрузкеДанныхИзНастроекНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="ПриемнаяКампания" id="1">
+			<DataPath>Объект.ПриемнаяКампания</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ПриемнаяКампанияКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ПриемнаяКампанияРасширеннаяПодсказка" id="3"/>
+			<Events>
+				<Event name="OnChange">ПриемнаяКампанияПриИзменении</Event>
+			</Events>
+		</InputField>
+		<Table name="ОбразовательныеПрограммы" id="4">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ОбразовательныеПрограммы</DataPath>
+			<CommandSet>
+				<ExcludedCommand>Add</ExcludedCommand>
+				<ExcludedCommand>Change</ExcludedCommand>
+				<ExcludedCommand>Copy</ExcludedCommand>
+				<ExcludedCommand>CopyToClipboard</ExcludedCommand>
+				<ExcludedCommand>Delete</ExcludedCommand>
+				<ExcludedCommand>EndEdit</ExcludedCommand>
+				<ExcludedCommand>MoveDown</ExcludedCommand>
+				<ExcludedCommand>MoveUp</ExcludedCommand>
+			</CommandSet>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ОбразовательныеПрограммыКонтекстноеМеню" id="5"/>
+			<AutoCommandBar name="ОбразовательныеПрограммыКоманднаяПанель" id="6">
+				<ChildItems>
+					<Button name="ОбразовательныеПрограммыОбновить" id="38">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОбновитьСписок</CommandName>
+						<ExtendedTooltip name="ОбразовательныеПрограммыОбновитьРасширеннаяПодсказка" id="39"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ОбразовательныеПрограммыРасширеннаяПодсказка" id="7"/>
+			<SearchStringAddition name="ОбразовательныеПрограммыСтрокаПоиска" id="8">
+				<AdditionSource>
+					<Item>ОбразовательныеПрограммы</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОбразовательныеПрограммыСтрокаПоискаКонтекстноеМеню" id="9"/>
+				<ExtendedTooltip name="ОбразовательныеПрограммыСтрокаПоискаРасширеннаяПодсказка" id="10"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ОбразовательныеПрограммыСостояниеПросмотра" id="11">
+				<AdditionSource>
+					<Item>ОбразовательныеПрограммы</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ОбразовательныеПрограммыСостояниеПросмотраКонтекстноеМеню" id="12"/>
+				<ExtendedTooltip name="ОбразовательныеПрограммыСостояниеПросмотраРасширеннаяПодсказка" id="13"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ОбразовательныеПрограммыУправлениеПоиском" id="14">
+				<AdditionSource>
+					<Item>ОбразовательныеПрограммы</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ОбразовательныеПрограммыУправлениеПоискомКонтекстноеМеню" id="15"/>
+				<ExtendedTooltip name="ОбразовательныеПрограммыУправлениеПоискомРасширеннаяПодсказка" id="16"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">ОбразовательныеПрограммыВыбор</Event>
+				<Event name="OnActivateCell">ОбразовательныеПрограммыПриАктивизацииЯчейки</Event>
+				<Event name="RefreshRequestProcessing">ОбразовательныеПрограммыОбработкаЗапросаОбновления</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ОбразовательныеПрограммыНомерСтроки" id="17">
+					<DataPath>Объект.ОбразовательныеПрограммы.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбразовательныеПрограммыНомерСтрокиКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="ОбразовательныеПрограммыНомерСтрокиРасширеннаяПодсказка" id="19"/>
+				</LabelField>
+				<InputField name="ОбразовательныеПрограммыНаправлениеПодготовки" id="20">
+					<DataPath>Объект.ОбразовательныеПрограммы.Специальность</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбразовательныеПрограммыНаправлениеПодготовкиКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ОбразовательныеПрограммыНаправлениеПодготовкиРасширеннаяПодсказка" id="22"/>
+				</InputField>
+				<InputField name="ОбразовательныеПрограммыУровеньОбразования" id="137">
+					<DataPath>Объект.ОбразовательныеПрограммы.УровеньОбразования</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбразовательныеПрограммыУровеньОбразованияКонтекстноеМеню" id="138"/>
+					<ExtendedTooltip name="ОбразовательныеПрограммыУровеньОбразованияРасширеннаяПодсказка" id="139"/>
+				</InputField>
+				<InputField name="ОбразовательныеПрограммыСрокОбучения" id="26">
+					<DataPath>Объект.ОбразовательныеПрограммы.СрокОбучения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбразовательныеПрограммыСрокОбученияКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ОбразовательныеПрограммыСрокОбученияРасширеннаяПодсказка" id="28"/>
+				</InputField>
+				<InputField name="ОбразовательныеПрограммыФормаОбучения" id="29">
+					<DataPath>Объект.ОбразовательныеПрограммы.ФормаОбучения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбразовательныеПрограммыФормаОбученияКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="ОбразовательныеПрограммыФормаОбученияРасширеннаяПодсказка" id="31"/>
+				</InputField>
+				<ColumnGroup name="ОбразовательныеПрограммыГруппаБюджет" id="62">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Бюджет</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Образовательные программы группа бюджет</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<ShowInHeader>true</ShowInHeader>
+					<ExtendedTooltip name="ОбразовательныеПрограммыГруппаБюджетРасширеннаяПодсказка" id="63"/>
+					<ChildItems>
+						<InputField name="ОбразовательныеПрограммыБюджетВсего" id="64">
+							<DataPath>Объект.ОбразовательныеПрограммы.БюджетВсего</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбразовательныеПрограммыБюджетВсегоКонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="ОбразовательныеПрограммыБюджетВсегоРасширеннаяПодсказка" id="66"/>
+						</InputField>
+						<InputField name="ОбразовательныеПрограммыБюджетОсновной" id="67">
+							<DataPath>Объект.ОбразовательныеПрограммы.БюджетОсновной</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбразовательныеПрограммыБюджетОсновнойКонтекстноеМеню" id="68"/>
+							<ExtendedTooltip name="ОбразовательныеПрограммыБюджетОсновнойРасширеннаяПодсказка" id="69"/>
+						</InputField>
+						<InputField name="ОбразовательныеПрограммыБюджетКвота" id="70">
+							<DataPath>Объект.ОбразовательныеПрограммы.БюджетКвота</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбразовательныеПрограммыБюджетКвотаКонтекстноеМеню" id="71"/>
+							<ExtendedTooltip name="ОбразовательныеПрограммыБюджетКвотаРасширеннаяПодсказка" id="72"/>
+						</InputField>
+						<InputField name="ОбразовательныеПрограммыБюджетЦП" id="73">
+							<DataPath>Объект.ОбразовательныеПрограммы.БюджетЦП</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ОбразовательныеПрограммыБюджетЦПКонтекстноеМеню" id="74"/>
+							<ExtendedTooltip name="ОбразовательныеПрограммыБюджетЦПРасширеннаяПодсказка" id="75"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<InputField name="ОбразовательныеПрограммыДоговор" id="35">
+					<DataPath>Объект.ОбразовательныеПрограммы.Договор</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ОбразовательныеПрограммыДоговорКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ОбразовательныеПрограммыДоговорРасширеннаяПодсказка" id="37"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<Table name="КонкурсныеГруппы" id="76">
+			<Representation>List</Representation>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>КонкурсныеГруппы</DataPath>
+			<RowPictureDataPath>КонкурсныеГруппы.DefaultPicture</RowPictureDataPath>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="КонкурсныеГруппыКонтекстноеМеню" id="77"/>
+			<AutoCommandBar name="КонкурсныеГруппыКоманднаяПанель" id="78"/>
+			<ExtendedTooltip name="КонкурсныеГруппыРасширеннаяПодсказка" id="79"/>
+			<SearchStringAddition name="КонкурсныеГруппыСтрокаПоиска" id="80">
+				<AdditionSource>
+					<Item>КонкурсныеГруппы</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="КонкурсныеГруппыСтрокаПоискаКонтекстноеМеню" id="81"/>
+				<ExtendedTooltip name="КонкурсныеГруппыСтрокаПоискаРасширеннаяПодсказка" id="82"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="КонкурсныеГруппыСостояниеПросмотра" id="83">
+				<AdditionSource>
+					<Item>КонкурсныеГруппы</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="КонкурсныеГруппыСостояниеПросмотраКонтекстноеМеню" id="84"/>
+				<ExtendedTooltip name="КонкурсныеГруппыСостояниеПросмотраРасширеннаяПодсказка" id="85"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="КонкурсныеГруппыУправлениеПоиском" id="86">
+				<AdditionSource>
+					<Item>КонкурсныеГруппы</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="КонкурсныеГруппыУправлениеПоискомКонтекстноеМеню" id="87"/>
+				<ExtendedTooltip name="КонкурсныеГруппыУправлениеПоискомРасширеннаяПодсказка" id="88"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="RefreshRequestProcessing">КонкурсныеГруппыОбработкаЗапросаОбновления</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="КонкурсныеГруппыНаименование" id="89">
+					<DataPath>КонкурсныеГруппы.Description</DataPath>
+					<ContextMenu name="КонкурсныеГруппыНаименованиеКонтекстноеМеню" id="90"/>
+					<ExtendedTooltip name="КонкурсныеГруппыНаименованиеРасширеннаяПодсказка" id="91"/>
+				</LabelField>
+				<LabelField name="КонкурсныеГруппыПланПриема" id="134">
+					<DataPath>КонкурсныеГруппы.ПланПриема</DataPath>
+					<ContextMenu name="КонкурсныеГруппыПланПриемаКонтекстноеМеню" id="135"/>
+					<ExtendedTooltip name="КонкурсныеГруппыПланПриемаРасширеннаяПодсказка" id="136"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.УдалитьПомощникВводаКонкурсныхГрупп</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<UseAlways>
+				<Field>Объект.ОбразовательныеПрограммы.СрокОбучения</Field>
+			</UseAlways>
+			<Save>
+				<Field>Объект.ПриемнаяКампания</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="КонкурсныеГруппы" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Конкурсные группы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>false</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<MainTable>Catalog.КонкурсныеГруппы</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОбновитьСписок" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьСписок</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

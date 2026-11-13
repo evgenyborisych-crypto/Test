@@ -1,0 +1,465 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ДатаНомер" id="26">
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата номер</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>false</HorizontalStretch>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ДатаНомерРасширеннаяПодсказка" id="52"/>
+			<ChildItems>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>11</Width>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="53"/>
+				</InputField>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<HorizontalAlign>Left</HorizontalAlign>
+					<EditMode>EnterOnInput</EditMode>
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="54"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Филиал" id="48">
+			<DataPath>Объект.Филиал</DataPath>
+			<ContextMenu name="ФилиалКонтекстноеМеню" id="49"/>
+			<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="55"/>
+		</InputField>
+		<UsualGroup name="Группа1" id="27">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="56"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаДисциплиныИПериодыУчебногоПроцесса" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дисциплины и периоды учебного процесса</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<ExtendedTooltip name="ГруппаДисциплиныИПериодыУчебногоПроцессаРасширеннаяПодсказка" id="57"/>
+					<ChildItems>
+						<Table name="ДисциплиныИПериодыУчебногоПроцесса" id="9">
+							<Representation>List</Representation>
+							<DefaultItem>true</DefaultItem>
+							<AutoAddIncomplete>false</AutoAddIncomplete>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ДисциплиныИПериодыУчебногоПроцесса</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ДисциплиныИПериодыУчебногоПроцессаКонтекстноеМеню" id="10"/>
+							<AutoCommandBar name="ДисциплиныИПериодыУчебногоПроцессаКоманднаяПанель" id="11">
+								<ChildItems>
+									<Button name="КомандаКопироватьВидыНагрузки" id="47">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.КомандаКопироватьВидыНагрузки</CommandName>
+										<ExtendedTooltip name="КомандаКопироватьВидыНагрузкиРасширеннаяПодсказка" id="58"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ДисциплиныИПериодыУчебногоПроцессаРасширеннаяПодсказка" id="59"/>
+							<SearchStringAddition name="ДисциплиныИПериодыУчебногоПроцессаСтрокаПоиска" id="60">
+								<AdditionSource>
+									<Item>ДисциплиныИПериодыУчебногоПроцесса</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДисциплиныИПериодыУчебногоПроцессаСтрокаПоискаКонтекстноеМеню" id="61"/>
+								<ExtendedTooltip name="ДисциплиныИПериодыУчебногоПроцессаСтрокаПоискаРасширеннаяПодсказка" id="62"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ДисциплиныИПериодыУчебногоПроцессаСостояниеПросмотра" id="63">
+								<AdditionSource>
+									<Item>ДисциплиныИПериодыУчебногоПроцесса</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДисциплиныИПериодыУчебногоПроцессаСостояниеПросмотраКонтекстноеМеню" id="64"/>
+								<ExtendedTooltip name="ДисциплиныИПериодыУчебногоПроцессаСостояниеПросмотраРасширеннаяПодсказка" id="65"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ДисциплиныИПериодыУчебногоПроцессаУправлениеПоиском" id="66">
+								<AdditionSource>
+									<Item>ДисциплиныИПериодыУчебногоПроцесса</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ДисциплиныИПериодыУчебногоПроцессаУправлениеПоискомКонтекстноеМеню" id="67"/>
+								<ExtendedTooltip name="ДисциплиныИПериодыУчебногоПроцессаУправлениеПоискомРасширеннаяПодсказка" id="68"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="BeforeAddRow">ДисциплиныИПериодыУчебногоПроцессаПередНачаломДобавления</Event>
+								<Event name="BeforeDeleteRow">ДисциплиныИПериодыУчебногоПроцессаПередУдалением</Event>
+								<Event name="OnActivateRow">ДисциплиныИПериодыУчебногоПроцессаПриАктивизацииСтроки</Event>
+								<Event name="OnStartEdit">ДисциплиныИПериодыУчебногоПроцессаПриНачалеРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<InputField name="ДисциплиныИПериодыУчебногоПроцессаКлючСтроки" id="43">
+									<DataPath>Объект.ДисциплиныИПериодыУчебногоПроцесса.КлючСтроки</DataPath>
+									<Visible>false</Visible>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДисциплиныИПериодыУчебногоПроцессаКлючСтрокиКонтекстноеМеню" id="44"/>
+									<ExtendedTooltip name="ДисциплиныИПериодыУчебногоПроцессаКлючСтрокиРасширеннаяПодсказка" id="69"/>
+								</InputField>
+								<LabelField name="ДисциплиныИПериодыУчебногоПроцессаНомерСтроки" id="12">
+									<DataPath>Объект.ДисциплиныИПериодыУчебногоПроцесса.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<Width>3</Width>
+									<ContextMenu name="ДисциплиныИПериодыУчебногоПроцессаНомерСтрокиКонтекстноеМеню" id="13"/>
+									<ExtendedTooltip name="ДисциплиныИПериодыУчебногоПроцессаНомерСтрокиРасширеннаяПодсказка" id="70"/>
+								</LabelField>
+								<InputField name="ДисциплиныИПериодыУчебногоПроцессаДисциплина" id="14">
+									<DataPath>Объект.ДисциплиныИПериодыУчебногоПроцесса.Дисциплина</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дисциплина/Период учебного процесса</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ChoiceParameters>
+										<app:item name="МножественныйВыбор">
+											<app:value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xs:boolean">true</Value>
+											</app:value>
+										</app:item>
+									</ChoiceParameters>
+									<ContextMenu name="ДисциплиныИПериодыУчебногоПроцессаДисциплинаКонтекстноеМеню" id="15"/>
+									<ExtendedTooltip name="ДисциплиныИПериодыУчебногоПроцессаДисциплинаРасширеннаяПодсказка" id="71"/>
+									<Events>
+										<Event name="StartChoice">ДисциплиныИПериодыУчебногоПроцессаДисциплинаНачалоВыбора</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаВидыНагрузки" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Виды нагрузки</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<ExtendedTooltip name="ГруппаВидыНагрузкиРасширеннаяПодсказка" id="72"/>
+					<ChildItems>
+						<Table name="ВидыНагрузки" id="17">
+							<Representation>List</Representation>
+							<AutoAddIncomplete>false</AutoAddIncomplete>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ВидыНагрузки</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ВидыНагрузкиКонтекстноеМеню" id="18"/>
+							<AutoCommandBar name="ВидыНагрузкиКоманднаяПанель" id="19"/>
+							<ExtendedTooltip name="ВидыНагрузкиРасширеннаяПодсказка" id="73"/>
+							<SearchStringAddition name="ВидыНагрузкиСтрокаПоиска" id="74">
+								<AdditionSource>
+									<Item>ВидыНагрузки</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ВидыНагрузкиСтрокаПоискаКонтекстноеМеню" id="75"/>
+								<ExtendedTooltip name="ВидыНагрузкиСтрокаПоискаРасширеннаяПодсказка" id="76"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ВидыНагрузкиСостояниеПросмотра" id="77">
+								<AdditionSource>
+									<Item>ВидыНагрузки</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ВидыНагрузкиСостояниеПросмотраКонтекстноеМеню" id="78"/>
+								<ExtendedTooltip name="ВидыНагрузкиСостояниеПросмотраРасширеннаяПодсказка" id="79"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ВидыНагрузкиУправлениеПоиском" id="80">
+								<AdditionSource>
+									<Item>ВидыНагрузки</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ВидыНагрузкиУправлениеПоискомКонтекстноеМеню" id="81"/>
+								<ExtendedTooltip name="ВидыНагрузкиУправлениеПоискомРасширеннаяПодсказка" id="82"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="BeforeAddRow">ВидыНагрузкиПередНачаломДобавления</Event>
+								<Event name="BeforeDeleteRow">ВидыНагрузкиПередУдалением</Event>
+								<Event name="BeforeEditEnd">ВидыНагрузкиПередОкончаниемРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<InputField name="ВидыНагрузкиКлючСтроки" id="45">
+									<DataPath>Объект.ВидыНагрузки.КлючСтроки</DataPath>
+									<Visible>false</Visible>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ВидыНагрузкиКлючСтрокиКонтекстноеМеню" id="46"/>
+									<ExtendedTooltip name="ВидыНагрузкиКлючСтрокиРасширеннаяПодсказка" id="83"/>
+								</InputField>
+								<LabelField name="ВидыНагрузкиНомерСтроки" id="20">
+									<DataPath>Объект.ВидыНагрузки.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<Width>3</Width>
+									<ContextMenu name="ВидыНагрузкиНомерСтрокиКонтекстноеМеню" id="21"/>
+									<ExtendedTooltip name="ВидыНагрузкиНомерСтрокиРасширеннаяПодсказка" id="84"/>
+								</LabelField>
+								<InputField name="ВидыНагрузкиВидНагрузки" id="24">
+									<DataPath>Объект.ВидыНагрузки.ВидНагрузки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ВидыНагрузкиВидНагрузкиКонтекстноеМеню" id="25"/>
+									<ExtendedTooltip name="ВидыНагрузкиВидНагрузкиРасширеннаяПодсказка" id="85"/>
+									<Events>
+										<Event name="StartChoice">ВидыНагрузкиВидНагрузкиНачалоВыбора</Event>
+										<Event name="ChoiceProcessing">ВидыНагрузкиВидНагрузкиОбработкаВыбора</Event>
+									</Events>
+								</InputField>
+								<CheckBoxField name="ВидыНагрузкиВидНагрузкиВНагрузкеРассчитыватьБезПотока" id="50">
+									<DataPath>Объект.ВидыНагрузки.ВидНагрузки.ВНагрузкеРассчитыватьБезПотока</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ВидыНагрузкиВидНагрузкиВНагрузкеРассчитыватьБезПотокаКонтекстноеМеню" id="51"/>
+									<ExtendedTooltip name="ВидыНагрузкиВидНагрузкиВНагрузкеРассчитыватьБезПотокаРасширеннаяПодсказка" id="86"/>
+								</CheckBoxField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Ответственный" id="5">
+			<DataPath>Объект.Ответственный</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ответственный</v8:content>
+				</v8:item>
+			</Title>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="87"/>
+		</InputField>
+		<InputField name="Комментарий" id="88">
+			<DataPath>Объект.Комментарий</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="89"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="90"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.УтверждениеВидовНагрузки</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="ИсточникКопированияАйдиСтрокиДисицплин" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Источник копирования айди строки дисицплин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>30</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДисциплиныИПериодыУчебногоПроцессаДисциплина</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ДисциплиныИПериодыУчебногоПроцесса.Дисциплина</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.Дисциплины.ПустаяСсылка</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="xs:string">Для всех дисциплин, кроме указанных</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДисциплиныИПериодыУчебногоПроцессаДисциплина</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ДисциплиныИПериодыУчебногоПроцесса.Дисциплина</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.ПериодыУчебногоПроцесса.ПустаяСсылка</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="xs:string">Для всех периодов учебного процесса, кроме указанных</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДисциплиныИПериодыУчебногоПроцессаДисциплина</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ДисциплиныИПериодыУчебногоПроцесса.Дисциплина</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="xs:string">&lt;не использовать&gt;</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДисциплиныИПериодыУчебногоПроцессаДисциплина</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ДисциплиныИПериодыУчебногоПроцесса.Дисциплина</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.ВидыУчебногоПроцесса.ПустаяСсылка</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="xs:string">Для всех видов учебного процесса кроме указанных</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ДобавитьДисциплиныИПериоды" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить дисциплины и периоды</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить дисциплины и периоды</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДобавитьДисциплиныИПериоды</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаКопироватьВидыНагрузки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Копировать виды занятий</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Копировать виды занятий</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаКопироватьВидыНагрузки</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>4:6ace436d-b0c9-4c61-aea5-c8a473fc43ac</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>2:e40ee177-e66b-4873-bead-1056a79ba056</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

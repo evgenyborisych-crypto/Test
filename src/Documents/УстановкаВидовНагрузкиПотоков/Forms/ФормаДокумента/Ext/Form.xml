@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Номер" id="1">
+			<DataPath>Объект.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="21"/>
+		</InputField>
+		<InputField name="Дата" id="3">
+			<DataPath>Объект.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="22"/>
+		</InputField>
+		<InputField name="Филиал" id="19">
+			<DataPath>Объект.Филиал</DataPath>
+			<ContextMenu name="ФилиалКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="23"/>
+		</InputField>
+		<Table name="ВидыНагрузки" id="7">
+			<Representation>List</Representation>
+			<AutoAddIncomplete>false</AutoAddIncomplete>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ВидыНагрузки</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ВидыНагрузкиКонтекстноеМеню" id="8"/>
+			<AutoCommandBar name="ВидыНагрузкиКоманднаяПанель" id="9">
+				<ChildItems>
+					<Button name="ВидыЗанятийКомандаЗаполнить" id="16">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.КомандаЗаполнить</CommandName>
+						<ExtendedTooltip name="ВидыЗанятийКомандаЗаполнитьРасширеннаяПодсказка" id="24"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ВидыНагрузкиРасширеннаяПодсказка" id="25"/>
+			<SearchStringAddition name="ВидыНагрузкиСтрокаПоиска" id="26">
+				<AdditionSource>
+					<Item>ВидыНагрузки</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыНагрузкиСтрокаПоискаКонтекстноеМеню" id="27"/>
+				<ExtendedTooltip name="ВидыНагрузкиСтрокаПоискаРасширеннаяПодсказка" id="28"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ВидыНагрузкиСостояниеПросмотра" id="29">
+				<AdditionSource>
+					<Item>ВидыНагрузки</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыНагрузкиСостояниеПросмотраКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="ВидыНагрузкиСостояниеПросмотраРасширеннаяПодсказка" id="31"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ВидыНагрузкиУправлениеПоиском" id="32">
+				<AdditionSource>
+					<Item>ВидыНагрузки</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыНагрузкиУправлениеПоискомКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="ВидыНагрузкиУправлениеПоискомРасширеннаяПодсказка" id="34"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeDeleteRow">ВидыНагрузкиПередУдалением</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ВидыНагрузкиНомерСтроки" id="10">
+					<DataPath>Объект.ВидыНагрузки.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ВидыНагрузкиНомерСтрокиКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ВидыНагрузкиНомерСтрокиРасширеннаяПодсказка" id="35"/>
+				</LabelField>
+				<InputField name="ВидыНагрузкиВидНагрузки" id="12">
+					<DataPath>Объект.ВидыНагрузки.ВидНагрузки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ВидыНагрузкиВидНагрузкиКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ВидыНагрузкиВидНагрузкиРасширеннаяПодсказка" id="36"/>
+					<Events>
+						<Event name="StartChoice">ВидыНагрузкиВидНагрузкиНачалоВыбора</Event>
+						<Event name="ChoiceProcessing">ВидыНагрузкиВидНагрузкиОбработкаВыбора</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="Ответственный" id="5">
+			<DataPath>Объект.Ответственный</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="37"/>
+		</InputField>
+		<InputField name="Комментарий" id="38">
+			<DataPath>Объект.Комментарий</DataPath>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="39"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="40"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.УстановкаВидовНагрузкиПотоков</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="КомандаЗаполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаЗаполнить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

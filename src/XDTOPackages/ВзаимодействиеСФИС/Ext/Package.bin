@@ -1,0 +1,1512 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://www.pulsar.ru/fis" elementFormQualified="true" attributeFormQualified="false">
+	<valueType name="TDate" base="xs:date" variety="Atomic" minInclusive="1800-01-01" maxInclusive="3000-01-01"/>
+	<valueType name="TDateTime" base="xs:dateTime" variety="Atomic" minInclusive="1800-01-01T00:00:00" maxInclusive="3000-01-01T00:00:00"/>
+	<valueType name="TDocumentName" base="xs:string" variety="Atomic" minLength="0" maxLength="1000"/>
+	<valueType name="TDocumentNumber" base="xs:string" variety="Atomic" minLength="1" maxLength="100"/>
+	<valueType name="TDocumentSeries" base="xs:string" variety="Atomic" minLength="1" maxLength="20"/>
+	<valueType name="TDocumentSeriesEmpty" base="xs:string" variety="Atomic" minLength="0" maxLength="20"/>
+	<valueType name="TPhone" base="xs:string" variety="Atomic">
+		<pattern>8(\d{3})\d{7}</pattern>
+	</valueType>
+	<valueType name="TSnils" base="xs:string" variety="Atomic">
+		<pattern>\d{3}-\d{3}-\d{3} \d{2}</pattern>
+	</valueType>
+	<valueType name="TStage" base="xs:int" variety="Atomic" minInclusive="1" maxInclusive="2"/>
+	<valueType name="TUID" base="xs:string" variety="Atomic" maxLength="200"/>
+	<valueType name="TSnilsString" base="xs:string" variety="Atomic" maxLength="14"/>
+	<valueType name="TInstitutionName" base="xs:string" variety="Atomic" minLength="0" maxLength="1000"/>
+	<valueType name="TName" base="xs:string" variety="Atomic" minLength="0" maxLength="255"/>
+	<objectType name="Dictionaries">
+		<property name="Dictionary" lowerBound="0" upperBound="-1">
+			<typeDef xsi:type="ObjectType">
+				<property name="Code">
+					<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+				</property>
+				<property name="Name">
+					<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+				</property>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="DictionaryData">
+		<property name="Code">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+		</property>
+		<property name="Name">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+		</property>
+		<property name="DictionaryItems" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="DictionaryItem" lowerBound="0" upperBound="-1">
+					<typeDef xsi:type="ObjectType">
+						<property name="ID">
+							<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+						</property>
+						<property name="Name" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+						</property>
+					</typeDef>
+				</property>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="DictionaryData10">
+		<property name="Code">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+		</property>
+		<property name="Name">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+		</property>
+		<property name="DictionaryItems" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="DictionaryItem" lowerBound="0" upperBound="-1">
+					<typeDef xsi:type="ObjectType">
+						<property name="NewCode" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+						</property>
+						<property name="DirectionID">
+							<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+						</property>
+						<property name="Name">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+						</property>
+						<property name="QualificationCode" lowerBound="0" nillable="true">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+						</property>
+						<property name="UGSCode" lowerBound="0" nillable="true">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+						</property>
+						<property name="UGSName">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+						</property>
+						<property name="ParentDirectionID">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+						</property>
+						<property name="EducationLevel" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+						</property>
+					</typeDef>
+				</property>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="DictionaryData19">
+		<property name="Code">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+		</property>
+		<property name="Name">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+		</property>
+		<property name="DictionaryItems" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="DictionaryItem" lowerBound="0" upperBound="-1">
+					<typeDef xsi:type="ObjectType">
+						<property name="OlympicID">
+							<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+						</property>
+						<property name="OlympicNumber" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+						</property>
+						<property name="OlympicName">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic"/>
+						</property>
+						<property name="Year">
+							<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+						</property>
+						<property name="Profiles" lowerBound="0">
+							<typeDef xsi:type="ObjectType">
+								<property name="Profile" upperBound="-1">
+									<typeDef xsi:type="ObjectType">
+										<property name="Subjects">
+											<typeDef xsi:type="ObjectType">
+												<property name="Subject" upperBound="-1">
+													<typeDef xsi:type="ObjectType">
+														<property name="SubjectID">
+															<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+														</property>
+													</typeDef>
+												</property>
+											</typeDef>
+										</property>
+										<property name="ProfileID">
+											<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+										</property>
+										<property name="LevelID">
+											<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+										</property>
+									</typeDef>
+								</property>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="Root">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="AuthData" type="d3p1:TAuthData"/>
+		<property name="GetDictionaryContent" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="DictionaryCode">
+					<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+				</property>
+			</typeDef>
+		</property>
+		<property name="PackageData" lowerBound="0">
+			<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+				<property name="CampaignInfo" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property name="Campaigns">
+							<typeDef xsi:type="ObjectType">
+								<property name="Campaign" upperBound="-1">
+									<typeDef xsi:type="ObjectType">
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="UID" type="d11p1:TUID"/>
+										<property name="Name">
+											<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="100"/>
+										</property>
+										<property name="YearStart">
+											<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1800" maxInclusive="3000"/>
+										</property>
+										<property name="EducationForms">
+											<typeDef xsi:type="ObjectType">
+												<property name="EducationFormID" type="xs:unsignedInt" upperBound="-1"/>
+											</typeDef>
+										</property>
+										<property name="StatusID" type="xs:unsignedInt"/>
+										<property name="EducationLevels">
+											<typeDef xsi:type="ObjectType">
+												<property name="EducationLevelID" type="xs:unsignedInt" upperBound="-1"/>
+											</typeDef>
+										</property>
+										<property name="CampaignTypeID" type="xs:unsignedInt"/>
+										<property name="FromEPGU" type="xs:boolean"/>
+										<property name="AllowSpecialRights" type="xs:boolean"/>
+										<property name="AllowIndividualAchievements" type="xs:boolean"/>
+										<property name="EducationSources">
+											<typeDef xsi:type="ObjectType">
+												<property name="EducationSourceID" type="xs:unsignedInt" upperBound="-1"/>
+											</typeDef>
+										</property>
+										<property name="CampaignSourcesForms">
+											<typeDef xsi:type="ObjectType">
+												<property name="CampaignSourceFormItem" upperBound="-1">
+													<typeDef xsi:type="ObjectType">
+														<property name="EducationSourceID" type="xs:unsignedInt"/>
+														<property name="EducationFormID" type="xs:unsignedInt"/>
+														<property name="IsAdditional" type="xs:boolean"/>
+														<property name="StatusID" type="xs:unsignedInt"/>
+													</typeDef>
+												</property>
+											</typeDef>
+										</property>
+									</typeDef>
+								</property>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="AdmissionInfo" lowerBound="0">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property name="AdmissionVolume" lowerBound="0">
+							<typeDef xsi:type="ObjectType">
+								<property name="Item" upperBound="-1">
+									<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="UID" type="d11p1:TUID" lowerBound="0"/>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="CampaignUID" type="d11p1:TUID" lowerBound="0"/>
+										<property name="EducationLevelID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="DirectionID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberBudgetO" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberBudgetOZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberBudgetZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberPaidO" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberPaidOZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberPaidZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberTargetO" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberTargetOZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberTargetZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberQuotaO" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberQuotaOZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberQuotaZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberSeparateQuotaO" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberSeparateQuotaOZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberSeparateQuotaZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="IsPlan" type="xs:boolean"/>
+										<property name="ParentDirectionID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="IsUGS" type="xs:boolean"/>
+									</typeDef>
+								</property>
+							</typeDef>
+						</property>
+						<property name="DistributedAdmissionVolume" lowerBound="0">
+							<typeDef xsi:type="ObjectType">
+								<property name="Item" upperBound="-1">
+									<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="AdmissionVolumeUID" type="d11p1:TUID" lowerBound="0"/>
+										<property name="LevelBudget" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberBudgetO" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberBudgetOZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberBudgetZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberTargetO" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberTargetOZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberTargetZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberQuotaO" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberQuotaOZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberQuotaZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberSeparateQuotaO" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberSeparateQuotaOZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="NumberSeparateQuotaZ" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="IsPlan" type="xs:boolean"/>
+									</typeDef>
+								</property>
+							</typeDef>
+						</property>
+						<property name="CompetitiveGroups" lowerBound="0">
+							<typeDef xsi:type="ObjectType">
+								<property name="CompetitiveGroup" upperBound="-1">
+									<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="UID" type="d11p1:TUID" lowerBound="0"/>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="CampaignUID" type="d11p1:TUID" lowerBound="0"/>
+										<property name="Name" lowerBound="0">
+											<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="200"/>
+										</property>
+										<property name="EducationLevelID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="EducationSourceID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="EducationFormID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="DirectionID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="IndicatingCustomers" type="xs:boolean" lowerBound="0"/>
+										<property name="EduPrograms" lowerBound="0">
+											<typeDef xsi:type="ObjectType">
+												<property name="EduProgram" upperBound="-1">
+													<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+														<property xmlns:d15p1="http://www.pulsar.ru/fis" name="UID" type="d15p1:TUID" lowerBound="0"/>
+													</typeDef>
+												</property>
+											</typeDef>
+										</property>
+										<property name="IsForKrym" type="xs:boolean" lowerBound="0"/>
+										<property name="IsAdditional" type="xs:boolean" lowerBound="0"/>
+										<property name="LevelBudget" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="ParentDirectionID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="StudyPeriod" type="xs:unsignedInt" lowerBound="1"/>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="StudyBeginningDate" type="d11p1:TDateTime" lowerBound="1"/>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="StudyEndingDate" type="d11p1:TDateTime" lowerBound="1"/>
+										<property name="CompetitiveGroupItem" lowerBound="0">
+											<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+												<property name="NumberBudgetO" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberBudgetOZ" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberBudgetZ" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberPaidO" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberPaidOZ" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberPaidZ" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberQuotaO" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberQuotaOZ" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberQuotaZ" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberSeparateQuotaO" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberSeparateQuotaOZ" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberSeparateQuotaZ" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberTargetO" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberTargetOZ" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="NumberTargetZ" type="xs:unsignedInt" lowerBound="0"/>
+											</typeDef>
+										</property>
+										<property name="TargetOrganizations" lowerBound="0">
+											<typeDef xsi:type="ObjectType">
+												<property name="TargetOrganization" upperBound="-1">
+													<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+														<property xmlns:d15p1="http://www.pulsar.ru/fis" name="UID" type="d15p1:TUID"/>
+														<property xmlns:d15p1="http://www.pulsar.ru/fis" name="ContractUID" type="d15p1:TUID" lowerBound="0"/>
+														<property name="CompetitiveGroupTargetItem" lowerBound="0">
+															<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+																<property name="NumberTargetO" type="xs:unsignedInt" lowerBound="0"/>
+																<property name="NumberTargetOZ" type="xs:unsignedInt" lowerBound="0"/>
+																<property name="NumberTargetZ" type="xs:unsignedInt" lowerBound="0"/>
+															</typeDef>
+														</property>
+													</typeDef>
+												</property>
+											</typeDef>
+										</property>
+										<property name="CommonBenefit" lowerBound="0">
+											<typeDef xsi:type="ObjectType">
+												<property name="CommonBenefitItem" upperBound="-1">
+													<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+														<property xmlns:d15p1="http://www.pulsar.ru/fis" name="UID" type="d15p1:TUID" lowerBound="0"/>
+														<property name="OlympicDiplomTypes" lowerBound="0">
+															<typeDef xsi:type="ObjectType">
+																<property name="OlympicDiplomTypeID" type="xs:unsignedInt" upperBound="-1"/>
+															</typeDef>
+														</property>
+														<property name="BenefitKindID" type="xs:unsignedInt" lowerBound="0"/>
+														<property name="IsForAllOlympics" type="xs:boolean" lowerBound="0"/>
+														<property name="IsCreative" type="xs:boolean" lowerBound="0"/>
+														<property name="IsAthletic" type="xs:boolean" lowerBound="0"/>
+														<property name="LevelForAllOlympics" type="xs:unsignedInt" lowerBound="0"/>
+														<property name="ProfileForAllOlympics" lowerBound="0">
+															<typeDef xsi:type="ObjectType">
+																<property name="ProfileID" upperBound="-1">
+																	<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+																</property>
+															</typeDef>
+														</property>
+														<property name="ClassForAllOlympics" type="xs:unsignedInt" lowerBound="0"/>
+														<property name="Olympics" lowerBound="0">
+															<typeDef xsi:type="ObjectType">
+																<property name="OlympicID" type="xs:unsignedInt" upperBound="-1"/>
+															</typeDef>
+														</property>
+														<property name="OlympicsLevels" lowerBound="0">
+															<typeDef xsi:type="ObjectType">
+																<property name="Olympic" upperBound="-1">
+																	<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+																		<property name="OlympicID" lowerBound="0">
+																			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+																		</property>
+																		<property name="LevelID" type="xs:unsignedInt" lowerBound="0"/>
+																		<property name="Profiles" lowerBound="0">
+																			<typeDef xsi:type="ObjectType">
+																				<property name="ProfileID" upperBound="-1">
+																					<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+																				</property>
+																			</typeDef>
+																		</property>
+																		<property name="ClassID" type="xs:unsignedInt" lowerBound="0"/>
+																	</typeDef>
+																</property>
+															</typeDef>
+														</property>
+														<property name="MinEgeMarks" lowerBound="0">
+															<typeDef xsi:type="ObjectType">
+																<property name="MinMarks" upperBound="-1">
+																	<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+																		<property name="SubjectID" type="xs:unsignedInt"/>
+																		<property name="MinMark" type="xs:unsignedInt"/>
+																	</typeDef>
+																</property>
+															</typeDef>
+														</property>
+													</typeDef>
+												</property>
+											</typeDef>
+										</property>
+										<property name="EntranceTestItems" lowerBound="0">
+											<typeDef xsi:type="ObjectType">
+												<property name="EntranceTestItem" upperBound="-1">
+													<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+														<property xmlns:d15p1="http://www.pulsar.ru/fis" name="UID" type="d15p1:TUID" lowerBound="0"/>
+														<property name="EntranceTestTypeID" type="xs:unsignedInt" lowerBound="0"/>
+														<property name="MinScore" type="xs:decimal" lowerBound="0"/>
+														<property name="EntranceTestPriority" type="xs:integer" lowerBound="0"/>
+														<property xmlns:d15p1="http://www.pulsar.ru/fis" name="EntranceTestSubject" type="d15p1:TEntranceTestSubject" lowerBound="0"/>
+														<property name="EntranceTestBenefits" lowerBound="0">
+															<typeDef xsi:type="ObjectType">
+																<property name="EntranceTestBenefitItem" upperBound="-1">
+																	<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+																		<property xmlns:d19p1="http://www.pulsar.ru/fis" name="UID" type="d19p1:TUID" lowerBound="0"/>
+																		<property name="OlympicDiplomTypes" lowerBound="0">
+																			<typeDef xsi:type="ObjectType">
+																				<property name="OlympicDiplomTypeID" type="xs:unsignedInt" upperBound="-1"/>
+																			</typeDef>
+																		</property>
+																		<property name="BenefitKindID" type="xs:unsignedInt" lowerBound="0"/>
+																		<property name="IsForAllOlympics" type="xs:boolean" lowerBound="0"/>
+																		<property name="LevelForAllOlympics" type="xs:unsignedInt" lowerBound="0"/>
+																		<property name="ProfileForAllOlympics" lowerBound="0">
+																			<typeDef xsi:type="ObjectType">
+																				<property name="ProfileID" upperBound="-1">
+																					<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+																				</property>
+																			</typeDef>
+																		</property>
+																		<property name="ClassForAllOlympics" type="xs:unsignedInt" lowerBound="0"/>
+																		<property name="MinEgeMark" type="xs:int" lowerBound="0"/>
+																		<property name="Olympics" lowerBound="0">
+																			<typeDef xsi:type="ObjectType">
+																				<property name="OlympicID" type="xs:unsignedInt" upperBound="-1"/>
+																			</typeDef>
+																		</property>
+																		<property name="OlympicsLevels" lowerBound="0">
+																			<typeDef xsi:type="ObjectType">
+																				<property name="Olympic" upperBound="-1">
+																					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+																						<property name="OlympicID" lowerBound="0">
+																							<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+																						</property>
+																						<property name="LevelID" type="xs:unsignedInt" lowerBound="0"/>
+																						<property name="Profiles" lowerBound="0">
+																							<typeDef xsi:type="ObjectType">
+																								<property name="ProfileID" upperBound="-1">
+																									<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic"/>
+																								</property>
+																							</typeDef>
+																						</property>
+																						<property name="ClassID" type="xs:unsignedInt" lowerBound="0"/>
+																					</typeDef>
+																				</property>
+																			</typeDef>
+																		</property>
+																	</typeDef>
+																</property>
+															</typeDef>
+														</property>
+														<property name="IsForSPOandVO" type="xs:boolean" lowerBound="0"/>
+													</typeDef>
+												</property>
+											</typeDef>
+										</property>
+										<property name="IsSpecialQuota" type="xs:boolean"/>
+										<property name="IsProfessionalitet" type="xs:boolean" lowerBound="0"/>
+									</typeDef>
+								</property>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="InstitutionAchievements" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property name="InstitutionAchievement" upperBound="-1">
+							<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="InstitutionAchievementUID" type="d9p1:TUID"/>
+								<property name="Name">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+								</property>
+								<property name="IdCategory" type="xs:unsignedInt"/>
+								<property name="MaxValue" type="xs:decimal"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="CampaignUID" type="d9p1:TUID"/>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="TargetOrganizations" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property name="TargetOrganization" upperBound="-1">
+							<typeDef xsi:type="ObjectType" ordered="true" sequenced="true">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="UID" type="d9p1:TUID" lowerBound="1"/>
+								<property name="TargetOrganizationName">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+								</property>
+								<property name="TargetOrganizationOGRN" lowerBound="0" upperBound="1">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="30"/>
+								</property>
+								<property name="TargetOrganizationKPP" lowerBound="0" upperBound="1">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="30"/>
+								</property>
+								<property name="TargetOrganizationContracts" lowerBound="0">
+									<typeDef xsi:type="ObjectType">
+										<property name="TargetOrganizationContract" upperBound="-1">
+											<typeDef xsi:type="ObjectType">
+												<property xmlns:d13p1="http://www.pulsar.ru/fis" name="UID" type="d13p1:TUID"/>
+												<property name="ContractOrganizationName" lowerBound="0">
+													<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+												</property>
+												<property name="ContractOrganizationOGRN" lowerBound="0">
+													<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="30"/>
+												</property>
+												<property name="ContractOrganizationKPP" lowerBound="0">
+													<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="30"/>
+												</property>
+												<property name="ContractNumber">
+													<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="100"/>
+												</property>
+												<property xmlns:d13p1="http://www.pulsar.ru/fis" name="ContractDate" type="d13p1:TDate"/>
+												<property name="RegionID" type="xs:unsignedInt" lowerBound="0"/>
+												<property name="Address" lowerBound="0">
+													<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="100"/>
+												</property>
+											</typeDef>
+										</property>
+									</typeDef>
+								</property>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="InstitutionPrograms" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property name="InstitutionProgram" upperBound="-1">
+							<typeDef xsi:type="ObjectType">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="UID" type="d9p1:TUID"/>
+								<property name="Name">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="200"/>
+								</property>
+								<property name="Code" lowerBound="0">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="10"/>
+								</property>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="Applications" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="Application" type="d7p1:TApplication" lowerBound="0" upperBound="-1"/>
+						<property name="StatusOrUID" lowerBound="0" upperBound="-1">
+							<typeDef xsi:type="ObjectType">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="UID" type="d9p1:TUID"/>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="Orders" lowerBound="0">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property name="OrdersOfAdmission" lowerBound="0">
+							<typeDef xsi:type="ObjectType">
+								<property name="OrderOfAdmission" upperBound="-1">
+									<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="OrderOfAdmissionUID" type="d11p1:TUID" lowerBound="0"/>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="CampaignUID" type="d11p1:TUID" lowerBound="0"/>
+										<property name="OrderName" lowerBound="0">
+											<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="200"/>
+										</property>
+										<property name="OrderNumber" lowerBound="0">
+											<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="50"/>
+										</property>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="OrderDate" type="d11p1:TDate" lowerBound="0"/>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="OrderDatePublished" type="d11p1:TDate" lowerBound="0"/>
+										<property name="EducationFormID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="FinanceSourceID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="EducationLevelID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="Stage" type="xs:unsignedInt" lowerBound="0"/>
+									</typeDef>
+								</property>
+							</typeDef>
+						</property>
+						<property name="OrdersOfException" lowerBound="0">
+							<typeDef xsi:type="ObjectType">
+								<property name="OrderOfException" upperBound="-1">
+									<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="OrderOfExceptionUID" type="d11p1:TUID" lowerBound="0"/>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="CampaignUID" type="d11p1:TUID" lowerBound="0"/>
+										<property name="OrderName" lowerBound="0">
+											<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="200"/>
+										</property>
+										<property name="OrderNumber" lowerBound="0">
+											<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="50"/>
+										</property>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="OrderDate" type="d11p1:TDate" lowerBound="0"/>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="OrderDatePublished" type="d11p1:TDate" lowerBound="0"/>
+										<property name="EducationFormID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="FinanceSourceID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="EducationLevelID" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="Stage" type="xs:unsignedInt" lowerBound="0"/>
+									</typeDef>
+								</property>
+							</typeDef>
+						</property>
+						<property name="Applications" lowerBound="0">
+							<typeDef xsi:type="ObjectType">
+								<property name="Application" upperBound="-1">
+									<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="ApplicationUID" type="d11p1:TUID" lowerBound="0"/>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="OrderUID" type="d11p1:TUID" lowerBound="0"/>
+										<property name="OrderTypeID" type="xs:unsignedInt" lowerBound="0"/>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="CompetitiveGroupUID" type="d11p1:TUID" lowerBound="0"/>
+										<property name="OrderIdLevelBudget" type="xs:unsignedInt" lowerBound="0"/>
+										<property name="BenefitKindID" type="xs:unsignedInt" lowerBound="0"/>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="IsDisagreedDate" type="d11p1:TDateTime" lowerBound="0"/>
+									</typeDef>
+								</property>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property xmlns:d5p1="http://www.pulsar.ru/fis" name="Application" type="d5p1:TApplication" lowerBound="0"/>
+			</typeDef>
+		</property>
+		<property name="DataForDelete" lowerBound="0">
+			<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+				<property name="CompetitiveGroups" lowerBound="0">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property name="CompetitiveGroupID" type="xs:unsignedInt" lowerBound="0" upperBound="-1"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="CompetitiveGroupUID" type="d7p1:TUID" lowerBound="0" upperBound="-1"/>
+					</typeDef>
+				</property>
+				<property name="Applications" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property name="Application" upperBound="-1">
+							<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+								<property name="ApplicationNumber">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="50"/>
+								</property>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="RegistrationDate" type="d9p1:TDateTime"/>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="Orders" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property name="OrdersOfAdmission">
+							<typeDef xsi:type="ObjectType">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="OrderOfAdmissionUID" type="d9p1:TUID" upperBound="-1"/>
+							</typeDef>
+						</property>
+						<property name="OrdersOfException">
+							<typeDef xsi:type="ObjectType">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="OrderOfExceptionUID" type="d9p1:TUID" upperBound="-1"/>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="ApplicationsInOrders" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property name="Application" upperBound="-1">
+							<typeDef xsi:type="ObjectType">
+								<property name="ApplicationNumber">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="50"/>
+								</property>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="RegistrationDate" type="d9p1:TDateTime"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="UID" type="d9p1:TUID"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="OrderUID" type="d9p1:TUID"/>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+			</typeDef>
+		</property>
+		<property name="GetResultImportApplication" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="PackageID" type="xs:string"/>
+			</typeDef>
+		</property>
+		<property name="GetResultDeleteApplication" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="PackageID" type="xs:string"/>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="TAcademicDiplomaDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="RegistrationNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="CountryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="RegionId">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1"/>
+		</property>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="QualificationTypeID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecialityID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecializationID" type="xs:unsignedInt" lowerBound="0"/>
+	</objectType>
+	<objectType name="TAllowEducationDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+	</objectType>
+	<objectType name="TApplication" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property name="FromEPGU" type="xs:boolean"/>
+		<property name="ApplicationNumber" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="50"/>
+		</property>
+		<property name="Entrant" lowerBound="0">
+			<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+				<property xmlns:d5p1="http://www.pulsar.ru/fis" name="UID" type="d5p1:TUID" lowerBound="0"/>
+				<property name="LastName" lowerBound="0">
+					<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+				</property>
+				<property name="FirstName" lowerBound="0">
+					<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+				</property>
+				<property name="MiddleName" lowerBound="0">
+					<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+				</property>
+				<property name="GenderID" type="xs:unsignedInt" lowerBound="0"/>
+				<property name="SNILS" lowerBound="0">
+					<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="14"/>
+				</property>
+				<property name="CustomInformation" lowerBound="0">
+					<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="4000"/>
+				</property>
+				<property name="EmailOrMailAddress" lowerBound="0">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property name="Email" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="150"/>
+						</property>
+						<property name="MailAddress" lowerBound="0">
+							<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+								<property name="RegionID" type="xs:unsignedInt"/>
+								<property name="TownTypeID" type="xs:unsignedInt"/>
+								<property name="Address">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+								</property>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="IsFromKrym" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="DocumentUID" type="d7p1:TUID"/>
+					</typeDef>
+				</property>
+			</typeDef>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="RegistrationDate" type="d3p1:TDateTime" lowerBound="0"/>
+		<property name="NeedHostel" type="xs:boolean" lowerBound="0"/>
+		<property name="StatusID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="NoSnilsReason" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="NoSnilsComment" type="xs:string" lowerBound="0"/>
+		<property name="StatusComment" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="4000"/>
+		</property>
+		<property name="ReturnDocumentsTypeId" type="xs:unsignedInt" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="ReturnDocumentsDate" type="d3p1:TDateTime" lowerBound="0"/>
+		<property name="After11" type="xs:boolean" lowerBound="0"/>
+		<property name="FinSourceAndEduForms" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="FinSourceEduForm" upperBound="-1">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="CompetitiveGroupUID" type="d7p1:TUID"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="TargetOrganizationUID" type="d7p1:TUID" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="TargetOrganizationContractUID" type="d7p1:TUID" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="IsAgreedDate" type="d7p1:TDateTime" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="IsDisagreedDate" type="d7p1:TDateTime" lowerBound="0"/>
+						<property name="IsForSPOandVO" type="xs:boolean" lowerBound="0"/>
+					</typeDef>
+				</property>
+			</typeDef>
+		</property>
+		<property name="ApplicationCommonBenefits" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="ApplicationCommonBenefit" upperBound="-1">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="UID" type="d7p1:TUID"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="CompetitiveGroupUID" type="d7p1:TUID"/>
+						<property name="DocumentTypeID" type="xs:unsignedInt"/>
+						<property name="DocumentReason">
+							<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="OlympicDocument" type="d9p1:TOlympicDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="OlympicTotalDocument" type="d9p1:TOlympicTotalDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="UkraineOlympicDocument" type="d9p1:TUkraineOlympic" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="InternationalOlympiсDocument" type="d9p1:TInternationalOlympiс" lowerBound="0"/>
+								<property name="MedicalDocuments" lowerBound="0">
+									<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+										<property name="BenefitDocument">
+											<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+												<property xmlns:d13p1="http://www.pulsar.ru/fis" name="DisabilityDocument" type="d13p1:TDisabilityDocument" lowerBound="0"/>
+												<property xmlns:d13p1="http://www.pulsar.ru/fis" name="MedicalDocument" type="d13p1:TMedicalDocument" lowerBound="0"/>
+											</typeDef>
+										</property>
+										<property xmlns:d11p1="http://www.pulsar.ru/fis" name="AllowEducationDocument" type="d11p1:TAllowEducationDocument" lowerBound="0"/>
+									</typeDef>
+								</property>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="OrphanDocument" type="d9p1:TOrphanDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="VeteranDocument" type="d9p1:TVeteranDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="SportDocument" type="d9p1:TSportDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="PauperDocument" type="d9p1:TPauperDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="ParentsLostDocument" type="d9p1:TParentsLostDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="StateEmployeeDocument" type="d9p1:TStateEmployeeDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="RadiationWorkDocument" type="d9p1:TRadiationWorkDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="CustomDocument" type="d9p1:TCustomDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="SeparateQuotaDocument" type="d9p1:TSeparateQuotaDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="RespublicOlympicDocument" type="d9p1:TRespublicOlympicDocument" lowerBound="0"/>
+							</typeDef>
+						</property>
+						<property name="BenefitKindID" type="xs:unsignedInt"/>
+					</typeDef>
+				</property>
+			</typeDef>
+		</property>
+		<property name="ApplicationDocuments" lowerBound="0">
+			<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+				<property name="EgeDocuments" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property name="EgeDocument" upperBound="-1">
+							<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="UID" type="d9p1:TUID" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d9p1:TDate" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d9p1:TDocumentNumber" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d9p1:TDate" lowerBound="0"/>
+								<property name="DocumentYear" lowerBound="0">
+									<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1800" maxInclusive="3000"/>
+								</property>
+								<property name="Subjects" lowerBound="0">
+									<typeDef xsi:type="ObjectType">
+										<property name="SubjectData" upperBound="-1">
+											<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+												<property name="SubjectID" type="xs:unsignedInt"/>
+												<property name="Value" type="xs:unsignedInt"/>
+											</typeDef>
+										</property>
+									</typeDef>
+								</property>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="GiaDocuments" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property name="GiaDocument" upperBound="-1">
+							<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="UID" type="d9p1:TUID" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d9p1:TDate" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d9p1:TDocumentNumber" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d9p1:TDate" lowerBound="0"/>
+								<property name="DocumentOrganization" lowerBound="0">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+								</property>
+								<property name="Subjects" lowerBound="0">
+									<typeDef xsi:type="ObjectType">
+										<property name="SubjectData" upperBound="-1">
+											<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+												<property name="SubjectID" type="xs:unsignedInt"/>
+												<property name="Value" type="xs:unsignedInt"/>
+											</typeDef>
+										</property>
+									</typeDef>
+								</property>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="IdentityDocument" lowerBound="0">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="UID" type="d7p1:TUID" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d7p1:TDate" lowerBound="0"/>
+						<property name="LastName" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+						</property>
+						<property name="FirstName" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+						</property>
+						<property name="MiddleName" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+						</property>
+						<property name="GenderID" type="xs:unsignedInt" lowerBound="0"/>
+						<property name="DocumentSeries" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" minLength="1" maxLength="20"/>
+						</property>
+						<property name="DocumentNumber">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" minLength="1" maxLength="50"/>
+						</property>
+						<property name="SubdivisionCode" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="7">
+								<pattern>\s*\d\d\d\-\d\d\d\s*</pattern>
+							</typeDef>
+						</property>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d7p1:TDate" lowerBound="0"/>
+						<property name="DocumentOrganization" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+						</property>
+						<property name="IdentityDocumentTypeID" type="xs:unsignedInt" lowerBound="0"/>
+						<property name="NationalityTypeID" type="xs:unsignedInt" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="BirthDate" type="d7p1:TDate" lowerBound="0"/>
+						<property name="BirthPlace" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+						</property>
+						<property name="ReleaseCountryID" type="xs:unsignedInt"/>
+						<property name="ReleasePlace">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+						</property>
+					</typeDef>
+				</property>
+				<property name="OtherIdentityDocuments" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property name="IdentityDocument" upperBound="-1">
+							<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="UID" type="d9p1:TUID"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d9p1:TDate" lowerBound="0"/>
+								<property name="LastName">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+								</property>
+								<property name="FirstName">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+								</property>
+								<property name="MiddleName" lowerBound="0">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+								</property>
+								<property name="GenderID" type="xs:unsignedInt" lowerBound="0"/>
+								<property name="DocumentSeries" lowerBound="0">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" minLength="1" maxLength="20"/>
+								</property>
+								<property name="DocumentNumber">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" minLength="1" maxLength="50"/>
+								</property>
+								<property name="SubdivisionCode" lowerBound="0">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="7">
+										<pattern>\s*\d\d\d\-\d\d\d\s*</pattern>
+									</typeDef>
+								</property>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d9p1:TDate"/>
+								<property name="DocumentOrganization" lowerBound="0">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+								</property>
+								<property name="IdentityDocumentTypeID" type="xs:unsignedInt"/>
+								<property name="NationalityTypeID" type="xs:unsignedInt"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="BirthDate" type="d9p1:TDate"/>
+								<property name="BirthPlace" lowerBound="0">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="250"/>
+								</property>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="EduDocuments" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property name="EduDocument" upperBound="-1">
+							<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="SchoolCertificateDocument" type="d9p1:TSchoolCertificateDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="SchoolCertificateBasicDocument" type="d9p1:TSchoolCertificateDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="HighEduDiplomaDocument" type="d9p1:THighEduDiplomaDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="PostGraduateDiplomaDocument" type="d9p1:TPostGraduateDiplomaDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="PhDDiplomaDocument" type="d9p1:TPhDDiplomaDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="MiddleEduDiplomaDocument" type="d9p1:TMiddleEduDiplomaDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="BasicDiplomaDocument" type="d9p1:TBasicDiplomaDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="IncomplHighEduDiplomaDocument" type="d9p1:TIncomplHighEduDiplomaDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="AcademicDiplomaDocument" type="d9p1:TAcademicDiplomaDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="EduCustomDocument" type="d9p1:TEduCustomDocument" lowerBound="0"/>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+				<property name="MilitaryCardDocument" lowerBound="0">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="UID" type="d7p1:TUID" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d7p1:TDate" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d7p1:TDocumentSeries" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d7p1:TDocumentNumber" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d7p1:TDate" lowerBound="0"/>
+						<property name="DocumentOrganization" lowerBound="0">
+							<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+						</property>
+					</typeDef>
+				</property>
+				<property name="StudentDocuments" lowerBound="0">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="StudentDocument" type="d7p1:TStudentDocument" upperBound="-1"/>
+					</typeDef>
+				</property>
+				<property name="OrphanDocuments" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="OrphanDocument" type="d7p1:TOrphanDocument" upperBound="-1"/>
+					</typeDef>
+				</property>
+				<property name="SportDocuments" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="SportDocument" type="d7p1:TSportDocument" upperBound="-1"/>
+					</typeDef>
+				</property>
+				<property name="CompatriotDocuments" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="CompatriotDocument" type="d7p1:TCompatriotDocument" upperBound="-1"/>
+					</typeDef>
+				</property>
+				<property name="CustomDocuments" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="CustomDocument" type="d7p1:TCustomDocument" upperBound="-1"/>
+					</typeDef>
+				</property>
+				<property name="SeparateQuotaDocuments" lowerBound="0">
+					<typeDef xsi:type="ObjectType">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="SeparateQuotaDocument" type="d7p1:TSeparateQuotaDocument" upperBound="-1"/>
+					</typeDef>
+				</property>
+			</typeDef>
+		</property>
+		<property name="EntranceTestResults" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="EntranceTestResult" upperBound="-1">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="UID" type="d7p1:TUID" lowerBound="0"/>
+						<property name="ResultValue" type="xs:decimal" lowerBound="0"/>
+						<property name="ResultSourceTypeID" type="xs:unsignedInt" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="EntranceTestSubject" type="d7p1:TEntranceTestSubject" lowerBound="0"/>
+						<property name="EntranceTestTypeID" type="xs:unsignedInt" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="CompetitiveGroupUID" type="d7p1:TUID" lowerBound="0"/>
+						<property name="ResultDocument" lowerBound="0">
+							<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="OlympicDocument" type="d9p1:TOlympicDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="OlympicTotalDocument" type="d9p1:TOlympicTotalDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="SportDocument" type="d9p1:TSportDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="UkraineOlympicDocument" type="d9p1:TUkraineOlympic" lowerBound="0"/>
+								<property name="InternationalOlympiсDocument" type="xs:anyType" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="InstitutionDocument" type="d9p1:TInstitutionDocument" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="EgeDocumentID" type="d9p1:TUID" lowerBound="0"/>
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="RespublicOlympicDocument" type="d9p1:TRespublicOlympicDocument" lowerBound="0"/>
+							</typeDef>
+						</property>
+						<property name="IsDistant" lowerBound="0">
+							<typeDef xsi:type="ObjectType">
+								<property name="DistantPlace">
+									<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="200"/>
+								</property>
+							</typeDef>
+						</property>
+						<property name="IsDisabled" lowerBound="0">
+							<typeDef xsi:type="ObjectType">
+								<property xmlns:d9p1="http://www.pulsar.ru/fis" name="DisabledDocumentUID" type="d9p1:TUID"/>
+							</typeDef>
+						</property>
+					</typeDef>
+				</property>
+			</typeDef>
+		</property>
+		<property name="IndividualAchievements" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="IndividualAchievement" upperBound="-1">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="IAUID" type="d7p1:TUID" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="InstitutionAchievementUID" type="d7p1:TUID" lowerBound="0"/>
+						<property name="IAMark" type="xs:unsignedInt" lowerBound="0"/>
+						<property xmlns:d7p1="http://www.pulsar.ru/fis" name="IADocumentUID" type="d7p1:TUID" lowerBound="0"/>
+					</typeDef>
+				</property>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="TAuthData">
+		<property name="Login" type="xs:string"/>
+		<property name="Pass" type="xs:string"/>
+		<property name="InstitutionID" type="xs:int" lowerBound="0"/>
+	</objectType>
+	<objectType name="TBasicDiplomaDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="CountryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="RegionId">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1"/>
+		</property>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="RegistrationNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property name="QualificationTypeID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="ProfessionID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecialityID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="EndYear" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1800" maxExclusive="3000"/>
+		</property>
+		<property name="GPA" type="xs:float" lowerBound="0"/>
+	</objectType>
+	<objectType name="TCompatriotDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="CompariotCategoryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentName" type="d3p1:TDocumentName" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="AdditionalInfo" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="4000"/>
+		</property>
+	</objectType>
+	<objectType name="TCustomDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentName" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="AdditionalInfo" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="4000"/>
+		</property>
+	</objectType>
+	<objectType name="TDisabilityDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="1"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="1"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="1"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="DisabilityTypeID" type="xs:unsignedInt" lowerBound="1"/>
+	</objectType>
+	<objectType name="TEduCustomDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentSeries" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" minLength="1" maxLength="20"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="CountryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="RegionId">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1"/>
+		</property>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="DocumentTypeNameText" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+	</objectType>
+	<objectType name="TEgeDocumentSubject" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="SubjectID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="Value" type="xs:unsignedInt" lowerBound="0"/>
+	</objectType>
+	<objectType name="TEntranceTestSubject" ordered="false" sequenced="true">
+		<property name="SubjectID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SubjectName" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" minLength="1" maxLength="150"/>
+		</property>
+	</objectType>
+	<objectType name="THighEduDiplomaDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate"/>
+		<property name="CountryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="RegionId">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="InstitutionName" type="d3p1:TDocumentName" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="RegistrationNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property name="QualificationTypeID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecialityID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecializationID" type="xs:unsignedShort" lowerBound="0"/>
+		<property name="EndYear" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1800" maxExclusive="3000"/>
+		</property>
+		<property name="GPA" type="xs:float" lowerBound="0"/>
+	</objectType>
+	<objectType name="TIncomplHighEduDiplomaDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="CountryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="RegionId">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1"/>
+		</property>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="RegistrationNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property name="QualificationTypeID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecialityID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecializationID" type="xs:unsignedShort" lowerBound="0"/>
+	</objectType>
+	<objectType name="TInstitutionDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentTypeID" type="xs:unsignedInt" lowerBound="0"/>
+	</objectType>
+	<objectType name="TInternationalOlympiс" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property name="CountryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="OlympicName" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="255"/>
+		</property>
+		<property name="OlympicProfile" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="255"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OlympicDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="OlympicPlace" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="255"/>
+		</property>
+	</objectType>
+	<objectType name="TMedicalDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+	</objectType>
+	<objectType name="TMiddleEduDiplomaDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="CountryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="RegionId">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1"/>
+		</property>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="RegistrationNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property name="QualificationTypeID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecialityID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecializationID" type="xs:unsignedShort" lowerBound="0"/>
+		<property name="EndYear" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1800" maxExclusive="3000"/>
+		</property>
+		<property name="GPA" type="xs:float" lowerBound="0"/>
+	</objectType>
+	<objectType name="TOlympicDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DiplomaTypeID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="OlympicID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="ProfileID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="ClassNumber" type="xs:unsignedInt" lowerBound="0"/>
+	</objectType>
+	<objectType name="TOlympicTotalDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property name="DiplomaTypeID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="ClassNumber" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="OlympicID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="Subjects" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="SubjectID" type="xs:unsignedInt"/>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="TOrphanDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="OrphanCategoryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentName" type="d3p1:TDocumentName" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="AdditionalInfo" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="4000"/>
+		</property>
+	</objectType>
+	<objectType name="TParentsLostDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="ParentsLostCategoryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentName" type="d3p1:TDocumentName" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+	</objectType>
+	<objectType name="TPauperDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentName" type="d3p1:TDocumentName" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+	</objectType>
+	<objectType name="TPhDDiplomaDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="CountryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="RegionId">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1"/>
+		</property>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="RegistrationNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property name="QualificationTypeID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecialityID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecializationID" type="xs:unsignedShort" lowerBound="0"/>
+		<property name="EndYear" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1800" maxExclusive="3000"/>
+		</property>
+		<property name="GPA" type="xs:float" lowerBound="0"/>
+	</objectType>
+	<objectType name="TPostGraduateDiplomaDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="CountryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="RegionId">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1"/>
+		</property>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="RegistrationNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property name="QualificationTypeID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecialityID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="SpecializationID" type="xs:unsignedShort" lowerBound="0"/>
+		<property name="EndYear" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1800" maxExclusive="3000"/>
+		</property>
+		<property name="GPA" type="xs:float" lowerBound="0"/>
+	</objectType>
+	<objectType name="TRadiationWorkDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="RadiationWorkCategoryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentName" type="d3p1:TDocumentName" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+	</objectType>
+	<objectType name="TRespublicOlympicDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property name="DiplomaTypeID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="OlympicName" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="255"/>
+		</property>
+		<property name="OlympicProfile" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="255"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OlympicDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="OlympicPlace" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="TSchoolCertificateDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeriesEmpty" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="RegionId">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1"/>
+		</property>
+		<property name="EndYear" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1800" maxExclusive="3000"/>
+		</property>
+		<property name="GPA" type="xs:float" lowerBound="0"/>
+		<property name="Subjects" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="SubjectData" upperBound="-1">
+					<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+						<property name="SubjectID" type="xs:unsignedInt"/>
+						<property name="Value" type="xs:unsignedInt"/>
+					</typeDef>
+				</property>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="TSeparateQuotaDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate"/>
+		<property name="DocumentOrganization">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="DocumentTypeID" type="xs:unsignedInt"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+	</objectType>
+	<objectType name="TSportDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="SportCategoryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="DocumentName" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="AdditionalInfo" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="4000"/>
+		</property>
+	</objectType>
+	<objectType name="TStateEmployeeDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="StateEmployeeCategoryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentName" type="d3p1:TDocumentName" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+	</objectType>
+	<objectType name="TStudentDocument">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="CountryID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="RegionId">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="InstitutionName" type="d3p1:TInstitutionName" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="InstitutionAddress" type="d3p1:TName" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="FacultyName" type="d3p1:TName" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="SpecialityName" type="d3p1:TName" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="QualificationName" type="d3p1:TName" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="BeginDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="EndDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="EducationFormID" type="xs:unsignedByte" lowerBound="0"/>
+		<property name="DocumentOrganization">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+	</objectType>
+	<objectType name="TUkraineOlympic" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property name="DiplomaTypeID" type="xs:unsignedInt" lowerBound="0"/>
+		<property name="OlympicName" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="255"/>
+		</property>
+		<property name="OlympicProfile" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="255"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OlympicDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="OlympicPlace" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="TVeteranDocument" ordered="false" sequenced="true">
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="UID" type="d3p1:TUID" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="OriginalReceivedDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentName" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentSeries" type="d3p1:TDocumentSeries" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentNumber" type="d3p1:TDocumentNumber" lowerBound="0"/>
+		<property xmlns:d3p1="http://www.pulsar.ru/fis" name="DocumentDate" type="d3p1:TDate" lowerBound="0"/>
+		<property name="DocumentOrganization" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" maxLength="500"/>
+		</property>
+		<property name="VeteranCategoryID" type="xs:unsignedInt" lowerBound="0"/>
+	</objectType>
+</package>

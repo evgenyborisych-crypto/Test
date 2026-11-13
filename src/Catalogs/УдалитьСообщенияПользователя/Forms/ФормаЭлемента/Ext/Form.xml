@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОтветить" id="28">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Ответить</CommandName>
+				<ExtendedTooltip name="ФормаОтветитьРасширеннаяПодсказка" id="29"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Дата" id="10">
+			<DataPath>Объект.Дата</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="ВидСообщения" id="25">
+			<DataPath>Объект.ВидСообщения</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="ВидСообщенияКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="ВидСообщенияРасширеннаяПодсказка" id="27"/>
+		</InputField>
+		<InputField name="Владелец" id="44">
+			<DataPath>Объект.Owner</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пользователь внеш. системы</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ВладелецКонтекстноеМеню" id="45"/>
+			<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="46"/>
+		</InputField>
+		<InputField name="ПредыдущееСообщение" id="30">
+			<DataPath>Объект.ПредыдущееСообщение</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="ПредыдущееСообщениеКонтекстноеМеню" id="31"/>
+			<ExtendedTooltip name="ПредыдущееСообщениеРасширеннаяПодсказка" id="32"/>
+		</InputField>
+		<InputField name="Отправитель" id="13">
+			<DataPath>Объект.Отправитель</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ОтправительКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ОтправительРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="Тема" id="22">
+			<DataPath>Объект.Тема</DataPath>
+			<ContextMenu name="ТемаКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="ТемаРасширеннаяПодсказка" id="24"/>
+		</InputField>
+		<InputField name="ТекстСообщения" id="16">
+			<DataPath>Объект.ТекстСообщения</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ТекстСообщенияКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ТекстСообщенияРасширеннаяПодсказка" id="18"/>
+			<Events>
+				<Event name="OnChange">ТекстСообщенияПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="Статус" id="19">
+			<DataPath>Объект.Статус</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xr:DesignTimeRef">Enum.СтатусыИсходящегоЭлектронногоПисьма.EnumValue.Черновик</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xr:DesignTimeRef">Enum.СтатусыИсходящегоЭлектронногоПисьма.EnumValue.Отправлено</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="СтатусКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="21"/>
+		</InputField>
+		<InputField name="Комментарий" id="41">
+			<DataPath>Объект.Комментарий</DataPath>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="42"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="43"/>
+		</InputField>
+		<UsualGroup name="Группа1" id="39">
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="40"/>
+			<ChildItems>
+				<CheckBoxField name="Обработано" id="33">
+					<DataPath>Объект.Обработано</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ОбработаноКонтекстноеМеню" id="34"/>
+					<ExtendedTooltip name="ОбработаноРасширеннаяПодсказка" id="35"/>
+				</CheckBoxField>
+				<InputField name="ОбработаноПользователь" id="36">
+					<DataPath>Объект.ОбработаноПользователь</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ответственный</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ОбработаноПользовательКонтекстноеМеню" id="37"/>
+					<ExtendedTooltip name="ОбработаноПользовательРасширеннаяПодсказка" id="38"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.УдалитьСообщенияПользователя</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Ответить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ответить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ответить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Ответить</Action>
+		</Command>
+	</Commands>
+	<Parameters>
+		<Parameter name="ФизЛицо">
+			<Type>
+				<v8:Type>cfg:CatalogRef.ПользователиВнешнихСистем</v8:Type>
+			</Type>
+			<KeyParameter>true</KeyParameter>
+		</Parameter>
+	</Parameters>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

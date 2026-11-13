@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="32">
+			<DataPath>Объект.Code</DataPath>
+			<ContextMenu name="КодКонтекстноеМеню" id="33"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="34"/>
+		</InputField>
+		<InputField name="Владелец" id="1">
+			<DataPath>Объект.Owner</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ВладелецКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="3"/>
+			<Events>
+				<Event name="OnChange">ВладелецПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="КонкурснаяГруппаФИС" id="29">
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="КонкурснаяГруппаФИСКонтекстноеМеню" id="30"/>
+			<ExtendedTooltip name="КонкурснаяГруппаФИСРасширеннаяПодсказка" id="31"/>
+		</InputField>
+		<InputField name="Дисциплина" id="4">
+			<DataPath>Объект.Дисциплина</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДисциплинаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ДисциплинаРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ТипВИ" id="7">
+			<DataPath>Объект.ТипВИ</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ТипВИКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ТипВИРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<UsualGroup name="ГруппаРодитель" id="41">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Родитель</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа родитель</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаРодительРасширеннаяПодсказка" id="42"/>
+			<ChildItems>
+				<CheckBoxField name="ЭтоРодитель" id="10">
+					<DataPath>Объект.ЭтоРодитель</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЭтоРодительКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ЭтоРодительРасширеннаяПодсказка" id="12"/>
+				</CheckBoxField>
+				<InputField name="РодительскоеВИ" id="26">
+					<DataPath>Объект.РодительскоеВИ</DataPath>
+					<ContextMenu name="РодительскоеВИКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="РодительскоеВИРасширеннаяПодсказка" id="28"/>
+				</InputField>
+				<InputField name="УИДРодителя" id="43">
+					<DataPath>Объект.УИДРодителя</DataPath>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="УИДРодителяКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="УИДРодителяРасширеннаяПодсказка" id="45"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаБаллы" id="46">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Баллы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа баллы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаБаллыРасширеннаяПодсказка" id="47"/>
+			<ChildItems>
+				<InputField name="МинимальныйБалл" id="35">
+					<DataPath>Объект.МинимальныйБалл</DataPath>
+					<ContextMenu name="МинимальныйБаллКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="МинимальныйБаллРасширеннаяПодсказка" id="37"/>
+				</InputField>
+				<InputField name="МаксимальныйБалл" id="48">
+					<DataPath>Объект.МаксимальныйБалл</DataPath>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="МаксимальныйБаллКонтекстноеМеню" id="49"/>
+					<ExtendedTooltip name="МаксимальныйБаллРасширеннаяПодсказка" id="50"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Приоритет" id="38">
+			<DataPath>Объект.Приоритет</DataPath>
+			<ContextMenu name="ПриоритетКонтекстноеМеню" id="39"/>
+			<ExtendedTooltip name="ПриоритетРасширеннаяПодсказка" id="40"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.ССПВО_ВступительныеИспытания</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

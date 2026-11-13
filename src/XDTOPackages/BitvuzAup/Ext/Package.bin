@@ -1,0 +1,89 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://bitvuz.aup">
+	<objectType name="СписокСсылок">
+		<property name="Ссылки" type="xs:string" upperBound="-1"/>
+	</objectType>
+	<objectType name="АУП">
+		<property name="Номер" type="xs:string"/>
+		<property name="GUIDАУП" type="xs:string"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+		<property name="GUIDФакультета" type="xs:string"/>
+		<property name="GUIDФормаОбучения" type="xs:string"/>
+		<property name="GUIDСпециальность" type="xs:string"/>
+		<property name="GUIDУровеньОбразования" type="xs:string"/>
+		<property name="GUIDГодНабора" type="xs:string"/>
+		<property name="GUIDЯзыкПреподавания" type="xs:string"/>
+		<property name="Профили" type="xs:string" upperBound="-1"/>
+		<property xmlns:d3p1="http://bitvuz.aup" name="ТЧСеместры" type="d3p1:СтрокаТЧСеместрыАУП" upperBound="-1"/>
+		<property xmlns:d3p1="http://bitvuz.aup" name="ТЧДисциплиныИВНПоСеместрам" type="d3p1:СтрокаТЧДисциплиныИВНПоСеместрамАУП" upperBound="-1"/>
+		<property xmlns:d3p1="http://bitvuz.aup" name="ТЧГрафикУчПроцесса" type="d3p1:СтрокаТЧГрафикУчПроцессаАУП" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаТЧСеместрыАУП">
+		<property name="НомерСеместра" type="xs:int"/>
+		<property name="GUIDУчебногоГода" type="xs:string"/>
+		<property name="НомерГодаОбучения" type="xs:int"/>
+	</objectType>
+	<objectType name="СтрокаТЧДисциплиныИВНПоСеместрамАУП">
+		<property name="GUIDДисциплины" type="xs:string"/>
+		<property name="НомерСеместра" type="xs:int"/>
+		<property name="GUIDВидаНагрузки" type="xs:int"/>
+		<property name="Часы" type="xs:float"/>
+		<property name="ЗЕТПоДисциплинеВЦеломВСеместре" type="xs:float"/>
+		<property name="ЭтоПрактика" type="xs:boolean"/>
+		<property name="НомерГодаОбучения" type="xs:int"/>
+		<property name="GUIDКафедры" type="xs:string"/>
+		<property name="GUIDВидаСтрокиУчПлана" type="xs:string"/>
+		<property name="GUIDУчебногоГода" type="xs:string"/>
+		<property name="КлючСтрокиБлокаДВ" type="xs:int"/>
+	</objectType>
+	<objectType name="СтрокаТЧГрафикУчПроцессаАУП">
+		<property name="НомерСеместра" type="xs:int"/>
+		<property name="GUIDУчебногоГода" type="xs:string"/>
+		<property name="НомерГодаОбучения" type="xs:int"/>
+		<property name="GUIDДисциплины" type="xs:string"/>
+		<property name="ДатаС" type="xs:date"/>
+		<property name="ДатаПо" type="xs:date"/>
+		<property name="ОбозначениеВГрафике" type="xs:string"/>
+	</objectType>
+	<objectType name="мАУПы">
+		<property xmlns:d3p1="http://bitvuz.aup" name="АУПы" type="d3p1:АУП" upperBound="-1"/>
+	</objectType>
+	<objectType name="РПД">
+		<property name="Номер" type="xs:string"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+		<property name="GUIDРПД" type="xs:string"/>
+		<property name="GUIDКафедры" type="xs:string"/>
+		<property name="GUIDДисциплины" type="xs:string"/>
+		<property name="ТЧАУПы" type="xs:string" upperBound="-1"/>
+		<property xmlns:d3p1="http://bitvuz.aup" name="ТЧЭОРы" type="d3p1:СтрокаТЧЭОРыРПД" upperBound="-1"/>
+		<property xmlns:d3p1="http://bitvuz.aup" name="ТЧТемыПоСеместрам" type="d3p1:СтрокаТЧТемыПоСеместрамРПД" upperBound="-1"/>
+		<property xmlns:d3p1="http://bitvuz.aup" name="ТЧПоследовательностьТем" type="d3p1:СтрокаТЧПоследовательностьТем" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаТЧЭОРыРПД">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDЭОР" type="xs:string"/>
+		<property name="GUIDТипаЭОР" type="xs:string"/>
+		<property name="GUIDВидаЭОР" type="xs:string"/>
+		<property name="Общий" type="xs:boolean"/>
+		<property name="URL" type="xs:string"/>
+		<property name="ОписаниеЭОР" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаТЧТемыПоСеместрамРПД">
+		<property name="НаименованиеТемы" type="xs:string"/>
+		<property name="GUIDТемы" type="xs:string"/>
+		<property name="НаименованиеРаздела" type="xs:string"/>
+		<property name="GUIDРаздела" type="xs:string"/>
+		<property name="GUIDЭОРТест" type="xs:string"/>
+		<property name="GUIDУчебногоГода" type="xs:string"/>
+		<property name="ПорядокТемыВСеместре" type="xs:int"/>
+		<property name="НомерСеместра" type="xs:int"/>
+		<property name="СписокЭОРТемы" type="xs:string" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаТЧПоследовательностьТем">
+		<property name="GUIDТемы" type="xs:string"/>
+		<property name="НомерЗанятия" type="xs:int"/>
+		<property name="НомерСеместра" type="xs:int"/>
+	</objectType>
+	<objectType name="мРПД">
+		<property xmlns:d3p1="http://bitvuz.aup" name="СписокРПД" type="d3p1:РПД" upperBound="-1"/>
+	</objectType>
+</package>

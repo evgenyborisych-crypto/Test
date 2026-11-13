@@ -1,0 +1,310 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>ОсновнойНаборДанных</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидФинансирования</dataPath>
+			<field>ВидФинансирования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГруппаВыходногоДня</dataPath>
+			<field>ГруппаВыходногоДня</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Дисциплина</dataPath>
+			<field>Дисциплина</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Допущено</dataPath>
+			<field>Допущено</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоОценок</dataPath>
+			<field>КоличествоОценок</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерКурса</dataPath>
+			<field>НомерКурса</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Оценка</dataPath>
+			<field>Оценка</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОценкаРодитель</dataPath>
+			<field>ОценкаРодитель</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрограммаОбучения</dataPath>
+			<field>ПрограммаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сдавало</dataPath>
+			<field>Сдавало</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специализация</dataPath>
+			<field>Специализация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специальность</dataPath>
+			<field>Специальность</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СрокОбучения</dataPath>
+			<field>СрокОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Студент</dataPath>
+			<field>Студент</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УровеньОбразования</dataPath>
+			<field>УровеньОбразования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Факультет</dataPath>
+			<field>Факультет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Филиал</dataPath>
+			<field>Филиал</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	АкадемическийУчебныйПланДисциплиныГАК.Ссылка КАК Ссылка,
+	АкадемическийУчебныйПланДисциплиныГАК.Дисциплина КАК Дисциплина,
+	АкадемическийУчебныйПланДисциплиныГАК.Специализация КАК Специализация,
+	АкадемическийУчебныйПланСписокДисциплинГАК.ОбязательнаДляВсех КАК ОбязательнаДляВсех
+ПОМЕСТИТЬ втАкадемПланы
+ИЗ
+	Документ.АкадемическийУчебныйПлан.ДисциплиныГАК КАК АкадемическийУчебныйПланДисциплиныГАК
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.АкадемическийУчебныйПлан.СписокДисциплинГАК КАК АкадемическийУчебныйПланСписокДисциплинГАК
+		ПО АкадемическийУчебныйПланДисциплиныГАК.НомерДисциплины = АкадемическийУчебныйПланСписокДисциплинГАК.НомерДисциплины
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	УчебныйПланСтудентаСрезПоследних.Студент КАК Студент,
+	ВложенныйЗапрос.Дисциплина КАК Дисциплина,
+	ВложенныйЗапрос.Специализация КАК Специализация,
+	ВложенныйЗапрос.ОбязательнаДляВсех КАК ОбязательнаДляВсех
+ПОМЕСТИТЬ втДисциплины
+ИЗ
+	втАкадемПланы КАК ВложенныйЗапрос
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.УчебныйПланСтудента.СрезПоследних(, ) КАК УчебныйПланСтудентаСрезПоследних
+		ПО ВложенныйЗапрос.Ссылка = УчебныйПланСтудентаСрезПоследних.УчебныйПлан
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ДопускиСтудентаСрезПоследних.Студент КАК Студент,
+	ОбучениеСрезПоследних.Специализация КАК Специализация,
+	ОбучениеСрезПоследних.Филиал КАК Филиал
+ПОМЕСТИТЬ втДопуски
+ИЗ
+	РегистрСведений.ДопускиСтудента.СрезПоследних(, ) КАК ДопускиСтудентаСрезПоследних
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.Обучение.СрезПоследних(, ) КАК ОбучениеСрезПоследних
+		ПО ДопускиСтудентаСрезПоследних.Студент = ОбучениеСрезПоследних.Студент
+ГДЕ
+	ДопускиСтудентаСрезПоследних.ВидНагрузки = ЗНАЧЕНИЕ(Перечисление.ВидыНагрузкиУчебногоПлана.ГосударственныйЭкзамен)
+	И ДопускиСтудентаСрезПоследних.Допуск = ИСТИНА
+	И ДопускиСтудентаСрезПоследних.ГодНабораПотока = &amp;ГодНабораПотока
+
+СГРУППИРОВАТЬ ПО
+	ДопускиСтудентаСрезПоследних.Студент,
+	ОбучениеСрезПоследних.Специализация,
+	ОбучениеСрезПоследних.Филиал
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Дисциплины.Дисциплина КАК Дисциплина,
+	Допуски.Студент КАК Студент,
+	Допуски.Филиал КАК Филиал
+ПОМЕСТИТЬ втСтуденты
+ИЗ
+	втДопуски КАК Допуски
+		ЛЕВОЕ СОЕДИНЕНИЕ втДисциплины КАК Дисциплины
+		ПО Допуски.Студент = Дисциплины.Студент
+			И (ВЫБОР
+				КОГДА Дисциплины.ОбязательнаДляВсех
+					ТОГДА ИСТИНА
+				ИНАЧЕ ЛОЖЬ
+			КОНЕЦ)
+
+СГРУППИРОВАТЬ ПО
+	Дисциплины.Дисциплина,
+	Допуски.Студент,
+	Допуски.Филиал
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	УспеваемостьСрезПоследних.Студент КАК Студент,
+	КОЛИЧЕСТВО(УспеваемостьСрезПоследних.Оценка) КАК КоличествоОценок,
+	УспеваемостьСрезПоследних.Дисциплина КАК Дисциплина,
+	УспеваемостьСрезПоследних.Оценка КАК Оценка,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ УспеваемостьСрезПоследних.Студент) КАК Сдавало,
+	ОбучениеСрезПоследних.Факультет КАК Факультет,
+	ОбучениеСрезПоследних.Специальность КАК Специальность,
+	ОбучениеСрезПоследних.Специализация КАК Специализация,
+	ОбучениеСрезПоследних.ПрограммаОбучения КАК ПрограммаОбучения,
+	ОбучениеСрезПоследних.ФормаОбучения КАК ФормаОбучения,
+	ОбучениеСрезПоследних.ГруппаВыходногоДня КАК ГруппаВыходногоДня,
+	ОбучениеСрезПоследних.ВидФинансирования КАК ВидФинансирования,
+	ОбучениеСрезПоследних.УровеньОбразования КАК УровеньОбразования,
+	ОбучениеСрезПоследних.НомерКурса КАК НомерКурса,
+	ОбучениеСрезПоследних.СрокОбучения КАК СрокОбучения
+ПОМЕСТИТЬ втУспеваемость
+ИЗ
+	РегистрСведений.Успеваемость.СрезПоследних(, ) КАК УспеваемостьСрезПоследних
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.Обучение.СрезПоследних(, ) КАК ОбучениеСрезПоследних
+		ПО УспеваемостьСрезПоследних.Студент = ОбучениеСрезПоследних.Студент
+ГДЕ
+	УспеваемостьСрезПоследних.ГодНабораПотока = &amp;ГодНабораПотока
+	И УспеваемостьСрезПоследних.ВидНагрузки = ЗНАЧЕНИЕ(Перечисление.ВидыНагрузкиУчебногоПлана.ГосударственныйЭкзамен)
+
+СГРУППИРОВАТЬ ПО
+	УспеваемостьСрезПоследних.Дисциплина,
+	УспеваемостьСрезПоследних.Оценка,
+	УспеваемостьСрезПоследних.Студент,
+	ОбучениеСрезПоследних.Факультет,
+	ОбучениеСрезПоследних.Специальность,
+	ОбучениеСрезПоследних.Специализация,
+	ОбучениеСрезПоследних.ПрограммаОбучения,
+	ОбучениеСрезПоследних.ФормаОбучения,
+	ОбучениеСрезПоследних.ГруппаВыходногоДня,
+	ОбучениеСрезПоследних.ВидФинансирования,
+	ОбучениеСрезПоследних.УровеньОбразования,
+	ОбучениеСрезПоследних.НомерКурса,
+	ОбучениеСрезПоследних.СрокОбучения
+
+ИНДЕКСИРОВАТЬ ПО
+	Дисциплина,
+	Студент
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ВложенныйЗапрос.Студент КАК Допущено,
+	ВложенныйЗапрос.Дисциплина КАК Дисциплина,
+	Успеваемость.КоличествоОценок КАК КоличествоОценок,
+	Успеваемость.Сдавало КАК Сдавало,
+	Успеваемость.Оценка КАК Оценка,
+	Успеваемость.Оценка.Родитель
+ИЗ
+	втСтуденты КАК ВложенныйЗапрос
+		ЛЕВОЕ СОЕДИНЕНИЕ втУспеваемость КАК Успеваемость
+		ПО ВложенныйЗапрос.Студент = Успеваемость.Студент
+			И ВложенныйЗапрос.Дисциплина = Успеваемость.Дисциплина
+{ГДЕ
+	ВложенныйЗапрос.Дисциплина.*,
+	Успеваемость.Факультет.*,
+	Успеваемость.Специальность.*,
+	Успеваемость.Специализация.*,
+	Успеваемость.ПрограммаОбучения.*,
+	Успеваемость.ФормаОбучения.*,
+	Успеваемость.ГруппаВыходногоДня,
+	Успеваемость.ВидФинансирования.*,
+	Успеваемость.УровеньОбразования.*,
+	Успеваемость.НомерКурса.*,
+	Успеваемость.СрокОбучения.*,
+	Успеваемость.Студент.*,
+	ВложенныйЗапрос.Филиал.*}</query>
+	</dataSet>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ГодНабораПотока</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Год набора потока</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.УчебныеГоды</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>РезультатыГосударственныхЭкзаменов</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Результаты государственных экзаменов</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Дисциплина</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Допущено</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КоличествоОценок</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Оценка</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОценкаРодитель</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Сдавало</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Период</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>f0e711ae-e5ec-45f3-ac2e-b699a2ab5847</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ГодНабораПотока</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>7edcd806-9605-4a86-87e7-a98af6a3bfd5</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

@@ -1,0 +1,271 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="71">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="72"/>
+			<ChildItems>
+				<UsualGroup name="Группа2" id="73">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="74"/>
+					<ChildItems>
+						<InputField name="Номер" id="1">
+							<DataPath>Объект.Number</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+						</InputField>
+						<InputField name="Дата" id="4">
+							<DataPath>Объект.Date</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа3" id="75">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="76"/>
+					<ChildItems>
+						<InputField name="Филиал" id="7">
+							<DataPath>Объект.Филиал</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ФилиалКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="9"/>
+						</InputField>
+						<InputField name="Сотрудник" id="10">
+							<DataPath>Объект.Сотрудник</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СотрудникКонтекстноеМеню" id="11"/>
+							<ExtendedTooltip name="СотрудникРасширеннаяПодсказка" id="12"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="КадроваяИстория" id="22">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.КадроваяИстория</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="КадроваяИсторияКонтекстноеМеню" id="23"/>
+			<AutoCommandBar name="КадроваяИсторияКоманднаяПанель" id="24">
+				<ChildItems>
+					<Button name="КадроваяИсторияСортироватьПреподавателей" id="77">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СортироватьПреподавателей</CommandName>
+						<ExtendedTooltip name="КадроваяИсторияСортироватьПреподавателейРасширеннаяПодсказка" id="78"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="КадроваяИсторияРасширеннаяПодсказка" id="25"/>
+			<SearchStringAddition name="КадроваяИсторияСтрокаПоиска" id="26">
+				<AdditionSource>
+					<Item>КадроваяИстория</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="КадроваяИсторияСтрокаПоискаКонтекстноеМеню" id="27"/>
+				<ExtendedTooltip name="КадроваяИсторияСтрокаПоискаРасширеннаяПодсказка" id="28"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="КадроваяИсторияСостояниеПросмотра" id="29">
+				<AdditionSource>
+					<Item>КадроваяИстория</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="КадроваяИсторияСостояниеПросмотраКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="КадроваяИсторияСостояниеПросмотраРасширеннаяПодсказка" id="31"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="КадроваяИсторияУправлениеПоиском" id="32">
+				<AdditionSource>
+					<Item>КадроваяИстория</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="КадроваяИсторияУправлениеПоискомКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="КадроваяИсторияУправлениеПоискомРасширеннаяПодсказка" id="34"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeDeleteRow">КадроваяИсторияПередУдалением</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="КадроваяИсторияНомерСтроки" id="35">
+					<DataPath>Объект.КадроваяИстория.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияНомерСтрокиКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="КадроваяИсторияНомерСтрокиРасширеннаяПодсказка" id="37"/>
+				</LabelField>
+				<InputField name="КадроваяИсторияПодразделение" id="38">
+					<DataPath>Объект.КадроваяИстория.Подразделение</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияПодразделениеКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="КадроваяИсторияПодразделениеРасширеннаяПодсказка" id="40"/>
+				</InputField>
+				<InputField name="КадроваяИсторияДолжность" id="41">
+					<DataPath>Объект.КадроваяИстория.Должность</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияДолжностьКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="КадроваяИсторияДолжностьРасширеннаяПодсказка" id="43"/>
+				</InputField>
+				<InputField name="КадроваяИсторияДатаНачалаДействия" id="44">
+					<DataPath>Объект.КадроваяИстория.ДатаНачалаДействия</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияДатаНачалаДействияКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="КадроваяИсторияДатаНачалаДействияРасширеннаяПодсказка" id="46"/>
+				</InputField>
+				<InputField name="КадроваяИсторияДатаОкончанияДействия" id="47">
+					<DataPath>Объект.КадроваяИстория.ДатаОкончанияДействия</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияДатаОкончанияДействияКонтекстноеМеню" id="48"/>
+					<ExtendedTooltip name="КадроваяИсторияДатаОкончанияДействияРасширеннаяПодсказка" id="49"/>
+				</InputField>
+				<InputField name="КадроваяИсторияВидСотрудничества" id="50">
+					<DataPath>Объект.КадроваяИстория.ВидСотрудничества</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияВидСотрудничестваКонтекстноеМеню" id="51"/>
+					<ExtendedTooltip name="КадроваяИсторияВидСотрудничестваРасширеннаяПодсказка" id="52"/>
+				</InputField>
+				<InputField name="КадроваяИсторияСостояние" id="53">
+					<DataPath>Объект.КадроваяИстория.Состояние</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияСостояниеКонтекстноеМеню" id="54"/>
+					<ExtendedTooltip name="КадроваяИсторияСостояниеРасширеннаяПодсказка" id="55"/>
+				</InputField>
+				<InputField name="КадроваяИсторияСтавка" id="56">
+					<DataPath>Объект.КадроваяИстория.Ставка</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияСтавкаКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="КадроваяИсторияСтавкаРасширеннаяПодсказка" id="58"/>
+				</InputField>
+				<InputField name="КадроваяИсторияЧасыНагрузки" id="68">
+					<DataPath>Объект.КадроваяИстория.ЧасыНагрузки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияЧасыНагрузкиКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="КадроваяИсторияЧасыНагрузкиРасширеннаяПодсказка" id="70"/>
+				</InputField>
+				<InputField name="КадроваяИсторияТабельныйНомер" id="59">
+					<DataPath>Объект.КадроваяИстория.ТабельныйНомер</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияТабельныйНомерКонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="КадроваяИсторияТабельныйНомерРасширеннаяПодсказка" id="61"/>
+				</InputField>
+				<InputField name="КадроваяИсторияНомерДокументаЗКВУЗ" id="62">
+					<DataPath>Объект.КадроваяИстория.НомерДокументаЗКВУЗ</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияНомерДокументаЗКВУЗКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="КадроваяИсторияНомерДокументаЗКВУЗРасширеннаяПодсказка" id="64"/>
+				</InputField>
+				<InputField name="КадроваяИсторияУИДРегистратораЗКВУЗ" id="65">
+					<DataPath>Объект.КадроваяИстория.УИДРегистратораЗКВУЗ</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КадроваяИсторияУИДРегистратораЗКВУЗКонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="КадроваяИсторияУИДРегистратораЗКВУЗРасширеннаяПодсказка" id="67"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="Комментарий" id="19">
+			<DataPath>Объект.Комментарий</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="21"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.СотрудникиПоПодразделениям</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="МассивСохраненныхНастроекСортировкиПреподавателей" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Массив сохраненных настроек сортировки нагрузки преподавателя</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>МассивСохраненныхНастроекСортировкиПреподавателей</Field>
+			</Save>
+			<Columns>
+				<Column name="ПолеСортировки" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поле сортировки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПорядокСортировки" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Порядок сортировки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СортироватьПреподавателей" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сортировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сортировать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SortListAsc</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СортироватьПреподавателей</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

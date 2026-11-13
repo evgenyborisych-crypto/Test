@@ -1,0 +1,257 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаЗаписатьИПодтвердитьОтправку" id="56">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ЗаписатьИПодтвердитьОтправку</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьИПодтвердитьОтправкуРасширеннаяПодсказка" id="57"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<LabelDecoration name="ДекорацияЗаявлениеНеОпубликовано" id="58">
+			<TextColor>style:SpecialTextColor</TextColor>
+			<Font ref="style:NormalTextFont" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заявление не опубликовано</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ДекорацияЗаявлениеНеОпубликованоКонтекстноеМеню" id="59"/>
+			<ExtendedTooltip name="ДекорацияЗаявлениеНеОпубликованоРасширеннаяПодсказка" id="60"/>
+		</LabelDecoration>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="ЕдиноеЗаявление" id="4">
+			<DataPath>Объект.ЕдиноеЗаявление</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ЕдиноеЗаявлениеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ЕдиноеЗаявлениеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ЕдиноеЗаявлениеАбитуриент" id="40">
+			<DataPath>Объект.ЕдиноеЗаявление.Абитуриент</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="ЕдиноеЗаявлениеАбитуриентКонтекстноеМеню" id="41"/>
+			<ExtendedTooltip name="ЕдиноеЗаявлениеАбитуриентРасширеннаяПодсказка" id="42"/>
+		</InputField>
+		<InputField name="ЕдиноеЗаявлениеВидФинансирования" id="43">
+			<DataPath>Объект.ЕдиноеЗаявление.ВидФинансирования</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="ЕдиноеЗаявлениеВидФинансированияКонтекстноеМеню" id="44"/>
+			<ExtendedTooltip name="ЕдиноеЗаявлениеВидФинансированияРасширеннаяПодсказка" id="45"/>
+		</InputField>
+		<InputField name="ТипУведомления" id="16">
+			<DataPath>Объект.ТипУведомления</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ТипУведомленияКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ТипУведомленияРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="Документ" id="61">
+			<DataPath>Объект.Документ</DataPath>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ДокументКонтекстноеМеню" id="62"/>
+			<ExtendedTooltip name="ДокументРасширеннаяПодсказка" id="63"/>
+		</InputField>
+		<InputField name="ТекстУведомления" id="19">
+			<DataPath>Объект.ТекстУведомления</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="ТекстУведомленияКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="ТекстУведомленияРасширеннаяПодсказка" id="21"/>
+		</InputField>
+		<UsualGroup name="ГруппаДаты" id="50">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа даты</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа даты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаДатыРасширеннаяПодсказка" id="51"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаДаты1" id="52">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа даты1</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа даты1</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаДаты1РасширеннаяПодсказка" id="53"/>
+					<ChildItems>
+						<InputField name="ДатаФормирования" id="7">
+							<DataPath>Объект.ДатаФормирования</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаФормированияКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ДатаФормированияРасширеннаяПодсказка" id="9"/>
+						</InputField>
+						<InputField name="ДатаПолученияОтветаНаОтправку" id="10">
+							<DataPath>Объект.ДатаПолученияОтветаНаОтправку</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаПолученияОтветаНаОтправкуКонтекстноеМеню" id="11"/>
+							<ExtendedTooltip name="ДатаПолученияОтветаНаОтправкуРасширеннаяПодсказка" id="12"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаДаты2" id="54">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа даты2</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа даты2</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаДаты2РасширеннаяПодсказка" id="55"/>
+					<ChildItems>
+						<InputField name="ДатаПодтвержденияВыполненияНаЕПГУ" id="13">
+							<DataPath>Объект.ДатаПодтвержденияВыполненияНаЕПГУ</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаПодтвержденияВыполненияНаЕПГУКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ДатаПодтвержденияВыполненияНаЕПГУРасширеннаяПодсказка" id="15"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаФлаги" id="46">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа флаги</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа флаги</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаФлагиРасширеннаяПодсказка" id="47"/>
+			<ChildItems>
+				<CheckBoxField name="ОтправкаПодтверждена" id="37">
+					<DataPath>Объект.ОтправкаПодтверждена</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ОтправкаПодтвержденаКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="ОтправкаПодтвержденаРасширеннаяПодсказка" id="39"/>
+				</CheckBoxField>
+				<CheckBoxField name="Отправлено" id="25">
+					<DataPath>Объект.Отправлено</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ОтправленоКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="ОтправленоРасширеннаяПодсказка" id="27"/>
+				</CheckBoxField>
+				<CheckBoxField name="ВыполненоНаЕПГУ" id="22">
+					<DataPath>Объект.ВыполненоНаЕПГУ</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ВыполненоНаЕПГУКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ВыполненоНаЕПГУРасширеннаяПодсказка" id="24"/>
+				</CheckBoxField>
+				<CheckBoxField name="ОшибкаОтправки" id="28">
+					<DataPath>Объект.ОшибкаОтправки</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ОшибкаОтправкиКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ОшибкаОтправкиРасширеннаяПодсказка" id="30"/>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ТекстОшибки" id="31">
+			<DataPath>Объект.ТекстОшибки</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="ТекстОшибкиКонтекстноеМеню" id="32"/>
+			<ExtendedTooltip name="ТекстОшибкиРасширеннаяПодсказка" id="33"/>
+		</InputField>
+		<InputField name="Ответственный" id="34">
+			<DataPath>Объект.Ответственный</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="35"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="36"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.ССПВО_Уведомления</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаписатьИПодтвердитьОтправку" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и подтвердить отправку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и подтвердить отправку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаписатьИПодтвердитьОтправку</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,599 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидДокумента</dataPath>
+			<field>ВидДокумента</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НазваниеДокумента</dataPath>
+			<field>НазваниеДокумента</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Статус</dataPath>
+			<field>Статус</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус документа</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УровеньОбразования</dataPath>
+			<field>УровеньОбразования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаВыдачи</dataPath>
+			<field>ДатаВыдачи</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ДФ=dd.MM.yyyy</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Квалификация</dataPath>
+			<field>Квалификация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Направление</dataPath>
+			<field>Направление</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Специальность / Направление обучения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерДокумента</dataPath>
+			<field>НомерДокумента</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РегистрационныйНомер</dataPath>
+			<field>РегистрационныйНомер</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СерияДокумента</dataPath>
+			<field>СерияДокумента</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВсегоЧасов</dataPath>
+			<field>ВсегоЧасов</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Срок обучения, часы</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДокументОбОбразовании</dataPath>
+			<field>ДокументОбОбразовании</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерДипломаВО</dataPath>
+			<field>НомерДипломаВО</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбразовательнаяПрограмма</dataPath>
+			<field>ОбразовательнаяПрограмма</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СерияДипломаВО</dataPath>
+			<field>СерияДипломаВО</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаВыдачиОригинала</dataPath>
+			<field>ДатаВыдачиОригинала</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата выдачи (оригинала)</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ДФ=dd.MM.yyyy</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НазваниеДокументаОригинал</dataPath>
+			<field>НазваниеДокументаОригинал</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Наименование документа об образовании (оригинала)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерДокументаОригинал</dataPath>
+			<field>НомерДокументаОригинал</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер (оригинала)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РегистрационныйНомерОригинал</dataPath>
+			<field>РегистрационныйНомерОригинал</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Регистрационный номер (оригинала)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СерияДокументаОригинал</dataPath>
+			<field>СерияДокументаОригинал</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Серия (оригинала)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Имя</dataPath>
+			<field>Имя</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Имя получателя</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ИмяОригинал</dataPath>
+			<field>ИмяОригинал</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Имя получателя (оригинала)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Отчество</dataPath>
+			<field>Отчество</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отчество получателя</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОтчествоОригинал</dataPath>
+			<field>ОтчествоОригинал</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отчество получателя (оригинала)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Фамилия</dataPath>
+			<field>Фамилия</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фамилия получателя</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФамилияОригинал</dataPath>
+			<field>ФамилияОригинал</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фамилия получателя (оригинала)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГодПоступления</dataPath>
+			<field>ГодПоступления</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧГ=</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Пол</dataPath>
+			<field>Пол</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДополнительнаПрофессиональнаяПрограмма</dataPath>
+			<field>ДополнительнаПрофессиональнаяПрограмма</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительна профессиональная программа</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГодОкончания</dataPath>
+			<field>ГодОкончания</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Год окончания</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПодтверждениеУтраты</dataPath>
+			<field>ПодтверждениеУтраты</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаРождения</dataPath>
+			<field>ДатаРождения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПодтверждениеОбмена</dataPath>
+			<field>ПодтверждениеОбмена</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФамилияУказаннаяВДипломеОВОИлиСПО</dataPath>
+			<field>ФамилияУказаннаяВДипломеОВОИлиСПО</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фамилия указанная в дипломе ОВОИли СПО</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерДокументаОВОСПО</dataPath>
+			<field>НомерДокументаОВОСПО</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер документа ОВОСПО</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СерияДокументаОВОСПО</dataPath>
+			<field>СерияДокументаОВОСПО</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Серия документа ОВОСПО</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Слушатель</dataPath>
+			<field>Слушатель</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидРесурса</dataPath>
+			<field>ВидРесурса</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СНИЛС</dataPath>
+			<field>СНИЛС</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ВыходнойДокументДПО.ВидДокумента.Наименование КАК НазваниеДокумента,
+	ВыходнойДокументДПО.ВидДокумента.ВидДокумента КАК ВидДокумента,
+	ВЫБОР
+		КОГДА ВыходнойДокументДПО.Дубликат
+			ТОГДА "Дубликат"
+		ИНАЧЕ "Оригинал"
+	КОНЕЦ КАК Статус,
+	СлушателиКурсов.БазовоеОбразование КАК УровеньОбразования,
+	ВыходнойДокументДПО.СерияДокумента КАК СерияДокумента,
+	ВыходнойДокументДПО.НомерДокумента КАК НомерДокумента,
+	ВыходнойДокументДПО.Дата КАК ДатаВыдачи,
+	ВыходнойДокументДПО.РегистрационныйНомер КАК РегистрационныйНомер,
+	ЦиклыДПО.НаправлениеПодготовки КАК Направление,
+	ВыходнойДокументДПО.Квалификация КАК Квалификация,
+	ВЫБОР
+		КОГДА ЦиклыДПО.ПолноеНаименование = ""
+			ТОГДА ЦиклыДПО.Наименование
+		ИНАЧЕ ЦиклыДПО.ПолноеНаименование
+	КОНЕЦ КАК ОбразовательнаяПрограмма,
+	ЦиклыДПО.ВсегоЧасов КАК ВсегоЧасов,
+	ВыходнойДокументДПО.ДокументОбОбразовании КАК ДокументОбОбразовании,
+	ВыходнойДокументДПО.СерияДипломаВО КАК СерияДипломаВО,
+	ВыходнойДокументДПО.НомерДипломаВО КАК НомерДипломаВО,
+	ВыходнойДокументДПО.ПодтверждениеУтраты КАК ПодтверждениеУтраты,
+	ВыходнойДокументДПО.ПодтверждениеОбмена КАК ПодтверждениеОбмена,
+	ВыходнойДокументДПО.ДокументОснование.ВидДокумента.Наименование КАК НазваниеДокументаОригинал,
+	ВыходнойДокументДПО.ДокументОснование.СерияДокумента КАК СерияДокументаОригинал,
+	ВыходнойДокументДПО.ДокументОснование.НомерДокумента КАК НомерДокументаОригинал,
+	ВыходнойДокументДПО.ДокументОснование.РегистрационныйНомер КАК РегистрационныйНомерОригинал,
+	ВыходнойДокументДПО.ДокументОснование.Дата КАК ДатаВыдачиОригинала,
+	ВыходнойДокументДПО.Фамилия КАК Фамилия,
+	ВыходнойДокументДПО.Имя КАК Имя,
+	ВыходнойДокументДПО.Отчество КАК Отчество,
+	ВыходнойДокументДПО.ДокументОснование.Фамилия КАК ФамилияОригинал,
+	ВыходнойДокументДПО.ДокументОснование.Имя КАК ИмяОригинал,
+	ВыходнойДокументДПО.ДокументОснование.Отчество КАК ОтчествоОригинал,
+	ВыходнойДокументДПО.НачалоОбучения КАК ГодПоступления,
+	ВыходнойДокументДПО.ОкончаниеОбучения КАК ГодОкончания,
+	ВыходнойДокументДПО.Слушатель КАК Слушатель,
+	ФизическиеЛица.ДатаРождения КАК ДатаРождения,
+	ФизическиеЛица.Пол КАК Пол,
+	ЦиклыДПО.ВидПрограммы КАК ДополнительнаПрофессиональнаяПрограмма,
+	СнилсыФизическихЛиц.СНИЛС КАК СНИЛС
+ПОМЕСТИТЬ ВыходныеДокументы
+ИЗ
+	Документ.ВыходнойДокументДПО КАК ВыходнойДокументДПО
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ЦиклыДПО КАК ЦиклыДПО
+		ПО ВыходнойДокументДПО.ПрограммаОбучения = ЦиклыДПО.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.СлушателиКурсов КАК СлушателиКурсов
+			ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ФизическиеЛица КАК ФизическиеЛица
+				ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СнилсыФизическихЛиц КАК СнилсыФизическихЛиц
+				ПО ФизическиеЛица.Ссылка = СнилсыФизическихЛиц.ФизЛицо
+			ПО СлушателиКурсов.ФизЛицо = ФизическиеЛица.Ссылка
+		ПО ВыходнойДокументДПО.Слушатель = СлушателиКурсов.Ссылка
+ГДЕ
+	ВыходнойДокументДПО.ПометкаУдаления = ЛОЖЬ
+	И ВыходнойДокументДПО.Проведен = ИСТИНА
+	И ВыходнойДокументДПО.Дата МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ВыходныеДокументы.НазваниеДокумента КАК НазваниеДокумента,
+	ВыходныеДокументы.ВидДокумента КАК ВидДокумента,
+	ВыходныеДокументы.Статус КАК Статус,
+	ВыходныеДокументы.УровеньОбразования КАК УровеньОбразования,
+	ВыходныеДокументы.СерияДокумента КАК СерияДокумента,
+	ВыходныеДокументы.НомерДокумента КАК НомерДокумента,
+	ВыходныеДокументы.ДатаВыдачи КАК ДатаВыдачи,
+	ВыходныеДокументы.РегистрационныйНомер КАК РегистрационныйНомер,
+	ВыходныеДокументы.Направление КАК Направление,
+	ВыходныеДокументы.Квалификация КАК Квалификация,
+	ВыходныеДокументы.ОбразовательнаяПрограмма КАК ОбразовательнаяПрограмма,
+	ВыходныеДокументы.ВсегоЧасов КАК ВсегоЧасов,
+	ВыходныеДокументы.ДокументОбОбразовании КАК ДокументОбОбразовании,
+	ВыходныеДокументы.СерияДипломаВО КАК СерияДипломаВО,
+	ВыходныеДокументы.НомерДипломаВО КАК НомерДипломаВО,
+	ВыходныеДокументы.ПодтверждениеУтраты КАК ПодтверждениеУтраты,
+	ВыходныеДокументы.ПодтверждениеОбмена КАК ПодтверждениеОбмена,
+	ВыходныеДокументы.НазваниеДокументаОригинал КАК НазваниеДокументаОригинал,
+	ВыходныеДокументы.СерияДокументаОригинал КАК СерияДокументаОригинал,
+	ВыходныеДокументы.НомерДокументаОригинал КАК НомерДокументаОригинал,
+	ВыходныеДокументы.РегистрационныйНомерОригинал КАК РегистрационныйНомерОригинал,
+	ВыходныеДокументы.ДатаВыдачиОригинала КАК ДатаВыдачиОригинала,
+	ВыходныеДокументы.Фамилия КАК Фамилия,
+	ВыходныеДокументы.Имя КАК Имя,
+	ВыходныеДокументы.Отчество КАК Отчество,
+	ВыходныеДокументы.ФамилияОригинал КАК ФамилияОригинал,
+	ВыходныеДокументы.ИмяОригинал КАК ИмяОригинал,
+	ВыходныеДокументы.ОтчествоОригинал КАК ОтчествоОригинал,
+	ВыходныеДокументы.ДатаРождения КАК ДатаРождения,
+	ВыходныеДокументы.Пол КАК Пол,
+	ВыходныеДокументы.ДополнительнаПрофессиональнаяПрограмма КАК ДополнительнаПрофессиональнаяПрограмма,
+	ВыходныеДокументы.ГодПоступления КАК ГодПоступления,
+	ВыходныеДокументы.ГодОкончания КАК ГодОкончания,
+	ДокументыФизическихЛицРеквизиты.Значение КАК ФамилияУказаннаяВДипломеОВОИлиСПО,
+	ДанныеОбОбразовании.Серия КАК СерияДокументаОВОСПО,
+	ДанныеОбОбразовании.Номер КАК НомерДокументаОВОСПО,
+	ВыходныеДокументы.СНИЛС КАК СНИЛС
+ИЗ
+	ВыходныеДокументы КАК ВыходныеДокументы
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СлушателиКурсов.СрезПоследних(
+				,
+				Слушатель В
+						(ВЫБРАТЬ
+							ВыходныеДокументы.Слушатель
+						ИЗ
+							ВыходныеДокументы КАК ВыходныеДокументы)
+					И ВидРесурса = ЗНАЧЕНИЕ(Перечисление.ВидРесурсаДляДПО.Состояние)
+					И Значение = ЗНАЧЕНИЕ(Перечисление.СостоянияСтудента.Окончил)) КАК СлушателиКурсовСрезПоследних
+		ПО ВыходныеДокументы.Слушатель = СлушателиКурсовСрезПоследних.Слушатель
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ДанныеОбОбразовании КАК ДанныеОбОбразовании
+			ЛЕВОЕ СОЕДИНЕНИЕ Документ.ДокументыФизическихЛиц.Реквизиты КАК ДокументыФизическихЛицРеквизиты
+			ПО ДанныеОбОбразовании.Регистратор = ДокументыФизическихЛицРеквизиты.Ссылка
+				И (ДокументыФизическихЛицРеквизиты.Реквизит.Наименование = "ФИО в документе")
+		ПО ВыходныеДокументы.Слушатель.ФизЛицо = ДанныеОбОбразовании.ФизЛицо
+			И ВыходныеДокументы.Слушатель.ДокументОбОбразовании = ДанныеОбОбразовании.Документ</query>
+	</dataSet>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;КонецПериода</expression>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НазваниеДокумента</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидДокумента</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Статус</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>УровеньОбразования</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Фамилия</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Имя</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Отчество</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаРождения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Пол</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СНИЛС</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СерияДокумента</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НомерДокумента</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаВыдачи</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РегистрационныйНомер</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДополнительнаПрофессиональнаяПрограмма</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Направление</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Квалификация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбразовательнаяПрограмма</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВсегоЧасов</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ГодПоступления</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ГодОкончания</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПодтверждениеУтраты</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПодтверждениеОбмена</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НазваниеДокументаОригинал</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СерияДокументаОригинал</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НомерДокументаОригинал</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РегистрационныйНомерОригинал</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаВыдачиОригинала</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФамилияОригинал</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ИмяОригинал</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОтчествоОригинал</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФамилияУказаннаяВДипломеОВОИлиСПО</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СерияДокументаОВОСПО</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НомерДокументаОВОСПО</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection/>
+					<dcsset:filter/>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">7</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

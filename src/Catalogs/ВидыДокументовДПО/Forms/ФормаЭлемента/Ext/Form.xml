@@ -1,0 +1,268 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="96"/>
+		</InputField>
+		<UsualGroup name="Группа1" id="52">
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="97"/>
+			<ChildItems>
+				<InputField name="Наименование" id="4">
+					<DataPath>Объект.Description</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="98"/>
+				</InputField>
+				<InputField name="ВидДокумента" id="92">
+					<DataPath>Объект.ВидДокумента</DataPath>
+					<ContextMenu name="ВидДокументаКонтекстноеМеню" id="93"/>
+					<ExtendedTooltip name="ВидДокументаРасширеннаяПодсказка" id="99"/>
+				</InputField>
+				<InputField name="Признак" id="94">
+					<DataPath>1/0:bfbe62be-72d0-4d31-9061-5ceed59c382f</DataPath>
+					<ContextMenu name="ПризнакКонтекстноеМеню" id="95"/>
+					<ExtendedTooltip name="ПризнакРасширеннаяПодсказка" id="100"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="НастройкиПечати" id="47">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки печати</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки печати</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="НастройкиПечатиРасширеннаяПодсказка" id="101"/>
+			<ChildItems>
+				<Pages name="Настройки" id="57">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройки</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройки</v8:content>
+						</v8:item>
+					</ToolTip>
+					<PagesRepresentation>TabsOnTop</PagesRepresentation>
+					<ExtendedTooltip name="НастройкиРасширеннаяПодсказка" id="102"/>
+					<ChildItems>
+						<Page name="Шаблоны" id="61">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Печатные формы</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Шаблоны</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ExtendedTooltip name="ШаблоныРасширеннаяПодсказка" id="103"/>
+							<ChildItems>
+								<Table name="НастройкиШаблонов" id="63">
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.ПечатныеФормы</DataPath>
+									<SearchStringLocation>None</SearchStringLocation>
+									<ViewStatusLocation>None</ViewStatusLocation>
+									<SearchControlLocation>None</SearchControlLocation>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="НастройкиШаблоновКонтекстноеМеню" id="64"/>
+									<AutoCommandBar name="НастройкиШаблоновКоманднаяПанель" id="65">
+										<ChildItems>
+											<Button name="РедактироватьШаблон" id="91">
+												<Type>CommandBarButton</Type>
+												<Representation>PictureAndText</Representation>
+												<CommandName>Form.Command.РедактироватьШаблон</CommandName>
+												<Picture>
+													<xr:Ref>StdPicture.Change</xr:Ref>
+													<xr:LoadTransparent>true</xr:LoadTransparent>
+												</Picture>
+												<Title>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Редактировать</v8:content>
+													</v8:item>
+												</Title>
+												<ExtendedTooltip name="РедактироватьШаблонРасширеннаяПодсказка" id="104"/>
+											</Button>
+										</ChildItems>
+									</AutoCommandBar>
+									<ExtendedTooltip name="НастройкиШаблоновРасширеннаяПодсказка" id="105"/>
+									<SearchStringAddition name="НастройкиШаблоновСтрокаПоиска" id="106">
+										<AdditionSource>
+											<Item>НастройкиШаблонов</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="НастройкиШаблоновСтрокаПоискаКонтекстноеМеню" id="107"/>
+										<ExtendedTooltip name="НастройкиШаблоновСтрокаПоискаРасширеннаяПодсказка" id="108"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="НастройкиШаблоновСостояниеПросмотра" id="109">
+										<AdditionSource>
+											<Item>НастройкиШаблонов</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="НастройкиШаблоновСостояниеПросмотраКонтекстноеМеню" id="110"/>
+										<ExtendedTooltip name="НастройкиШаблоновСостояниеПросмотраРасширеннаяПодсказка" id="111"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="НастройкиШаблоновУправлениеПоиском" id="112">
+										<AdditionSource>
+											<Item>НастройкиШаблонов</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="НастройкиШаблоновУправлениеПоискомКонтекстноеМеню" id="113"/>
+										<ExtendedTooltip name="НастройкиШаблоновУправлениеПоискомРасширеннаяПодсказка" id="114"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="BeforeDeleteRow">НастройкиШаблоновПередУдалением</Event>
+										<Event name="OnStartEdit">НастройкиШаблоновПриНачалеРедактирования</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="НастройкиШаблоновНомерСтроки" id="76">
+											<DataPath>Объект.ПечатныеФормы.LineNumber</DataPath>
+											<Visible>false</Visible>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="НастройкиШаблоновНомерСтрокиКонтекстноеМеню" id="77"/>
+											<ExtendedTooltip name="НастройкиШаблоновНомерСтрокиРасширеннаяПодсказка" id="115"/>
+										</LabelField>
+										<InputField name="НастройкиШаблоновНаименование" id="79">
+											<DataPath>Объект.ПечатныеФормы.Наименование</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="НастройкиШаблоновНаименованиеКонтекстноеМеню" id="80"/>
+											<ExtendedTooltip name="НастройкиШаблоновНаименованиеРасширеннаяПодсказка" id="116"/>
+										</InputField>
+										<InputField name="НастройкиШаблоновТипМакета" id="82">
+											<DataPath>Объект.ПечатныеФормы.ТипМакета</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="НастройкиШаблоновТипМакетаКонтекстноеМеню" id="83"/>
+											<ExtendedTooltip name="НастройкиШаблоновТипМакетаРасширеннаяПодсказка" id="117"/>
+										</InputField>
+										<InputField name="НастройкиШаблоновИДСтроки" id="85">
+											<DataPath>Объект.ПечатныеФормы.ИДСтроки</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="НастройкиШаблоновИДСтрокиКонтекстноеМеню" id="86"/>
+											<ExtendedTooltip name="НастройкиШаблоновИДСтрокиРасширеннаяПодсказка" id="118"/>
+										</InputField>
+										<InputField name="НастройкиШаблоновКоментарий" id="88">
+											<DataPath>Объект.ПечатныеФормы.Комментарий</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="НастройкиШаблоновКоментарийКонтекстноеМеню" id="89"/>
+											<ExtendedTooltip name="НастройкиШаблоновКоментарийРасширеннаяПодсказка" id="119"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</Page>
+					</ChildItems>
+				</Pages>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.ВидыДокументовДПО</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<Columns>
+				<AdditionalColumns table="Объект.ПечатныеФормы">
+					<Column name="Адрес" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Адрес</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>0</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="ВременныйФайлШаблона" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Временный файл шаблона</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>255</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресВременногоХранилища" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес временного хранилища</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="РедактироватьШаблон" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Редактировать шаблон</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Редактировать шаблон</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>РедактироватьШаблон</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

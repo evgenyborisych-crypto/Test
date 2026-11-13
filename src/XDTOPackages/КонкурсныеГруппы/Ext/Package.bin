@@ -1,0 +1,93 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://localhost/competitivegroups">
+	<objectType name="СписокКонкурсныхГрупп">
+		<property xmlns:d3p1="http://localhost/competitivegroups" name="КонкурснаяГруппа" type="d3p1:КонкурснаяГруппа" upperBound="-1"/>
+	</objectType>
+	<objectType name="КонкурснаяГруппа">
+		<property name="GUID" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="ВидФинансирования" type="xs:string"/>
+		<property name="УровеньОбразования" type="xs:string"/>
+		<property name="GUIDУровняОбразования" type="xs:string"/>
+		<property name="ФормаОбучения" type="xs:string"/>
+		<property name="GUIDФормыОбучения" type="xs:string"/>
+		<property name="ПрограммаОбучения" type="xs:string"/>
+		<property name="Специальность" type="xs:string"/>
+		<property name="КодСпециальности" type="xs:string"/>
+		<property name="GUIDСпециальности" type="xs:string"/>
+		<property name="ЦелевойПрием" type="xs:boolean"/>
+		<property name="ОсобаяКвота" type="xs:boolean"/>
+		<property name="ГВДОчЗаочка" type="xs:boolean"/>
+		<property name="ГВДЗаочка" type="xs:boolean"/>
+		<property name="Специализация" type="xs:string"/>
+		<property name="GUIDСпециализации" type="xs:string"/>
+		<property name="ЦелеваяОрганизация" type="xs:string"/>
+		<property name="GUIDЦелевойОрганизации" type="xs:string"/>
+		<property name="Родитель" type="xs:string"/>
+		<property name="GUIDРодителя" type="xs:string"/>
+		<property name="НачалоПриемаЗаявлений" type="xs:date"/>
+		<property name="ОкончаниеПриемаЗаявлений" type="xs:date"/>
+		<property xmlns:d3p1="http://localhost/competitivegroups" name="ВступительныеИспытания" type="d3p1:ВступительныеИспытания" upperBound="-1"/>
+	</objectType>
+	<objectType name="ВступительныеИспытания">
+		<property name="Дисциплина" type="xs:string"/>
+		<property name="МинимальныйБалл" type="xs:int"/>
+		<property name="ТипВступительногоИспытания" type="xs:string"/>
+		<property name="ДляСПОиВО" type="xs:boolean"/>
+		<property name="ЗаменяемаяДисциплина" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокСпециальностей">
+		<property xmlns:d3p1="http://localhost/competitivegroups" name="Специальность" type="d3p1:Специальность" upperBound="-1"/>
+	</objectType>
+	<objectType name="Специальность">
+		<property name="GUID" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="КодСправочника" type="xs:string"/>
+		<property name="КодСпециальности" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокСпециализаций">
+		<property xmlns:d3p1="http://localhost/competitivegroups" name="Специализация" type="d3p1:Специализация" upperBound="-1"/>
+	</objectType>
+	<objectType name="Специализация">
+		<property name="GUID" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="КодСправочника" type="xs:string"/>
+		<property name="GUIDСпециальности" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокДисциплин">
+		<property xmlns:d3p1="http://localhost/competitivegroups" name="Дисциплина" type="d3p1:Дисциплина" upperBound="-1"/>
+	</objectType>
+	<objectType name="Дисциплина">
+		<property name="GUID" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="КодСправочника" type="xs:string"/>
+		<property name="ЕГЭ" type="xs:boolean"/>
+	</objectType>
+	<objectType name="СписокЗначенийСправочника">
+		<property xmlns:d3p1="http://localhost/competitivegroups" name="ЗначениеСправочника" type="d3p1:ЗначениеСправочника" upperBound="-1"/>
+	</objectType>
+	<objectType name="ЗначениеСправочника">
+		<property name="GUID" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="КодСправочника" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокЗначенийПеречисления">
+		<property xmlns:d3p1="http://localhost/competitivegroups" name="ЗначениеПеречисления" type="d3p1:ЗначениеПеречисления" upperBound="-1"/>
+	</objectType>
+	<objectType name="ЗначениеПеречисления">
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="СписокТиповДокументов">
+		<property xmlns:d3p1="http://localhost/competitivegroups" name="ТипДокумента" type="d3p1:ТипДокумента" upperBound="-1"/>
+	</objectType>
+	<objectType name="ТипДокумента">
+		<property name="GUID" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+		<property name="КодСправочника" type="xs:string"/>
+		<property name="Серия" type="xs:boolean"/>
+		<property name="Номер" type="xs:boolean"/>
+		<property name="Дата" type="xs:boolean"/>
+		<property name="СерияПроверятьЗаполнение" type="xs:boolean"/>
+		<property name="НомерПроверятьЗаполнение" type="xs:boolean"/>
+		<property name="ДатаПроверятьЗаполнение" type="xs:boolean"/>
+	</objectType>
+</package>

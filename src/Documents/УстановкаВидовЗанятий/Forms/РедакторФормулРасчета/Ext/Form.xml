@@ -1,0 +1,452 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Width>75</Width>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<LabelDecoration name="Текст1" id="12">
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Введите формулу расчета! Например:</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="Текст1КонтекстноеМеню" id="13"/>
+			<ExtendedTooltip name="Текст1РасширеннаяПодсказка" id="37"/>
+		</LabelDecoration>
+		<LabelDecoration name="ПримерФормулы" id="14">
+			<Height>2</Height>
+			<HorizontalStretch>true</HorizontalStretch>
+			<TextColor>style:FieldSelectionBackColor</TextColor>
+			<Font ref="sys:DefaultGUIFont" height="9" bold="true" italic="true" underline="false" strikeout="false" kind="WindowsFont"/>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Окр (КоличествоДипломныхРабот*3.5)</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalAlign>Center</HorizontalAlign>
+			<ContextMenu name="ПримерФормулыКонтекстноеМеню" id="15"/>
+			<ExtendedTooltip name="ПримерФормулыРасширеннаяПодсказка" id="38"/>
+		</LabelDecoration>
+		<LabelDecoration name="Текст2" id="26">
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>В формуле, помимо простых арифметических действий (+ - * /), можно использовать такие функции как Макс, Мин, Окр и т.п., а также показатели для расчета, приведенные в нижней части формы.</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="Текст2КонтекстноеМеню" id="27"/>
+			<ExtendedTooltip name="Текст2РасширеннаяПодсказка" id="39"/>
+		</LabelDecoration>
+		<LabelDecoration name="Текст3" id="28">
+			<Font ref="sys:DefaultGUIFont" bold="false" italic="true" underline="false" strikeout="false" kind="WindowsFont"/>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>(Для вставки функции нажмите на соответствующую кнопку! Функция будет вставлена в формулу в место позиционирования курсора!)</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="Текст3КонтекстноеМеню" id="29"/>
+			<ExtendedTooltip name="Текст3РасширеннаяПодсказка" id="40"/>
+		</LabelDecoration>
+		<CommandBar name="Команды" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Функции:</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Команды</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="КомандыРасширеннаяПодсказка" id="41"/>
+			<ChildItems>
+				<Button name="Макс" id="20">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.Макс</CommandName>
+					<ExtendedTooltip name="МаксРасширеннаяПодсказка" id="42"/>
+				</Button>
+				<Button name="Мин" id="19">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.Мин</CommandName>
+					<ExtendedTooltip name="МинРасширеннаяПодсказка" id="43"/>
+				</Button>
+				<Button name="Окр" id="18">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.Окр</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Окр( , )</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ОкрРасширеннаяПодсказка" id="44"/>
+				</Button>
+				<Button name="Цел" id="21">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.Цел</CommandName>
+					<ExtendedTooltip name="ЦелРасширеннаяПодсказка" id="45"/>
+				</Button>
+				<Button name="ТернарныйОператор" id="22">
+					<Type>CommandBarButton</Type>
+					<CommandName>Form.Command.ТернарныйОператор</CommandName>
+					<ExtendedTooltip name="ТернарныйОператорРасширеннаяПодсказка" id="46"/>
+				</Button>
+				<Button name="Проверить" id="23">
+					<Type>CommandBarButton</Type>
+					<Representation>PictureAndText</Representation>
+					<CommandName>Form.Command.Проверить</CommandName>
+					<Picture>
+						<xr:Ref>StdPicture.CheckSyntax</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ExtendedTooltip name="ПроверитьРасширеннаяПодсказка" id="47"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
+		<TextDocumentField name="ФормулаРасчета" id="10">
+			<DataPath>ФормулаРасчета</DataPath>
+			<TitleFont ref="sys:DefaultGUIFont" height="9" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+			<Height>4</Height>
+			<ContextMenu name="ФормулаРасчетаКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ФормулаРасчетаРасширеннаяПодсказка" id="48"/>
+		</TextDocumentField>
+		<LabelDecoration name="Текст4" id="30">
+			<Font ref="sys:DefaultGUIFont" bold="false" italic="true" underline="false" strikeout="false" kind="WindowsFont"/>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>(Для вставки показателя кликните по показателю дважды, либо перетащите в формулу! Функция будет вставлена в формулу в место позиционирования!)</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="Текст4КонтекстноеМеню" id="31"/>
+			<ExtendedTooltip name="Текст4РасширеннаяПодсказка" id="49"/>
+		</LabelDecoration>
+		<Table name="Показатели" id="1">
+			<TitleLocation>Top</TitleLocation>
+			<SelectionMode>SingleRow</SelectionMode>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Показатели</DataPath>
+			<RowPictureDataPath>Показатели.DefaultPicture</RowPictureDataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показатели</v8:content>
+				</v8:item>
+			</Title>
+			<TitleFont ref="sys:DefaultGUIFont" height="9" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="ПоказателиКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="ПоказателиКоманднаяПанель" id="3"/>
+			<ExtendedTooltip name="ПоказателиРасширеннаяПодсказка" id="50"/>
+			<SearchStringAddition name="ПоказателиСтрокаПоиска" id="51">
+				<AdditionSource>
+					<Item>Показатели</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПоказателиСтрокаПоискаКонтекстноеМеню" id="52"/>
+				<ExtendedTooltip name="ПоказателиСтрокаПоискаРасширеннаяПодсказка" id="53"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ПоказателиСостояниеПросмотра" id="54">
+				<AdditionSource>
+					<Item>Показатели</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПоказателиСостояниеПросмотраКонтекстноеМеню" id="55"/>
+				<ExtendedTooltip name="ПоказателиСостояниеПросмотраРасширеннаяПодсказка" id="56"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ПоказателиУправлениеПоиском" id="57">
+				<AdditionSource>
+					<Item>Показатели</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ПоказателиУправлениеПоискомКонтекстноеМеню" id="58"/>
+				<ExtendedTooltip name="ПоказателиУправлениеПоискомРасширеннаяПодсказка" id="59"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">ПоказателиВыбор</Event>
+				<Event name="DragStart">ПоказателиНачалоПеретаскивания</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ПоказателиКод" id="24">
+					<DataPath>Показатели.Code</DataPath>
+					<ContextMenu name="ПоказателиКодКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="ПоказателиКодРасширеннаяПодсказка" id="60"/>
+				</LabelField>
+				<LabelField name="ПоказателиШаблонПоказателя" id="8">
+					<DataPath>Показатели.ШаблонПоказателя</DataPath>
+					<ContextMenu name="ПоказателиШаблонПоказателяКонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="ПоказателиШаблонПоказателяРасширеннаяПодсказка" id="61"/>
+				</LabelField>
+				<LabelField name="ПоказателиВидПоказателя" id="35">
+					<DataPath>Показатели.ВидПоказателя</DataPath>
+					<ContextMenu name="ПоказателиВидПоказателяКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ПоказателиВидПоказателяРасширеннаяПодсказка" id="62"/>
+				</LabelField>
+				<CheckBoxField name="ПоказателиРассчитываетсяДляПотока" id="66">
+					<DataPath>Показатели.РассчитываетсяДляПотока</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПоказателиРассчитываетсяДляПотокаКонтекстноеМеню" id="67"/>
+					<ExtendedTooltip name="ПоказателиРассчитываетсяДляПотокаРасширеннаяПодсказка" id="68"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+		<CommandBar name="Группа1" id="33">
+			<HorizontalLocation>Right</HorizontalLocation>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="63"/>
+			<ChildItems>
+				<Button name="сохранить" id="32">
+					<Type>CommandBarButton</Type>
+					<Representation>PictureAndText</Representation>
+					<CommandName>Form.Command.Сохранить</CommandName>
+					<Picture>
+						<xr:Ref>StdPicture.EndEdit</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ExtendedTooltip name="сохранитьРасширеннаяПодсказка" id="64"/>
+				</Button>
+				<Button name="Отмена" id="34">
+					<Type>CommandBarButton</Type>
+					<Representation>PictureAndText</Representation>
+					<CommandName>Form.StandardCommand.Close</CommandName>
+					<ExtendedTooltip name="ОтменаРасширеннаяПодсказка" id="65"/>
+				</Button>
+			</ChildItems>
+		</CommandBar>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="ФормулаРасчета" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Формула расчета</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Показатели" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показатели</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>false</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<MainTable>Catalog.Показатели</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="Объект" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объект</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DocumentObject.УстановкаВидовЗанятий</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="ВидЗанятийВРазрезеПотока" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид занятий в разрезе потока</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Окр" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Окр</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Окр</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Округлить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Мин" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Мин( , )</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Мин</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Минимум</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Макс" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Макс( , )</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Макс</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Максимум</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Цел" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Цел( )</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Цел</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Целое</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ТернарныйОператор" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>?(,,)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тернарный оператор</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ТернарныйОператор</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Проверить" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Проверить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Сохранить" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сохранить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<Parameters>
+		<Parameter name="ФормулаРасчета">
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Parameter>
+		<Parameter name="ВидЗанятийВРазрезеПотока">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Parameter>
+	</Parameters>
+</Form>

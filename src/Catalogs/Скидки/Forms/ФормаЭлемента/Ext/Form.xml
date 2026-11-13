@@ -1,0 +1,345 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoTitle>false</AutoTitle>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаКатегорияКод" id="73">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа категория код</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа категория код</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКатегорияКодРасширеннаяПодсказка" id="74"/>
+			<ChildItems>
+				<LabelField name="КатегорияСкидки" id="10">
+					<DataPath>Объект.КатегорияСкидки</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<TitleFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+					<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+					<ContextMenu name="КатегорияСкидкиКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="КатегорияСкидкиРасширеннаяПодсказка" id="12"/>
+					<Events>
+						<Event name="OnChange">КатегорияСкидкиПриИзменении</Event>
+					</Events>
+				</LabelField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаОбщая" id="75">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа общая</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа общая</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОбщаяРасширеннаяПодсказка" id="76"/>
+			<ChildItems>
+				<InputField name="Наименование" id="4">
+					<DataPath>Объект.Description</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Краткое наименование</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<InputField name="ОфициальноеНаименование" id="70">
+					<DataPath>Объект.ОфициальноеНаименование</DataPath>
+					<ContextMenu name="ОфициальноеНаименованиеКонтекстноеМеню" id="71"/>
+					<ExtendedTooltip name="ОфициальноеНаименованиеРасширеннаяПодсказка" id="72"/>
+				</InputField>
+				<InputField name="НаименованиеНаАнглийскомЯзыке" id="43">
+					<DataPath>Объект.НаименованиеНаАнглийскомЯзыке</DataPath>
+					<ContextMenu name="НаименованиеНаАнглийскомЯзыкеКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="НаименованиеНаАнглийскомЯзыкеРасширеннаяПодсказка" id="45"/>
+				</InputField>
+				<InputField name="УчебныйГод" id="7">
+					<DataPath>Объект.УчебныйГод</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Набор на учебный год</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="УчебныйГодКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="9"/>
+					<Events>
+						<Event name="OnChange">УчебныйГодПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="КонкурснаяГруппа" id="13">
+					<DataPath>Объект.КонкурснаяГруппа</DataPath>
+					<ContextMenu name="КонкурснаяГруппаКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="КонкурснаяГруппаРасширеннаяПодсказка" id="15"/>
+					<Events>
+						<Event name="OnChange">КонкурснаяГруппаПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="Филиал" id="16">
+					<DataPath>Объект.Филиал</DataPath>
+					<ContextMenu name="ФилиалКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="18"/>
+				</InputField>
+				<InputField name="ВидСкидки" id="19">
+					<DataPath>Объект.ВидСкидки</DataPath>
+					<ContextMenu name="ВидСкидкиКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ВидСкидкиРасширеннаяПодсказка" id="21"/>
+				</InputField>
+				<InputField name="ОснованиеПредоставления" id="22">
+					<DataPath>Объект.ОснованиеПредоставления</DataPath>
+					<ContextMenu name="ОснованиеПредоставленияКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ОснованиеПредоставленияРасширеннаяПодсказка" id="24"/>
+					<Events>
+						<Event name="OnChange">ОснованиеПредоставленияПриИзменении</Event>
+					</Events>
+				</InputField>
+				<UsualGroup name="ГруппаПараметрыСкидки" id="66">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа параметры скидки</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа параметры скидки</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаПараметрыСкидкиРасширеннаяПодсказка" id="67"/>
+					<ChildItems>
+						<InputField name="ЗначениеСкидки" id="25">
+							<DataPath>Объект.ЗначениеСкидки</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Скидка, %</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ЗначениеСкидкиКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="ЗначениеСкидкиРасширеннаяПодсказка" id="27"/>
+						</InputField>
+						<InputField name="РазницаСПроходнымБаллом" id="46">
+							<DataPath>Объект.РазницаСПроходнымБаллом</DataPath>
+							<ToolTipRepresentation>Button</ToolTipRepresentation>
+							<ContextMenu name="РазницаСПроходнымБалломКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="РазницаСПроходнымБалломРасширеннаяПодсказка" id="48">
+								<Title formatted="false">
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Укажите, если требуется, максимально допустимую разницу между проходным баллом на конкурс, установленный в заявке на заключение договора и фактическим баллом абитуриента на этот конкурс. Если фактическая разница окажется больше указанного здесь значения, тогда система автоматически отклонит применение данной скидке к заявке на заключение договора. Если значение в данном поле = 0, тогда проверка не производится</v8:content>
+									</v8:item>
+								</Title>
+							</ExtendedTooltip>
+						</InputField>
+						<CheckBoxField name="ДляИностранныхГраждан" id="28">
+							<DataPath>Объект.ДляИностранныхГраждан</DataPath>
+							<CheckBoxType>Switcher</CheckBoxType>
+							<ContextMenu name="ДляИностранныхГражданКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ДляИностранныхГражданРасширеннаяПодсказка" id="30"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаПериодСкидки" id="58">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа период скидки</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа период скидки</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаПериодСкидкиРасширеннаяПодсказка" id="59"/>
+					<ChildItems>
+						<InputField name="ПериодПредоставления" id="37">
+							<DataPath>Объект.ПериодПредоставления</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Период, на который предоставляется скидка</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Left</TitleLocation>
+							<ContextMenu name="ПериодПредоставленияКонтекстноеМеню" id="38"/>
+							<ExtendedTooltip name="ПериодПредоставленияРасширеннаяПодсказка" id="39"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="УровниОбразованияСписок" id="63">
+					<DataPath>УровниОбразованияСписок</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Уровень образования</v8:content>
+						</v8:item>
+					</Title>
+					<ChoiceButton>true</ChoiceButton>
+					<ClearButton>true</ClearButton>
+					<TextEdit>false</TextEdit>
+					<ContextMenu name="УровниОбразованияСписокКонтекстноеМеню" id="64"/>
+					<ExtendedTooltip name="УровниОбразованияСписокРасширеннаяПодсказка" id="65"/>
+					<Events>
+						<Event name="StartChoice">УровниОбразованияСписокНачалоВыбора</Event>
+						<Event name="Clearing">УровниОбразованияСписокОчистка</Event>
+					</Events>
+				</InputField>
+				<UsualGroup name="ГруппаСкидкиПоБаллам" id="77">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа скидки по баллам</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа скидки по баллам</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаСкидкиПоБалламРасширеннаяПодсказка" id="78"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаПараметрыСкидкиСуммаБаллов" id="68">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа параметры скидки сумма баллов</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа параметры скидки сумма баллов</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПараметрыСкидкиСуммаБалловРасширеннаяПодсказка" id="69"/>
+							<ChildItems>
+								<InputField name="СуммаБаллов70" id="52">
+									<DataPath>Объект.СуммаБаллов70</DataPath>
+									<ContextMenu name="СуммаБаллов70КонтекстноеМеню" id="53"/>
+									<ExtendedTooltip name="СуммаБаллов70РасширеннаяПодсказка" id="54"/>
+								</InputField>
+								<InputField name="СуммаБаллов50" id="49">
+									<DataPath>Объект.СуммаБаллов50</DataPath>
+									<ContextMenu name="СуммаБаллов50КонтекстноеМеню" id="50"/>
+									<ExtendedTooltip name="СуммаБаллов50РасширеннаяПодсказка" id="51"/>
+								</InputField>
+								<InputField name="СуммаБаллов25" id="55">
+									<DataPath>Объект.СуммаБаллов25</DataPath>
+									<ContextMenu name="СуммаБаллов25КонтекстноеМеню" id="56"/>
+									<ExtendedTooltip name="СуммаБаллов25РасширеннаяПодсказка" id="57"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<LabelDecoration name="НадписьПодсказка" id="79">
+							<Height>7</Height>
+							<TextColor>style:ПоясняющийТекст</TextColor>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Укажите значения интервалов, на основании которых система автоматически подберет размер скидки абитуриента, при выборе данной скидки в заявке на заключение договора, в зависимости от того, в какой интервал попадет сумма баллов по вступительным испытаниям абитуриента на конкурс, установленный в заявке на договор</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="НадписьПодсказкаКонтекстноеМеню" id="80"/>
+							<ExtendedTooltip name="НадписьПодсказкаРасширеннаяПодсказка" id="81"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="Комментарий" id="40">
+					<DataPath>Объект.Комментарий</DataPath>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="42"/>
+				</InputField>
+				<InputField name="Код" id="1">
+					<DataPath>Объект.Code</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.Скидки</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="УровниОбразованияСписок" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Уровни образования список</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>500</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

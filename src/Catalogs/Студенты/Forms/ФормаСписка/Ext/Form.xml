@@ -1,0 +1,1651 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="208">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="209"/>
+			<ChildItems>
+				<InputField name="РежимОтображенияСписка" id="49">
+					<DataPath>РежимОтображенияСписка</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Фильтр</v8:content>
+						</v8:item>
+					</Title>
+					<ListChoiceMode>true</ListChoiceMode>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>по иерархии</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">ПоИерархии</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>по группировкам</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">ПоГруппировкам</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="РежимОтображенияСпискаКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="РежимОтображенияСпискаExtendedTooltip" id="161"/>
+					<Events>
+						<Event name="OnChange">ПолеРежимОтображенияСпискаПриИзменении</Event>
+					</Events>
+				</InputField>
+				<Button name="ОтобразитьФильтрФИОиНЛД" id="210">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ОтобразитьФильтрФИОиНЛД</CommandName>
+					<ExtendedTooltip name="ОтобразитьФильтрФИОиНЛДРасширеннаяПодсказка" id="211"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаФильтра" id="212">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Поиск студентов по списку номеров личных дел</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа фильтра</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="ГруппаФильтраРасширеннаяПодсказка" id="213"/>
+			<ChildItems>
+				<InputField name="СтрокаНЛД" id="214">
+					<DataPath>СтрокаНЛД</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<MultiLine>true</MultiLine>
+					<ClearButton>true</ClearButton>
+					<OpenButton>true</OpenButton>
+					<ContextMenu name="СтрокаНЛДКонтекстноеМеню" id="215"/>
+					<ExtendedTooltip name="СтрокаНЛДРасширеннаяПодсказка" id="216"/>
+					<Events>
+						<Event name="Opening">СтрокаНЛДОткрытие</Event>
+						<Event name="Clearing">СтрокаНЛДОчистка</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Список" id="84">
+			<DefaultItem>true</DefaultItem>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="85"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="86">
+				<ChildItems>
+					<Popup name="Печать" id="160">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Печать</v8:content>
+							</v8:item>
+						</Title>
+						<ToolTip>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Печать</v8:content>
+							</v8:item>
+						</ToolTip>
+						<Picture>
+							<xr:Ref>StdPicture.Print</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<ExtendedTooltip name="ПечатьExtendedTooltip" id="162"/>
+						<ChildItems>
+							<Button name="СписокСправочникСтудентыПечатьОбложкиЛичногоДела" id="159">
+								<Type>CommandBarButton</Type>
+								<CommandName>Catalog.Студенты.Command.ПечатьОбложкиЛичногоДела</CommandName>
+								<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+								<ExtendedTooltip name="СписокСправочникСтудентыПечатьОбложкиЛичногоДелаExtendedTooltip" id="163"/>
+							</Button>
+							<Button name="СписокСправочникСтудентыПечатьКарточки" id="158">
+								<Type>CommandBarButton</Type>
+								<CommandName>Catalog.Студенты.Command.ПечатьКарточки</CommandName>
+								<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+								<ExtendedTooltip name="СписокСправочникСтудентыПечатьКарточкиExtendedTooltip" id="164"/>
+							</Button>
+							<Button name="СписокСправочникСтудентыПечатьАнкеты" id="157">
+								<Type>CommandBarButton</Type>
+								<CommandName>Catalog.Студенты.Command.ПечатьАнкеты</CommandName>
+								<DataPath>Items.Список.CurrentData.Ссылка</DataPath>
+								<ExtendedTooltip name="СписокСправочникСтудентыПечатьАнкетыExtendedTooltip" id="165"/>
+							</Button>
+						</ChildItems>
+					</Popup>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="166"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="190">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="191"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="192"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="193">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="194"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="195"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="196">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="197"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="198"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">СписокВыбор</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="СписокГруппировкиНаименование" id="93">
+					<DataPath>Список.Ссылка</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СписокГруппировкиНаименованиеКонтекстноеМеню" id="94"/>
+					<ExtendedTooltip name="СписокГруппировкиНаименованиеExtendedTooltip" id="167"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиКод" id="87">
+					<DataPath>Список.Код</DataPath>
+					<ContextMenu name="СписокГруппировкиКодКонтекстноеМеню" id="88"/>
+					<ExtendedTooltip name="СписокГруппировкиКодExtendedTooltip" id="168"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиРодитель" id="97">
+					<DataPath>Список.Родитель</DataPath>
+					<ContextMenu name="СписокГруппировкиРодительКонтекстноеМеню" id="98"/>
+					<ExtendedTooltip name="СписокГруппировкиРодительExtendedTooltip" id="169"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиФизЛицо" id="143">
+					<DataPath>Список.ФизЛицо</DataPath>
+					<ContextMenu name="СписокГруппировкиФизЛицоКонтекстноеМеню" id="144"/>
+					<ExtendedTooltip name="СписокГруппировкиФизЛицоExtendedTooltip" id="170"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиОсновнойДоговор" id="115">
+					<DataPath>Список.ОсновнойДоговор</DataPath>
+					<ContextMenu name="СписокГруппировкиОсновнойДоговорКонтекстноеМеню" id="116"/>
+					<ExtendedTooltip name="СписокГруппировкиОсновнойДоговорExtendedTooltip" id="171"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиПодлинникДокументаОбразовании" id="117">
+					<DataPath>Список.ПодлинникДокументаОбразовании</DataPath>
+					<ContextMenu name="СписокГруппировкиПодлинникДокументаОбразованииКонтекстноеМеню" id="118"/>
+					<ExtendedTooltip name="СписокГруппировкиПодлинникДокументаОбразованииExtendedTooltip" id="172"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиСостояние" id="121">
+					<DataPath>Список.Состояние</DataPath>
+					<ContextMenu name="СписокГруппировкиСостояниеКонтекстноеМеню" id="122"/>
+					<ExtendedTooltip name="СписокГруппировкиСостояниеExtendedTooltip" id="173"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиУчебныйПлан" id="137">
+					<DataPath>Список.УчебныйПлан</DataPath>
+					<ContextMenu name="СписокГруппировкиУчебныйПланКонтекстноеМеню" id="138"/>
+					<ExtendedTooltip name="СписокГруппировкиУчебныйПланExtendedTooltip" id="174"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиФакультет" id="141">
+					<DataPath>Список.Факультет</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Факультет</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СписокГруппировкиФакультетКонтекстноеМеню" id="142"/>
+					<ExtendedTooltip name="СписокГруппировкиФакультетExtendedTooltip" id="175"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиГруппа" id="107">
+					<DataPath>Список.Группа</DataPath>
+					<ContextMenu name="СписокГруппировкиГруппаКонтекстноеМеню" id="108"/>
+					<ExtendedTooltip name="СписокГруппировкиГруппаExtendedTooltip" id="176"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиСпециальность" id="125">
+					<DataPath>Список.Специальность</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Направление</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СписокГруппировкиСпециальностьКонтекстноеМеню" id="126"/>
+					<ExtendedTooltip name="СписокГруппировкиСпециальностьExtendedTooltip" id="177"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиСпециализация" id="123">
+					<DataPath>Список.Специализация</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Профиль</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СписокГруппировкиСпециализацияКонтекстноеМеню" id="124"/>
+					<ExtendedTooltip name="СписокГруппировкиСпециализацияExtendedTooltip" id="178"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиПрограммаОбучения" id="119">
+					<DataPath>Список.ПрограммаОбучения</DataPath>
+					<ContextMenu name="СписокГруппировкиПрограммаОбученияКонтекстноеМеню" id="120"/>
+					<ExtendedTooltip name="СписокГруппировкиПрограммаОбученияExtendedTooltip" id="179"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиФормаОбучения" id="149">
+					<DataPath>Список.ФормаОбучения</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Форма обучения</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СписокГруппировкиФормаОбученияКонтекстноеМеню" id="150"/>
+					<ExtendedTooltip name="СписокГруппировкиФормаОбученияExtendedTooltip" id="180"/>
+				</LabelField>
+				<CheckBoxField name="СписокГруппировкиГруппаВыходногоДня" id="109">
+					<DataPath>Список.ГруппаВыходногоДня</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СписокГруппировкиГруппаВыходногоДняКонтекстноеМеню" id="110"/>
+					<ExtendedTooltip name="СписокГруппировкиГруппаВыходногоДняExtendedTooltip" id="181"/>
+				</CheckBoxField>
+				<LabelField name="СписокГруппировкиВидФинансирования" id="103">
+					<DataPath>Список.ВидФинансирования</DataPath>
+					<ContextMenu name="СписокГруппировкиВидФинансированияКонтекстноеМеню" id="104"/>
+					<ExtendedTooltip name="СписокГруппировкиВидФинансированияExtendedTooltip" id="182"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиУровеньОбразования" id="133">
+					<DataPath>Список.УровеньОбразования</DataPath>
+					<ContextMenu name="СписокГруппировкиУровеньОбразованияКонтекстноеМеню" id="134"/>
+					<ExtendedTooltip name="СписокГруппировкиУровеньОбразованияExtendedTooltip" id="183"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиГодНабораПотока" id="135">
+					<DataPath>Список.ГодНабораПотока</DataPath>
+					<ContextMenu name="СписокГруппировкиГодНабораПотокаКонтекстноеМеню" id="136"/>
+					<ExtendedTooltip name="СписокГруппировкиГодНабораПотокаExtendedTooltip" id="184"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиНомерКурса" id="113">
+					<DataPath>Список.НомерКурса</DataPath>
+					<ContextMenu name="СписокГруппировкиНомерКурсаКонтекстноеМеню" id="114"/>
+					<ExtendedTooltip name="СписокГруппировкиНомерКурсаExtendedTooltip" id="185"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиСрокОбучения" id="127">
+					<DataPath>Список.СрокОбучения</DataPath>
+					<ContextMenu name="СписокГруппировкиСрокОбученияКонтекстноеМеню" id="128"/>
+					<ExtendedTooltip name="СписокГруппировкиСрокОбученияExtendedTooltip" id="186"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиФилиал" id="145">
+					<DataPath>Список.Филиал</DataPath>
+					<ContextMenu name="СписокГруппировкиФилиалКонтекстноеМеню" id="146"/>
+					<ExtendedTooltip name="СписокГруппировкиФилиалExtendedTooltip" id="187"/>
+				</LabelField>
+				<LabelField name="СписокГруппировкиСсылка" id="153">
+					<DataPath>Список.Ссылка</DataPath>
+					<Visible>false</Visible>
+					<Enabled>false</Enabled>
+					<ContextMenu name="СписокГруппировкиСсылкаКонтекстноеМеню" id="154"/>
+					<ExtendedTooltip name="СписокГруппировкиСсылкаExtendedTooltip" id="188"/>
+				</LabelField>
+				<CheckBoxField name="СписокГруппировкиЭтоГруппа" id="155">
+					<DataPath>Список.ЭтоГруппа</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СписокГруппировкиЭтоГруппаКонтекстноеМеню" id="156"/>
+					<ExtendedTooltip name="СписокГруппировкиЭтоГруппаExtendedTooltip" id="189"/>
+				</CheckBoxField>
+				<LabelField name="УИДДоговораБГУ" id="199">
+					<DataPath>Список.УИДДоговораБГУ</DataPath>
+					<ContextMenu name="УИДДоговораБГУКонтекстноеМеню" id="200"/>
+					<ExtendedTooltip name="УИДДоговораБГУРасширеннаяПодсказка" id="201"/>
+				</LabelField>
+				<CheckBoxField name="СогласиеНаОбработку" id="202">
+					<DataPath>Список.СогласиеНаОбработку</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СогласиеНаОбработкуКонтекстноеМеню" id="203"/>
+					<ExtendedTooltip name="СогласиеНаОбработкуРасширеннаяПодсказка" id="204"/>
+				</CheckBoxField>
+				<LabelField name="ПредыдущийДокументОбОбразовании" id="205">
+					<DataPath>Список.ПредыдущийДокументОбОбразовании</DataPath>
+					<ContextMenu name="ПредыдущийДокументОбОбразованииКонтекстноеМеню" id="206"/>
+					<ExtendedTooltip name="ПредыдущийДокументОбОбразованииРасширеннаяПодсказка" id="207"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="РежимОтображенияСписка" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим отображения списка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Список" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	СправочникСтуденты.Ссылка КАК Ссылка,
+	СправочникСтуденты.ВерсияДанных КАК ВерсияДанных,
+	СправочникСтуденты.ПометкаУдаления КАК ПометкаУдаления,
+	СправочникСтуденты.Предопределенный КАК Предопределенный,
+	СправочникСтуденты.Родитель КАК Родитель,
+	СправочникСтуденты.ЭтоГруппа КАК ЭтоГруппа,
+	СправочникСтуденты.Код КАК Код,
+	СправочникСтуденты.Наименование КАК Наименование,
+	СправочникСтуденты.ФизЛицо КАК ФизЛицо,
+	СправочникСтуденты.ОсновнойДоговор КАК ОсновнойДоговор,
+	СправочникСтуденты.ПодлинникДокументаОбразовании КАК ПодлинникДокументаОбразовании,
+	СправочникСтуденты.ГодПоступления КАК ГодПоступления,
+	СостояниеСтудентаСрезПоследних.Состояние КАК Состояние,
+	УчебныйПланСтудентаСрезПоследних.УчебныйПлан КАК УчебныйПлан,
+	ОбучениеСрезПоследних.Факультет КАК Факультет,
+	ОбучениеСрезПоследних.Специальность КАК Специальность,
+	ОбучениеСрезПоследних.Специализация КАК Специализация,
+	ОбучениеСрезПоследних.ПрограммаОбучения КАК ПрограммаОбучения,
+	ОбучениеСрезПоследних.ФормаОбучения КАК ФормаОбучения,
+	ОбучениеСрезПоследних.ГруппаВыходногоДня КАК ГруппаВыходногоДня,
+	ОбучениеСрезПоследних.ВидФинансирования КАК ВидФинансирования,
+	ОбучениеСрезПоследних.УровеньОбразования КАК УровеньОбразования,
+	ОбучениеСрезПоследних.НомерКурса КАК НомерКурса,
+	ОбучениеСрезПоследних.СрокОбучения КАК СрокОбучения,
+	ОбучениеСрезПоследних.Филиал КАК Филиал,
+	ГруппаСтудентаСрезПоследних.Группа КАК Группа,
+	ГодНабораПотокаСтудентаСрезПоследних.ГодНабораПотока КАК ГодНабораПотока,
+	СправочникСтуденты.УИДДоговораБГУ КАК УИДДоговораБГУ,
+	СправочникСтуденты.СогласиеНаОбработку КАК СогласиеНаОбработку,
+	СправочникСтуденты.ПредыдущийДокументОбОбразовании КАК ПредыдущийДокументОбОбразовании
+ИЗ
+	Справочник.Студенты КАК СправочникСтуденты
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СостояниеСтудента.СрезПоследних КАК СостояниеСтудентаСрезПоследних
+		ПО СправочникСтуденты.Ссылка = СостояниеСтудентаСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.УчебныйПланСтудента.СрезПоследних КАК УчебныйПланСтудентаСрезПоследних
+		ПО СправочникСтуденты.Ссылка = УчебныйПланСтудентаСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.Обучение.СрезПоследних КАК ОбучениеСрезПоследних
+		ПО СправочникСтуденты.Ссылка = ОбучениеСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГруппаСтудента.СрезПоследних КАК ГруппаСтудентаСрезПоследних
+		ПО СправочникСтуденты.Ссылка = ГруппаСтудентаСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГодНабораПотокаСтудента.СрезПоследних КАК ГодНабораПотокаСтудентаСрезПоследних
+		ПО (ГодНабораПотокаСтудентаСрезПоследних.Студент = СправочникСтуденты.Ссылка)</QueryText>
+				<MainTable>Catalog.Студенты</MainTable>
+				<AutoSaveUserSettings>false</AutoSaveUserSettings>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ЭтоГруппа</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ЗачисленБезПриказа</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:SeaShell</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Учится</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:Azure</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.НеЗачислен</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:MistyRose</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Отчислен</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:LightCoral</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Восстановлен</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:YellowGreen</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ВАкадемическомОтпуске</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:Pink</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ВернулсяИзАкадемическогоОтпуска</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:DarkSeaGreen</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Окончил</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:WhiteSmoke</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ЗачисленБезПриказаПеревод</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:Khaki</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ЗачисленБезПриказаВосстановление</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:DarkKhaki</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ОставленНаВторойГод</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:DarkOrange</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Задолжник</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:OrangeRed</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Наименование</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Код</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Родитель</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФизЛицо</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ОсновнойДоговор</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПодлинникДокументаОбразовании</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Состояние</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УчебныйПлан</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Институт</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Группа</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специальность</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ПрограммаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ВидФинансирования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>УровеньОбразования</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>НомерКурса</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>СрокОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Филиал</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>Статус</dcsset:field>
+								</dcsset:item>
+								<dcsset:item>
+									<dcsset:field>ГодНабора</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.СессияПродлена</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:SkyBlue</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Факультет</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:StructureItemGroup">
+							<dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>НомерКурса</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+							</dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:StructureItemGroup">
+								<dcsset:groupItems>
+									<dcsset:item xsi:type="dcsset:GroupItemField">
+										<dcsset:field>ФормаОбучения</dcsset:field>
+										<dcsset:groupType>Items</dcsset:groupType>
+										<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+										<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+										<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+									</dcsset:item>
+								</dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:StructureItemGroup">
+									<dcsset:groupItems>
+										<dcsset:item xsi:type="dcsset:GroupItemField">
+											<dcsset:field>Группа</dcsset:field>
+											<dcsset:groupType>Items</dcsset:groupType>
+											<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+											<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+											<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+										</dcsset:item>
+									</dcsset:groupItems>
+								</dcsset:item>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="НастройкиКД" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки КД</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="СтрокаНЛД" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список НЛД</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОтобразитьФильтрФИОиНЛД" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать/Скрыть поиск</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отобразить фильтр ФИОи НЛД</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтобразитьФильтрФИОиНЛД</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>Catalog.Студенты.Command.ПечатьАнкеты</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Печать</CommandGroup>
+				<Index>2</Index>
+			</Item>
+			<Item>
+				<Command>Catalog.Студенты.Command.ПечатьКарточки</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Печать</CommandGroup>
+				<Index>1</Index>
+			</Item>
+			<Item>
+				<Command>Catalog.Студенты.Command.ПечатьОбложкиЛичногоДела</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Печать</CommandGroup>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

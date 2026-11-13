@@ -1,0 +1,2396 @@
+﻿<xs:schema xmlns:tns="http://www.pulsar.ru/fis" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.pulsar.ru/fis" attributeFormDefault="unqualified" elementFormDefault="qualified">
+	<xs:complexType name="Dictionaries">
+		<xs:sequence>
+			<xs:element name="Dictionary" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Code">
+							<xs:simpleType>
+								<xs:restriction base="xs:unsignedInt"/>
+							</xs:simpleType>
+						</xs:element>
+						<xs:element name="Name">
+							<xs:simpleType>
+								<xs:restriction base="xs:string"/>
+							</xs:simpleType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DictionaryData">
+		<xs:sequence>
+			<xs:element name="Code">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Name">
+				<xs:simpleType>
+					<xs:restriction base="xs:string"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DictionaryItems" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DictionaryItem" minOccurs="0" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="ID">
+										<xs:simpleType>
+											<xs:restriction base="xs:unsignedInt"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="Name" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string"/>
+										</xs:simpleType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DictionaryData10">
+		<xs:sequence>
+			<xs:element name="Code">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Name">
+				<xs:simpleType>
+					<xs:restriction base="xs:string"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DictionaryItems" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DictionaryItem" minOccurs="0" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="NewCode" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="DirectionID">
+										<xs:simpleType>
+											<xs:restriction base="xs:unsignedInt"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="Name">
+										<xs:simpleType>
+											<xs:restriction base="xs:string"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="QualificationCode" nillable="true" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="UGSCode" nillable="true" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="UGSName">
+										<xs:simpleType>
+											<xs:restriction base="xs:string"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="ParentDirectionID">
+										<xs:simpleType>
+											<xs:restriction base="xs:string"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="EducationLevel" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string"/>
+										</xs:simpleType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DictionaryData19">
+		<xs:sequence>
+			<xs:element name="Code">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Name">
+				<xs:simpleType>
+					<xs:restriction base="xs:string"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DictionaryItems" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DictionaryItem" minOccurs="0" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="OlympicID">
+										<xs:simpleType>
+											<xs:restriction base="xs:unsignedInt"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="OlympicNumber" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:unsignedInt"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="OlympicName">
+										<xs:simpleType>
+											<xs:restriction base="xs:string"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="Year">
+										<xs:simpleType>
+											<xs:restriction base="xs:unsignedInt"/>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="Profiles" minOccurs="0">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="Profile" maxOccurs="unbounded">
+													<xs:complexType>
+														<xs:sequence>
+															<xs:element name="Subjects">
+																<xs:complexType>
+																	<xs:sequence>
+																		<xs:element name="Subject" maxOccurs="unbounded">
+																			<xs:complexType>
+																				<xs:sequence>
+																					<xs:element name="SubjectID">
+																						<xs:simpleType>
+																							<xs:restriction base="xs:unsignedInt"/>
+																						</xs:simpleType>
+																					</xs:element>
+																				</xs:sequence>
+																			</xs:complexType>
+																		</xs:element>
+																	</xs:sequence>
+																</xs:complexType>
+															</xs:element>
+															<xs:element name="ProfileID">
+																<xs:simpleType>
+																	<xs:restriction base="xs:unsignedInt"/>
+																</xs:simpleType>
+															</xs:element>
+															<xs:element name="LevelID">
+																<xs:simpleType>
+																	<xs:restriction base="xs:unsignedInt"/>
+																</xs:simpleType>
+															</xs:element>
+														</xs:sequence>
+													</xs:complexType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Root">
+		<xs:sequence>
+			<xs:element name="AuthData" type="tns:TAuthData"/>
+			<xs:element name="GetDictionaryContent" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DictionaryCode">
+							<xs:simpleType>
+								<xs:restriction base="xs:unsignedInt"/>
+							</xs:simpleType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="PackageData" minOccurs="0">
+				<xs:complexType>
+					<xs:choice>
+						<xs:element name="CampaignInfo" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="Campaigns">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="Campaign" maxOccurs="unbounded">
+													<xs:complexType>
+														<xs:sequence>
+															<xs:element name="UID" type="tns:TUID"/>
+															<xs:element name="Name">
+																<xs:simpleType>
+																	<xs:restriction base="xs:string">
+																		<xs:maxLength value="100"/>
+																	</xs:restriction>
+																</xs:simpleType>
+															</xs:element>
+															<xs:element name="YearStart">
+																<xs:simpleType>
+																	<xs:restriction base="xs:unsignedInt">
+																		<xs:minInclusive value="1800"/>
+																		<xs:maxInclusive value="3000"/>
+																	</xs:restriction>
+																</xs:simpleType>
+															</xs:element>
+															<xs:element name="EducationForms">
+																<xs:complexType>
+																	<xs:sequence>
+																		<xs:element name="EducationFormID" type="xs:unsignedInt" maxOccurs="unbounded"/>
+																	</xs:sequence>
+																</xs:complexType>
+															</xs:element>
+															<xs:element name="StatusID" type="xs:unsignedInt"/>
+															<xs:element name="EducationLevels">
+																<xs:complexType>
+																	<xs:sequence>
+																		<xs:element name="EducationLevelID" type="xs:unsignedInt" maxOccurs="unbounded"/>
+																	</xs:sequence>
+																</xs:complexType>
+															</xs:element>
+															<xs:element name="CampaignTypeID" type="xs:unsignedInt"/>
+															<xs:element name="FromEPGU" type="xs:boolean"/>
+															<xs:element name="AllowSpecialRights" type="xs:boolean"/>
+															<xs:element name="AllowIndividualAchievements" type="xs:boolean"/>
+															<xs:element name="EducationSources">
+																<xs:complexType>
+																	<xs:sequence>
+																		<xs:element name="EducationSourceID" type="xs:unsignedInt" maxOccurs="unbounded"/>
+																	</xs:sequence>
+																</xs:complexType>
+															</xs:element>
+															<xs:element name="CampaignSourcesForms">
+																<xs:complexType>
+																	<xs:sequence>
+																		<xs:element name="CampaignSourceFormItem" maxOccurs="unbounded">
+																			<xs:complexType>
+																				<xs:sequence>
+																					<xs:element name="EducationSourceID" type="xs:unsignedInt"/>
+																					<xs:element name="EducationFormID" type="xs:unsignedInt"/>
+																					<xs:element name="IsAdditional" type="xs:boolean"/>
+																					<xs:element name="StatusID" type="xs:unsignedInt"/>
+																				</xs:sequence>
+																			</xs:complexType>
+																		</xs:element>
+																	</xs:sequence>
+																</xs:complexType>
+															</xs:element>
+														</xs:sequence>
+													</xs:complexType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="AdmissionInfo" minOccurs="0">
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="AdmissionVolume" minOccurs="0">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="Item" maxOccurs="unbounded">
+													<xs:complexType>
+														<xs:choice>
+															<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="CampaignUID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="EducationLevelID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="DirectionID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberBudgetO" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberBudgetOZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberBudgetZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberPaidO" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberPaidOZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberPaidZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberTargetO" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberTargetOZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberTargetZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberQuotaO" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberQuotaOZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberQuotaZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberSeparateQuotaO" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberSeparateQuotaOZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberSeparateQuotaZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="IsPlan" type="xs:boolean"/>
+															<xs:element name="ParentDirectionID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="IsUGS" type="xs:boolean"/>
+														</xs:choice>
+													</xs:complexType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="DistributedAdmissionVolume" minOccurs="0">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="Item" maxOccurs="unbounded">
+													<xs:complexType>
+														<xs:choice>
+															<xs:element name="AdmissionVolumeUID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="LevelBudget" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberBudgetO" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberBudgetOZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberBudgetZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberTargetO" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberTargetOZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberTargetZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberQuotaO" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberQuotaOZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberQuotaZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberSeparateQuotaO" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberSeparateQuotaOZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="NumberSeparateQuotaZ" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="IsPlan" type="xs:boolean"/>
+														</xs:choice>
+													</xs:complexType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="CompetitiveGroups" minOccurs="0">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="CompetitiveGroup" maxOccurs="unbounded">
+													<xs:complexType>
+														<xs:choice>
+															<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="CampaignUID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="Name" minOccurs="0">
+																<xs:simpleType>
+																	<xs:restriction base="xs:string">
+																		<xs:maxLength value="200"/>
+																	</xs:restriction>
+																</xs:simpleType>
+															</xs:element>
+															<xs:element name="EducationLevelID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="EducationSourceID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="EducationFormID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="DirectionID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="IndicatingCustomers" type="xs:boolean" minOccurs="0"/>
+															<xs:element name="EduPrograms" minOccurs="0">
+																<xs:complexType>
+																	<xs:sequence>
+																		<xs:element name="EduProgram" maxOccurs="unbounded">
+																			<xs:complexType>
+																				<xs:choice>
+																					<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+																				</xs:choice>
+																			</xs:complexType>
+																		</xs:element>
+																	</xs:sequence>
+																</xs:complexType>
+															</xs:element>
+															<xs:element name="IsForKrym" type="xs:boolean" minOccurs="0"/>
+															<xs:element name="IsAdditional" type="xs:boolean" minOccurs="0"/>
+															<xs:element name="LevelBudget" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="ParentDirectionID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="StudyPeriod" type="xs:unsignedInt"/>
+															<xs:element name="StudyBeginningDate" type="tns:TDateTime"/>
+															<xs:element name="StudyEndingDate" type="tns:TDateTime"/>
+															<xs:element name="CompetitiveGroupItem" minOccurs="0">
+																<xs:complexType>
+																	<xs:choice>
+																		<xs:element name="NumberBudgetO" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberBudgetOZ" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberBudgetZ" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberPaidO" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberPaidOZ" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberPaidZ" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberQuotaO" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberQuotaOZ" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberQuotaZ" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberSeparateQuotaO" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberSeparateQuotaOZ" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberSeparateQuotaZ" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberTargetO" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberTargetOZ" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="NumberTargetZ" type="xs:unsignedInt" minOccurs="0"/>
+																	</xs:choice>
+																</xs:complexType>
+															</xs:element>
+															<xs:element name="TargetOrganizations" minOccurs="0">
+																<xs:complexType>
+																	<xs:sequence>
+																		<xs:element name="TargetOrganization" maxOccurs="unbounded">
+																			<xs:complexType>
+																				<xs:choice>
+																					<xs:element name="UID" type="tns:TUID"/>
+																					<xs:element name="ContractUID" type="tns:TUID" minOccurs="0"/>
+																					<xs:element name="CompetitiveGroupTargetItem" minOccurs="0">
+																						<xs:complexType>
+																							<xs:choice>
+																								<xs:element name="NumberTargetO" type="xs:unsignedInt" minOccurs="0"/>
+																								<xs:element name="NumberTargetOZ" type="xs:unsignedInt" minOccurs="0"/>
+																								<xs:element name="NumberTargetZ" type="xs:unsignedInt" minOccurs="0"/>
+																							</xs:choice>
+																						</xs:complexType>
+																					</xs:element>
+																				</xs:choice>
+																			</xs:complexType>
+																		</xs:element>
+																	</xs:sequence>
+																</xs:complexType>
+															</xs:element>
+															<xs:element name="CommonBenefit" minOccurs="0">
+																<xs:complexType>
+																	<xs:sequence>
+																		<xs:element name="CommonBenefitItem" maxOccurs="unbounded">
+																			<xs:complexType>
+																				<xs:choice>
+																					<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+																					<xs:element name="OlympicDiplomTypes" minOccurs="0">
+																						<xs:complexType>
+																							<xs:sequence>
+																								<xs:element name="OlympicDiplomTypeID" type="xs:unsignedInt" maxOccurs="unbounded"/>
+																							</xs:sequence>
+																						</xs:complexType>
+																					</xs:element>
+																					<xs:element name="BenefitKindID" type="xs:unsignedInt" minOccurs="0"/>
+																					<xs:element name="IsForAllOlympics" type="xs:boolean" minOccurs="0"/>
+																					<xs:element name="IsCreative" type="xs:boolean" minOccurs="0"/>
+																					<xs:element name="IsAthletic" type="xs:boolean" minOccurs="0"/>
+																					<xs:element name="LevelForAllOlympics" type="xs:unsignedInt" minOccurs="0"/>
+																					<xs:element name="ProfileForAllOlympics" minOccurs="0">
+																						<xs:complexType>
+																							<xs:sequence>
+																								<xs:element name="ProfileID" maxOccurs="unbounded">
+																									<xs:simpleType>
+																										<xs:restriction base="xs:unsignedInt"/>
+																									</xs:simpleType>
+																								</xs:element>
+																							</xs:sequence>
+																						</xs:complexType>
+																					</xs:element>
+																					<xs:element name="ClassForAllOlympics" type="xs:unsignedInt" minOccurs="0"/>
+																					<xs:element name="Olympics" minOccurs="0">
+																						<xs:complexType>
+																							<xs:sequence>
+																								<xs:element name="OlympicID" type="xs:unsignedInt" maxOccurs="unbounded"/>
+																							</xs:sequence>
+																						</xs:complexType>
+																					</xs:element>
+																					<xs:element name="OlympicsLevels" minOccurs="0">
+																						<xs:complexType>
+																							<xs:sequence>
+																								<xs:element name="Olympic" maxOccurs="unbounded">
+																									<xs:complexType>
+																										<xs:choice>
+																											<xs:element name="OlympicID" minOccurs="0">
+																												<xs:simpleType>
+																													<xs:restriction base="xs:unsignedInt"/>
+																												</xs:simpleType>
+																											</xs:element>
+																											<xs:element name="LevelID" type="xs:unsignedInt" minOccurs="0"/>
+																											<xs:element name="Profiles" minOccurs="0">
+																												<xs:complexType>
+																													<xs:sequence>
+																														<xs:element name="ProfileID" maxOccurs="unbounded">
+																															<xs:simpleType>
+																																<xs:restriction base="xs:unsignedInt"/>
+																															</xs:simpleType>
+																														</xs:element>
+																													</xs:sequence>
+																												</xs:complexType>
+																											</xs:element>
+																											<xs:element name="ClassID" type="xs:unsignedInt" minOccurs="0"/>
+																										</xs:choice>
+																									</xs:complexType>
+																								</xs:element>
+																							</xs:sequence>
+																						</xs:complexType>
+																					</xs:element>
+																					<xs:element name="MinEgeMarks" minOccurs="0">
+																						<xs:complexType>
+																							<xs:sequence>
+																								<xs:element name="MinMarks" maxOccurs="unbounded">
+																									<xs:complexType>
+																										<xs:all>
+																											<xs:element name="SubjectID" type="xs:unsignedInt"/>
+																											<xs:element name="MinMark" type="xs:unsignedInt"/>
+																										</xs:all>
+																									</xs:complexType>
+																								</xs:element>
+																							</xs:sequence>
+																						</xs:complexType>
+																					</xs:element>
+																				</xs:choice>
+																			</xs:complexType>
+																		</xs:element>
+																	</xs:sequence>
+																</xs:complexType>
+															</xs:element>
+															<xs:element name="EntranceTestItems" minOccurs="0">
+																<xs:complexType>
+																	<xs:sequence>
+																		<xs:element name="EntranceTestItem" maxOccurs="unbounded">
+																			<xs:complexType>
+																				<xs:choice>
+																					<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+																					<xs:element name="EntranceTestTypeID" type="xs:unsignedInt" minOccurs="0"/>
+																					<xs:element name="MinScore" type="xs:decimal" minOccurs="0"/>
+																					<xs:element name="EntranceTestPriority" type="xs:integer" minOccurs="0"/>
+																					<xs:element name="EntranceTestSubject" type="tns:TEntranceTestSubject" minOccurs="0"/>
+																					<xs:element name="EntranceTestBenefits" minOccurs="0">
+																						<xs:complexType>
+																							<xs:sequence>
+																								<xs:element name="EntranceTestBenefitItem" maxOccurs="unbounded">
+																									<xs:complexType>
+																										<xs:choice>
+																											<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+																											<xs:element name="OlympicDiplomTypes" minOccurs="0">
+																												<xs:complexType>
+																													<xs:sequence>
+																														<xs:element name="OlympicDiplomTypeID" type="xs:unsignedInt" maxOccurs="unbounded"/>
+																													</xs:sequence>
+																												</xs:complexType>
+																											</xs:element>
+																											<xs:element name="BenefitKindID" type="xs:unsignedInt" minOccurs="0"/>
+																											<xs:element name="IsForAllOlympics" type="xs:boolean" minOccurs="0"/>
+																											<xs:element name="LevelForAllOlympics" type="xs:unsignedInt" minOccurs="0"/>
+																											<xs:element name="ProfileForAllOlympics" minOccurs="0">
+																												<xs:complexType>
+																													<xs:sequence>
+																														<xs:element name="ProfileID" maxOccurs="unbounded">
+																															<xs:simpleType>
+																																<xs:restriction base="xs:unsignedInt"/>
+																															</xs:simpleType>
+																														</xs:element>
+																													</xs:sequence>
+																												</xs:complexType>
+																											</xs:element>
+																											<xs:element name="ClassForAllOlympics" type="xs:unsignedInt" minOccurs="0"/>
+																											<xs:element name="MinEgeMark" type="xs:int" minOccurs="0"/>
+																											<xs:element name="Olympics" minOccurs="0">
+																												<xs:complexType>
+																													<xs:sequence>
+																														<xs:element name="OlympicID" type="xs:unsignedInt" maxOccurs="unbounded"/>
+																													</xs:sequence>
+																												</xs:complexType>
+																											</xs:element>
+																											<xs:element name="OlympicsLevels" minOccurs="0">
+																												<xs:complexType>
+																													<xs:sequence>
+																														<xs:element name="Olympic" maxOccurs="unbounded">
+																															<xs:complexType>
+																																<xs:choice>
+																																	<xs:element name="OlympicID" minOccurs="0">
+																																		<xs:simpleType>
+																																			<xs:restriction base="xs:unsignedInt"/>
+																																		</xs:simpleType>
+																																	</xs:element>
+																																	<xs:element name="LevelID" type="xs:unsignedInt" minOccurs="0"/>
+																																	<xs:element name="Profiles" minOccurs="0">
+																																		<xs:complexType>
+																																			<xs:sequence>
+																																				<xs:element name="ProfileID" maxOccurs="unbounded">
+																																					<xs:simpleType>
+																																						<xs:restriction base="xs:unsignedInt"/>
+																																					</xs:simpleType>
+																																				</xs:element>
+																																			</xs:sequence>
+																																		</xs:complexType>
+																																	</xs:element>
+																																	<xs:element name="ClassID" type="xs:unsignedInt" minOccurs="0"/>
+																																</xs:choice>
+																															</xs:complexType>
+																														</xs:element>
+																													</xs:sequence>
+																												</xs:complexType>
+																											</xs:element>
+																										</xs:choice>
+																									</xs:complexType>
+																								</xs:element>
+																							</xs:sequence>
+																						</xs:complexType>
+																					</xs:element>
+																					<xs:element name="IsForSPOandVO" type="xs:boolean" minOccurs="0"/>
+																				</xs:choice>
+																			</xs:complexType>
+																		</xs:element>
+																	</xs:sequence>
+																</xs:complexType>
+															</xs:element>
+															<xs:element name="IsSpecialQuota" type="xs:boolean"/>
+														</xs:choice>
+													</xs:complexType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="InstitutionAchievements" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="InstitutionAchievement" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:all>
+												<xs:element name="InstitutionAchievementUID" type="tns:TUID"/>
+												<xs:element name="Name">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="500"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="IdCategory" type="xs:unsignedInt"/>
+												<xs:element name="MaxValue" type="xs:decimal"/>
+												<xs:element name="CampaignUID" type="tns:TUID"/>
+											</xs:all>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="TargetOrganizations" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="TargetOrganization" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="UID" type="tns:TUID"/>
+												<xs:element name="TargetOrganizationName">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="250"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="TargetOrganizationOGRN" minOccurs="0">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="30"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="TargetOrganizationKPP" minOccurs="0">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="30"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="TargetOrganizationContracts" minOccurs="0">
+													<xs:complexType>
+														<xs:sequence>
+															<xs:element name="TargetOrganizationContract" maxOccurs="unbounded">
+																<xs:complexType>
+																	<xs:sequence>
+																		<xs:element name="UID" type="tns:TUID"/>
+																		<xs:element name="ContractOrganizationName" minOccurs="0">
+																			<xs:simpleType>
+																				<xs:restriction base="xs:string">
+																					<xs:maxLength value="250"/>
+																				</xs:restriction>
+																			</xs:simpleType>
+																		</xs:element>
+																		<xs:element name="ContractOrganizationOGRN" minOccurs="0">
+																			<xs:simpleType>
+																				<xs:restriction base="xs:string">
+																					<xs:maxLength value="30"/>
+																				</xs:restriction>
+																			</xs:simpleType>
+																		</xs:element>
+																		<xs:element name="ContractOrganizationKPP" minOccurs="0">
+																			<xs:simpleType>
+																				<xs:restriction base="xs:string">
+																					<xs:maxLength value="30"/>
+																				</xs:restriction>
+																			</xs:simpleType>
+																		</xs:element>
+																		<xs:element name="ContractNumber">
+																			<xs:simpleType>
+																				<xs:restriction base="xs:string">
+																					<xs:maxLength value="100"/>
+																				</xs:restriction>
+																			</xs:simpleType>
+																		</xs:element>
+																		<xs:element name="ContractDate" type="tns:TDate"/>
+																		<xs:element name="RegionID" type="xs:unsignedInt" minOccurs="0"/>
+																		<xs:element name="Address" minOccurs="0">
+																			<xs:simpleType>
+																				<xs:restriction base="xs:string">
+																					<xs:maxLength value="100"/>
+																				</xs:restriction>
+																			</xs:simpleType>
+																		</xs:element>
+																	</xs:sequence>
+																</xs:complexType>
+															</xs:element>
+														</xs:sequence>
+													</xs:complexType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="InstitutionPrograms" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="InstitutionProgram" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="UID" type="tns:TUID"/>
+												<xs:element name="Name">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="200"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="Code" minOccurs="0">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="10"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="Applications" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="Application" type="tns:TApplication" minOccurs="0" maxOccurs="unbounded"/>
+									<xs:element name="StatusOrUID" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="UID" type="tns:TUID"/>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="Orders" minOccurs="0">
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="OrdersOfAdmission" minOccurs="0">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="OrderOfAdmission" maxOccurs="unbounded">
+													<xs:complexType>
+														<xs:choice>
+															<xs:element name="OrderOfAdmissionUID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="CampaignUID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="OrderName" minOccurs="0">
+																<xs:simpleType>
+																	<xs:restriction base="xs:string">
+																		<xs:maxLength value="200"/>
+																	</xs:restriction>
+																</xs:simpleType>
+															</xs:element>
+															<xs:element name="OrderNumber" minOccurs="0">
+																<xs:simpleType>
+																	<xs:restriction base="xs:string">
+																		<xs:maxLength value="50"/>
+																	</xs:restriction>
+																</xs:simpleType>
+															</xs:element>
+															<xs:element name="OrderDate" type="tns:TDate" minOccurs="0"/>
+															<xs:element name="OrderDatePublished" type="tns:TDate" minOccurs="0"/>
+															<xs:element name="EducationFormID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="FinanceSourceID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="EducationLevelID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="Stage" type="xs:unsignedInt" minOccurs="0"/>
+														</xs:choice>
+													</xs:complexType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="OrdersOfException" minOccurs="0">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="OrderOfException" maxOccurs="unbounded">
+													<xs:complexType>
+														<xs:choice>
+															<xs:element name="OrderOfExceptionUID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="CampaignUID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="OrderName" minOccurs="0">
+																<xs:simpleType>
+																	<xs:restriction base="xs:string">
+																		<xs:maxLength value="200"/>
+																	</xs:restriction>
+																</xs:simpleType>
+															</xs:element>
+															<xs:element name="OrderNumber" minOccurs="0">
+																<xs:simpleType>
+																	<xs:restriction base="xs:string">
+																		<xs:maxLength value="50"/>
+																	</xs:restriction>
+																</xs:simpleType>
+															</xs:element>
+															<xs:element name="OrderDate" type="tns:TDate" minOccurs="0"/>
+															<xs:element name="OrderDatePublished" type="tns:TDate" minOccurs="0"/>
+															<xs:element name="EducationFormID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="FinanceSourceID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="EducationLevelID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="Stage" type="xs:unsignedInt" minOccurs="0"/>
+														</xs:choice>
+													</xs:complexType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="Applications" minOccurs="0">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="Application" maxOccurs="unbounded">
+													<xs:complexType>
+														<xs:choice>
+															<xs:element name="ApplicationUID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="OrderUID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="OrderTypeID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="CompetitiveGroupUID" type="tns:TUID" minOccurs="0"/>
+															<xs:element name="OrderIdLevelBudget" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="BenefitKindID" type="xs:unsignedInt" minOccurs="0"/>
+															<xs:element name="IsDisagreedDate" type="tns:TDateTime" minOccurs="0"/>
+														</xs:choice>
+													</xs:complexType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="Application" type="tns:TApplication" minOccurs="0"/>
+					</xs:choice>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="DataForDelete" minOccurs="0">
+				<xs:complexType>
+					<xs:choice>
+						<xs:element name="CompetitiveGroups" minOccurs="0">
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="CompetitiveGroupID" type="xs:unsignedInt" minOccurs="0" maxOccurs="unbounded"/>
+									<xs:element name="CompetitiveGroupUID" type="tns:TUID" minOccurs="0" maxOccurs="unbounded"/>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="Applications" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="Application" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:all>
+												<xs:element name="ApplicationNumber">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="50"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="RegistrationDate" type="tns:TDateTime"/>
+											</xs:all>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="Orders" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="OrdersOfAdmission">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="OrderOfAdmissionUID" type="tns:TUID" maxOccurs="unbounded"/>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="OrdersOfException">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="OrderOfExceptionUID" type="tns:TUID" maxOccurs="unbounded"/>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="ApplicationsInOrders" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="Application" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="ApplicationNumber">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="50"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="RegistrationDate" type="tns:TDateTime"/>
+												<xs:element name="UID" type="tns:TUID"/>
+												<xs:element name="OrderUID" type="tns:TUID"/>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:choice>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetResultImportApplication" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="PackageID" type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetResultDeleteApplication" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="PackageID" type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TAcademicDiplomaDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="RegistrationNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="CountryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="RegionId">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="QualificationTypeID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecialityID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecializationID" type="xs:unsignedInt" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TAllowEducationDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TApplication">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="FromEPGU" type="xs:boolean"/>
+			<xs:element name="ApplicationNumber" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Entrant" minOccurs="0">
+				<xs:complexType>
+					<xs:choice>
+						<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+						<xs:element name="LastName" minOccurs="0">
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:maxLength value="250"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:element>
+						<xs:element name="FirstName" minOccurs="0">
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:maxLength value="250"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:element>
+						<xs:element name="MiddleName" minOccurs="0">
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:maxLength value="250"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:element>
+						<xs:element name="GenderID" type="xs:unsignedInt" minOccurs="0"/>
+						<xs:element name="SNILS" minOccurs="0">
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:maxLength value="14"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:element>
+						<xs:element name="CustomInformation" minOccurs="0">
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:maxLength value="4000"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:element>
+						<xs:element name="EmailOrMailAddress" minOccurs="0">
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="Email" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:maxLength value="150"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="MailAddress" minOccurs="0">
+										<xs:complexType>
+											<xs:all>
+												<xs:element name="RegionID" type="xs:unsignedInt"/>
+												<xs:element name="TownTypeID" type="xs:unsignedInt"/>
+												<xs:element name="Address">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="500"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+											</xs:all>
+										</xs:complexType>
+									</xs:element>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="IsFromKrym" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="DocumentUID" type="tns:TUID"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:choice>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="RegistrationDate" type="tns:TDateTime" minOccurs="0"/>
+			<xs:element name="NeedHostel" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="StatusID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="NoSnilsReason" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="NoSnilsComment" type="xs:string" minOccurs="0"/>
+			<xs:element name="StatusComment" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="4000"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="ReturnDocumentsTypeId" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="ReturnDocumentsDate" type="tns:TDateTime" minOccurs="0"/>
+			<xs:element name="After11" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="FinSourceAndEduForms" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="FinSourceEduForm" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="CompetitiveGroupUID" type="tns:TUID"/>
+									<xs:element name="TargetOrganizationUID" type="tns:TUID" minOccurs="0"/>
+									<xs:element name="TargetOrganizationContractUID" type="tns:TUID" minOccurs="0"/>
+									<xs:element name="IsAgreedDate" type="tns:TDateTime" minOccurs="0"/>
+									<xs:element name="IsDisagreedDate" type="tns:TDateTime" minOccurs="0"/>
+									<xs:element name="IsForSPOandVO" type="xs:boolean" minOccurs="0"/>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="ApplicationCommonBenefits" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ApplicationCommonBenefit" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:all>
+									<xs:element name="UID" type="tns:TUID"/>
+									<xs:element name="CompetitiveGroupUID" type="tns:TUID"/>
+									<xs:element name="DocumentTypeID" type="xs:unsignedInt"/>
+									<xs:element name="DocumentReason">
+										<xs:complexType>
+											<xs:choice>
+												<xs:element name="OlympicDocument" type="tns:TOlympicDocument" minOccurs="0"/>
+												<xs:element name="OlympicTotalDocument" type="tns:TOlympicTotalDocument" minOccurs="0"/>
+												<xs:element name="UkraineOlympicDocument" type="tns:TUkraineOlympic" minOccurs="0"/>
+												<xs:element name="InternationalOlympiсDocument" type="tns:TInternationalOlympiс" minOccurs="0"/>
+												<xs:element name="MedicalDocuments" minOccurs="0">
+													<xs:complexType>
+														<xs:choice>
+															<xs:element name="BenefitDocument">
+																<xs:complexType>
+																	<xs:choice>
+																		<xs:element name="DisabilityDocument" type="tns:TDisabilityDocument" minOccurs="0"/>
+																		<xs:element name="MedicalDocument" type="tns:TMedicalDocument" minOccurs="0"/>
+																	</xs:choice>
+																</xs:complexType>
+															</xs:element>
+															<xs:element name="AllowEducationDocument" type="tns:TAllowEducationDocument" minOccurs="0"/>
+														</xs:choice>
+													</xs:complexType>
+												</xs:element>
+												<xs:element name="OrphanDocument" type="tns:TOrphanDocument" minOccurs="0"/>
+												<xs:element name="VeteranDocument" type="tns:TVeteranDocument" minOccurs="0"/>
+												<xs:element name="SportDocument" type="tns:TSportDocument" minOccurs="0"/>
+												<xs:element name="PauperDocument" type="tns:TPauperDocument" minOccurs="0"/>
+												<xs:element name="ParentsLostDocument" type="tns:TParentsLostDocument" minOccurs="0"/>
+												<xs:element name="StateEmployeeDocument" type="tns:TStateEmployeeDocument" minOccurs="0"/>
+												<xs:element name="RadiationWorkDocument" type="tns:TRadiationWorkDocument" minOccurs="0"/>
+												<xs:element name="CustomDocument" type="tns:TCustomDocument" minOccurs="0"/>
+												<xs:element name="SeparateQuotaDocument" type="tns:TSeparateQuotaDocument" minOccurs="0"/>
+												<xs:element name="RespublicOlympicDocument" type="tns:TRespublicOlympicDocument" minOccurs="0"/>
+											</xs:choice>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="BenefitKindID" type="xs:unsignedInt"/>
+								</xs:all>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="ApplicationDocuments" minOccurs="0">
+				<xs:complexType>
+					<xs:choice>
+						<xs:element name="EgeDocuments" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="EgeDocument" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:choice>
+												<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+												<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+												<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+												<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+												<xs:element name="DocumentYear" minOccurs="0">
+													<xs:simpleType>
+														<xs:restriction base="xs:unsignedInt">
+															<xs:minInclusive value="1800"/>
+															<xs:maxInclusive value="3000"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="Subjects" minOccurs="0">
+													<xs:complexType>
+														<xs:sequence>
+															<xs:element name="SubjectData" maxOccurs="unbounded">
+																<xs:complexType>
+																	<xs:all>
+																		<xs:element name="SubjectID" type="xs:unsignedInt"/>
+																		<xs:element name="Value" type="xs:unsignedInt"/>
+																	</xs:all>
+																</xs:complexType>
+															</xs:element>
+														</xs:sequence>
+													</xs:complexType>
+												</xs:element>
+											</xs:choice>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="GiaDocuments" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="GiaDocument" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:choice>
+												<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+												<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+												<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+												<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+												<xs:element name="DocumentOrganization" minOccurs="0">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="500"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="Subjects" minOccurs="0">
+													<xs:complexType>
+														<xs:sequence>
+															<xs:element name="SubjectData" maxOccurs="unbounded">
+																<xs:complexType>
+																	<xs:all>
+																		<xs:element name="SubjectID" type="xs:unsignedInt"/>
+																		<xs:element name="Value" type="xs:unsignedInt"/>
+																	</xs:all>
+																</xs:complexType>
+															</xs:element>
+														</xs:sequence>
+													</xs:complexType>
+												</xs:element>
+											</xs:choice>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="IdentityDocument" minOccurs="0">
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+									<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+									<xs:element name="LastName" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:maxLength value="250"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="FirstName" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:maxLength value="250"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="MiddleName" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:maxLength value="250"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="GenderID" type="xs:unsignedInt" minOccurs="0"/>
+									<xs:element name="DocumentSeries" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:minLength value="1"/>
+												<xs:maxLength value="20"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="DocumentNumber">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:minLength value="1"/>
+												<xs:maxLength value="50"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="SubdivisionCode" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:maxLength value="7"/>
+												<xs:pattern value="\s*\d\d\d\-\d\d\d\s*"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+									<xs:element name="DocumentOrganization" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:maxLength value="500"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="IdentityDocumentTypeID" type="xs:unsignedInt" minOccurs="0"/>
+									<xs:element name="NationalityTypeID" type="xs:unsignedInt" minOccurs="0"/>
+									<xs:element name="BirthDate" type="tns:TDate" minOccurs="0"/>
+									<xs:element name="BirthPlace" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:maxLength value="250"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="ReleaseCountryID" type="xs:unsignedInt"/>
+									<xs:element name="ReleasePlace">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:maxLength value="250"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="OtherIdentityDocuments" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="IdentityDocument" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:choice>
+												<xs:element name="UID" type="tns:TUID"/>
+												<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+												<xs:element name="LastName">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="250"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="FirstName">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="250"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="MiddleName" minOccurs="0">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="250"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="GenderID" type="xs:unsignedInt" minOccurs="0"/>
+												<xs:element name="DocumentSeries" minOccurs="0">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:minLength value="1"/>
+															<xs:maxLength value="20"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="DocumentNumber">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:minLength value="1"/>
+															<xs:maxLength value="50"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="SubdivisionCode" minOccurs="0">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="7"/>
+															<xs:pattern value="\s*\d\d\d\-\d\d\d\s*"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="DocumentDate" type="tns:TDate"/>
+												<xs:element name="DocumentOrganization" minOccurs="0">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="500"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+												<xs:element name="IdentityDocumentTypeID" type="xs:unsignedInt"/>
+												<xs:element name="NationalityTypeID" type="xs:unsignedInt"/>
+												<xs:element name="BirthDate" type="tns:TDate"/>
+												<xs:element name="BirthPlace" minOccurs="0">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="250"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+											</xs:choice>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="EduDocuments" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="EduDocument" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:choice>
+												<xs:element name="SchoolCertificateDocument" type="tns:TSchoolCertificateDocument" minOccurs="0"/>
+												<xs:element name="SchoolCertificateBasicDocument" type="tns:TSchoolCertificateDocument" minOccurs="0"/>
+												<xs:element name="HighEduDiplomaDocument" type="tns:THighEduDiplomaDocument" minOccurs="0"/>
+												<xs:element name="PostGraduateDiplomaDocument" type="tns:TPostGraduateDiplomaDocument" minOccurs="0"/>
+												<xs:element name="PhDDiplomaDocument" type="tns:TPhDDiplomaDocument" minOccurs="0"/>
+												<xs:element name="MiddleEduDiplomaDocument" type="tns:TMiddleEduDiplomaDocument" minOccurs="0"/>
+												<xs:element name="BasicDiplomaDocument" type="tns:TBasicDiplomaDocument" minOccurs="0"/>
+												<xs:element name="IncomplHighEduDiplomaDocument" type="tns:TIncomplHighEduDiplomaDocument" minOccurs="0"/>
+												<xs:element name="AcademicDiplomaDocument" type="tns:TAcademicDiplomaDocument" minOccurs="0"/>
+												<xs:element name="EduCustomDocument" type="tns:TEduCustomDocument" minOccurs="0"/>
+											</xs:choice>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="MilitaryCardDocument" minOccurs="0">
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+									<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+									<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+									<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+									<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+									<xs:element name="DocumentOrganization" minOccurs="0">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:maxLength value="500"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="StudentDocuments" minOccurs="0">
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="StudentDocument" type="tns:TStudentDocument" maxOccurs="unbounded"/>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="OrphanDocuments" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="OrphanDocument" type="tns:TOrphanDocument" maxOccurs="unbounded"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="SportDocuments" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="SportDocument" type="tns:TSportDocument" maxOccurs="unbounded"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="CompatriotDocuments" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="CompatriotDocument" type="tns:TCompatriotDocument" maxOccurs="unbounded"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="CustomDocuments" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="CustomDocument" type="tns:TCustomDocument" maxOccurs="unbounded"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="SeparateQuotaDocuments" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="SeparateQuotaDocument" type="tns:TSeparateQuotaDocument" maxOccurs="unbounded"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:choice>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="EntranceTestResults" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="EntranceTestResult" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+									<xs:element name="ResultValue" type="xs:decimal" minOccurs="0"/>
+									<xs:element name="ResultSourceTypeID" type="xs:unsignedInt" minOccurs="0"/>
+									<xs:element name="EntranceTestSubject" type="tns:TEntranceTestSubject" minOccurs="0"/>
+									<xs:element name="EntranceTestTypeID" type="xs:unsignedInt" minOccurs="0"/>
+									<xs:element name="CompetitiveGroupUID" type="tns:TUID" minOccurs="0"/>
+									<xs:element name="ResultDocument" minOccurs="0">
+										<xs:complexType>
+											<xs:choice>
+												<xs:element name="OlympicDocument" type="tns:TOlympicDocument" minOccurs="0"/>
+												<xs:element name="OlympicTotalDocument" type="tns:TOlympicTotalDocument" minOccurs="0"/>
+												<xs:element name="SportDocument" type="tns:TSportDocument" minOccurs="0"/>
+												<xs:element name="UkraineOlympicDocument" type="tns:TUkraineOlympic" minOccurs="0"/>
+												<xs:element name="InternationalOlympiсDocument" minOccurs="0"/>
+												<xs:element name="InstitutionDocument" type="tns:TInstitutionDocument" minOccurs="0"/>
+												<xs:element name="EgeDocumentID" type="tns:TUID" minOccurs="0"/>
+												<xs:element name="RespublicOlympicDocument" type="tns:TRespublicOlympicDocument" minOccurs="0"/>
+											</xs:choice>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="IsDistant" minOccurs="0">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="DistantPlace">
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:maxLength value="200"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="IsDisabled" minOccurs="0">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="DisabledDocumentUID" type="tns:TUID"/>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="IndividualAchievements" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="IndividualAchievement" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="IAUID" type="tns:TUID" minOccurs="0"/>
+									<xs:element name="InstitutionAchievementUID" type="tns:TUID" minOccurs="0"/>
+									<xs:element name="IAMark" type="xs:unsignedInt" minOccurs="0"/>
+									<xs:element name="IADocumentUID" type="tns:TUID" minOccurs="0"/>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TAuthData">
+		<xs:sequence>
+			<xs:element name="Login" type="xs:string"/>
+			<xs:element name="Pass" type="xs:string"/>
+			<xs:element name="InstitutionID" type="xs:int" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TBasicDiplomaDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="CountryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="RegionId">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RegistrationNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="QualificationTypeID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="ProfessionID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecialityID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="EndYear" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1800"/>
+						<xs:maxExclusive value="3000"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="GPA" type="xs:float" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TCompatriotDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="CompariotCategoryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="DocumentName" type="tns:TDocumentName" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="AdditionalInfo" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="4000"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TCustomDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentName" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="AdditionalInfo" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="4000"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:simpleType name="TDate">
+		<xs:restriction base="xs:date">
+			<xs:minInclusive value="1800-01-01"/>
+			<xs:maxInclusive value="3000-01-01"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TDateTime">
+		<xs:restriction base="xs:dateTime">
+			<xs:minInclusive value="1800-01-01T00:00:00"/>
+			<xs:maxInclusive value="3000-01-01T00:00:00"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TDisabilityDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DisabilityTypeID" type="xs:unsignedInt" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:simpleType name="TDocumentName">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="0"/>
+			<xs:maxLength value="1000"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TDocumentNumber">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="100"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TDocumentSeries">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TDocumentSeriesEmpty">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="0"/>
+			<xs:maxLength value="20"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TEduCustomDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:minLength value="1"/>
+						<xs:maxLength value="20"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="CountryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="RegionId">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentTypeNameText" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TEgeDocumentSubject">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="SubjectID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="Value" type="xs:unsignedInt" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TEntranceTestSubject">
+		<xs:choice>
+			<xs:element name="SubjectID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SubjectName" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:minLength value="1"/>
+						<xs:maxLength value="150"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="THighEduDiplomaDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber"/>
+			<xs:element name="DocumentDate" type="tns:TDate"/>
+			<xs:element name="CountryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="RegionId">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="InstitutionName" type="tns:TDocumentName" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RegistrationNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="QualificationTypeID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecialityID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecializationID" type="xs:unsignedShort" minOccurs="0"/>
+			<xs:element name="EndYear" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1800"/>
+						<xs:maxExclusive value="3000"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="GPA" type="xs:float" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TIncomplHighEduDiplomaDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="CountryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="RegionId">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RegistrationNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="QualificationTypeID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecialityID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecializationID" type="xs:unsignedShort" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TInstitutionDocument">
+		<xs:choice>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentTypeID" type="xs:unsignedInt" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:simpleType name="TInstitutionName">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="0"/>
+			<xs:maxLength value="1000"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TInternationalOlympiс">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="CountryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="OlympicName" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="255"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="OlympicProfile" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="255"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="OlympicDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="OlympicPlace" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="255"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TMedicalDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TMiddleEduDiplomaDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="CountryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="RegionId">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RegistrationNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="QualificationTypeID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecialityID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecializationID" type="xs:unsignedShort" minOccurs="0"/>
+			<xs:element name="EndYear" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1800"/>
+						<xs:maxExclusive value="3000"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="GPA" type="xs:float" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:simpleType name="TName">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="0"/>
+			<xs:maxLength value="255"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TOlympicDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DiplomaTypeID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="OlympicID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="ProfileID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="ClassNumber" type="xs:unsignedInt" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TOlympicTotalDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DiplomaTypeID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="ClassNumber" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="OlympicID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="Subjects" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="SubjectID" type="xs:unsignedInt"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TOrphanDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="OrphanCategoryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="DocumentName" type="tns:TDocumentName" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="AdditionalInfo" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="4000"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TParentsLostDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="ParentsLostCategoryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="DocumentName" type="tns:TDocumentName" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TPauperDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentName" type="tns:TDocumentName" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TPhDDiplomaDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="CountryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="RegionId">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RegistrationNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="QualificationTypeID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecialityID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecializationID" type="xs:unsignedShort" minOccurs="0"/>
+			<xs:element name="EndYear" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1800"/>
+						<xs:maxExclusive value="3000"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="GPA" type="xs:float" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:simpleType name="TPhone">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="8(\d{3})\d{7}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TPostGraduateDiplomaDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="CountryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="RegionId">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RegistrationNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="QualificationTypeID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecialityID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="SpecializationID" type="xs:unsignedShort" minOccurs="0"/>
+			<xs:element name="EndYear" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1800"/>
+						<xs:maxExclusive value="3000"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="GPA" type="xs:float" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TRadiationWorkDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="RadiationWorkCategoryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="DocumentName" type="tns:TDocumentName" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TRespublicOlympicDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DiplomaTypeID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="OlympicName" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="255"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="OlympicProfile" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="255"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="OlympicDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="OlympicPlace" type="xs:string" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TSchoolCertificateDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeriesEmpty" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="RegionId">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="EndYear" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1800"/>
+						<xs:maxExclusive value="3000"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="GPA" type="xs:float" minOccurs="0"/>
+			<xs:element name="Subjects" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="SubjectData" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:all>
+									<xs:element name="SubjectID" type="xs:unsignedInt"/>
+									<xs:element name="Value" type="xs:unsignedInt"/>
+								</xs:all>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TSeparateQuotaDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate"/>
+			<xs:element name="DocumentOrganization">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentTypeID" type="xs:unsignedInt"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:simpleType name="TSnils">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="\d{3}-\d{3}-\d{3} \d{2}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TSnilsString">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="14"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TSportDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="SportCategoryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="DocumentName" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="AdditionalInfo" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="4000"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:simpleType name="TStage">
+		<xs:restriction base="xs:int">
+			<xs:minInclusive value="1"/>
+			<xs:maxInclusive value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TStateEmployeeDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="StateEmployeeCategoryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="DocumentName" type="tns:TDocumentName" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TStudentDocument">
+		<xs:sequence>
+			<xs:element name="UID" type="tns:TUID"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="CountryID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="RegionId">
+				<xs:simpleType>
+					<xs:restriction base="xs:unsignedInt">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="InstitutionName" type="tns:TInstitutionName" minOccurs="0"/>
+			<xs:element name="InstitutionAddress" type="tns:TName" minOccurs="0"/>
+			<xs:element name="FacultyName" type="tns:TName" minOccurs="0"/>
+			<xs:element name="SpecialityName" type="tns:TName" minOccurs="0"/>
+			<xs:element name="QualificationName" type="tns:TName" minOccurs="0"/>
+			<xs:element name="BeginDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="EndDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="EducationFormID" type="xs:unsignedByte" minOccurs="0"/>
+			<xs:element name="DocumentOrganization">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TUID">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="200"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TUkraineOlympic">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DiplomaTypeID" type="xs:unsignedInt" minOccurs="0"/>
+			<xs:element name="OlympicName" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="255"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="OlympicProfile" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="255"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="OlympicDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="OlympicPlace" type="xs:string" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TVeteranDocument">
+		<xs:choice>
+			<xs:element name="UID" type="tns:TUID" minOccurs="0"/>
+			<xs:element name="OriginalReceivedDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentName" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="DocumentSeries" type="tns:TDocumentSeries" minOccurs="0"/>
+			<xs:element name="DocumentNumber" type="tns:TDocumentNumber" minOccurs="0"/>
+			<xs:element name="DocumentDate" type="tns:TDate" minOccurs="0"/>
+			<xs:element name="DocumentOrganization" minOccurs="0">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="500"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="VeteranCategoryID" type="xs:unsignedInt" minOccurs="0"/>
+		</xs:choice>
+	</xs:complexType>
+</xs:schema>

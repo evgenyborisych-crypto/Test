@@ -1,0 +1,37 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://university.sm.msr.com/schemas/outgoing">
+	<property xmlns:d2p1="http://university.sm.msr.com/schemas/outgoing" name="file" type="d2p1:file"/>
+	<objectType name="file" open="true">
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/outgoing" name="fileInfo" type="d3p1:FileInfo"/>
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/outgoing" name="recordList" type="d3p1:RecordList"/>
+	</objectType>
+	<objectType name="FileInfo">
+		<property name="fileSender">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" minLength="1" maxLength="12"/>
+		</property>
+		<property name="version" type="xs:string" fixed="true" default="1.0"/>
+		<property name="recordCount">
+			<typeDef xsi:type="ValueType" base="xs:int" variety="Atomic" minInclusive="1" maxInclusive="99999"/>
+		</property>
+	</objectType>
+	<objectType name="Record">
+		<property name="recordId">
+			<typeDef xsi:type="ValueType" base="xs:int" variety="Atomic" minInclusive="1" maxInclusive="99999"/>
+		</property>
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/outgoing" name="incomingRecordInfo" type="d3p1:RecordInfo"/>
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/outgoing" name="error" type="d3p1:RejectionReason" upperBound="-1"/>
+	</objectType>
+	<objectType name="RecordInfo">
+		<property name="recordId">
+			<typeDef xsi:type="ValueType" base="xs:int" variety="Atomic" minInclusive="1" maxInclusive="99999"/>
+		</property>
+		<property name="filename" type="xs:string"/>
+	</objectType>
+	<objectType name="RecordList">
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/outgoing" name="record" type="d3p1:Record" upperBound="-1"/>
+	</objectType>
+	<objectType name="RejectionReason">
+		<property name="code" type="xs:int"/>
+		<property name="message" type="xs:string"/>
+		<property name="comment" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+</package>

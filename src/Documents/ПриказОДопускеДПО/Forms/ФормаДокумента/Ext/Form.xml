@@ -1,0 +1,963 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="бит_СогласованиеПриказаПоСлушателям" id="626">
+			<EnableContentChange>true</EnableContentChange>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Согласование приказа по слушателям</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Согласование приказа по слушателям</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Vertical</Group>
+			<Representation>StrongSeparation</Representation>
+			<BackColor>#F5F5F5</BackColor>
+			<ExtendedTooltip name="бит_СогласованиеПриказаПоСлушателямРасширеннаяПодсказка" id="627"/>
+			<ChildItems>
+				<InputField name="бит_СтатусСогласования" id="628">
+					<DataPath>бит_СтатусСогласования</DataPath>
+					<Enabled>false</Enabled>
+					<ReadOnly>true</ReadOnly>
+					<TitleLocation>None</TitleLocation>
+					<ToolTipRepresentation>Button</ToolTipRepresentation>
+					<HorizontalStretch>false</HorizontalStretch>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<Font ref="style:NormalTextFont" height="14" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+					<ContextMenu name="бит_СтатусСогласованияКонтекстноеМеню" id="629"/>
+					<ExtendedTooltip name="бит_СтатусСогласованияРасширеннаяПодсказка" id="630"/>
+				</InputField>
+				<UsualGroup name="бит_КомандыСогласованияПриказаПоСлушателям" id="631">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Команды согласования приказа по слушателям</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Команды согласования приказа по слушателям</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="бит_КомандыСогласованияПриказаПоСлушателямРасширеннаяПодсказка" id="632"/>
+					<ChildItems>
+						<Button name="бит_СогласованиеПриказаПоСлушателям_Назад" id="633">
+							<Type>UsualButton</Type>
+							<Representation>PictureAndText</Representation>
+							<Enabled>false</Enabled>
+							<CommandName>Form.Command.бит_СогласованиеПриказаПоСлушателям_Назад</CommandName>
+							<Picture>
+								<xr:Ref>StdPicture.MoveLeft</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</Picture>
+							<PictureLocation>Left</PictureLocation>
+							<ExtendedTooltip name="бит_СогласованиеПриказаПоСлушателям_НазадРасширеннаяПодсказка" id="634"/>
+						</Button>
+						<Button name="бит_СогласованиеПриказаПоСлушателям_Далее" id="635">
+							<Type>UsualButton</Type>
+							<Representation>PictureAndText</Representation>
+							<Enabled>false</Enabled>
+							<CommandName>Form.Command.бит_СогласованиеПриказаПоСлушателям_Далее</CommandName>
+							<Picture>
+								<xr:Ref>StdPicture.MoveRight</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</Picture>
+							<PictureLocation>Right</PictureLocation>
+							<ExtendedTooltip name="бит_СогласованиеПриказаПоСлушателям_ДалееРасширеннаяПодсказка" id="636"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ВидОперации" id="348">
+			<DataPath>Объект.ВидОперации</DataPath>
+			<ContextMenu name="ВидОперацииКонтекстноеМеню" id="349"/>
+			<ExtendedTooltip name="ВидОперацииРасширеннаяПодсказка" id="475"/>
+			<Events>
+				<Event name="OnChange">ВидОперацииПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="Группа6" id="203">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="476"/>
+			<ChildItems>
+				<UsualGroup name="Группа7" id="205">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа7РасширеннаяПодсказка" id="477"/>
+					<ChildItems>
+						<UsualGroup name="Группа3" id="78">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="478"/>
+							<ChildItems>
+								<UsualGroup name="Группа1" id="76">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="479"/>
+									<ChildItems>
+										<InputField name="Номер" id="1">
+											<DataPath>Объект.Number</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+											<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="480"/>
+										</InputField>
+										<InputField name="НомерПриказа" id="5">
+											<DataPath>Объект.НомерПриказа</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="НомерПриказаКонтекстноеМеню" id="6"/>
+											<ExtendedTooltip name="НомерПриказаРасширеннаяПодсказка" id="481"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа2" id="77">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="482"/>
+									<ChildItems>
+										<InputField name="Дата" id="3">
+											<DataPath>Объект.Date</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+											<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="483"/>
+										</InputField>
+										<InputField name="ДатаПриказа" id="7">
+											<DataPath>Объект.ДатаПриказа</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДатаПриказаКонтекстноеМеню" id="8"/>
+											<ExtendedTooltip name="ДатаПриказаРасширеннаяПодсказка" id="484"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="бит_Подразделение" id="587">
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="бит_ПодразделениеКонтекстноеМеню" id="588"/>
+							<ExtendedTooltip name="бит_ПодразделениеРасширеннаяПодсказка" id="589"/>
+						</InputField>
+						<InputField name="ЦиклДПО" id="15">
+							<DataPath>Объект.ЦиклДПО</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="ЦиклДПОКонтекстноеМеню" id="16"/>
+							<ExtendedTooltip name="ЦиклДПОРасширеннаяПодсказка" id="485"/>
+							<Events>
+								<Event name="OnChange">ЦиклДПОПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ФормаКонтроля" id="216">
+							<ContextMenu name="ФормаКонтроляКонтекстноеМеню" id="217"/>
+							<ExtendedTooltip name="ФормаКонтроляРасширеннаяПодсказка" id="486"/>
+						</InputField>
+						<UsualGroup name="Группа4" id="212">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="487"/>
+							<ChildItems>
+								<UsualGroup name="Группа5" id="187">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="488"/>
+									<ChildItems>
+										<LabelField name="Факультет" id="11">
+											<DataPath>Объект.Факультет</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<Hiperlink>true</Hiperlink>
+											<ContextMenu name="ФакультетКонтекстноеМеню" id="12"/>
+											<ExtendedTooltip name="ФакультетРасширеннаяПодсказка" id="489"/>
+										</LabelField>
+										<LabelField name="Кафедра" id="19">
+											<DataPath>Объект.Кафедра</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<Hiperlink>true</Hiperlink>
+											<ContextMenu name="КафедраКонтекстноеМеню" id="20"/>
+											<ExtendedTooltip name="КафедраРасширеннаяПодсказка" id="490"/>
+										</LabelField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа9" id="214">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа9РасширеннаяПодсказка" id="491"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаСроки" id="189">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Сроки проведения</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа сроки</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>StrongSeparation</Representation>
+											<ExtendedTooltip name="ГруппаСрокиРасширеннаяПодсказка" id="492"/>
+											<ChildItems>
+												<InputField name="ДатаС" id="191">
+													<DataPath>Объект.ДатаС</DataPath>
+													<ContextMenu name="ДатаСКонтекстноеМеню" id="192"/>
+													<ExtendedTooltip name="ДатаСРасширеннаяПодсказка" id="493"/>
+												</InputField>
+												<InputField name="ДатаПо" id="194">
+													<DataPath>Объект.ДатаПо</DataPath>
+													<ContextMenu name="ДатаПоКонтекстноеМеню" id="195"/>
+													<ExtendedTooltip name="ДатаПоРасширеннаяПодсказка" id="494"/>
+												</InputField>
+												<InputField name="Причина" id="197">
+													<DataPath>Объект.Причина</DataPath>
+													<ContextMenu name="ПричинаКонтекстноеМеню" id="198"/>
+													<ExtendedTooltip name="ПричинаРасширеннаяПодсказка" id="495"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа8" id="207">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа8РасширеннаяПодсказка" id="496"/>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="Страницы" id="29">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="497"/>
+			<ChildItems>
+				<Page name="ГруппаСлушатели" id="30">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Слушатели</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа слушатели</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаСлушателиРасширеннаяПодсказка" id="498"/>
+					<ChildItems>
+						<Table name="Слушатели" id="31">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Слушатели</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СлушателиКонтекстноеМеню" id="32"/>
+							<AutoCommandBar name="СлушателиКоманднаяПанель" id="33">
+								<ChildItems>
+									<Button name="КомандаЗаполнить" id="84">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.КомандаЗаполнить</CommandName>
+										<ExtendedTooltip name="КомандаЗаполнитьРасширеннаяПодсказка" id="499"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СлушателиРасширеннаяПодсказка" id="500"/>
+							<SearchStringAddition name="СлушателиСтрокаПоиска" id="501">
+								<AdditionSource>
+									<Item>Слушатели</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СлушателиСтрокаПоискаКонтекстноеМеню" id="502"/>
+								<ExtendedTooltip name="СлушателиСтрокаПоискаРасширеннаяПодсказка" id="503"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СлушателиСостояниеПросмотра" id="504">
+								<AdditionSource>
+									<Item>Слушатели</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СлушателиСостояниеПросмотраКонтекстноеМеню" id="505"/>
+								<ExtendedTooltip name="СлушателиСостояниеПросмотраРасширеннаяПодсказка" id="506"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СлушателиУправлениеПоиском" id="507">
+								<AdditionSource>
+									<Item>Слушатели</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СлушателиУправлениеПоискомКонтекстноеМеню" id="508"/>
+								<ExtendedTooltip name="СлушателиУправлениеПоискомРасширеннаяПодсказка" id="509"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="BeforeDeleteRow">СлушателиПередУдалением</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="СлушателиНомерСтроки" id="34">
+									<DataPath>Объект.Слушатели.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СлушателиНомерСтрокиКонтекстноеМеню" id="35"/>
+									<ExtendedTooltip name="СлушателиНомерСтрокиРасширеннаяПодсказка" id="510"/>
+								</LabelField>
+								<ColumnGroup name="СлушателиГруппа1" id="245">
+									<Group>InCell</Group>
+									<ExtendedTooltip name="СлушателиГруппа1РасширеннаяПодсказка" id="511"/>
+									<ChildItems>
+										<InputField name="СлушателиСлушатель" id="36">
+											<DataPath>Объект.Слушатели.Слушатель</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="СлушателиСлушательКонтекстноеМеню" id="37"/>
+											<ExtendedTooltip name="СлушателиСлушательРасширеннаяПодсказка" id="512"/>
+										</InputField>
+										<LabelField name="СлушателиСлушательКод" id="246">
+											<DataPath>Объект.Слушатели.Слушатель.Code</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="СлушателиСлушательКодКонтекстноеМеню" id="247"/>
+											<ExtendedTooltip name="СлушателиСлушательКодРасширеннаяПодсказка" id="513"/>
+										</LabelField>
+									</ChildItems>
+								</ColumnGroup>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаФормыАттестации" id="219">
+					<Visible>false</Visible>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Формы аттестации</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница формы аттестации</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаФормыАттестацииРасширеннаяПодсказка" id="514"/>
+					<ChildItems>
+						<Table name="ФормыАттестации" id="221">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ФормыАттестации</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ФормыАттестацииКонтекстноеМеню" id="222"/>
+							<AutoCommandBar name="ФормыАттестацииКоманднаяПанель" id="223"/>
+							<ExtendedTooltip name="ФормыАттестацииРасширеннаяПодсказка" id="515"/>
+							<SearchStringAddition name="ФормыАттестацииСтрокаПоиска" id="516">
+								<AdditionSource>
+									<Item>ФормыАттестации</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ФормыАттестацииСтрокаПоискаКонтекстноеМеню" id="517"/>
+								<ExtendedTooltip name="ФормыАттестацииСтрокаПоискаРасширеннаяПодсказка" id="518"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ФормыАттестацииСостояниеПросмотра" id="519">
+								<AdditionSource>
+									<Item>ФормыАттестации</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ФормыАттестацииСостояниеПросмотраКонтекстноеМеню" id="520"/>
+								<ExtendedTooltip name="ФормыАттестацииСостояниеПросмотраРасширеннаяПодсказка" id="521"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ФормыАттестацииУправлениеПоиском" id="522">
+								<AdditionSource>
+									<Item>ФормыАттестации</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ФормыАттестацииУправлениеПоискомКонтекстноеМеню" id="523"/>
+								<ExtendedTooltip name="ФормыАттестацииУправлениеПоискомРасширеннаяПодсказка" id="524"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ФормыАттестацииНомерСтроки" id="240">
+									<DataPath>Объект.ФормыАттестации.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ФормыАттестацииНомерСтрокиКонтекстноеМеню" id="241"/>
+									<ExtendedTooltip name="ФормыАттестацииНомерСтрокиРасширеннаяПодсказка" id="525"/>
+								</LabelField>
+								<InputField name="ФормыАттестацииФормаАттестации" id="243">
+									<DataPath>Объект.ФормыАттестации.ФормаАттестации</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ФормыАттестацииФормаАттестацииКонтекстноеМеню" id="244"/>
+									<ExtendedTooltip name="ФормыАттестацииФормаАттестацииРасширеннаяПодсказка" id="526"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаОтветственныеЛица" id="82">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ответственные лица</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ответственные лица</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаОтветственныеЛицаРасширеннаяПодсказка" id="527"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаСогласовано" id="66">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Согласовано</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ГруппаСогласованоРасширеннаяПодсказка" id="528"/>
+							<ChildItems>
+								<Table name="Согласовано" id="67">
+									<Representation>List</Representation>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.Согласовано</DataPath>
+									<SearchStringLocation>None</SearchStringLocation>
+									<ViewStatusLocation>None</ViewStatusLocation>
+									<SearchControlLocation>None</SearchControlLocation>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="СогласованоКонтекстноеМеню" id="68"/>
+									<AutoCommandBar name="СогласованоКоманднаяПанель" id="69"/>
+									<ExtendedTooltip name="СогласованоРасширеннаяПодсказка" id="529"/>
+									<SearchStringAddition name="СогласованоСтрокаПоиска" id="530">
+										<AdditionSource>
+											<Item>Согласовано</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СогласованоСтрокаПоискаКонтекстноеМеню" id="531"/>
+										<ExtendedTooltip name="СогласованоСтрокаПоискаРасширеннаяПодсказка" id="532"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="СогласованоСостояниеПросмотра" id="533">
+										<AdditionSource>
+											<Item>Согласовано</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="СогласованоСостояниеПросмотраКонтекстноеМеню" id="534"/>
+										<ExtendedTooltip name="СогласованоСостояниеПросмотраРасширеннаяПодсказка" id="535"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="СогласованоУправлениеПоиском" id="536">
+										<AdditionSource>
+											<Item>Согласовано</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="СогласованоУправлениеПоискомКонтекстноеМеню" id="537"/>
+										<ExtendedTooltip name="СогласованоУправлениеПоискомРасширеннаяПодсказка" id="538"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="СогласованоНомерСтроки" id="70">
+											<DataPath>Объект.Согласовано.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="СогласованоНомерСтрокиКонтекстноеМеню" id="71"/>
+											<ExtendedTooltip name="СогласованоНомерСтрокиРасширеннаяПодсказка" id="539"/>
+										</LabelField>
+										<InputField name="СогласованоДолжность" id="72">
+											<DataPath>Объект.Согласовано.Должность</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="СогласованоДолжностьКонтекстноеМеню" id="73"/>
+											<ExtendedTooltip name="СогласованоДолжностьРасширеннаяПодсказка" id="540"/>
+										</InputField>
+										<InputField name="СогласованоСотрудник" id="74">
+											<DataPath>Объект.Согласовано.Сотрудник</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="СогласованоСотрудникКонтекстноеМеню" id="75"/>
+											<ExtendedTooltip name="СогласованоСотрудникРасширеннаяПодсказка" id="541"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаИсполнитель" id="56">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Исполнитель</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ГруппаИсполнительРасширеннаяПодсказка" id="542"/>
+							<ChildItems>
+								<Table name="Исполнитель" id="57">
+									<Representation>List</Representation>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.Исполнитель</DataPath>
+									<SearchStringLocation>None</SearchStringLocation>
+									<ViewStatusLocation>None</ViewStatusLocation>
+									<SearchControlLocation>None</SearchControlLocation>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ИсполнительКонтекстноеМеню" id="58"/>
+									<AutoCommandBar name="ИсполнительКоманднаяПанель" id="59"/>
+									<ExtendedTooltip name="ИсполнительРасширеннаяПодсказка" id="543"/>
+									<SearchStringAddition name="ИсполнительСтрокаПоиска" id="544">
+										<AdditionSource>
+											<Item>Исполнитель</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ИсполнительСтрокаПоискаКонтекстноеМеню" id="545"/>
+										<ExtendedTooltip name="ИсполнительСтрокаПоискаРасширеннаяПодсказка" id="546"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ИсполнительСостояниеПросмотра" id="547">
+										<AdditionSource>
+											<Item>Исполнитель</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ИсполнительСостояниеПросмотраКонтекстноеМеню" id="548"/>
+										<ExtendedTooltip name="ИсполнительСостояниеПросмотраРасширеннаяПодсказка" id="549"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ИсполнительУправлениеПоиском" id="550">
+										<AdditionSource>
+											<Item>Исполнитель</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ИсполнительУправлениеПоискомКонтекстноеМеню" id="551"/>
+										<ExtendedTooltip name="ИсполнительУправлениеПоискомРасширеннаяПодсказка" id="552"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="ИсполнительНомерСтроки" id="60">
+											<DataPath>Объект.Исполнитель.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ИсполнительНомерСтрокиКонтекстноеМеню" id="61"/>
+											<ExtendedTooltip name="ИсполнительНомерСтрокиРасширеннаяПодсказка" id="553"/>
+										</LabelField>
+										<InputField name="ИсполнительДолжность" id="62">
+											<DataPath>Объект.Исполнитель.Должность</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ИсполнительДолжностьКонтекстноеМеню" id="63"/>
+											<ExtendedTooltip name="ИсполнительДолжностьРасширеннаяПодсказка" id="554"/>
+										</InputField>
+										<InputField name="ИсполнительСотрудник" id="64">
+											<DataPath>Объект.Исполнитель.Сотрудник</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ИсполнительСотрудникКонтекстноеМеню" id="65"/>
+											<ExtendedTooltip name="ИсполнительСотрудникРасширеннаяПодсказка" id="555"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаПроектВносит" id="46">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Проект вносит</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ГруппаПроектВноситРасширеннаяПодсказка" id="556"/>
+							<ChildItems>
+								<Table name="ПроектВносит" id="47">
+									<Representation>List</Representation>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.ПроектВносит</DataPath>
+									<SearchStringLocation>None</SearchStringLocation>
+									<ViewStatusLocation>None</ViewStatusLocation>
+									<SearchControlLocation>None</SearchControlLocation>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ПроектВноситКонтекстноеМеню" id="48"/>
+									<AutoCommandBar name="ПроектВноситКоманднаяПанель" id="49"/>
+									<ExtendedTooltip name="ПроектВноситРасширеннаяПодсказка" id="557"/>
+									<SearchStringAddition name="ПроектВноситСтрокаПоиска" id="558">
+										<AdditionSource>
+											<Item>ПроектВносит</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ПроектВноситСтрокаПоискаКонтекстноеМеню" id="559"/>
+										<ExtendedTooltip name="ПроектВноситСтрокаПоискаРасширеннаяПодсказка" id="560"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ПроектВноситСостояниеПросмотра" id="561">
+										<AdditionSource>
+											<Item>ПроектВносит</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ПроектВноситСостояниеПросмотраКонтекстноеМеню" id="562"/>
+										<ExtendedTooltip name="ПроектВноситСостояниеПросмотраРасширеннаяПодсказка" id="563"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ПроектВноситУправлениеПоиском" id="564">
+										<AdditionSource>
+											<Item>ПроектВносит</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ПроектВноситУправлениеПоискомКонтекстноеМеню" id="565"/>
+										<ExtendedTooltip name="ПроектВноситУправлениеПоискомРасширеннаяПодсказка" id="566"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="ПроектВноситНомерСтроки" id="50">
+											<DataPath>Объект.ПроектВносит.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ПроектВноситНомерСтрокиКонтекстноеМеню" id="51"/>
+											<ExtendedTooltip name="ПроектВноситНомерСтрокиРасширеннаяПодсказка" id="567"/>
+										</LabelField>
+										<InputField name="ПроектВноситДолжность" id="52">
+											<DataPath>Объект.ПроектВносит.Должность</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ПроектВноситДолжностьКонтекстноеМеню" id="53"/>
+											<ExtendedTooltip name="ПроектВноситДолжностьРасширеннаяПодсказка" id="568"/>
+										</InputField>
+										<InputField name="ПроектВноситСотрудник" id="54">
+											<DataPath>Объект.ПроектВносит.Сотрудник</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ПроектВноситСотрудникКонтекстноеМеню" id="55"/>
+											<ExtendedTooltip name="ПроектВноситСотрудникРасширеннаяПодсказка" id="569"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаОснования" id="452">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основания</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница основания</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаОснованияРасширеннаяПодсказка" id="570"/>
+					<ChildItems>
+						<Table name="Основания" id="454">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Основания</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ОснованияКонтекстноеМеню" id="455"/>
+							<AutoCommandBar name="ОснованияКоманднаяПанель" id="456"/>
+							<ExtendedTooltip name="ОснованияРасширеннаяПодсказка" id="571"/>
+							<SearchStringAddition name="ОснованияСтрокаПоиска" id="572">
+								<AdditionSource>
+									<Item>Основания</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОснованияСтрокаПоискаКонтекстноеМеню" id="573"/>
+								<ExtendedTooltip name="ОснованияСтрокаПоискаРасширеннаяПодсказка" id="574"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ОснованияСостояниеПросмотра" id="575">
+								<AdditionSource>
+									<Item>Основания</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ОснованияСостояниеПросмотраКонтекстноеМеню" id="576"/>
+								<ExtendedTooltip name="ОснованияСостояниеПросмотраРасширеннаяПодсказка" id="577"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ОснованияУправлениеПоиском" id="578">
+								<AdditionSource>
+									<Item>Основания</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ОснованияУправлениеПоискомКонтекстноеМеню" id="579"/>
+								<ExtendedTooltip name="ОснованияУправлениеПоискомРасширеннаяПодсказка" id="580"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ОснованияНомерСтроки" id="467">
+									<DataPath>Объект.Основания.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОснованияНомерСтрокиКонтекстноеМеню" id="468"/>
+									<ExtendedTooltip name="ОснованияНомерСтрокиРасширеннаяПодсказка" id="581"/>
+								</LabelField>
+								<InputField name="ОснованияОснование" id="470">
+									<DataPath>Объект.Основания.Основание</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОснованияОснованиеКонтекстноеМеню" id="471"/>
+									<ExtendedTooltip name="ОснованияОснованиеРасширеннаяПодсказка" id="582"/>
+									<Events>
+										<Event name="OnChange">ОснованияОснованиеПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="ОснованияОснованиеТекст" id="473">
+									<DataPath>Объект.Основания.ОснованиеТекст</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ОснованияОснованиеТекстКонтекстноеМеню" id="474"/>
+									<ExtendedTooltip name="ОснованияОснованиеТекстРасширеннаяПодсказка" id="583"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="бит_СтраницаСогласующие" id="590">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Согласующие</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Согласующие</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="бит_СтраницаСогласующиеРасширеннаяПодсказка" id="591"/>
+					<ChildItems>
+						<Table name="бит_Согласующие" id="592">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.бит_Согласующие</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="бит_СогласующиеКонтекстноеМеню" id="593"/>
+							<AutoCommandBar name="бит_СогласующиеКоманднаяПанель" id="594"/>
+							<ExtendedTooltip name="бит_СогласующиеРасширеннаяПодсказка" id="595"/>
+							<SearchStringAddition name="бит_СогласующиеСтрокаПоиска" id="596">
+								<AdditionSource>
+									<Item>бит_Согласующие</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="бит_СогласующиеСтрокаПоискаКонтекстноеМеню" id="597"/>
+								<ExtendedTooltip name="бит_СогласующиеСтрокаПоискаРасширеннаяПодсказка" id="598"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="бит_СогласующиеСостояниеПросмотра" id="599">
+								<AdditionSource>
+									<Item>бит_Согласующие</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="бит_СогласующиеСостояниеПросмотраКонтекстноеМеню" id="600"/>
+								<ExtendedTooltip name="бит_СогласующиеСостояниеПросмотраРасширеннаяПодсказка" id="601"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="бит_СогласующиеУправлениеПоиском" id="602">
+								<AdditionSource>
+									<Item>бит_Согласующие</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="бит_СогласующиеУправлениеПоискомКонтекстноеМеню" id="603"/>
+								<ExtendedTooltip name="бит_СогласующиеУправлениеПоискомРасширеннаяПодсказка" id="604"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="бит_СогласующиеНомерСтроки" id="605">
+									<DataPath>Объект.бит_Согласующие.LineNumber</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="бит_СогласующиеНомерСтрокиКонтекстноеМеню" id="606"/>
+									<ExtendedTooltip name="бит_СогласующиеНомерСтрокиРасширеннаяПодсказка" id="607"/>
+								</LabelField>
+								<InputField name="бит_СогласующиеНомерЭтапа" id="608">
+									<DataPath>Объект.бит_Согласующие.НомерЭтапа</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="бит_СогласующиеНомерЭтапаКонтекстноеМеню" id="609"/>
+									<ExtendedTooltip name="бит_СогласующиеНомерЭтапаРасширеннаяПодсказка" id="610"/>
+								</InputField>
+								<InputField name="бит_СогласующиеНомерСогласующегоВЭтапе" id="611">
+									<DataPath>Объект.бит_Согласующие.НомерСогласующегоВЭтапе</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="бит_СогласующиеНомерСогласующегоВЭтапеКонтекстноеМеню" id="612"/>
+									<ExtendedTooltip name="бит_СогласующиеНомерСогласующегоВЭтапеРасширеннаяПодсказка" id="613"/>
+								</InputField>
+								<InputField name="бит_СогласующиеСогласующий" id="614">
+									<DataPath>Объект.бит_Согласующие.Согласующий</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="бит_СогласующиеСогласующийКонтекстноеМеню" id="615"/>
+									<ExtendedTooltip name="бит_СогласующиеСогласующийРасширеннаяПодсказка" id="616"/>
+								</InputField>
+								<InputField name="бит_СогласующиеДолжность" id="617">
+									<DataPath>Объект.бит_Согласующие.Должность</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="бит_СогласующиеДолжностьКонтекстноеМеню" id="618"/>
+									<ExtendedTooltip name="бит_СогласующиеДолжностьРасширеннаяПодсказка" id="619"/>
+								</InputField>
+								<CheckBoxField name="бит_СогласующиеСогласовано" id="620">
+									<DataPath>Объект.бит_Согласующие.Согласовано</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="бит_СогласующиеСогласованоКонтекстноеМеню" id="621"/>
+									<ExtendedTooltip name="бит_СогласующиеСогласованоРасширеннаяПодсказка" id="622"/>
+								</CheckBoxField>
+								<InputField name="бит_СогласующиеКомментарий" id="623">
+									<DataPath>Объект.бит_Согласующие.Комментарий</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="бит_СогласующиеКомментарийКонтекстноеМеню" id="624"/>
+									<ExtendedTooltip name="бит_СогласующиеКомментарийРасширеннаяПодсказка" id="625"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<InputField name="Основание" id="176">
+			<DataPath>Объект.Основание</DataPath>
+			<Visible>false</Visible>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="ОснованиеКонтекстноеМеню" id="177"/>
+			<ExtendedTooltip name="ОснованиеРасширеннаяПодсказка" id="584"/>
+		</InputField>
+		<InputField name="Ответственный" id="25">
+			<DataPath>Объект.Ответственный</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="585"/>
+		</InputField>
+		<InputField name="Комментарий" id="248">
+			<DataPath>Объект.Комментарий</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="249"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="586"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ПриказОДопускеДПО</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="ПараметрыПодключаемыхКоманд" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Параметры подключаемых команд</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="бит_СтатусСогласования" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус согласования</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.бит_СтатусыСогласованияПриказовПоСлушателям</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="КомандаЗаполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаЗаполнить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="бит_СогласованиеПриказаПоСлушателям_Назад" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Назад</v8:content>
+				</v8:item>
+			</Title>
+			<Picture>
+				<xr:Ref>StdPicture.MoveLeft</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>бит_СогласованиеПриказаПоСлушателям_Назад</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="бит_СогласованиеПриказаПоСлушателям_Далее" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Далее</v8:content>
+				</v8:item>
+			</Title>
+			<Picture>
+				<xr:Ref>StdPicture.MoveRight</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>бит_СогласованиеПриказаПоСлушателям_Далее</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+	</Commands>
+</Form>

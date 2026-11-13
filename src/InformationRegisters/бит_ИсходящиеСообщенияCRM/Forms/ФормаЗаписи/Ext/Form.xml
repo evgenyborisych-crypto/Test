@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Период" id="1">
+			<DataPath>Запись.Period</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="ПериодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Идентификатор" id="4">
+			<DataPath>Запись.Объект</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditFormat>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ЧН=; ЧГ=0</v8:content>
+				</v8:item>
+			</EditFormat>
+			<ContextMenu name="ИдентификаторКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ИдентификаторРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<UsualGroup name="ГруппаСостояниеОшибка" id="19">
+			<ReadOnly>true</ReadOnly>
+			<EnableContentChange>true</EnableContentChange>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаСостояниеОшибкаРасширеннаяПодсказка" id="20"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаКодСостояния" id="21">
+					<ReadOnly>true</ReadOnly>
+					<EnableContentChange>true</EnableContentChange>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаКодСостоянияРасширеннаяПодсказка" id="22"/>
+					<ChildItems>
+						<LabelDecoration name="ДекорацияКодСостоянияЗаголовок" id="23">
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Код состояния:</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ДекорацияКодСостоянияЗаголовокКонтекстноеМеню" id="24"/>
+							<ExtendedTooltip name="ДекорацияКодСостоянияЗаголовокРасширеннаяПодсказка" id="25"/>
+						</LabelDecoration>
+						<LabelDecoration name="ДекорацияКодСостояния" id="26">
+							<Font ref="style:NormalTextFont" height="24" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>----</v8:content>
+								</v8:item>
+							</Title>
+							<GroupHorizontalAlign>Center</GroupHorizontalAlign>
+							<ContextMenu name="ДекорацияКодСостоянияКонтекстноеМеню" id="27"/>
+							<ExtendedTooltip name="ДекорацияКодСостоянияРасширеннаяПодсказка" id="28"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<TextDocumentField name="ТекстОшибки" id="16">
+					<DataPath>Запись.ТекстОшибки</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Height>3</Height>
+					<ContextMenu name="ТекстОшибкиКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ТекстОшибкиРасширеннаяПодсказка" id="18"/>
+				</TextDocumentField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаЗапросОтвет" id="29">
+			<ReadOnly>true</ReadOnly>
+			<EnableContentChange>true</EnableContentChange>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаЗапросОтветРасширеннаяПодсказка" id="30"/>
+			<ChildItems>
+				<TextDocumentField name="ТекстЗапроса" id="10">
+					<DataPath>Запись.ТекстЗапроса</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ТекстЗапросаКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ТекстЗапросаРасширеннаяПодсказка" id="12"/>
+				</TextDocumentField>
+				<TextDocumentField name="ТекстОтвета" id="13">
+					<DataPath>Запись.ТекстОтвета</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ТекстОтветаКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="ТекстОтветаРасширеннаяПодсказка" id="15"/>
+				</TextDocumentField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Запись" id="1">
+			<Type>
+				<v8:Type>cfg:InformationRegisterRecordManager.бит_ИсходящиеСообщенияCRM</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

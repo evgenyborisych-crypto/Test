@@ -1,0 +1,373 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="СоздатьВедомости" id="32">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.СоздатьВедомости</CommandName>
+				<ExtendedTooltip name="СоздатьВедомостиРасширеннаяПодсказка" id="46"/>
+			</Button>
+			<Button name="ФормаКомандаПечать" id="43">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.КомандаПечать</CommandName>
+				<ExtendedTooltip name="ФормаКомандаПечатьРасширеннаяПодсказка" id="47"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="ВидыНагрузки" id="16">
+			<ChangeRowSet>false</ChangeRowSet>
+			<ChangeRowOrder>false</ChangeRowOrder>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ВидыНагрузки</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ВидыНагрузкиКонтекстноеМеню" id="17"/>
+			<AutoCommandBar name="ВидыНагрузкиКоманднаяПанель" id="18">
+				<Autofill>false</Autofill>
+				<ChildItems>
+					<Button name="ВидыНагрузкиВидыНагрузкиВыделитьВсе" id="44">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВидыНагрузкиВыделитьВсе</CommandName>
+						<ExtendedTooltip name="ВидыНагрузкиВидыНагрузкиВыделитьВсеРасширеннаяПодсказка" id="48"/>
+					</Button>
+					<Button name="ВидыНагрузкиВидыНагрузкиСнятьВыделение" id="45">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВидыНагрузкиСнятьВыделение</CommandName>
+						<Picture>
+							<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+							<xr:LoadTransparent>true</xr:LoadTransparent>
+						</Picture>
+						<ExtendedTooltip name="ВидыНагрузкиВидыНагрузкиСнятьВыделениеРасширеннаяПодсказка" id="49"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ВидыНагрузкиРасширеннаяПодсказка" id="50"/>
+			<SearchStringAddition name="ВидыНагрузкиСтрокаПоиска" id="51">
+				<AdditionSource>
+					<Item>ВидыНагрузки</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыНагрузкиСтрокаПоискаКонтекстноеМеню" id="52"/>
+				<ExtendedTooltip name="ВидыНагрузкиСтрокаПоискаРасширеннаяПодсказка" id="53"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ВидыНагрузкиСостояниеПросмотра" id="54">
+				<AdditionSource>
+					<Item>ВидыНагрузки</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыНагрузкиСостояниеПросмотраКонтекстноеМеню" id="55"/>
+				<ExtendedTooltip name="ВидыНагрузкиСостояниеПросмотраРасширеннаяПодсказка" id="56"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ВидыНагрузкиУправлениеПоиском" id="57">
+				<AdditionSource>
+					<Item>ВидыНагрузки</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыНагрузкиУправлениеПоискомКонтекстноеМеню" id="58"/>
+				<ExtendedTooltip name="ВидыНагрузкиУправлениеПоискомРасширеннаяПодсказка" id="59"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<CheckBoxField name="ВидыНагрузкиФлаг" id="21">
+					<DataPath>Объект.ВидыНагрузки.Флаг</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Использовать</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ВидыНагрузкиФлагКонтекстноеМеню" id="22"/>
+					<ExtendedTooltip name="ВидыНагрузкиФлагРасширеннаяПодсказка" id="60"/>
+				</CheckBoxField>
+				<InputField name="ВидыНагрузкиВидНагрузки" id="23">
+					<DataPath>Объект.ВидыНагрузки.ВидНагрузки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ВидыНагрузкиВидНагрузкиКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="ВидыНагрузкиВидНагрузкиРасширеннаяПодсказка" id="61"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<UsualGroup name="Группа3" id="31">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ChildItemsWidth>Equal</ChildItemsWidth>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="62"/>
+			<ChildItems>
+				<UsualGroup name="Группа1" id="27">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ChildItemsWidth>Equal</ChildItemsWidth>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="63"/>
+					<ChildItems>
+						<InputField name="Дата" id="25">
+							<DataPath>Объект.Дата</DataPath>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="64"/>
+						</InputField>
+						<InputField name="Факультет" id="39">
+							<DataPath>Объект.Факультет</DataPath>
+							<ContextMenu name="ФакультетКонтекстноеМеню" id="40"/>
+							<ExtendedTooltip name="ФакультетРасширеннаяПодсказка" id="65"/>
+						</InputField>
+						<InputField name="ФормаОбучения" id="37">
+							<DataPath>Объект.ФормаОбучения</DataPath>
+							<ContextMenu name="ФормаОбученияКонтекстноеМеню" id="38"/>
+							<ExtendedTooltip name="ФормаОбученияРасширеннаяПодсказка" id="66"/>
+						</InputField>
+						<InputField name="Семестр" id="3">
+							<DataPath>Объект.Семестр</DataPath>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="СеместрКонтекстноеМеню" id="4"/>
+							<ExtendedTooltip name="СеместрРасширеннаяПодсказка" id="67"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа2" id="30">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="68"/>
+					<ChildItems>
+						<LabelDecoration name="Декорация1" id="94">
+							<ContextMenu name="Декорация1КонтекстноеМеню" id="95"/>
+							<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="96"/>
+						</LabelDecoration>
+						<InputField name="ГодНабораПотока" id="33">
+							<DataPath>Объект.ГодНабораПотока</DataPath>
+							<ContextMenu name="ГодНабораПотокаКонтекстноеМеню" id="34"/>
+							<ExtendedTooltip name="ГодНабораПотокаРасширеннаяПодсказка" id="70"/>
+						</InputField>
+						<InputField name="Группа" id="1">
+							<DataPath>Объект.Группа</DataPath>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ГруппаКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="ГруппаРасширеннаяПодсказка" id="71"/>
+							<Events>
+								<Event name="OnChange">ГруппаПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="СеместрДисциплины" id="35">
+							<DataPath>Объект.СеместрДисциплины</DataPath>
+							<ContextMenu name="СеместрДисциплиныКонтекстноеМеню" id="36"/>
+							<ExtendedTooltip name="СеместрДисциплиныРасширеннаяПодсказка" id="72"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="СозданныеВедомости" id="5">
+			<CommandBarLocation>None</CommandBarLocation>
+			<FooterHeight>2</FooterHeight>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.СозданныеВедомости</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СозданныеВедомостиКонтекстноеМеню" id="6"/>
+			<AutoCommandBar name="СозданныеВедомостиКоманднаяПанель" id="7"/>
+			<ExtendedTooltip name="СозданныеВедомостиРасширеннаяПодсказка" id="73"/>
+			<SearchStringAddition name="СозданныеВедомостиСтрокаПоиска" id="74">
+				<AdditionSource>
+					<Item>СозданныеВедомости</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СозданныеВедомостиСтрокаПоискаКонтекстноеМеню" id="75"/>
+				<ExtendedTooltip name="СозданныеВедомостиСтрокаПоискаРасширеннаяПодсказка" id="76"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СозданныеВедомостиСостояниеПросмотра" id="77">
+				<AdditionSource>
+					<Item>СозданныеВедомости</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СозданныеВедомостиСостояниеПросмотраКонтекстноеМеню" id="78"/>
+				<ExtendedTooltip name="СозданныеВедомостиСостояниеПросмотраРасширеннаяПодсказка" id="79"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СозданныеВедомостиУправлениеПоиском" id="80">
+				<AdditionSource>
+					<Item>СозданныеВедомости</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СозданныеВедомостиУправлениеПоискомКонтекстноеМеню" id="81"/>
+				<ExtendedTooltip name="СозданныеВедомостиУправлениеПоискомРасширеннаяПодсказка" id="82"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="СозданныеВедомостиНомерСтроки" id="8">
+					<DataPath>Объект.СозданныеВедомости.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СозданныеВедомостиНомерСтрокиКонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="СозданныеВедомостиНомерСтрокиРасширеннаяПодсказка" id="83"/>
+				</LabelField>
+				<InputField name="СозданныеВедомостиВедомость" id="10">
+					<DataPath>Объект.СозданныеВедомости.Ведомость</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СозданныеВедомостиВедомостьКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="СозданныеВедомостиВедомостьРасширеннаяПодсказка" id="84"/>
+				</InputField>
+				<InputField name="СозданныеВедомостиДисциплина" id="12">
+					<DataPath>Объект.СозданныеВедомости.Ведомость.Дисциплина</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СозданныеВедомостиДисциплинаКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="СозданныеВедомостиДисциплинаРасширеннаяПодсказка" id="85"/>
+				</InputField>
+				<InputField name="СозданныеВедомостиВидНагрузки" id="14">
+					<DataPath>Объект.СозданныеВедомости.Ведомость.ВидНагрузки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СозданныеВедомостиВидНагрузкиКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="СозданныеВедомостиВидНагрузкиРасширеннаяПодсказка" id="86"/>
+				</InputField>
+				<LabelField name="СозданныеВедомостиВедомостьГруппа" id="41">
+					<DataPath>Объект.СозданныеВедомости.Ведомость.Группа</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СозданныеВедомостиВедомостьГруппаКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="СозданныеВедомостиВедомостьГруппаРасширеннаяПодсказка" id="87"/>
+				</LabelField>
+				<LabelField name="СозданныеВедомостиВедомостьКафедра" id="91">
+					<DataPath>Объект.СозданныеВедомости.Ведомость.Кафедра</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СозданныеВедомостиВедомостьКафедраКонтекстноеМеню" id="92"/>
+					<ExtendedTooltip name="СозданныеВедомостиВедомостьКафедраРасширеннаяПодсказка" id="93"/>
+				</LabelField>
+				<CheckBoxField name="СозданныеВедомостиНовая" id="88">
+					<DataPath>Объект.СозданныеВедомости.Новая</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СозданныеВедомостиНоваяКонтекстноеМеню" id="89"/>
+					<ExtendedTooltip name="СозданныеВедомостиНоваяРасширеннаяПодсказка" id="90"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.СоздатьВедомостиНаГруппу</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Save>
+				<Field>1/0:00dfb046-ea8f-404a-91c4-d1d781bd65da</Field>
+				<Field>Объект.ГодНабораПотока</Field>
+				<Field>Объект.Группа</Field>
+				<Field>Объект.Дата</Field>
+				<Field>Объект.Семестр</Field>
+				<Field>Объект.СеместрДисциплины</Field>
+				<Field>Объект.Факультет</Field>
+				<Field>Объект.ФормаОбучения</Field>
+			</Save>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СозданныеВедомости</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.СозданныеВедомости.Новая</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="СоздатьВедомости" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать ведомости</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать ведомости</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьВедомости</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаПечать" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Печать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Печать списка ведомостей</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаПечать</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ВидыНагрузкиВыделитьВсе" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Виды нагрузки выделить все</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выделить все</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВидыНагрузкиВыделитьВсе</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ВидыНагрузкиСнятьВыделение" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Виды нагрузки снять выделение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Виды нагрузки снять выделение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВидыНагрузкиСнятьВыделение</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

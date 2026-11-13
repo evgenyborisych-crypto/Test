@@ -1,0 +1,407 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаКомандИОтборов" id="46">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа команд и отборов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа команд и отборов</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКомандИОтборовРасширеннаяПодсказка" id="47"/>
+			<ChildItems>
+				<Button name="ФормаОтменитьВыборСлота" id="32">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ОтменитьВыборСлота</CommandName>
+					<ExtendedTooltip name="ФормаОтменитьВыборСлотаРасширеннаяПодсказка" id="33"/>
+				</Button>
+				<InputField name="ОтборПоФилиалу" id="43">
+					<DataPath>Филиал</DataPath>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="ОтборПоФилиалуКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="ОтборПоФилиалуРасширеннаяПодсказка" id="45"/>
+					<Events>
+						<Event name="OnChange">ОтборПоФилиалуПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Экзамены" id="1">
+			<Representation>List</Representation>
+			<ReadOnly>true</ReadOnly>
+			<ChangeRowSet>false</ChangeRowSet>
+			<ChangeRowOrder>false</ChangeRowOrder>
+			<ChoiceMode>true</ChoiceMode>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Экзамены</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ЭкзаменыКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="ЭкзаменыКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ЭкзаменыExtendedTooltip" id="14"/>
+			<SearchStringAddition name="ЭкзаменыSearchString" id="15">
+				<AdditionSource>
+					<Item>Экзамены</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЭкзаменыSearchStringContextMenu" id="16"/>
+				<ExtendedTooltip name="ЭкзаменыSearchStringExtendedTooltip" id="17"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ЭкзаменыViewStatus" id="18">
+				<AdditionSource>
+					<Item>Экзамены</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЭкзаменыViewStatusContextMenu" id="19"/>
+				<ExtendedTooltip name="ЭкзаменыViewStatusExtendedTooltip" id="20"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ЭкзаменыSearchControl" id="21">
+				<AdditionSource>
+					<Item>Экзамены</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ЭкзаменыSearchControlContextMenu" id="22"/>
+				<ExtendedTooltip name="ЭкзаменыSearchControlExtendedTooltip" id="23"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">ЭкзаменыВыбор</Event>
+			</Events>
+			<ChildItems>
+				<InputField name="ЭкзаменыВидРасписания" id="40">
+					<DataPath>Экзамены.ВидРасписания</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыВидРасписанияКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="ЭкзаменыВидРасписанияРасширеннаяПодсказка" id="42"/>
+				</InputField>
+				<InputField name="ЭкзаменыДата" id="8">
+					<DataPath>Экзамены.Дата</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыДатаКонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="ЭкзаменыДатаExtendedTooltip" id="24"/>
+				</InputField>
+				<InputField name="ЭкзаменыДисциплины" id="29">
+					<DataPath>Экзамены.Дисциплины</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыДисциплиныКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="ЭкзаменыДисциплиныРасширеннаяПодсказка" id="31"/>
+				</InputField>
+				<InputField name="ЭкзаменыАудитотрия" id="6">
+					<DataPath>Экзамены.Аудитория</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыАудитотрияКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="ЭкзаменыАудитотрияExtendedTooltip" id="26"/>
+				</InputField>
+				<InputField name="ЭкзаменыЗанятоМест" id="10">
+					<DataPath>Экзамены.ЗанятоМест</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧН=0</v8:content>
+						</v8:item>
+					</Format>
+					<EditFormat>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧН=0</v8:content>
+						</v8:item>
+					</EditFormat>
+					<ContextMenu name="ЭкзаменыЗанятоМестКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ЭкзаменыЗанятоМестExtendedTooltip" id="27"/>
+				</InputField>
+				<InputField name="ЭкзаменыВсегоМест" id="12">
+					<DataPath>Экзамены.ВсегоМест</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыВсегоМестКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ЭкзаменыВсегоМестExtendedTooltip" id="28"/>
+				</InputField>
+				<CheckBoxField name="ЭкзаменыВыбор" id="34">
+					<DataPath>Экзамены.Выбор</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЭкзаменыВыборКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="ЭкзаменыВыборРасширеннаяПодсказка" id="36"/>
+				</CheckBoxField>
+				<InputField name="ЭкзаменыФилиал" id="37">
+					<DataPath>Экзамены.Филиал</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыФилиалКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="ЭкзаменыФилиалРасширеннаяПодсказка" id="39"/>
+				</InputField>
+				<InputField name="ЭкзаменыОснованиеДляУчастияВВИ" id="48">
+					<DataPath>Экзамены.ОснованиеДляУчастияВВИ</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Категория абитуриента</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЭкзаменыОснованиеДляУчастияВВИКонтекстноеМеню" id="49"/>
+					<ExtendedTooltip name="ЭкзаменыОснованиеДляУчастияВВИРасширеннаяПодсказка" id="50"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Экзамены" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Экзамены</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Аудитория" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Аудитория</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Дата" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЗанятоМест" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Занято мест</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>4</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВсегоМест" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Всего мест</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>4</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Дисциплины" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дисциплины</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Расписание" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Расписание</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.РасписаниеВступительныхИспытаний</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Выбор" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выбор</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Филиал" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Филиал</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Филиалы</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВидРасписания" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид расписания</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ВидыРасписаний</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ОснованиеДляУчастияВВИ" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Категория абитуриента</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ОснованияДляУчастияВВИ</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="Филиал" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор по филиалу</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Филиалы</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ГруппаДисциплин</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Аудитория</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>Дата</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ЗанятоМест</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ВсегоМест</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Экзамены.ВсегоМест</dcsset:left>
+						<dcsset:comparisonType>GreaterOrEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:Field">Экзамены.Аудитория</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:NegativeTextColor</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Экзамены</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Экзамены.Выбор</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ОтменитьВыборСлота" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отменить выбор слота</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отменить выбор слота</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтменитьВыборСлота</Action>
+		</Command>
+	</Commands>
+	<Parameters>
+		<Parameter name="Филиал">
+			<Type>
+				<v8:Type>cfg:CatalogRef.Филиалы</v8:Type>
+			</Type>
+		</Parameter>
+	</Parameters>
+</Form>

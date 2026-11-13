@@ -1,0 +1,238 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="28"/>
+		</InputField>
+		<InputField name="Наименование" id="3">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="29"/>
+			<Events>
+				<Event name="OnChange">НаименованиеПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаФлаги" id="18">
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаФлагиРасширеннаяПодсказка" id="30"/>
+			<ChildItems>
+				<CheckBoxField name="НестандартныйПоказатель" id="11">
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="НестандартныйПоказательКонтекстноеМеню" id="12"/>
+					<ExtendedTooltip name="НестандартныйПоказательРасширеннаяПодсказка" id="31"/>
+					<Events>
+						<Event name="OnChange">НестандартныйПоказательПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<CheckBoxField name="ЗадаетсяВручную" id="13">
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗадаетсяВручнуюКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="ЗадаетсяВручнуюРасширеннаяПодсказка" id="32"/>
+					<Events>
+						<Event name="OnChange">ЗадаетсяВручнуюПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+				<InputField name="ВидПоказателя" id="24">
+					<DataPath>Объект.ВидПоказателя</DataPath>
+					<ContextMenu name="ВидПоказателяКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="ВидПоказателяРасширеннаяПодсказка" id="33"/>
+					<Events>
+						<Event name="OnChange">ВидПоказателяПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ШаблонПоказателя" id="5">
+			<DataPath>Объект.ШаблонПоказателя</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ШаблонПоказателяКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ШаблонПоказателяРасширеннаяПодсказка" id="34"/>
+			<Events>
+				<Event name="OnChange">ШаблонПоказателяПриИзменении</Event>
+			</Events>
+		</InputField>
+		<CheckBoxField name="РассчитываетсяДляПотока" id="26">
+			<DataPath>Объект.РассчитываетсяДляПотока</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="РассчитываетсяДляПотокаКонтекстноеМеню" id="27"/>
+			<ExtendedTooltip name="РассчитываетсяДляПотокаРасширеннаяПодсказка" id="35"/>
+		</CheckBoxField>
+		<UsualGroup name="Запрос" id="19">
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Запрос</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="ЗапросРасширеннаяПодсказка" id="36"/>
+			<ChildItems>
+				<TextDocumentField name="ЗапросПользователя" id="7">
+					<DataPath>Объект.ЗапросПользователя</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<Output>Enable</Output>
+					<ContextMenu name="ЗапросПользователяКонтекстноеМеню" id="8">
+						<ChildItems>
+							<Button name="ОткрытьКонструкторЗапроса" id="17">
+								<Type>CommandBarButton</Type>
+								<Representation>PictureAndText</Representation>
+								<CommandName>Form.Command.ОткрытьКонструкторЗапроса</CommandName>
+								<Picture>
+									<xr:Ref>StdPicture.QueryWizard</xr:Ref>
+									<xr:LoadTransparent>true</xr:LoadTransparent>
+								</Picture>
+								<ExtendedTooltip name="ОткрытьКонструкторЗапросаРасширеннаяПодсказка" id="37"/>
+							</Button>
+						</ChildItems>
+					</ContextMenu>
+					<ExtendedTooltip name="ЗапросПользователяРасширеннаяПодсказка" id="38"/>
+				</TextDocumentField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ФиксированноеЗначение" id="15">
+			<DataPath>Объект.ФиксированноеЗначение</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ФиксированноеЗначениеКонтекстноеМеню" id="16"/>
+			<ExtendedTooltip name="ФиксированноеЗначениеРасширеннаяПодсказка" id="39"/>
+		</InputField>
+		<UsualGroup name="Отбор" id="20">
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="ОтборРасширеннаяПодсказка" id="40"/>
+			<ChildItems>
+				<Table name="ОтборПользовательскиеНастройки" id="21">
+					<Representation>Tree</Representation>
+					<Autofill>true</Autofill>
+					<InitialTreeView>ExpandAllLevels</InitialTreeView>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<FileDragMode>AsFile</FileDragMode>
+					<DataPath>Отбор.Settings.Filter</DataPath>
+					<CommandSet>
+						<ExcludedCommand>HierarchicalList</ExcludedCommand>
+						<ExcludedCommand>List</ExcludedCommand>
+						<ExcludedCommand>Tree</ExcludedCommand>
+					</CommandSet>
+					<SearchStringLocation>None</SearchStringLocation>
+					<ViewStatusLocation>None</ViewStatusLocation>
+					<SearchControlLocation>None</SearchControlLocation>
+					<ViewMode>All</ViewMode>
+					<SettingsNamedItemDetailedRepresentation>false</SettingsNamedItemDetailedRepresentation>
+					<ContextMenu name="ОтборПользовательскиеНастройкиКонтекстноеМеню" id="22"/>
+					<AutoCommandBar name="ОтборПользовательскиеНастройкиКоманднаяПанель" id="23"/>
+					<ExtendedTooltip name="ОтборПользовательскиеНастройкиРасширеннаяПодсказка" id="41"/>
+					<SearchStringAddition name="ОтборПользовательскиеНастройкиСтрокаПоиска" id="42">
+						<AdditionSource>
+							<Item>ОтборПользовательскиеНастройки</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ОтборПользовательскиеНастройкиСтрокаПоискаКонтекстноеМеню" id="43"/>
+						<ExtendedTooltip name="ОтборПользовательскиеНастройкиСтрокаПоискаРасширеннаяПодсказка" id="44"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ОтборПользовательскиеНастройкиСостояниеПросмотра" id="45">
+						<AdditionSource>
+							<Item>ОтборПользовательскиеНастройки</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ОтборПользовательскиеНастройкиСостояниеПросмотраКонтекстноеМеню" id="46"/>
+						<ExtendedTooltip name="ОтборПользовательскиеНастройкиСостояниеПросмотраРасширеннаяПодсказка" id="47"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ОтборПользовательскиеНастройкиУправлениеПоиском" id="48">
+						<AdditionSource>
+							<Item>ОтборПользовательскиеНастройки</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ОтборПользовательскиеНастройкиУправлениеПоискомКонтекстноеМеню" id="49"/>
+						<ExtendedTooltip name="ОтборПользовательскиеНастройкиУправлениеПоискомРасширеннаяПодсказка" id="50"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="OnChange">ОтборПользовательскиеНастройкиПриИзменении</Event>
+					</Events>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.Показатели</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="Отбор" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>dcsset:SettingsComposer</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтчетОбъект" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отчет объект</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>dcsset:SettingsComposer</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОткрытьКонструкторЗапроса" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть конструктор запроса</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть конструктор запроса</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьКонструкторЗапроса</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

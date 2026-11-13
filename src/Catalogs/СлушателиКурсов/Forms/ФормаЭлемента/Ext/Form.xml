@@ -1,0 +1,828 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Popup name="Печать" id="257">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Печать</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Печать</v8:content>
+					</v8:item>
+				</ToolTip>
+				<Picture>
+					<xr:Ref>StdPicture.Print</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="ПечатьРасширеннаяПодсказка" id="310"/>
+			</Popup>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="NewWriteProcessing">ОбработкаЗаписиНового</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаКодРодитель" id="42">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа код родитель</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа код родитель</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКодРодительРасширеннаяПодсказка" id="311"/>
+			<ChildItems>
+				<InputField name="Код" id="1">
+					<DataPath>Объект.Code</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="312"/>
+				</InputField>
+				<InputField name="Родитель" id="5">
+					<DataPath>Объект.Parent</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РодительКонтекстноеМеню" id="6"/>
+					<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="313"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Наименование" id="3">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<HorizontalStretch>true</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="314"/>
+		</InputField>
+		<Pages name="Страницы" id="43">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<HorizontalStretch>true</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="315"/>
+			<ChildItems>
+				<Page name="ОбщаяИнформация" id="44">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Общая информация</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Общая информация</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>false</VerticalStretch>
+					<ExtendedTooltip name="ОбщаяИнформацияРасширеннаяПодсказка" id="316"/>
+					<ChildItems>
+						<InputField name="Физлицо" id="7">
+							<DataPath>Объект.ФизЛицо</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Физическое лицо</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ФизлицоКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ФизлицоРасширеннаяПодсказка" id="317"/>
+							<Events>
+								<Event name="OnChange">ФизлицоПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ДокументОбОбразовании" id="382">
+							<DataPath>Объект.ДокументОбОбразовании</DataPath>
+							<ChoiceParameterLinks>
+								<xr:Link>
+									<xr:Name>Отбор.ФизЛицо</xr:Name>
+									<xr:DataPath xsi:type="xs:string">Объект.ФизЛицо</xr:DataPath>
+									<xr:ValueChange>Clear</xr:ValueChange>
+								</xr:Link>
+							</ChoiceParameterLinks>
+							<ChoiceParameters>
+								<app:item name="Отбор.ПометкаУдаления">
+									<app:value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation/>
+										<Value xsi:type="xs:boolean">false</Value>
+									</app:value>
+								</app:item>
+							</ChoiceParameters>
+							<ContextMenu name="ДокументОбОбразованииКонтекстноеМеню" id="383"/>
+							<ExtendedTooltip name="ДокументОбОбразованииРасширеннаяПодсказка" id="384"/>
+							<Events>
+								<Event name="OnChange">ДокументОбОбразованииПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="БазовоеОбразование" id="254">
+							<DataPath>Объект.БазовоеОбразование</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<DropListButton>true</DropListButton>
+							<ChoiceButton>false</ChoiceButton>
+							<ClearButton>false</ClearButton>
+							<SpinButton>false</SpinButton>
+							<OpenButton>false</OpenButton>
+							<ChooseType>false</ChooseType>
+							<ChoiceListButton>true</ChoiceListButton>
+							<ContextMenu name="БазовоеОбразованиеКонтекстноеМеню" id="255"/>
+							<ExtendedTooltip name="БазовоеОбразованиеРасширеннаяПодсказка" id="318"/>
+						</InputField>
+						<InputField name="УровеньОбразования" id="261">
+							<DataPath>Объект.УровеньОбразования</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="УровеньОбразованияКонтекстноеМеню" id="262"/>
+							<ExtendedTooltip name="УровеньОбразованияРасширеннаяПодсказка" id="319"/>
+						</InputField>
+						<InputField name="ЦентрЗанятости" id="132">
+							<DataPath>Объект.ЦентрЗанятости</DataPath>
+							<ContextMenu name="ЦентрЗанятостиКонтекстноеМеню" id="133"/>
+							<ExtendedTooltip name="ЦентрЗанятостиРасширеннаяПодсказка" id="320"/>
+						</InputField>
+						<InputField name="Округ" id="268">
+							<ContextMenu name="ОкругКонтекстноеМеню" id="269"/>
+							<ExtendedTooltip name="ОкругРасширеннаяПодсказка" id="321"/>
+						</InputField>
+						<InputField name="РегНомер" id="270">
+							<ContextMenu name="РегНомерКонтекстноеМеню" id="271"/>
+							<ExtendedTooltip name="РегНомерРасширеннаяПодсказка" id="322"/>
+						</InputField>
+						<InputField name="КатегорияСлушателя" id="29">
+							<DataPath>Объект.КатегорияСлушателя</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="КатегорияСлушателяКонтекстноеМеню" id="30"/>
+							<ExtendedTooltip name="КатегорияСлушателяРасширеннаяПодсказка" id="323"/>
+							<Events>
+								<Event name="OnChange">КатегорияСлушателяПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Сотрудник" id="141">
+							<DataPath>Объект.Сотрудник</DataPath>
+							<Visible>false</Visible>
+							<ContextMenu name="СотрудникКонтекстноеМеню" id="142"/>
+							<ExtendedTooltip name="СотрудникРасширеннаяПодсказка" id="324"/>
+						</InputField>
+						<InputField name="ВузСотрудника" id="144">
+							<DataPath>Объект.ВузСотрудника</DataPath>
+							<Visible>false</Visible>
+							<ContextMenu name="ВузСотрудникаКонтекстноеМеню" id="145"/>
+							<ExtendedTooltip name="ВузСотрудникаРасширеннаяПодсказка" id="325"/>
+						</InputField>
+						<InputField name="ФилиалСотрудника" id="138">
+							<DataPath>Объект.ФилиалСотрудника</DataPath>
+							<Visible>false</Visible>
+							<ContextMenu name="ФилиалСотрудникаКонтекстноеМеню" id="139"/>
+							<ExtendedTooltip name="ФилиалСотрудникаРасширеннаяПодсказка" id="326"/>
+						</InputField>
+						<CheckBoxField name="Руководитель" id="135">
+							<DataPath>Объект.Руководитель</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="РуководительКонтекстноеМеню" id="136"/>
+							<ExtendedTooltip name="РуководительРасширеннаяПодсказка" id="327"/>
+						</CheckBoxField>
+						<CheckBoxField name="ПедагогическийРаботник" id="351">
+							<DataPath>Объект.ПедагогическийРаботник</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПедагогическийРаботникКонтекстноеМеню" id="352"/>
+							<ExtendedTooltip name="ПедагогическийРаботникРасширеннаяПодсказка" id="353"/>
+						</CheckBoxField>
+						<InputField name="ТипОрганизацииМестаРаботыПреподавателя" id="264">
+							<DataPath>Объект.ТипОрганизацииМестаРаботыПреподавателя</DataPath>
+							<ContextMenu name="ТипОрганизацииМестаРаботыПреподавателяКонтекстноеМеню" id="265"/>
+							<ExtendedTooltip name="ТипОрганизацииМестаРаботыПреподавателяРасширеннаяПодсказка" id="328"/>
+						</InputField>
+						<InputField name="ОбучаетсяПоУровню" id="346">
+							<DataPath>Объект.ОбучаетсяПоУровню</DataPath>
+							<ContextMenu name="ОбучаетсяПоУровнюКонтекстноеМеню" id="347"/>
+							<ExtendedTooltip name="ОбучаетсяПоУровнюРасширеннаяПодсказка" id="348"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="КарточкаСлушателя" id="45">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сводные данные</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Карточка слушателя</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>false</VerticalStretch>
+					<ExtendedTooltip name="КарточкаСлушателяРасширеннаяПодсказка" id="329"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаТекущийДоговор" id="54">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа текущий договор</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа текущий договор</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаТекущийДоговорРасширеннаяПодсказка" id="330"/>
+							<ChildItems>
+								<LabelField name="ТекущийДоговор" id="102">
+									<DataPath>ТекущийДоговор</DataPath>
+									<Hiperlink>true</Hiperlink>
+									<ContextMenu name="ТекущийДоговорКонтекстноеМеню" id="103"/>
+									<ExtendedTooltip name="ТекущийДоговорРасширеннаяПодсказка" id="331"/>
+									<Events>
+										<Event name="Click">ТекущийДоговорНажатие</Event>
+									</Events>
+								</LabelField>
+								<Button name="КнопкаПеречитать" id="59">
+									<Type>UsualButton</Type>
+									<Representation>Picture</Representation>
+									<Width>3</Width>
+									<CommandName>Form.Command.КнопкаПеречитыванияНажатие</CommandName>
+									<Picture>
+										<xr:Ref>StdPicture.Reread</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Обновить</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="КнопкаПеречитатьРасширеннаяПодсказка" id="332"/>
+								</Button>
+								<Button name="СоздатьДоговор" id="267">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.СоздатьДоговор</CommandName>
+									<ExtendedTooltip name="СоздатьДоговорРасширеннаяПодсказка" id="333"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<LabelField name="ЦиклДПО" id="66">
+							<DataPath>ЦиклДПО</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Программа</v8:content>
+								</v8:item>
+							</Title>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Hiperlink>true</Hiperlink>
+							<ContextMenu name="ЦиклДПОКонтекстноеМеню" id="67"/>
+							<ExtendedTooltip name="ЦиклДПОРасширеннаяПодсказка" id="334"/>
+							<Events>
+								<Event name="Click">ТекущийДоговорЦиклДПОНажатие</Event>
+							</Events>
+						</LabelField>
+						<LabelField name="Факультет" id="237">
+							<DataPath>Факультет</DataPath>
+							<ContextMenu name="ФакультетКонтекстноеМеню" id="238"/>
+							<ExtendedTooltip name="ФакультетРасширеннаяПодсказка" id="335"/>
+						</LabelField>
+						<LabelField name="Кафедра" id="240">
+							<DataPath>Кафедра</DataPath>
+							<ContextMenu name="КафедраКонтекстноеМеню" id="241"/>
+							<ExtendedTooltip name="КафедраРасширеннаяПодсказка" id="336"/>
+						</LabelField>
+						<LabelField name="ФормаОбучения" id="249">
+							<DataPath>ФормаОбучения</DataPath>
+							<ContextMenu name="ФормаОбученияКонтекстноеМеню" id="250"/>
+							<ExtendedTooltip name="ФормаОбученияРасширеннаяПодсказка" id="337"/>
+						</LabelField>
+						<LabelField name="Курс" id="243">
+							<DataPath>Курс</DataPath>
+							<Width>1</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="КурсКонтекстноеМеню" id="244"/>
+							<ExtendedTooltip name="КурсРасширеннаяПодсказка" id="338"/>
+						</LabelField>
+						<LabelField name="Этап" id="246">
+							<DataPath>Этап</DataPath>
+							<TitleLocation>Left</TitleLocation>
+							<Width>1</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="ЭтапКонтекстноеМеню" id="247"/>
+							<ExtendedTooltip name="ЭтапРасширеннаяПодсказка" id="339"/>
+						</LabelField>
+						<LabelField name="Состояние" id="100">
+							<DataPath>Состояние</DataPath>
+							<ContextMenu name="СостояниеКонтекстноеМеню" id="101"/>
+							<ExtendedTooltip name="СостояниеРасширеннаяПодсказка" id="340"/>
+						</LabelField>
+						<LabelField name="ГруппаСлушателя" id="308">
+							<DataPath>Группа</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ГруппаСлушателяКонтекстноеМеню" id="309"/>
+							<ExtendedTooltip name="ГруппаСлушателяРасширеннаяПодсказка" id="341"/>
+						</LabelField>
+						<Button name="История" id="252">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.История</CommandName>
+							<ExtendedTooltip name="ИсторияРасширеннаяПодсказка" id="342"/>
+						</Button>
+					</ChildItems>
+				</Page>
+				<Page name="ЗаявленияДоговоры" id="46">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заявления/Договоры</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заявления договоры</v8:content>
+						</v8:item>
+					</ToolTip>
+					<HorizontalStretch>true</HorizontalStretch>
+					<VerticalStretch>false</VerticalStretch>
+					<ExtendedTooltip name="ЗаявленияДоговорыРасширеннаяПодсказка" id="343"/>
+				</Page>
+				<Page name="ДокументыСлушателя" id="349">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документы слушателя</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документы слушателя</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ДокументыСлушателяРасширеннаяПодсказка" id="350"/>
+					<ChildItems>
+						<Table name="ДокументыСлушателяТЧ" id="354">
+							<UseAlternationRowColor>true</UseAlternationRowColor>
+							<EnableStartDrag>true</EnableStartDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>ДокументыСлушателяТЧ</DataPath>
+							<RowPictureDataPath>~ДокументыСлушателяТЧ.DefaultPicture</RowPictureDataPath>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="ДокументыСлушателяТЧКонтекстноеМеню" id="355"/>
+							<AutoCommandBar name="ДокументыСлушателяТЧКоманднаяПанель" id="356"/>
+							<ExtendedTooltip name="ДокументыСлушателяТЧРасширеннаяПодсказка" id="357"/>
+							<SearchStringAddition name="ДокументыСлушателяТЧСтрокаПоиска" id="358">
+								<AdditionSource>
+									<Item>ДокументыСлушателяТЧ</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДокументыСлушателяТЧСтрокаПоискаКонтекстноеМеню" id="359"/>
+								<ExtendedTooltip name="ДокументыСлушателяТЧСтрокаПоискаРасширеннаяПодсказка" id="360"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ДокументыСлушателяТЧСостояниеПросмотра" id="361">
+								<AdditionSource>
+									<Item>ДокументыСлушателяТЧ</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДокументыСлушателяТЧСостояниеПросмотраКонтекстноеМеню" id="362"/>
+								<ExtendedTooltip name="ДокументыСлушателяТЧСостояниеПросмотраРасширеннаяПодсказка" id="363"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ДокументыСлушателяТЧУправлениеПоиском" id="364">
+								<AdditionSource>
+									<Item>ДокументыСлушателяТЧ</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ДокументыСлушателяТЧУправлениеПоискомКонтекстноеМеню" id="365"/>
+								<ExtendedTooltip name="ДокументыСлушателяТЧУправлениеПоискомРасширеннаяПодсказка" id="366"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ДокументыСлушателяТЧСсылка" id="367">
+									<DataPath>ДокументыСлушателяТЧ.Ref</DataPath>
+									<ContextMenu name="ДокументыСлушателяТЧСсылкаКонтекстноеМеню" id="368"/>
+									<ExtendedTooltip name="ДокументыСлушателяТЧСсылкаРасширеннаяПодсказка" id="369"/>
+								</LabelField>
+								<LabelField name="ДокументыСлушателяТЧСсылкаСтатус" id="370">
+									<DataPath>~ДокументыСлушателяТЧ.RefСтатус</DataPath>
+									<ContextMenu name="ДокументыСлушателяТЧСсылкаСтатусКонтекстноеМеню" id="371"/>
+									<ExtendedTooltip name="ДокументыСлушателяТЧСсылкаСтатусРасширеннаяПодсказка" id="372"/>
+								</LabelField>
+								<LabelField name="ДокументыСлушателяТЧДатаДокумента" id="373">
+									<DataPath>ДокументыСлушателяТЧ.ДатаДокумента</DataPath>
+									<ContextMenu name="ДокументыСлушателяТЧДатаДокументаКонтекстноеМеню" id="374"/>
+									<ExtendedTooltip name="ДокументыСлушателяТЧДатаДокументаРасширеннаяПодсказка" id="375"/>
+								</LabelField>
+								<LabelField name="ДокументыСлушателяТЧДокумент" id="376">
+									<DataPath>ДокументыСлушателяТЧ.Документ</DataPath>
+									<ContextMenu name="ДокументыСлушателяТЧДокументКонтекстноеМеню" id="377"/>
+									<ExtendedTooltip name="ДокументыСлушателяТЧДокументРасширеннаяПодсказка" id="378"/>
+								</LabelField>
+								<LabelField name="ДокументыСлушателяТЧСтатус" id="379">
+									<DataPath>ДокументыСлушателяТЧ.Статус</DataPath>
+									<ContextMenu name="ДокументыСлушателяТЧСтатусКонтекстноеМеню" id="380"/>
+									<ExtendedTooltip name="ДокументыСлушателяТЧСтатусРасширеннаяПодсказка" id="381"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаПриказы" id="147">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа приказы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа приказы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаПриказыРасширеннаяПодсказка" id="344"/>
+				</Page>
+				<Page name="ГруппаВедомости" id="192">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа ведомости</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа ведомости</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаВедомостиРасширеннаяПодсказка" id="345"/>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.СлушателиКурсов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="Состояние" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Состояние</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.СостоянияСтудента</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Факультет" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Факультет</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Факультеты</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЦиклДПО" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Программа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ЦиклыДПО</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекущийДоговор" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущий договор</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Кафедра" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кафедра</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.КафедрыДПО</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Курс" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Курс</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.НомераКурсов</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Этап" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Этап</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ФормаОбучения" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма обучения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ФормыОбучения</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Группа" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Группы</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ДокументыСлушателяТЧ" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документы слушателя ТЧ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	КритерийОтбораДокументыПоСлушателю.Ссылка,
+	ВЫБОР
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.ПриказПоСлушателям
+			ТОГДА "Приказ № " + КритерийОтбораДокументыПоСлушателю.Ссылка.НомерПриказа + ". Назначение: " + КритерийОтбораДокументыПоСлушателю.Ссылка.НазначениеПриказа.Наименование
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.ЭкзаменационнаяВедомостьДПО
+			ТОГДА "Экзаменационная ведомость № " + КритерийОтбораДокументыПоСлушателю.Ссылка.НомерВедомости
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.ВедомостьИтоговаяАттестационная
+			ТОГДА "Итоговая ведомость № " + КритерийОтбораДокументыПоСлушателю.Ссылка.НомерВедомости
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.ДоговорСлушателя
+			ТОГДА "Договор № " + КритерийОтбораДокументыПоСлушателю.Ссылка.НомерДоговора
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.Практика
+			ТОГДА "Практика № " + КритерийОтбораДокументыПоСлушателю.Ссылка.Номер
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.Стажировка
+			ТОГДА "Стажировка № " + КритерийОтбораДокументыПоСлушателю.Ссылка.Номер
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.ПриказОбУтвержденииТемДПО
+			ТОГДА "Приказ № " + КритерийОтбораДокументыПоСлушателю.Ссылка.НомерПриказа + " об утверждении тем"
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.ПриказОДопускеДПО
+			ТОГДА "Приказ № " + КритерийОтбораДокументыПоСлушателю.Ссылка.НомерПриказа + " о допуске"
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.РегистрацияОплатИВозвратов
+			ТОГДА "Регистрация оплат и возвратов № " + КритерийОтбораДокументыПоСлушателю.Ссылка.Номер
+	КОНЕЦ КАК Документ,
+	ВЫБОР
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.ПриказПоСлушателям
+			ТОГДА КритерийОтбораДокументыПоСлушателю.Ссылка.ДатаНачалаДействия
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.ДоговорСлушателя
+			ТОГДА КритерийОтбораДокументыПоСлушателю.Ссылка.Дата
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.ПриказОбУтвержденииТемДПО
+			ТОГДА КритерийОтбораДокументыПоСлушателю.Ссылка.ДатаПриказа
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка ССЫЛКА Документ.ПриказОДопускеДПО
+			ТОГДА КритерийОтбораДокументыПоСлушателю.Ссылка.ДатаПриказа
+		ИНАЧЕ КритерийОтбораДокументыПоСлушателю.Ссылка.Дата
+	КОНЕЦ КАК ДатаДокумента,
+	КритерийОтбораДокументыПоСлушателю.Ссылка.Статус КАК СтатусДокумента,
+	ВЫБОР
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка.ПометкаУдаления = ИСТИНА
+			ТОГДА "Удален"
+		КОГДА КритерийОтбораДокументыПоСлушателю.Ссылка.Проведен = ИСТИНА
+			ТОГДА "Проведен"
+		ИНАЧЕ "Записан"
+	КОНЕЦ КАК Статус
+ИЗ
+	КритерийОтбора.ДокументыПоСлушателю(&amp;Слушатель) КАК КритерийОтбораДокументыПоСлушателю</QueryText>
+				<MainTable>FilterCriterion.ДокументыПоСлушателю</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОсновныеДействияФормыДействиеКарточкаСлушателя" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Основные действия формы действие карточка слушателя</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Основные действия формы действие карточка слушателя</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОсновныеДействияФормыДействиеКарточкаСлушателя</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КнопкаПеречитыванияНажатие" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить данные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КнопкаПеречитыванияНажатие</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="УстановитьОсновнойДоговор" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить основной договор</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить основной договор</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановитьОсновнойДоговор</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="История" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>История</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>История</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>История</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СоздатьДоговор" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать договор</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать договор</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CreateListItem</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СоздатьДоговор</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>3:2e2047ee-3447-421f-ad65-a912d301d459</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>FilterCriterion.ДокументыПоСлушателю.StandardCommand.OpenByValue</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

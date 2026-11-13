@@ -1,0 +1,671 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа пользовательских настроек</v8:content>
+				</v8:item>
+			</Title>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="2"/>
+		</UsualGroup>
+		<Table name="Список" id="3">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.ИндексКартинки</RowPictureDataPath>
+			<RowsPicture>
+				<xr:Ref>CommonPicture.СостоянияПроцессов</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</RowsPicture>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="7">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="8"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="10">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="11"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="12"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="13">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="14"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="15"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="Владелец" id="19">
+					<DataPath>Список.Владелец</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Абитуриент</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ВладелецКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="21"/>
+				</LabelField>
+				<LabelField name="Код" id="16">
+					<DataPath>Список.Код</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер заявки</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="КодКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="18"/>
+				</LabelField>
+				<LabelField name="ИсточникЗаявки" id="250">
+					<DataPath>Список.ИсточникЗаявки</DataPath>
+					<ContextMenu name="ИсточникЗаявкиКонтекстноеМеню" id="251"/>
+					<ExtendedTooltip name="ИсточникЗаявкиРасширеннаяПодсказка" id="252"/>
+				</LabelField>
+				<LabelField name="Филиал" id="46">
+					<DataPath>Список.Филиал</DataPath>
+					<ContextMenu name="ФилиалКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="48"/>
+				</LabelField>
+				<LabelField name="ЗаявлениеКонкурснаяГруппа" id="58">
+					<DataPath>Список.Заявление.КонкурснаяГруппа</DataPath>
+					<ContextMenu name="ЗаявлениеКонкурснаяГруппаКонтекстноеМеню" id="59"/>
+					<ExtendedTooltip name="ЗаявлениеКонкурснаяГруппаРасширеннаяПодсказка" id="60"/>
+				</LabelField>
+				<LabelField name="ДатаПодачи" id="25">
+					<DataPath>Список.ДатаПодачи</DataPath>
+					<ContextMenu name="ДатаПодачиКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="ДатаПодачиРасширеннаяПодсказка" id="27"/>
+				</LabelField>
+				<LabelField name="ВидОплаты" id="55">
+					<DataPath>Список.ВидОплаты</DataPath>
+					<ContextMenu name="ВидОплатыКонтекстноеМеню" id="56"/>
+					<ExtendedTooltip name="ВидОплатыРасширеннаяПодсказка" id="57"/>
+				</LabelField>
+				<LabelField name="СпособЗаключенияДоговора" id="28">
+					<DataPath>Список.СпособЗаключенияДоговора</DataPath>
+					<ContextMenu name="СпособЗаключенияДоговораКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="СпособЗаключенияДоговораРасширеннаяПодсказка" id="30"/>
+				</LabelField>
+				<LabelField name="КоличествоСторон" id="22">
+					<DataPath>Список.КоличествоСторон</DataPath>
+					<ContextMenu name="КоличествоСторонКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="КоличествоСторонРасширеннаяПодсказка" id="24"/>
+				</LabelField>
+				<LabelField name="ЮрФизЛицо" id="49">
+					<DataPath>Список.ЮрФизЛицо</DataPath>
+					<ContextMenu name="ЮрФизЛицоКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="ЮрФизЛицоРасширеннаяПодсказка" id="51"/>
+				</LabelField>
+				<LabelField name="ИД_ЛКА" id="61">
+					<DataPath>Список.ИД_ЛКА</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID ЛКА</v8:content>
+						</v8:item>
+					</Title>
+					<Width>15</Width>
+					<ContextMenu name="ИД_ЛКАКонтекстноеМеню" id="62"/>
+					<ExtendedTooltip name="ИД_ЛКАРасширеннаяПодсказка" id="63"/>
+				</LabelField>
+				<LabelField name="Ответственный" id="40">
+					<DataPath>Список.Ответственный</DataPath>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="42"/>
+				</LabelField>
+				<LabelField name="Комментарий" id="43">
+					<DataPath>Список.Комментарий</DataPath>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="45"/>
+				</LabelField>
+				<LabelField name="ЮЛ_ЮридическийАдрес" id="67">
+					<DataPath>Список.ЮЛ_ЮридическийАдрес</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_ЮридическийАдресКонтекстноеМеню" id="68"/>
+					<ExtendedTooltip name="ЮЛ_ЮридическийАдресРасширеннаяПодсказка" id="69"/>
+				</LabelField>
+				<LabelField name="ЮЛ_ЭлектроннаяПочта" id="70">
+					<DataPath>Список.ЮЛ_ЭлектроннаяПочта</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_ЭлектроннаяПочтаКонтекстноеМеню" id="71"/>
+					<ExtendedTooltip name="ЮЛ_ЭлектроннаяПочтаРасширеннаяПодсказка" id="72"/>
+				</LabelField>
+				<LabelField name="ЮЛ_ФИОПодписанта" id="73">
+					<DataPath>Список.ЮЛ_ФИОПодписанта</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_ФИОПодписантаКонтекстноеМеню" id="74"/>
+					<ExtendedTooltip name="ЮЛ_ФИОПодписантаРасширеннаяПодсказка" id="75"/>
+				</LabelField>
+				<LabelField name="ЮЛ_ФактическийАдрес" id="76">
+					<DataPath>Список.ЮЛ_ФактическийАдрес</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_ФактическийАдресКонтекстноеМеню" id="77"/>
+					<ExtendedTooltip name="ЮЛ_ФактическийАдресРасширеннаяПодсказка" id="78"/>
+				</LabelField>
+				<LabelField name="ЮЛ_Телефон" id="79">
+					<DataPath>Список.ЮЛ_Телефон</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_ТелефонКонтекстноеМеню" id="80"/>
+					<ExtendedTooltip name="ЮЛ_ТелефонРасширеннаяПодсказка" id="81"/>
+				</LabelField>
+				<LabelField name="ЮЛ_РуководительФИО" id="82">
+					<DataPath>Список.ЮЛ_РуководительФИО</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_РуководительФИОКонтекстноеМеню" id="83"/>
+					<ExtendedTooltip name="ЮЛ_РуководительФИОРасширеннаяПодсказка" id="84"/>
+				</LabelField>
+				<LabelField name="ЮЛ_РасчетныйСчет" id="85">
+					<DataPath>Список.ЮЛ_РасчетныйСчет</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_РасчетныйСчетКонтекстноеМеню" id="86"/>
+					<ExtendedTooltip name="ЮЛ_РасчетныйСчетРасширеннаяПодсказка" id="87"/>
+				</LabelField>
+				<LabelField name="ЮЛ_ПолноеНаименование" id="88">
+					<DataPath>Список.ЮЛ_ПолноеНаименование</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_ПолноеНаименованиеКонтекстноеМеню" id="89"/>
+					<ExtendedTooltip name="ЮЛ_ПолноеНаименованиеРасширеннаяПодсказка" id="90"/>
+				</LabelField>
+				<LabelField name="ЮЛ_ОснованиеПодписанта" id="91">
+					<DataPath>Список.ЮЛ_ОснованиеПодписанта</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_ОснованиеПодписантаКонтекстноеМеню" id="92"/>
+					<ExtendedTooltip name="ЮЛ_ОснованиеПодписантаРасширеннаяПодсказка" id="93"/>
+				</LabelField>
+				<LabelField name="ЮЛ_ОГРН" id="94">
+					<DataPath>Список.ЮЛ_ОГРН</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_ОГРНКонтекстноеМеню" id="95"/>
+					<ExtendedTooltip name="ЮЛ_ОГРНРасширеннаяПодсказка" id="96"/>
+				</LabelField>
+				<LabelField name="ЮЛ_НомерДоверенности" id="97">
+					<DataPath>Список.ЮЛ_НомерДоверенности</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_НомерДоверенностиКонтекстноеМеню" id="98"/>
+					<ExtendedTooltip name="ЮЛ_НомерДоверенностиРасширеннаяПодсказка" id="99"/>
+				</LabelField>
+				<LabelField name="ЮЛ_НаименованиеБанка" id="100">
+					<DataPath>Список.ЮЛ_НаименованиеБанка</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_НаименованиеБанкаКонтекстноеМеню" id="101"/>
+					<ExtendedTooltip name="ЮЛ_НаименованиеБанкаРасширеннаяПодсказка" id="102"/>
+				</LabelField>
+				<LabelField name="ЮЛ_Наименование" id="103">
+					<DataPath>Список.ЮЛ_Наименование</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_НаименованиеКонтекстноеМеню" id="104"/>
+					<ExtendedTooltip name="ЮЛ_НаименованиеРасширеннаяПодсказка" id="105"/>
+				</LabelField>
+				<LabelField name="ЮЛ_КПП" id="106">
+					<DataPath>Список.ЮЛ_КПП</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_КППКонтекстноеМеню" id="107"/>
+					<ExtendedTooltip name="ЮЛ_КППРасширеннаяПодсказка" id="108"/>
+				</LabelField>
+				<LabelField name="ЮЛ_КорреспондентскийСчет" id="109">
+					<DataPath>Список.ЮЛ_КорреспондентскийСчет</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_КорреспондентскийСчетКонтекстноеМеню" id="110"/>
+					<ExtendedTooltip name="ЮЛ_КорреспондентскийСчетРасширеннаяПодсказка" id="111"/>
+				</LabelField>
+				<LabelField name="ЮЛ_ИНН" id="112">
+					<DataPath>Список.ЮЛ_ИНН</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_ИННКонтекстноеМеню" id="113"/>
+					<ExtendedTooltip name="ЮЛ_ИННРасширеннаяПодсказка" id="114"/>
+				</LabelField>
+				<LabelField name="ЮЛ_ДолжностьПодписанта" id="115">
+					<DataPath>Список.ЮЛ_ДолжностьПодписанта</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_ДолжностьПодписантаКонтекстноеМеню" id="116"/>
+					<ExtendedTooltip name="ЮЛ_ДолжностьПодписантаРасширеннаяПодсказка" id="117"/>
+				</LabelField>
+				<LabelField name="ЮЛ_ДатаДоверенности" id="118">
+					<DataPath>Список.ЮЛ_ДатаДоверенности</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_ДатаДоверенностиКонтекстноеМеню" id="119"/>
+					<ExtendedTooltip name="ЮЛ_ДатаДоверенностиРасширеннаяПодсказка" id="120"/>
+				</LabelField>
+				<LabelField name="ЮЛ_БИКБанка" id="121">
+					<DataPath>Список.ЮЛ_БИКБанка</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_БИКБанкаКонтекстноеМеню" id="122"/>
+					<ExtendedTooltip name="ЮЛ_БИКБанкаРасширеннаяПодсказка" id="123"/>
+				</LabelField>
+				<LabelField name="ЮЛ_БанковскиеРеквизиты" id="124">
+					<DataPath>Список.ЮЛ_БанковскиеРеквизиты</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЮЛ_БанковскиеРеквизитыКонтекстноеМеню" id="125"/>
+					<ExtendedTooltip name="ЮЛ_БанковскиеРеквизитыРасширеннаяПодсказка" id="126"/>
+				</LabelField>
+				<LabelField name="ФЛ_ЭлектроннаяПочта" id="127">
+					<DataPath>Список.ФЛ_ЭлектроннаяПочта</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ЭлектроннаяПочтаКонтекстноеМеню" id="128"/>
+					<ExtendedTooltip name="ФЛ_ЭлектроннаяПочтаРасширеннаяПодсказка" id="129"/>
+				</LabelField>
+				<LabelField name="ФЛ_ФИО" id="130">
+					<DataPath>Список.ФЛ_ФИО</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ФИОКонтекстноеМеню" id="131"/>
+					<ExtendedTooltip name="ФЛ_ФИОРасширеннаяПодсказка" id="132"/>
+				</LabelField>
+				<LabelField name="ФЛ_Телефон" id="133">
+					<DataPath>Список.ФЛ_Телефон</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ТелефонКонтекстноеМеню" id="134"/>
+					<ExtendedTooltip name="ФЛ_ТелефонРасширеннаяПодсказка" id="135"/>
+				</LabelField>
+				<LabelField name="ФЛ_СНИЛС" id="136">
+					<DataPath>Список.ФЛ_СНИЛС</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_СНИЛСКонтекстноеМеню" id="137"/>
+					<ExtendedTooltip name="ФЛ_СНИЛСРасширеннаяПодсказка" id="138"/>
+				</LabelField>
+				<LabelField name="ФЛ_Пол" id="139">
+					<DataPath>Список.ФЛ_Пол</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ПолКонтекстноеМеню" id="140"/>
+					<ExtendedTooltip name="ФЛ_ПолРасширеннаяПодсказка" id="141"/>
+				</LabelField>
+				<LabelField name="ФЛ_МестоРождения" id="142">
+					<DataPath>Список.ФЛ_МестоРождения</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_МестоРожденияКонтекстноеМеню" id="143"/>
+					<ExtendedTooltip name="ФЛ_МестоРожденияРасширеннаяПодсказка" id="144"/>
+				</LabelField>
+				<LabelField name="ФЛ_ИНН" id="145">
+					<DataPath>Список.ФЛ_ИНН</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ИННКонтекстноеМеню" id="146"/>
+					<ExtendedTooltip name="ФЛ_ИННРасширеннаяПодсказка" id="147"/>
+				</LabelField>
+				<LabelField name="ФЛ_ДУЛ_СрокДействия" id="148">
+					<DataPath>Список.ФЛ_ДУЛ_СрокДействия</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ДУЛ_СрокДействияКонтекстноеМеню" id="149"/>
+					<ExtendedTooltip name="ФЛ_ДУЛ_СрокДействияРасширеннаяПодсказка" id="150"/>
+				</LabelField>
+				<LabelField name="ФЛ_ДУЛ_Серия" id="151">
+					<DataPath>Список.ФЛ_ДУЛ_Серия</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ДУЛ_СерияКонтекстноеМеню" id="152"/>
+					<ExtendedTooltip name="ФЛ_ДУЛ_СерияРасширеннаяПодсказка" id="153"/>
+				</LabelField>
+				<LabelField name="ФЛ_ДУЛ_Номер" id="154">
+					<DataPath>Список.ФЛ_ДУЛ_Номер</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ДУЛ_НомерКонтекстноеМеню" id="155"/>
+					<ExtendedTooltip name="ФЛ_ДУЛ_НомерРасширеннаяПодсказка" id="156"/>
+				</LabelField>
+				<LabelField name="ФЛ_ДУЛ_КодПодразделения" id="157">
+					<DataPath>Список.ФЛ_ДУЛ_КодПодразделения</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ДУЛ_КодПодразделенияКонтекстноеМеню" id="158"/>
+					<ExtendedTooltip name="ФЛ_ДУЛ_КодПодразделенияРасширеннаяПодсказка" id="159"/>
+				</LabelField>
+				<LabelField name="ФЛ_ДУЛ_КемВыдан" id="160">
+					<DataPath>Список.ФЛ_ДУЛ_КемВыдан</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ДУЛ_КемВыданКонтекстноеМеню" id="161"/>
+					<ExtendedTooltip name="ФЛ_ДУЛ_КемВыданРасширеннаяПодсказка" id="162"/>
+				</LabelField>
+				<LabelField name="ФЛ_ДУЛ_ДатаРегистрацииПоМестуЖительства" id="163">
+					<DataPath>Список.ФЛ_ДУЛ_ДатаРегистрацииПоМестуЖительства</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ДУЛ_ДатаРегистрацииПоМестуЖительстваКонтекстноеМеню" id="164"/>
+					<ExtendedTooltip name="ФЛ_ДУЛ_ДатаРегистрацииПоМестуЖительстваРасширеннаяПодсказка" id="165"/>
+				</LabelField>
+				<LabelField name="ФЛ_ДУЛ_ДатаВыдачи" id="166">
+					<DataPath>Список.ФЛ_ДУЛ_ДатаВыдачи</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ДУЛ_ДатаВыдачиКонтекстноеМеню" id="167"/>
+					<ExtendedTooltip name="ФЛ_ДУЛ_ДатаВыдачиРасширеннаяПодсказка" id="168"/>
+				</LabelField>
+				<LabelField name="ФЛ_ДУЛ_Гражданство" id="169">
+					<DataPath>Список.ФЛ_ДУЛ_Гражданство</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ДУЛ_ГражданствоКонтекстноеМеню" id="170"/>
+					<ExtendedTooltip name="ФЛ_ДУЛ_ГражданствоРасширеннаяПодсказка" id="171"/>
+				</LabelField>
+				<LabelField name="ФЛ_ДУЛ_Вид" id="172">
+					<DataPath>Список.ФЛ_ДУЛ_Вид</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ДУЛ_ВидКонтекстноеМеню" id="173"/>
+					<ExtendedTooltip name="ФЛ_ДУЛ_ВидРасширеннаяПодсказка" id="174"/>
+				</LabelField>
+				<LabelField name="ФЛ_ДатаРождения" id="175">
+					<DataPath>Список.ФЛ_ДатаРождения</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_ДатаРожденияКонтекстноеМеню" id="176"/>
+					<ExtendedTooltip name="ФЛ_ДатаРожденияРасширеннаяПодсказка" id="177"/>
+				</LabelField>
+				<LabelField name="ФЛ_АдресРегистрации" id="178">
+					<DataPath>Список.ФЛ_АдресРегистрации</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_АдресРегистрацииКонтекстноеМеню" id="179"/>
+					<ExtendedTooltip name="ФЛ_АдресРегистрацииРасширеннаяПодсказка" id="180"/>
+				</LabelField>
+				<LabelField name="ФЛ_АдресПроживания" id="181">
+					<DataPath>Список.ФЛ_АдресПроживания</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ФЛ_АдресПроживанияКонтекстноеМеню" id="182"/>
+					<ExtendedTooltip name="ФЛ_АдресПроживанияРасширеннаяПодсказка" id="183"/>
+				</LabelField>
+				<LabelField name="Статус" id="187">
+					<DataPath>Список.Статус</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="СтатусКонтекстноеМеню" id="188"/>
+					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="189"/>
+				</LabelField>
+				<LabelField name="Ссылка" id="190">
+					<DataPath>Список.Ссылка</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="СсылкаКонтекстноеМеню" id="191"/>
+					<ExtendedTooltip name="СсылкаРасширеннаяПодсказка" id="192"/>
+				</LabelField>
+				<LabelField name="ПричинаОтказа" id="226">
+					<DataPath>Список.ПричинаОтказа</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ПричинаОтказаКонтекстноеМеню" id="227"/>
+					<ExtendedTooltip name="ПричинаОтказаРасширеннаяПодсказка" id="228"/>
+				</LabelField>
+				<CheckBoxField name="ПометкаУдаления" id="229">
+					<DataPath>Список.ПометкаУдаления</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПометкаУдаленияКонтекстноеМеню" id="230"/>
+					<ExtendedTooltip name="ПометкаУдаленияРасширеннаяПодсказка" id="231"/>
+				</CheckBoxField>
+				<LabelField name="Подтверждено" id="232">
+					<DataPath>Список.Подтверждено</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ПодтвержденоКонтекстноеМеню" id="233"/>
+					<ExtendedTooltip name="ПодтвержденоРасширеннаяПодсказка" id="234"/>
+				</LabelField>
+				<LabelField name="Заявление" id="262">
+					<DataPath>Список.Заявление</DataPath>
+					<UserVisible>
+						<xr:Common>false</xr:Common>
+					</UserVisible>
+					<ContextMenu name="ЗаявлениеКонтекстноеМеню" id="263"/>
+					<ExtendedTooltip name="ЗаявлениеРасширеннаяПодсказка" id="264"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<UseAlways>
+				<Field>Список.Статус</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	ВЫБОР
+		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
+			ТОГДА ЛОЖЬ
+		КОГДА НаличиеФайлов.ЕстьФайлы
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК ЕстьФайлы,
+	ИсторияСтатусовЗаявокНаДоговорыОбученияСрезПоследних.Статус КАК Статус,
+	ВЫБОР
+		КОГДА ИсторияСтатусовЗаявокНаДоговорыОбученияСрезПоследних.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявокНаДоговорыОбучения.ОжидаетРассмотрения)
+			ТОГДА 1
+		КОГДА ИсторияСтатусовЗаявокНаДоговорыОбученияСрезПоследних.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявокНаДоговорыОбучения.Одобрена)
+			ТОГДА 5
+		КОГДА ИсторияСтатусовЗаявокНаДоговорыОбученияСрезПоследних.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявокНаДоговорыОбучения.Отклонена)
+			ТОГДА 6
+		КОГДА ИсторияСтатусовЗаявокНаДоговорыОбученияСрезПоследних.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявокНаДоговорыОбучения.ТребуетсяДоработка)
+			ТОГДА 2
+		КОГДА ИсторияСтатусовЗаявокНаДоговорыОбученияСрезПоследних.Статус = ЗНАЧЕНИЕ(Перечисление.СтатусыЗаявокНаДоговорыОбучения.Отменена)
+			ТОГДА 4
+		ИНАЧЕ 0
+	КОНЕЦ КАК ИндексКартинки,
+	СправочникЗаявкиНаДоговорыОбучения.Ссылка КАК Ссылка,
+	СправочникЗаявкиНаДоговорыОбучения.ПометкаУдаления КАК ПометкаУдаления,
+	СправочникЗаявкиНаДоговорыОбучения.Владелец КАК Владелец,
+	СправочникЗаявкиНаДоговорыОбучения.Код КАК Код,
+	СправочникЗаявкиНаДоговорыОбучения.ВидОплаты КАК ВидОплаты,
+	СправочникЗаявкиНаДоговорыОбучения.ДатаПодачи КАК ДатаПодачи,
+	СправочникЗаявкиНаДоговорыОбучения.Заявление КАК Заявление,
+	СправочникЗаявкиНаДоговорыОбучения.ЗаявлениеНаСкидкуФайл КАК ЗаявлениеНаСкидкуФайл,
+	СправочникЗаявкиНаДоговорыОбучения.ИсточникЗаявки КАК ИсточникЗаявки,
+	СправочникЗаявкиНаДоговорыОбучения.КоличествоСторон КАК КоличествоСторон,
+	СправочникЗаявкиНаДоговорыОбучения.Комментарий КАК Комментарий,
+	СправочникЗаявкиНаДоговорыОбучения.Ответственный КАК Ответственный,
+	СправочникЗаявкиНаДоговорыОбучения.Подтверждено КАК Подтверждено,
+	СправочникЗаявкиНаДоговорыОбучения.ПричинаОтказа КАК ПричинаОтказа,
+	СправочникЗаявкиНаДоговорыОбучения.ПричинаОтменыАбитуриентом КАК ПричинаОтменыАбитуриентом,
+	СправочникЗаявкиНаДоговорыОбучения.ПроцентСкидки КАК ПроцентСкидки,
+	СправочникЗаявкиНаДоговорыОбучения.РекомендованНаКоммерцию КАК РекомендованНаКоммерцию,
+	СправочникЗаявкиНаДоговорыОбучения.Скидка КАК Скидка,
+	СправочникЗаявкиНаДоговорыОбучения.СкидкаКонецПериода КАК СкидкаКонецПериода,
+	СправочникЗаявкиНаДоговорыОбучения.СкидкаНачалоПериода КАК СкидкаНачалоПериода,
+	СправочникЗаявкиНаДоговорыОбучения.СкидкаПериодПредоставления КАК СкидкаПериодПредоставления,
+	СправочникЗаявкиНаДоговорыОбучения.СогласиеНаОбработкуПерсональныхДанных КАК СогласиеНаОбработкуПерсональныхДанных,
+	СправочникЗаявкиНаДоговорыОбучения.СогласиеСУсловиямиПредоставленияСкидки КАК СогласиеСУсловиямиПредоставленияСкидки,
+	СправочникЗаявкиНаДоговорыОбучения.СпособЗаключенияДоговора КАК СпособЗаключенияДоговора,
+	СправочникЗаявкиНаДоговорыОбучения.Филиал КАК Филиал,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_АдресПроживания КАК ФЛ_АдресПроживания,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_АдресРегистрации КАК ФЛ_АдресРегистрации,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ДатаРождения КАК ФЛ_ДатаРождения,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ДУЛ_Вид КАК ФЛ_ДУЛ_Вид,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ДУЛ_Гражданство КАК ФЛ_ДУЛ_Гражданство,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ДУЛ_ДатаВыдачи КАК ФЛ_ДУЛ_ДатаВыдачи,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ДУЛ_ДатаРегистрацииПоМестуЖительства КАК ФЛ_ДУЛ_ДатаРегистрацииПоМестуЖительства,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ДУЛ_КемВыдан КАК ФЛ_ДУЛ_КемВыдан,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ДУЛ_КодПодразделения КАК ФЛ_ДУЛ_КодПодразделения,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ДУЛ_Номер КАК ФЛ_ДУЛ_Номер,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ДУЛ_Серия КАК ФЛ_ДУЛ_Серия,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ДУЛ_СрокДействия КАК ФЛ_ДУЛ_СрокДействия,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ИНН КАК ФЛ_ИНН,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_МестоРождения КАК ФЛ_МестоРождения,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_Пол КАК ФЛ_Пол,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_СНИЛС КАК ФЛ_СНИЛС,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_Телефон КАК ФЛ_Телефон,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ФИО КАК ФЛ_ФИО,
+	СправочникЗаявкиНаДоговорыОбучения.ФЛ_ЭлектроннаяПочта КАК ФЛ_ЭлектроннаяПочта,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_БанковскиеРеквизиты КАК ЮЛ_БанковскиеРеквизиты,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_БИКБанка КАК ЮЛ_БИКБанка,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_ДатаДоверенности КАК ЮЛ_ДатаДоверенности,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_ДолжностьПодписанта КАК ЮЛ_ДолжностьПодписанта,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_ИНН КАК ЮЛ_ИНН,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_КорреспондентскийСчет КАК ЮЛ_КорреспондентскийСчет,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_КПП КАК ЮЛ_КПП,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_Наименование КАК ЮЛ_Наименование,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_НаименованиеБанка КАК ЮЛ_НаименованиеБанка,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_НомерДоверенности КАК ЮЛ_НомерДоверенности,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_ОГРН КАК ЮЛ_ОГРН,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_ОснованиеПодписанта КАК ЮЛ_ОснованиеПодписанта,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_ПолноеНаименование КАК ЮЛ_ПолноеНаименование,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_РасчетныйСчет КАК ЮЛ_РасчетныйСчет,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_РуководительФИО КАК ЮЛ_РуководительФИО,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_Телефон КАК ЮЛ_Телефон,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_ФактическийАдрес КАК ЮЛ_ФактическийАдрес,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_ФИОПодписанта КАК ЮЛ_ФИОПодписанта,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_ЭлектроннаяПочта КАК ЮЛ_ЭлектроннаяПочта,
+	СправочникЗаявкиНаДоговорыОбучения.ЮЛ_ЮридическийАдрес КАК ЮЛ_ЮридическийАдрес,
+	СправочникЗаявкиНаДоговорыОбучения.ЮрФизЛицо КАК ЮрФизЛицо,
+	СправочникЗаявкиНаДоговорыОбучения.ИД_ЛКА КАК ИД_ЛКА
+ИЗ
+	Справочник.ЗаявкиНаДоговорыОбучения КАК СправочникЗаявкиНаДоговорыОбучения
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
+		ПО СправочникЗаявкиНаДоговорыОбучения.Ссылка = НаличиеФайлов.ОбъектСФайлами
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ИсторияСтатусовЗаявокНаДоговорыОбучения.СрезПоследних КАК ИсторияСтатусовЗаявокНаДоговорыОбученияСрезПоследних
+		ПО СправочникЗаявкиНаДоговорыОбучения.Ссылка = ИсторияСтатусовЗаявокНаДоговорыОбученияСрезПоследних.ЗаявкаНаДоговорОбучения</QueryText>
+				<MainTable>Catalog.ЗаявкиНаДоговорыОбучения</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ПараметрыПодключаемыхКоманд" id="2">
+			<Type/>
+		</Attribute>
+	</Attributes>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>Catalog.ДоговорыОбученияАбитуриентов.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

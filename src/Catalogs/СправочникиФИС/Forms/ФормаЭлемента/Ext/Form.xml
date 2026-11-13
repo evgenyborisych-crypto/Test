@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="КодФИС" id="39">
+			<DataPath>Объект.КодФИС</DataPath>
+			<ContextMenu name="КодФИСКонтекстноеМеню" id="40"/>
+			<ExtendedTooltip name="КодФИСРасширеннаяПодсказка" id="68"/>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="69"/>
+		</InputField>
+		<InputField name="Родитель" id="7">
+			<DataPath>Объект.Parent</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="РодительКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="70"/>
+		</InputField>
+		<InputField name="ТипДокументаОбОбразованииФИС" id="54">
+			<DataPath>Объект.ТипДокументаОбОбразованииФИС</DataPath>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<ContextMenu name="ТипДокументаОбОбразованииФИСКонтекстноеМеню" id="55"/>
+			<ExtendedTooltip name="ТипДокументаОбОбразованииФИСРасширеннаяПодсказка" id="71"/>
+		</InputField>
+		<CheckBoxField name="ЭтоУГС" id="114">
+			<DataPath>Объект.ЭтоУГС</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ЭтоУГСКонтекстноеМеню" id="115"/>
+			<ExtendedTooltip name="ЭтоУГСРасширеннаяПодсказка" id="116"/>
+		</CheckBoxField>
+		<Pages name="Страницы" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="72"/>
+			<ChildItems>
+				<Page name="ГруппаРеквизиты" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Реквизиты</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаРеквизитыРасширеннаяПодсказка" id="73"/>
+					<ChildItems>
+						<Table name="Реквизиты" id="14">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Реквизиты</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="РеквизитыКонтекстноеМеню" id="15"/>
+							<AutoCommandBar name="РеквизитыКоманднаяПанель" id="16"/>
+							<ExtendedTooltip name="РеквизитыРасширеннаяПодсказка" id="74"/>
+							<SearchStringAddition name="РеквизитыСтрокаПоиска" id="75">
+								<AdditionSource>
+									<Item>Реквизиты</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыСтрокаПоискаКонтекстноеМеню" id="76"/>
+								<ExtendedTooltip name="РеквизитыСтрокаПоискаРасширеннаяПодсказка" id="77"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="РеквизитыСостояниеПросмотра" id="78">
+								<AdditionSource>
+									<Item>Реквизиты</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыСостояниеПросмотраКонтекстноеМеню" id="79"/>
+								<ExtendedTooltip name="РеквизитыСостояниеПросмотраРасширеннаяПодсказка" id="80"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="РеквизитыУправлениеПоиском" id="81">
+								<AdditionSource>
+									<Item>Реквизиты</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыУправлениеПоискомКонтекстноеМеню" id="82"/>
+								<ExtendedTooltip name="РеквизитыУправлениеПоискомРасширеннаяПодсказка" id="83"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="РеквизитыНомерСтроки" id="18">
+									<DataPath>Объект.Реквизиты.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РеквизитыНомерСтрокиКонтекстноеМеню" id="19"/>
+									<ExtendedTooltip name="РеквизитыНомерСтрокиРасширеннаяПодсказка" id="84"/>
+								</LabelField>
+								<InputField name="РеквизитыРеквизит" id="21">
+									<DataPath>Объект.Реквизиты.Реквизит</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РеквизитыРеквизитКонтекстноеМеню" id="22"/>
+									<ExtendedTooltip name="РеквизитыРеквизитРасширеннаяПодсказка" id="85"/>
+								</InputField>
+								<InputField name="РеквизитыЗначение" id="24">
+									<DataPath>Объект.Реквизиты.Значение</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РеквизитыЗначениеКонтекстноеМеню" id="25"/>
+									<ExtendedTooltip name="РеквизитыЗначениеРасширеннаяПодсказка" id="86"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаПрофилиОлимпиады" id="27">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Профили олимпиады</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа профили олимпиады</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаПрофилиОлимпиадыРасширеннаяПодсказка" id="87"/>
+					<ChildItems>
+						<Table name="ПрофилиОлимпиады" id="57">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ПрофилиОлимпиады</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПрофилиОлимпиадыКонтекстноеМеню" id="58"/>
+							<AutoCommandBar name="ПрофилиОлимпиадыКоманднаяПанель" id="59"/>
+							<ExtendedTooltip name="ПрофилиОлимпиадыРасширеннаяПодсказка" id="88"/>
+							<SearchStringAddition name="ПрофилиОлимпиадыСтрокаПоиска" id="89">
+								<AdditionSource>
+									<Item>ПрофилиОлимпиады</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПрофилиОлимпиадыСтрокаПоискаКонтекстноеМеню" id="90"/>
+								<ExtendedTooltip name="ПрофилиОлимпиадыСтрокаПоискаРасширеннаяПодсказка" id="91"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПрофилиОлимпиадыСостояниеПросмотра" id="92">
+								<AdditionSource>
+									<Item>ПрофилиОлимпиады</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПрофилиОлимпиадыСостояниеПросмотраКонтекстноеМеню" id="93"/>
+								<ExtendedTooltip name="ПрофилиОлимпиадыСостояниеПросмотраРасширеннаяПодсказка" id="94"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПрофилиОлимпиадыУправлениеПоиском" id="95">
+								<AdditionSource>
+									<Item>ПрофилиОлимпиады</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПрофилиОлимпиадыУправлениеПоискомКонтекстноеМеню" id="96"/>
+								<ExtendedTooltip name="ПрофилиОлимпиадыУправлениеПоискомРасширеннаяПодсказка" id="97"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnActivateRow">ПрофилиОлимпиадыПриАктивизацииСтроки</Event>
+								<Event name="OnStartEdit">ПрофилиОлимпиадыПриНачалеРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="ПрофилиОлимпиадыНомерСтроки" id="60">
+									<DataPath>Объект.ПрофилиОлимпиады.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПрофилиОлимпиадыНомерСтрокиКонтекстноеМеню" id="61"/>
+									<ExtendedTooltip name="ПрофилиОлимпиадыНомерСтрокиРасширеннаяПодсказка" id="98"/>
+								</LabelField>
+								<InputField name="ПрофилиОлимпиадыProfileID" id="62">
+									<DataPath>Объект.ПрофилиОлимпиады.ProfileID</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПрофилиОлимпиадыProfileIDКонтекстноеМеню" id="63"/>
+									<ExtendedTooltip name="ПрофилиОлимпиадыProfileIDРасширеннаяПодсказка" id="99"/>
+								</InputField>
+								<InputField name="ПрофилиОлимпиадыLevelID" id="64">
+									<DataPath>Объект.ПрофилиОлимпиады.LevelID</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПрофилиОлимпиадыLevelIDКонтекстноеМеню" id="65"/>
+									<ExtendedTooltip name="ПрофилиОлимпиадыLevelIDРасширеннаяПодсказка" id="100"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+						<Table name="ДисциплиныОлимпиады" id="42">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ДисциплиныОлимпиады</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ДисциплиныОлимпиадыКонтекстноеМеню" id="43"/>
+							<AutoCommandBar name="ДисциплиныОлимпиадыКоманднаяПанель" id="44"/>
+							<ExtendedTooltip name="ДисциплиныОлимпиадыРасширеннаяПодсказка" id="101"/>
+							<SearchStringAddition name="ДисциплиныОлимпиадыСтрокаПоиска" id="102">
+								<AdditionSource>
+									<Item>ДисциплиныОлимпиады</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДисциплиныОлимпиадыСтрокаПоискаКонтекстноеМеню" id="103"/>
+								<ExtendedTooltip name="ДисциплиныОлимпиадыСтрокаПоискаРасширеннаяПодсказка" id="104"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ДисциплиныОлимпиадыСостояниеПросмотра" id="105">
+								<AdditionSource>
+									<Item>ДисциплиныОлимпиады</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДисциплиныОлимпиадыСостояниеПросмотраКонтекстноеМеню" id="106"/>
+								<ExtendedTooltip name="ДисциплиныОлимпиадыСостояниеПросмотраРасширеннаяПодсказка" id="107"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ДисциплиныОлимпиадыУправлениеПоиском" id="108">
+								<AdditionSource>
+									<Item>ДисциплиныОлимпиады</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ДисциплиныОлимпиадыУправлениеПоискомКонтекстноеМеню" id="109"/>
+								<ExtendedTooltip name="ДисциплиныОлимпиадыУправлениеПоискомРасширеннаяПодсказка" id="110"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnStartEdit">ДисциплиныОлимпиадыПриНачалеРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="ДисциплиныОлимпиадыНомерСтроки" id="46">
+									<DataPath>Объект.ДисциплиныОлимпиады.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДисциплиныОлимпиадыНомерСтрокиКонтекстноеМеню" id="47"/>
+									<ExtendedTooltip name="ДисциплиныОлимпиадыНомерСтрокиРасширеннаяПодсказка" id="111"/>
+								</LabelField>
+								<InputField name="ДисциплиныОлимпиадыSubjectID" id="49">
+									<DataPath>Объект.ДисциплиныОлимпиады.SubjectID</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДисциплиныОлимпиадыSubjectIDКонтекстноеМеню" id="50"/>
+									<ExtendedTooltip name="ДисциплиныОлимпиадыSubjectIDРасширеннаяПодсказка" id="112"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<InputField name="Описание" id="66">
+			<DataPath>Объект.Описание</DataPath>
+			<ContextMenu name="ОписаниеКонтекстноеМеню" id="67"/>
+			<ExtendedTooltip name="ОписаниеРасширеннаяПодсказка" id="113"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.СправочникиФИС</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="КлючСтроки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ключ строки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+</Form>

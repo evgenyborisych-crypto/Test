@@ -1,0 +1,939 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОткрытьФайлДляИмпортаДанных" id="114">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОткрытьФайлДляИмпортаДанных</CommandName>
+				<ExtendedTooltip name="ФормаОткрытьФайлДляИмпортаДанныхРасширеннаяПодсказка" id="115"/>
+			</Button>
+			<Button name="ФормаОткрытьПримерФайлаШаблонаИмпорта" id="1">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОткрытьПримерФайлаШаблонаИмпорта</CommandName>
+				<ExtendedTooltip name="ФормаОткрытьПримерФайлаШаблонаИмпортаРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="ФормаОткрытьПустойФайлШаблонаИмпорта" id="3">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОткрытьПустойФайлШаблонаИмпорта</CommandName>
+				<ExtendedTooltip name="ФормаОткрытьПустойФайлШаблонаИмпортаРасширеннаяПодсказка" id="4"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаПараметрыИмпорта" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Параметры импорта</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Параметры импорта</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="ГруппаПараметрыИмпортаРасширеннаяПодсказка" id="6"/>
+			<ChildItems>
+				<UsualGroup name="Группа1" id="16">
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="17"/>
+					<ChildItems>
+						<UsualGroup name="Группа2" id="18">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="19"/>
+							<ChildItems>
+								<InputField name="УчебныйГод" id="13">
+									<DataPath>УчебныйГод</DataPath>
+									<ContextMenu name="УчебныйГодКонтекстноеМеню" id="14"/>
+									<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="15"/>
+								</InputField>
+								<InputField name="Кафедра" id="7">
+									<DataPath>Кафедра</DataPath>
+									<ContextMenu name="КафедраКонтекстноеМеню" id="8"/>
+									<ExtendedTooltip name="КафедраРасширеннаяПодсказка" id="9"/>
+								</InputField>
+								<InputField name="ВидДокумента" id="25">
+									<DataPath>ВидДокумента</DataPath>
+									<ContextMenu name="ВидДокументаКонтекстноеМеню" id="26"/>
+									<ExtendedTooltip name="ВидДокументаРасширеннаяПодсказка" id="27"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа3" id="20">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="21"/>
+							<ChildItems>
+								<CheckBoxField name="СоздаватьНедостающиеЭлементыСправочников" id="22">
+									<DataPath>СоздаватьНедостающиеЭлементыСправочников</DataPath>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Если в справчонике не будет найден какой-либо элемент, он будет создан автоматчиески. Будьте внимательны, это может привести к созданию лишних элементов справочников.</v8:content>
+										</v8:item>
+									</ToolTip>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СоздаватьНедостающиеЭлементыСправочниковКонтекстноеМеню" id="23"/>
+									<ExtendedTooltip name="СоздаватьНедостающиеЭлементыСправочниковРасширеннаяПодсказка" id="24"/>
+								</CheckBoxField>
+								<InputField name="Полугодие" id="10">
+									<DataPath>Полугодие</DataPath>
+									<MinValue xsi:type="xs:decimal">1</MinValue>
+									<MaxValue xsi:type="xs:decimal">2</MaxValue>
+									<ContextMenu name="ПолугодиеКонтекстноеМеню" id="11"/>
+									<ExtendedTooltip name="ПолугодиеРасширеннаяПодсказка" id="12"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаНагрузка" id="28">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Нагрузка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Нагрузка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="ГруппаНагрузкаРасширеннаяПодсказка" id="29"/>
+			<ChildItems>
+				<Table name="ТЗНагрузка" id="30">
+					<Representation>List</Representation>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<FileDragMode>AsFile</FileDragMode>
+					<DataPath>ТЗНагрузка</DataPath>
+					<CommandSet>
+						<ExcludedCommand>Add</ExcludedCommand>
+						<ExcludedCommand>Copy</ExcludedCommand>
+					</CommandSet>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ТЗНагрузкаКонтекстноеМеню" id="31"/>
+					<AutoCommandBar name="ТЗНагрузкаКоманднаяПанель" id="32">
+						<ChildItems>
+							<Button name="ТЗНагрузкаСортироватьНагрузку" id="112">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.СортироватьНагрузку</CommandName>
+								<ExtendedTooltip name="ТЗНагрузкаСортироватьНагрузкуРасширеннаяПодсказка" id="113"/>
+							</Button>
+							<Button name="ТЗНагрузкаЗаписатьНагрузкуВБазу" id="122">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ЗаписатьНагрузкуВБазу</CommandName>
+								<ExtendedTooltip name="ТЗНагрузкаЗаписатьНагрузкуВБазуРасширеннаяПодсказка" id="123"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ТЗНагрузкаРасширеннаяПодсказка" id="33"/>
+					<SearchStringAddition name="ТЗНагрузкаСтрокаПоиска" id="34">
+						<AdditionSource>
+							<Item>ТЗНагрузка</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗНагрузкаСтрокаПоискаКонтекстноеМеню" id="35"/>
+						<ExtendedTooltip name="ТЗНагрузкаСтрокаПоискаРасширеннаяПодсказка" id="36"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ТЗНагрузкаСостояниеПросмотра" id="37">
+						<AdditionSource>
+							<Item>ТЗНагрузка</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗНагрузкаСостояниеПросмотраКонтекстноеМеню" id="38"/>
+						<ExtendedTooltip name="ТЗНагрузкаСостояниеПросмотраРасширеннаяПодсказка" id="39"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ТЗНагрузкаУправлениеПоиском" id="40">
+						<AdditionSource>
+							<Item>ТЗНагрузка</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗНагрузкаУправлениеПоискомКонтекстноеМеню" id="41"/>
+						<ExtendedTooltip name="ТЗНагрузкаУправлениеПоискомРасширеннаяПодсказка" id="42"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="BeforeAddRow">ТЗНагрузкаПередНачаломДобавления</Event>
+					</Events>
+					<ChildItems>
+						<InputField name="ТЗНагрузкаДисциплинаСтрока" id="43">
+							<DataPath>ТЗНагрузка.ДисциплинаСтрока</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаДисциплинаСтрокаКонтекстноеМеню" id="44"/>
+							<ExtendedTooltip name="ТЗНагрузкаДисциплинаСтрокаРасширеннаяПодсказка" id="45"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаДисциплина" id="46">
+							<DataPath>ТЗНагрузка.Дисциплина</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ТЗНагрузкаДисциплинаКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="ТЗНагрузкаДисциплинаРасширеннаяПодсказка" id="48"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаВидЗанятияСтрока" id="49">
+							<DataPath>ТЗНагрузка.ВидЗанятияСтрока</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаВидЗанятияСтрокаКонтекстноеМеню" id="50"/>
+							<ExtendedTooltip name="ТЗНагрузкаВидЗанятияСтрокаРасширеннаяПодсказка" id="51"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаВидЗанятия" id="52">
+							<DataPath>ТЗНагрузка.ВидЗанятия</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ТЗНагрузкаВидЗанятияКонтекстноеМеню" id="53"/>
+							<ExtendedTooltip name="ТЗНагрузкаВидЗанятияРасширеннаяПодсказка" id="54"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаВидДисциплиныСтрока" id="61">
+							<DataPath>ТЗНагрузка.ВидДисциплиныСтрока</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаВидДисциплиныСтрокаКонтекстноеМеню" id="62"/>
+							<ExtendedTooltip name="ТЗНагрузкаВидДисциплиныСтрокаРасширеннаяПодсказка" id="63"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаВидДисциплины" id="64">
+							<DataPath>ТЗНагрузка.ВидДисциплины</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ТЗНагрузкаВидДисциплиныКонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="ТЗНагрузкаВидДисциплиныРасширеннаяПодсказка" id="66"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаГруппаСтрока" id="55">
+							<DataPath>ТЗНагрузка.ГруппаСтрока</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаГруппаСтрокаКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="ТЗНагрузкаГруппаСтрокаРасширеннаяПодсказка" id="57"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаГруппа" id="58">
+							<DataPath>ТЗНагрузка.Группа</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаГруппаКонтекстноеМеню" id="59"/>
+							<ExtendedTooltip name="ТЗНагрузкаГруппаРасширеннаяПодсказка" id="60"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаЧасов" id="100">
+							<DataPath>ТЗНагрузка.Часов</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="ТЗНагрузкаЧасовКонтекстноеМеню" id="101"/>
+							<ExtendedTooltip name="ТЗНагрузкаЧасовРасширеннаяПодсказка" id="102"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаСотрудникСтрока" id="67">
+							<DataPath>ТЗНагрузка.СотрудникСтрока</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаСотрудникСтрокаКонтекстноеМеню" id="68"/>
+							<ExtendedTooltip name="ТЗНагрузкаСотрудникСтрокаРасширеннаяПодсказка" id="69"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаСотрудник" id="70">
+							<DataPath>ТЗНагрузка.Сотрудник</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаСотрудникКонтекстноеМеню" id="71"/>
+							<ExtendedTooltip name="ТЗНагрузкаСотрудникРасширеннаяПодсказка" id="72"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаГодОбученияСтрока" id="73">
+							<DataPath>ТЗНагрузка.ГодОбученияСтрока</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаГодОбученияСтрокаКонтекстноеМеню" id="74"/>
+							<ExtendedTooltip name="ТЗНагрузкаГодОбученияСтрокаРасширеннаяПодсказка" id="75"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаГодОбучения" id="76">
+							<DataPath>ТЗНагрузка.ГодОбучения</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаГодОбученияКонтекстноеМеню" id="77"/>
+							<ExtendedTooltip name="ТЗНагрузкаГодОбученияРасширеннаяПодсказка" id="78"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаФормаОбученияСтрока" id="79">
+							<DataPath>ТЗНагрузка.ФормаОбученияСтрока</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаФормаОбученияСтрокаКонтекстноеМеню" id="80"/>
+							<ExtendedTooltip name="ТЗНагрузкаФормаОбученияСтрокаРасширеннаяПодсказка" id="81"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаФормаОбучения" id="82">
+							<DataPath>ТЗНагрузка.ФормаОбучения</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаФормаОбученияКонтекстноеМеню" id="83"/>
+							<ExtendedTooltip name="ТЗНагрузкаФормаОбученияРасширеннаяПодсказка" id="84"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаСпециальностьСтрока" id="85">
+							<DataPath>ТЗНагрузка.СпециальностьСтрока</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаСпециальностьСтрокаКонтекстноеМеню" id="86"/>
+							<ExtendedTooltip name="ТЗНагрузкаСпециальностьСтрокаРасширеннаяПодсказка" id="87"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаСпециальность" id="88">
+							<DataPath>ТЗНагрузка.Специальность</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаСпециальностьКонтекстноеМеню" id="89"/>
+							<ExtendedTooltip name="ТЗНагрузкаСпециальностьРасширеннаяПодсказка" id="90"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаСпециальностьКодСпециальности" id="119">
+							<DataPath>ТЗНагрузка.Специальность.КодСпециальности</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаСпециальностьКодСпециальностиКонтекстноеМеню" id="120"/>
+							<ExtendedTooltip name="ТЗНагрузкаСпециальностьКодСпециальностиРасширеннаяПодсказка" id="121"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаГВДСтрока" id="116">
+							<DataPath>ТЗНагрузка.ГВДСтрока</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаГВДСтрокаКонтекстноеМеню" id="117"/>
+							<ExtendedTooltip name="ТЗНагрузкаГВДСтрокаРасширеннаяПодсказка" id="118"/>
+						</InputField>
+						<CheckBoxField name="ТЗНагрузкаГВД" id="91">
+							<DataPath>ТЗНагрузка.ГВД</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ТЗНагрузкаГВДКонтекстноеМеню" id="92"/>
+							<ExtendedTooltip name="ТЗНагрузкаГВДРасширеннаяПодсказка" id="93"/>
+						</CheckBoxField>
+						<InputField name="ТЗНагрузкаФакультетСтрока" id="94">
+							<DataPath>ТЗНагрузка.ФакультетСтрока</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаФакультетСтрокаКонтекстноеМеню" id="95"/>
+							<ExtendedTooltip name="ТЗНагрузкаФакультетСтрокаРасширеннаяПодсказка" id="96"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаФакультет" id="97">
+							<DataPath>ТЗНагрузка.Факультет</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаФакультетКонтекстноеМеню" id="98"/>
+							<ExtendedTooltip name="ТЗНагрузкаФакультетРасширеннаяПодсказка" id="99"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаКолНатуральныхЕдиниц" id="103">
+							<DataPath>ТЗНагрузка.КолНатуральныхЕдиниц</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаКолНатуральныхЕдиницКонтекстноеМеню" id="104"/>
+							<ExtendedTooltip name="ТЗНагрузкаКолНатуральныхЕдиницРасширеннаяПодсказка" id="105"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаЕдиницаИзмеренияСтрока" id="106">
+							<DataPath>ТЗНагрузка.ЕдиницаИзмеренияСтрока</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаЕдиницаИзмеренияСтрокаКонтекстноеМеню" id="107"/>
+							<ExtendedTooltip name="ТЗНагрузкаЕдиницаИзмеренияСтрокаРасширеннаяПодсказка" id="108"/>
+						</InputField>
+						<InputField name="ТЗНагрузкаЕдиницаИзмерения" id="109">
+							<DataPath>ТЗНагрузка.ЕдиницаИзмерения</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗНагрузкаЕдиницаИзмеренияКонтекстноеМеню" id="110"/>
+							<ExtendedTooltip name="ТЗНагрузкаЕдиницаИзмеренияРасширеннаяПодсказка" id="111"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="УчебныйГод" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Учебный год</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.УчебныеГоды</v8:Type>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+			<Save>
+				<Field>УчебныйГод</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="Полугодие" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Полугодие</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+			<Save>
+				<Field>Полугодие</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="Кафедра" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кафедра</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Кафедры</v8:Type>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+			<Save>
+				<Field>Кафедра</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="СоздаватьНедостающиеЭлементыСправочников" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создавать недостающие элементы справочников</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>СоздаватьНедостающиеЭлементыСправочников</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ТЗНагрузка" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ТЗНагрузка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ДисциплинаСтрока" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дисциплина строка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Дисциплина" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дисциплина</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Дисциплины</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВидЗанятияСтрока" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид занятия строка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВидЗанятия" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид занятия</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ВидыЗанятий</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ГруппаСтрока" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа строка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Группа" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Группы</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВидДисциплиныСтрока" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид дисциплины строка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВидДисциплины" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид дисциплины</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ВидыДисциплин</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СотрудникСтрока" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сотрудник строка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Сотрудник" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сотрудник</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Сотрудники</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ГодОбученияСтрока" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Год обучения строка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ГодОбучения" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Год обучения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.НомераКурсов</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ФормаОбученияСтрока" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Форма обучения строка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ФормаОбучения" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Форма обучения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФормыОбучения</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СпециальностьСтрока" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Направление строка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Специальность" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Направление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Специальности</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ГВД" id="17">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ГВД</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ФакультетСтрока" id="18">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Факультет строка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Факультет" id="19">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Факультет</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Факультеты</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Часов" id="20">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Часов</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="КолНатуральныхЕдиниц" id="21">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Кол. натуральных ед.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЕдиницаИзмеренияСтрока" id="22">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ед. измерения строка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЕдиницаИзмерения" id="23">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ед. измерения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ЕдиницыВидовРабот</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ГВДСтрока" id="24">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ГВД строка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ВидДокумента" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид документа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ВидДокументаПотокиГруппы</v8:Type>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+			<Save>
+				<Field>ВидДокумента</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="МассивСохраненныхНастроекСортировкиНагрузки" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Массив сохраненных настроек сортировки нагрузки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>МассивСохраненныхНастроекСортировкиНагрузки</Field>
+			</Save>
+			<Columns>
+				<Column name="ПолеСортировки" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поле сортировки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПорядокСортировки" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Порядок сортировки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ТЗНагрузка</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТЗНагрузка.Дисциплина</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТЗНагрузка.ВидЗанятия</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТЗНагрузка.ВидДисциплины</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ТЗНагрузка.Часов</dcsset:left>
+							<dcsset:comparisonType>Filled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#008000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ОткрытьПримерФайлаШаблонаИмпорта" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть пример файла-шаблона импорта</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть пример файла-шаблона импорта нагрузки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьПримерФайлаШаблонаИмпорта</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОткрытьПустойФайлШаблонаИмпорта" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть пустой файл-шаблона импорта</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть пустой файл-шаблона импорта нагрузки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьПустойФайлШаблонаИмпорта</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СортироватьНагрузку" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сортировать нагрузку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сортировать нагрузку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SortListAsc</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СортироватьНагрузку</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОткрытьФайлДляИмпортаДанных" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть файл для импорта данных</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть файл для импорта данных</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ОткрытьМакет</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОткрытьФайлДляИмпортаДанных</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ЗаписатьНагрузкуВБазу" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать нагрузку в базу</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать нагрузку в базу</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SaveFile</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ЗаписатьНагрузкуВБазу</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>InformationRegister.ИмпортированнаяНагрузка.StandardCommand.OpenList</Command>
+				<Type>Added</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

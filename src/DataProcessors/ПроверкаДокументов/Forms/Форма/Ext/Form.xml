@@ -1,0 +1,2002 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ОбновитьСписокДокументов" id="139">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОбновитьСписокДокументов</CommandName>
+				<ExtendedTooltip name="ОбновитьСписокДокументовРасширеннаяПодсказка" id="140"/>
+			</Button>
+			<ButtonGroup name="КнопкиРедактирования" id="238">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Кнопки редактирования</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Кнопки редактирования</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="КнопкиРедактированияРасширеннаяПодсказка" id="239"/>
+				<ChildItems>
+					<Button name="РедактироватьДокумент" id="126">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.РедактироватьДокумент</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Взять в обработку</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="РедактироватьДокументРасширеннаяПодсказка" id="127"/>
+					</Button>
+					<Button name="ОтменитьРедактированиеДокумента" id="130">
+						<Type>CommandBarButton</Type>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.ОтменитьРедактированиеДокумента</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Отменить обработку документа</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ОтменитьРедактированиеДокументаРасширеннаяПодсказка" id="131"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
+			<ButtonGroup name="КнопкиОтправкиДокумента" id="240">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Кнопки отправки документа</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Кнопки отправки документа</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="КнопкиОтправкиДокументаРасширеннаяПодсказка" id="241"/>
+				<ChildItems>
+					<Button name="Подтведить" id="141">
+						<Type>CommandBarButton</Type>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.Подтвердить</CommandName>
+						<ExtendedTooltip name="ПодтведитьРасширеннаяПодсказка" id="142"/>
+					</Button>
+					<Button name="Отклонить" id="145">
+						<Type>CommandBarButton</Type>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.Отклонить</CommandName>
+						<ExtendedTooltip name="ОтклонитьРасширеннаяПодсказка" id="146"/>
+					</Button>
+					<Button name="ЗапроситьСведения" id="143">
+						<Type>CommandBarButton</Type>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.ЗапроситьСведения</CommandName>
+						<ExtendedTooltip name="ЗапроситьСведенияРасширеннаяПодсказка" id="144"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
+			<Button name="УбратьОтборПоАбитуриенту" id="242">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.УбратьОтборПоАбитуриенту</CommandName>
+				<ExtendedTooltip name="УбратьОтборПоАбитуриентуРасширеннаяПодсказка" id="243"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="OnClose">ПриЗакрытии</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаНастройки" id="236">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНастройкиРасширеннаяПодсказка" id="237"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаОтображениеПоТипу" id="157">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Настройки отображения</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа отображение по типу</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаОтображениеПоТипуРасширеннаяПодсказка" id="158"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаОтображениеПоТипу1" id="227">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа отображение по типу1</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа отображение по типу1</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>AlwaysHorizontal</Group>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаОтображениеПоТипу1РасширеннаяПодсказка" id="228"/>
+							<ChildItems>
+								<CheckBoxField name="ПоказыватьОтклоненные" id="159">
+									<DataPath>ПоказыватьОтклоненные</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ПоказыватьОтклоненныеКонтекстноеМеню" id="160"/>
+									<ExtendedTooltip name="ПоказыватьОтклоненныеРасширеннаяПодсказка" id="161"/>
+									<Events>
+										<Event name="OnChange">ПриИзменениеОтбора</Event>
+									</Events>
+								</CheckBoxField>
+								<CheckBoxField name="ПоказыватьПодтвержденные" id="162">
+									<DataPath>ПоказыватьПодтвержденные</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ПоказыватьПодтвержденныеКонтекстноеМеню" id="163"/>
+									<ExtendedTooltip name="ПоказыватьПодтвержденныеРасширеннаяПодсказка" id="164"/>
+									<Events>
+										<Event name="OnChange">ПриИзменениеОтбора</Event>
+									</Events>
+								</CheckBoxField>
+								<CheckBoxField name="ПоказыватьНеУчитывается" id="210">
+									<DataPath>ПоказыватьНеУчитывается</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ПоказыватьНеУчитываетсяКонтекстноеМеню" id="211"/>
+									<ExtendedTooltip name="ПоказыватьНеУчитываетсяРасширеннаяПодсказка" id="212"/>
+									<Events>
+										<Event name="OnChange">ПриИзменениеОтбора</Event>
+									</Events>
+								</CheckBoxField>
+								<InputField name="ОтборПоИсточнику" id="196">
+									<DataPath>ОтборПоИсточнику</DataPath>
+									<HorizontalStretch>false</HorizontalStretch>
+									<ClearButton>true</ClearButton>
+									<ContextMenu name="ОтборПоИсточникуКонтекстноеМеню" id="197"/>
+									<ExtendedTooltip name="ОтборПоИсточникуРасширеннаяПодсказка" id="198"/>
+									<Events>
+										<Event name="OnChange">ПриИзменениеОтбора</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаОтображениеПоТипу2" id="229">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа отображение по типу2</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа отображение по типу2</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>AlwaysHorizontal</Group>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаОтображениеПоТипу2РасширеннаяПодсказка" id="230"/>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа2" id="234">
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="235"/>
+					<ChildItems>
+						<CheckBoxField name="НеОтправлятьУведомление" id="201">
+							<DataPath>НеОтправлятьУведомление</DataPath>
+							<Enabled>false</Enabled>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="НеОтправлятьУведомлениеКонтекстноеМеню" id="202"/>
+							<ExtendedTooltip name="НеОтправлятьУведомлениеРасширеннаяПодсказка" id="203"/>
+							<Events>
+								<Event name="OnChange">НеОтправлятьУведомлениеПриИзменении</Event>
+							</Events>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ОсновнаяЧасть" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Основная часть</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Основная часть</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ОсновнаяЧастьРасширеннаяПодсказка" id="13"/>
+			<ChildItems>
+				<UsualGroup name="ВыборДокументыСканыРеквизиты" id="78">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выбор документы сканы реквизиты</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выбор документы сканы реквизиты</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ВыборДокументыСканыРеквизитыРасширеннаяПодсказка" id="79"/>
+					<ChildItems>
+						<UsualGroup name="Группа3" id="14">
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="15"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаДокументы" id="213">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа документы</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Группа документы</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ГруппаДокументыРасширеннаяПодсказка" id="214"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаСтраницыДокументов" id="215">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа страницы документов</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа страницы документов</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаСтраницыДокументовРасширеннаяПодсказка" id="216"/>
+											<ChildItems>
+												<InputField name="КоличествоОтображаемыхДокументовНаСтранице" id="224">
+													<DataPath>КоличествоОтображаемыхДокументовНаСтранице</DataPath>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Количество документов отображаемых на странице</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Width>5</Width>
+													<DropListButton>true</DropListButton>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<MinValue xsi:type="xs:decimal">1</MinValue>
+													<MaxValue xsi:type="xs:decimal">1000</MaxValue>
+													<ChoiceList>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation/>
+																<Value xsi:type="xs:decimal">100</Value>
+															</xr:Value>
+														</xr:Item>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation/>
+																<Value xsi:type="xs:decimal">500</Value>
+															</xr:Value>
+														</xr:Item>
+														<xr:Item>
+															<xr:Presentation/>
+															<xr:CheckState>0</xr:CheckState>
+															<xr:Value xsi:type="FormChoiceListDesTimeValue">
+																<Presentation/>
+																<Value xsi:type="xs:decimal">1000</Value>
+															</xr:Value>
+														</xr:Item>
+													</ChoiceList>
+													<ContextMenu name="КоличествоОтображаемыхДокументовНаСтраницеКонтекстноеМеню" id="225"/>
+													<ExtendedTooltip name="КоличествоОтображаемыхДокументовНаСтраницеРасширеннаяПодсказка" id="226"/>
+													<Events>
+														<Event name="OnChange">ПриИзменениеОтбора</Event>
+													</Events>
+												</InputField>
+												<Button name="СтраницаНазад" id="217">
+													<Type>UsualButton</Type>
+													<CommandName>Form.Command.СтраницаНазад</CommandName>
+													<ExtendedTooltip name="СтраницаНазадРасширеннаяПодсказка" id="218"/>
+												</Button>
+												<LabelDecoration name="НадписьСтраницы" id="221">
+													<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+													<Title formatted="false">
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>0/0</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Текущая страница / Всего страниц</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Hyperlink>true</Hyperlink>
+													<ContextMenu name="НадписьСтраницыКонтекстноеМеню" id="222"/>
+													<ExtendedTooltip name="НадписьСтраницыРасширеннаяПодсказка" id="223"/>
+													<Events>
+														<Event name="Click">НадписьСтраницыНажатие</Event>
+													</Events>
+												</LabelDecoration>
+												<Button name="СтраницаВперед" id="219">
+													<Type>UsualButton</Type>
+													<CommandName>Form.Command.СтраницаВперед</CommandName>
+													<ExtendedTooltip name="СтраницаВпередРасширеннаяПодсказка" id="220"/>
+												</Button>
+											</ChildItems>
+										</UsualGroup>
+										<Table name="ДокументыФизЛиц" id="16">
+											<Representation>Tree</Representation>
+											<ReadOnly>true</ReadOnly>
+											<Width>35</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<MaxWidth>100</MaxWidth>
+											<RowSelectionMode>Row</RowSelectionMode>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>ДокументыФизЛиц</DataPath>
+											<ContextMenu name="ДокументыФизЛицКонтекстноеМеню" id="17"/>
+											<AutoCommandBar name="ДокументыФизЛицКоманднаяПанель" id="18">
+												<Autofill>false</Autofill>
+											</AutoCommandBar>
+											<ExtendedTooltip name="ДокументыФизЛицРасширеннаяПодсказка" id="19"/>
+											<SearchStringAddition name="ДокументыФизЛицСтрокаПоиска" id="20">
+												<AdditionSource>
+													<Item>ДокументыФизЛиц</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДокументыФизЛицСтрокаПоискаКонтекстноеМеню" id="21"/>
+												<ExtendedTooltip name="ДокументыФизЛицСтрокаПоискаРасширеннаяПодсказка" id="22"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="ДокументыФизЛицСостояниеПросмотра" id="23">
+												<AdditionSource>
+													<Item>ДокументыФизЛиц</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="ДокументыФизЛицСостояниеПросмотраКонтекстноеМеню" id="24"/>
+												<ExtendedTooltip name="ДокументыФизЛицСостояниеПросмотраРасширеннаяПодсказка" id="25"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="ДокументыФизЛицУправлениеПоиском" id="26">
+												<AdditionSource>
+													<Item>ДокументыФизЛиц</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="ДокументыФизЛицУправлениеПоискомКонтекстноеМеню" id="27"/>
+												<ExtendedTooltip name="ДокументыФизЛицУправлениеПоискомРасширеннаяПодсказка" id="28"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="OnActivateRow">ДокументыФизЛицПриАктивизацииСтроки</Event>
+											</Events>
+											<ChildItems>
+												<InputField name="ДокументыФизЛицПредставление" id="132">
+													<DataPath>ДокументыФизЛиц.Представление</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ДокументыФизЛицПредставлениеКонтекстноеМеню" id="133"/>
+													<ExtendedTooltip name="ДокументыФизЛицПредставлениеРасширеннаяПодсказка" id="134"/>
+												</InputField>
+												<InputField name="ДокументыФизЛицДокументы" id="32">
+													<DataPath>ДокументыФизЛиц.Документы</DataPath>
+													<Visible>false</Visible>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ДокументыФизЛицДокументыКонтекстноеМеню" id="33"/>
+													<ExtendedTooltip name="ДокументыФизЛицДокументыРасширеннаяПодсказка" id="34"/>
+												</InputField>
+												<InputField name="ДокументыФизЛицДатаДокумента" id="204">
+													<DataPath>ДокументыФизЛиц.ДатаДокумента</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ДокументыФизЛицДатаДокументаКонтекстноеМеню" id="205"/>
+													<ExtendedTooltip name="ДокументыФизЛицДатаДокументаРасширеннаяПодсказка" id="206"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="СканыИРеквизиты" id="35">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сканы и реквизиты</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сканы и реквизиты</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Width>50</Width>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="СканыИРеквизитыРасширеннаяПодсказка" id="36"/>
+									<ChildItems>
+										<Table name="СканыДокументов" id="56">
+											<Representation>List</Representation>
+											<ReadOnly>true</ReadOnly>
+											<Height>5</Height>
+											<AutoMaxHeight>false</AutoMaxHeight>
+											<MaxHeight>5</MaxHeight>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>СканыДокументов</DataPath>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="СканыДокументовКонтекстноеМеню" id="57">
+												<Autofill>false</Autofill>
+												<ChildItems>
+													<Button name="СканыДокументовКонтекстноеМенюОткрытьФайлаДляПросмотра" id="199">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.ОткрытьФайлаДляПросмотра</CommandName>
+														<ExtendedTooltip name="СканыДокументовКонтекстноеМенюОткрытьФайлаДляПросмотраРасширеннаяПодсказка" id="200"/>
+													</Button>
+												</ChildItems>
+											</ContextMenu>
+											<AutoCommandBar name="СканыДокументовКоманднаяПанель" id="58">
+												<Autofill>false</Autofill>
+											</AutoCommandBar>
+											<ExtendedTooltip name="СканыДокументовРасширеннаяПодсказка" id="59"/>
+											<SearchStringAddition name="СканыДокументовСтрокаПоиска" id="60">
+												<AdditionSource>
+													<Item>СканыДокументов</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="СканыДокументовСтрокаПоискаКонтекстноеМеню" id="61"/>
+												<ExtendedTooltip name="СканыДокументовСтрокаПоискаРасширеннаяПодсказка" id="62"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="СканыДокументовСостояниеПросмотра" id="63">
+												<AdditionSource>
+													<Item>СканыДокументов</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="СканыДокументовСостояниеПросмотраКонтекстноеМеню" id="64"/>
+												<ExtendedTooltip name="СканыДокументовСостояниеПросмотраРасширеннаяПодсказка" id="65"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="СканыДокументовУправлениеПоиском" id="66">
+												<AdditionSource>
+													<Item>СканыДокументов</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="СканыДокументовУправлениеПоискомКонтекстноеМеню" id="67"/>
+												<ExtendedTooltip name="СканыДокументовУправлениеПоискомРасширеннаяПодсказка" id="68"/>
+											</SearchControlAddition>
+											<Events>
+												<Event name="OnActivateRow">СканыДокументовПриАктивизацииСтроки</Event>
+											</Events>
+											<ChildItems>
+												<InputField name="СканыДокументовДокумент" id="69">
+													<DataPath>СканыДокументов.Документ</DataPath>
+													<Visible>false</Visible>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="СканыДокументовДокументКонтекстноеМеню" id="70"/>
+													<ExtendedTooltip name="СканыДокументовДокументРасширеннаяПодсказка" id="71"/>
+												</InputField>
+												<InputField name="СканыДокументовСканДокумента" id="72">
+													<DataPath>СканыДокументов.СканДокумента</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="СканыДокументовСканДокументаКонтекстноеМеню" id="73"/>
+													<ExtendedTooltip name="СканыДокументовСканДокументаРасширеннаяПодсказка" id="74"/>
+												</InputField>
+												<InputField name="СканыДокументовРасширение" id="75">
+													<DataPath>СканыДокументов.Расширение</DataPath>
+													<Visible>false</Visible>
+													<ContextMenu name="СканыДокументовРасширениеКонтекстноеМеню" id="76"/>
+													<ExtendedTooltip name="СканыДокументовРасширениеРасширеннаяПодсказка" id="77"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+										<InputField name="ТипДокумента" id="193">
+											<DataPath>ТипДокумента</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<ContextMenu name="ТипДокументаКонтекстноеМеню" id="194"/>
+											<ExtendedTooltip name="ТипДокументаРасширеннаяПодсказка" id="195"/>
+											<Events>
+												<Event name="OnChange">ТипДокументаПриИзменении</Event>
+												<Event name="StartChoice">ТипДокументаНачалоВыбора</Event>
+											</Events>
+										</InputField>
+										<UsualGroup name="ГруппаПояснительныеДанные" id="182">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа пояснительные данные</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа пояснительные данные</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаПояснительныеДанныеРасширеннаяПодсказка" id="183"/>
+											<ChildItems>
+												<InputField name="ДокументыФизЛицИсточникДанных" id="179">
+													<DataPath>Items.ДокументыФизЛиц.CurrentData.ИсточникДанных</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<Width>6</Width>
+													<ContextMenu name="ДокументыФизЛицИсточникДанныхКонтекстноеМеню" id="180"/>
+													<ExtendedTooltip name="ДокументыФизЛицИсточникДанныхРасширеннаяПодсказка" id="181"/>
+												</InputField>
+												<InputField name="ДокументыФизЛицСтатусДокументаССПВО" id="184">
+													<DataPath>Items.ДокументыФизЛиц.CurrentData.СтатусДокументаССПВО</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<ContextMenu name="ДокументыФизЛицСтатусДокументаССПВОКонтекстноеМеню" id="185"/>
+													<ExtendedTooltip name="ДокументыФизЛицСтатусДокументаССПВОРасширеннаяПодсказка" id="186"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<Table name="РеквизитыДокумента" id="37">
+											<ReadOnly>true</ReadOnly>
+											<ChangeRowSet>false</ChangeRowSet>
+											<ChangeRowOrder>false</ChangeRowOrder>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<FileDragMode>AsFile</FileDragMode>
+											<DataPath>РеквизитыДокумента</DataPath>
+											<CommandSet>
+												<ExcludedCommand>Add</ExcludedCommand>
+												<ExcludedCommand>Copy</ExcludedCommand>
+											</CommandSet>
+											<SearchStringLocation>None</SearchStringLocation>
+											<ViewStatusLocation>None</ViewStatusLocation>
+											<SearchControlLocation>None</SearchControlLocation>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="РеквизитыДокументаКонтекстноеМеню" id="38"/>
+											<AutoCommandBar name="РеквизитыДокументаКоманднаяПанель" id="39">
+												<Autofill>false</Autofill>
+											</AutoCommandBar>
+											<ExtendedTooltip name="РеквизитыДокументаРасширеннаяПодсказка" id="40"/>
+											<SearchStringAddition name="РеквизитыДокументаСтрокаПоиска" id="41">
+												<AdditionSource>
+													<Item>РеквизитыДокумента</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="РеквизитыДокументаСтрокаПоискаКонтекстноеМеню" id="42"/>
+												<ExtendedTooltip name="РеквизитыДокументаСтрокаПоискаРасширеннаяПодсказка" id="43"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="РеквизитыДокументаСостояниеПросмотра" id="44">
+												<AdditionSource>
+													<Item>РеквизитыДокумента</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="РеквизитыДокументаСостояниеПросмотраКонтекстноеМеню" id="45"/>
+												<ExtendedTooltip name="РеквизитыДокументаСостояниеПросмотраРасширеннаяПодсказка" id="46"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="РеквизитыДокументаУправлениеПоиском" id="47">
+												<AdditionSource>
+													<Item>РеквизитыДокумента</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="РеквизитыДокументаУправлениеПоискомКонтекстноеМеню" id="48"/>
+												<ExtendedTooltip name="РеквизитыДокументаУправлениеПоискомРасширеннаяПодсказка" id="49"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<InputField name="РеквизитыДокументаРеквизит" id="50">
+													<DataPath>РеквизитыДокумента.Реквизит</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>15</Width>
+													<ContextMenu name="РеквизитыДокументаРеквизитКонтекстноеМеню" id="51"/>
+													<ExtendedTooltip name="РеквизитыДокументаРеквизитРасширеннаяПодсказка" id="52"/>
+													<Events>
+														<Event name="OnChange">РеквизитыДокументаРеквизитПриИзменении</Event>
+													</Events>
+												</InputField>
+												<InputField name="РеквизитыДокументаЗначение" id="53">
+													<DataPath>РеквизитыДокумента.Значение</DataPath>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<ChooseType>false</ChooseType>
+													<ContextMenu name="РеквизитыДокументаЗначениеКонтекстноеМеню" id="54"/>
+													<ExtendedTooltip name="РеквизитыДокументаЗначениеРасширеннаяПодсказка" id="55"/>
+													<Events>
+														<Event name="StartChoice">РеквизитыДокументаЗначениеНачалоВыбора</Event>
+													</Events>
+												</InputField>
+												<CheckBoxField name="РеквизитыДокументаЗапретитьИзменение" id="102">
+													<DataPath>РеквизитыДокумента.ЗапретитьИзменение</DataPath>
+													<Visible>false</Visible>
+													<EditMode>EnterOnInput</EditMode>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="РеквизитыДокументаЗапретитьИзменениеКонтекстноеМеню" id="103"/>
+													<ExtendedTooltip name="РеквизитыДокументаЗапретитьИзменениеРасширеннаяПодсказка" id="104"/>
+												</CheckBoxField>
+												<InputField name="РеквизитыДокументаТипЗначения" id="105">
+													<DataPath>РеквизитыДокумента.ТипЗначения</DataPath>
+													<Visible>false</Visible>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="РеквизитыДокументаТипЗначенияКонтекстноеМеню" id="106"/>
+													<ExtendedTooltip name="РеквизитыДокументаТипЗначенияРасширеннаяПодсказка" id="107"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+										<UsualGroup name="ГруппаРезультатыОтправки" id="177">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа результаты отправки</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа результаты отправки</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаРезультатыОтправкиРасширеннаяПодсказка" id="178"/>
+											<ChildItems>
+												<UsualGroup name="Группа1" id="187">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа1</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Группа1</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>AlwaysHorizontal</Group>
+													<ShowTitle>false</ShowTitle>
+													<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="188"/>
+													<ChildItems>
+														<InputField name="ДокументыФизЛицДатаПроверки" id="165">
+															<DataPath>Items.ДокументыФизЛиц.CurrentData.ДатаПроверки</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<ContextMenu name="ДокументыФизЛицДатаПроверкиКонтекстноеМеню" id="166"/>
+															<ExtendedTooltip name="ДокументыФизЛицДатаПроверкиРасширеннаяПодсказка" id="167"/>
+														</InputField>
+														<InputField name="ДокументыФизЛицРезультатПроверки" id="174">
+															<DataPath>Items.ДокументыФизЛиц.CurrentData.РезультатПроверки</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<OpenButton>false</OpenButton>
+															<ContextMenu name="ДокументыФизЛицРезультатПроверкиКонтекстноеМеню" id="175"/>
+															<ExtendedTooltip name="ДокументыФизЛицРезультатПроверкиРасширеннаяПодсказка" id="176"/>
+														</InputField>
+													</ChildItems>
+												</UsualGroup>
+												<InputField name="ДокументыФизЛицПричинаОтклонения" id="207">
+													<DataPath>Items.ДокументыФизЛиц.CurrentData.ПричинаОтклонения</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="ДокументыФизЛицПричинаОтклоненияКонтекстноеМеню" id="208"/>
+													<ExtendedTooltip name="ДокументыФизЛицПричинаОтклоненияРасширеннаяПодсказка" id="209"/>
+												</InputField>
+												<InputField name="ДокументыФизЛицКомментарийПоПроверкеДокумента" id="168">
+													<DataPath>Items.ДокументыФизЛиц.CurrentData.КомментарийПоПроверкеДокумента</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<Height>2</Height>
+													<MultiLine>true</MultiLine>
+													<ContextMenu name="ДокументыФизЛицКомментарийПоПроверкеДокументаКонтекстноеМеню" id="169"/>
+													<ExtendedTooltip name="ДокументыФизЛицКомментарийПоПроверкеДокументаРасширеннаяПодсказка" id="170"/>
+												</InputField>
+												<InputField name="ДокументыФизЛицПроверил" id="171">
+													<DataPath>Items.ДокументыФизЛиц.CurrentData.Проверил</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<AutoMaxWidth>false</AutoMaxWidth>
+													<ContextMenu name="ДокументыФизЛицПроверилКонтекстноеМеню" id="172"/>
+													<ExtendedTooltip name="ДокументыФизЛицПроверилРасширеннаяПодсказка" id="173"/>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<Pages name="ОтображениеСканИПДФ" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отображение скан ИПДФ</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отображение скан ИПДФ</v8:content>
+						</v8:item>
+					</ToolTip>
+					<PagesRepresentation>None</PagesRepresentation>
+					<ExtendedTooltip name="ОтображениеСканИПДФРасширеннаяПодсказка" id="11"/>
+					<ChildItems>
+						<Page name="ГруппаОтображениеКартинки" id="191">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа отображение картинки</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа отображение картинки</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>HorizontalIfPossible</Group>
+							<ExtendedTooltip name="ГруппаОтображениеКартинкиРасширеннаяПодсказка" id="192"/>
+							<ChildItems>
+								<PictureField name="ОтображениеСкановДокументов" id="4">
+									<DataPath>ОтображениеСкановДокументов</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<TitleLocation>None</TitleLocation>
+									<Width>150</Width>
+									<Height>10</Height>
+									<Zoomable>true</Zoomable>
+									<ContextMenu name="ОтображениеСкановДокументовКонтекстноеМеню" id="5"/>
+									<ExtendedTooltip name="ОтображениеСкановДокументовРасширеннаяПодсказка" id="6"/>
+								</PictureField>
+							</ChildItems>
+						</Page>
+						<Page name="ГруппаПДФ" id="189">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа ПДФ</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа ПДФ</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>HorizontalIfPossible</Group>
+							<ExtendedTooltip name="ГруппаПДФРасширеннаяПодсказка" id="190"/>
+							<ChildItems>
+								<PDFDocumentField name="ОтображениеПДФДокументов" id="147">
+									<DataPath>ОтображениеПДФДокументов</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<Width>150</Width>
+									<ContextMenu name="ОтображениеПДФДокументовКонтекстноеМеню" id="148"/>
+									<ExtendedTooltip name="ОтображениеПДФДокументовРасширеннаяПодсказка" id="149"/>
+									<ViewStatusAddition name="ОтображениеПДФДокументовСостояниеПросмотра" id="154">
+										<AdditionSource>
+											<Item>ОтображениеПДФДокументов</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ОтображениеПДФДокументовСостояниеПросмотраContextMenu" id="155"/>
+										<ExtendedTooltip name="ОтображениеПДФДокументовСостояниеПросмотраExtendedTooltip" id="156"/>
+									</ViewStatusAddition>
+								</PDFDocumentField>
+							</ChildItems>
+						</Page>
+					</ChildItems>
+				</Pages>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПроверкаДокументов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ОтображениеСкановДокументов" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отображение сканов документов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДокументыФизЛиц" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документы физ лиц</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTree</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ФизическоеЛицо" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Физическое лицо</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Документы" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документы</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ДокументыФизическихЛиц</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ФИО" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ФИО</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Представление" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Представление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СтатусДокументаССПВО" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус документа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ССПВО_СтатусыПроверкиДокумента</v8:Type>
+					</Type>
+				</Column>
+				<Column name="РезультатПроверки" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Результат проверки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.СтатусыДокументовФизЛиц</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ДатаПроверки" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата проверки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="КомментарийПоПроверкеДокумента" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Комментарий</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>255</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Проверил" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проверил</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Пользователи</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИсточникДанных" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Источник</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ИсточникиДанныхВнешнихСистем</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТипДокумента" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип документа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ТипыДокументовФизическихЛиц</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ДатаДокумента" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата документа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПричинаОтклонения" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Причина отклонения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ПричиныОтклоненияДокументов</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НеУчитывается" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Не учитывается</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="РеквизитыДокумента" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Реквизиты документа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Реквизит" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Реквизит</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:ChartOfCharacteristicTypesRef.РеквизитыДокументов</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Значение" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:TypeSet>cfg:Characteristic.РеквизитыДокументов</v8:TypeSet>
+					</Type>
+				</Column>
+				<Column name="ЗапретитьИзменение" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Запретить изменение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТипЗначения" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип значения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8:TypeDescription</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ПроверятьЗаполнение" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проверять заполнение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Документ" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ДокументыФизическихЛиц</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СтарыйРеквизит" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Старый реквизит</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СканыДокументов" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сканы документов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Документ" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ДокументыФизическихЛиц</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СканДокумента" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Скан документа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ДокументыФизическихЛицПрисоединенныеФайлы</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Расширение" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Расширение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ФайлРедактируется" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Файл редактируется</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Наименование" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ФайлРедактируетТекущийПользователь" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Файл редактирует текущий пользователь</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Зашифрован" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Зашифрован</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СсылкаНаДвоичныеДанные" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ссылка на двоичные данные</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="Все" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Все</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтображениеПДФДокументов" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отображение ПДФДокументов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:pdfdoc="http://v8.1c.ru/8.3/data/pdf">pdfdoc:PDFDocument</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИндексТекущейСтроки" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Индекс текущей строки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗапрещенныеРасширения" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Запрещенные расширения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВерсияПлатформы" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Версия платформы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>5</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоказыватьОтклоненные" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать отклоненные</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоказыватьПодтвержденные" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать подтвержденные</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТипДокумента" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип документа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ТипыДокументовФизическихЛиц</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТипДокументаСтарый" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип документа старый</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ТипыДокументовФизическихЛиц</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборПоИсточнику" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Источник</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ИсточникиДанныхВнешнихСистем</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="НеОтправлятьУведомление" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не отправлять уведомление</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоказыватьНеУчитывается" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать неучитываемые документы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АбитуриентСсылка" id="18">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Абитуриент</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекущаяПриемнаяКампания" id="19">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущая приемная кампания</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ПриемныеКампании</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СписокВсехДокументов" id="20">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список всех документов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="НомерДокумента" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер документа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Документ" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ДокументыФизическихЛиц</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ФизическоеЛицо" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Физическое лицо</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Страница" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="НомерТекущейСтраницы" id="21">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер текущей страницы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КоличествоСтраниц" id="22">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество страниц</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КоличествоОтображаемыхДокументовНаСтранице" id="23">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кол-во данных на странице</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="УбратьОтборПоАбитуриенту" id="24">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Убрать отбор по абитуриенту</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЭтоЗавершениеРаботы" id="25">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Это завершение работы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="КешТипыДокумента" id="26">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кеш типы документа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ТипДокумента" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип документа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ТипыДокументовФизическихЛиц</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="РежимЗакрытия" id="27">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим закрытия</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="РежимРедактирования" id="28">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим редактирования</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>РеквизитыДокументаЗначение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">РеквизитыДокумента.ЗапретитьИзменение</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ПоясняющийТекст</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>РеквизитыДокументаРеквизит</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">РеквизитыДокумента.ЗапретитьИзменение</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ПоясняющийТекст</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>РеквизитыДокументаЗначение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">РеквизитыДокумента.ПроверятьЗаполнение</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">РеквизитыДокумента.Значение</dcsset:left>
+						<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДокументыФизЛицПредставление</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДокументыФизЛиц.РезультатПроверки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументовФизЛиц.ЗапросСведений</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:NavigationColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF6600</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДокументыФизЛицПредставление</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДокументыФизЛиц.РезультатПроверки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументовФизЛиц.Подтвержден</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#228B22</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:nil="true"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДокументыФизЛицПредставление</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДокументыФизЛиц.РезультатПроверки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументовФизЛиц.Отклонен</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="false" italic="false" underline="false" strikeout="true" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДокументыФизЛицПредставление</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДокументыФизЛиц.РезультатПроверки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.СтатусыДокументовФизЛиц.Изменен</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#0000FF</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="false" italic="true" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДокументыФизЛицПредставление</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДокументыФизЛиц.НеУчитывается</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#808080</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="false" italic="false" underline="false" strikeout="true" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>РеквизитыДокумента</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">РеквизитыДокумента.СтарыйРеквизит</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="false" italic="false" underline="false" strikeout="true" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="РедактироватьДокумент" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Редактировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Редактировать документ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.ActivateTask</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>РедактироватьДокумент</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ОтменитьРедактированиеДокумента" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отменить редактирование</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отменить редактирование документа</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ОтменитьДействие</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОтменитьРедактированиеДокумента</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ОбновитьСписокДокументов" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список документов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список документов</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОбновитьСписокДокументов</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="Подтвердить" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подтвердить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подтвердить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.WriteAndClose</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>Подтвердить</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="Отклонить" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отклонить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отклонить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.MarkToDelete</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>Отклонить</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ЗапроситьСведения" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Запросить сведения</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Запросить сведения</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UserWithoutNecessaryProperties</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ЗапроситьСведения</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ОткрытьФайлаДляПросмотра" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть файл для просмотра</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть файла для просмотра</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьФайлаДляПросмотра</Action>
+		</Command>
+		<Command name="СтраницаНазад" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страница назад</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страница назад</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.MoveLeft</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СтраницаНазад</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="СтраницаВперед" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страница вперед</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страница вперед</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.MoveRight</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СтраницаВперед</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="УбратьОтборПоАбитуриенту" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Убрать отбор по абитуриенту</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Убрать отбор по абитуриенту</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ВариантыОтчетовДоступныеВсемПользователям</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>УбратьОтборПоАбитуриентуПриИзменении</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+	</Commands>
+</Form>

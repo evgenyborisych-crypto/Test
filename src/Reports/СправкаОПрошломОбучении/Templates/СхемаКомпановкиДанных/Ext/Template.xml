@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РегистраторДатаПриказа</dataPath>
+			<field>РегистраторДатаПриказа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РегистраторНомерПриказа</dataPath>
+			<field>РегистраторНомерПриказа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗамДекана</dataPath>
+			<field>ЗамДекана</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номер</dataPath>
+			<field>Номер</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Пол</dataPath>
+			<field>Пол</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РегистраторДатаПриказаОкончание</dataPath>
+			<field>РегистраторДатаПриказаОкончание</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РегистраторНомерПриказаОкончание</dataPath>
+			<field>РегистраторНомерПриказаОкончание</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СпециализацияПрефикс</dataPath>
+			<field>СпециализацияПрефикс</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специальность</dataPath>
+			<field>Специальность</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СпециальностьКодСпециальности</dataPath>
+			<field>СпециальностьКодСпециальности</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СрокОбученияКоличествоЛет</dataPath>
+			<field>СрокОбученияКоличествоЛет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Студент</dataPath>
+			<field>Студент</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтудентПредставление</dataPath>
+			<field>СтудентПредставление</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Факультет</dataPath>
+			<field>Факультет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФизЛицо</dataPath>
+			<field>ФизЛицо</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ОбучениеСрезПоследних.Студент,
+	ЕСТЬNULL(ФИОФизЛицСрезПоследних.Фамилия, "") + " " + ЕСТЬNULL(ФИОФизЛицСрезПоследних.Имя, "") + " " + ЕСТЬNULL(ФИОФизЛицСрезПоследних.Отчество, "") КАК СтудентПредставление,
+	ОбучениеСрезПоследних.Студент.ФизЛицо КАК ФизЛицо,
+	ОбучениеСрезПоследних.Студент.ФизЛицо.Пол КАК Пол,
+	СостояниеСтудентаСрезПервых.Регистратор.ДатаПриказа,
+	СостояниеСтудентаСрезПервых.Регистратор.НомерПриказа,
+	ОбучениеСрезПоследних.ФормаОбучения,
+	ЕСТЬNULL(ОбучениеСрезПоследних.СрокОбучения.КоличествоЛет, 0) КАК СрокОбученияКоличествоЛет,
+	ОбучениеСрезПоследних.Факультет.НаименованиеПолное КАК Факультет,
+	ВЫБОР
+		КОГДА НЕ Специальности.ИспользоватьПриПечатиСтарыйКод
+			ТОГДА Специальности.КодСпециальности
+		ИНАЧЕ Специальности.КодСпециальности + "." + УровеньОбразованияСпр.ДопКодСпециальности
+	КОНЕЦ КАК СпециальностьКодСпециальности,
+	ОбучениеСрезПоследних.Специализация.Префикс,
+	ОбучениеСрезПоследних.Специальность.Наименование КАК Специальность,
+	СостояниеСтудентаСрезПоследних.Регистратор.ДатаПриказа КАК РегистраторДатаПриказаОкончание,
+	СостояниеСтудентаСрезПоследних.Регистратор.НомерПриказа КАК РегистраторНомерПриказаОкончание,
+	Факультеты.ЗамДекана,
+	&amp;Номер
+ИЗ
+	РегистрСведений.Обучение.СрезПоследних(, Студент = &amp;Студент) КАК ОбучениеСрезПоследних
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СостояниеСтудента.СрезПервых(
+				&amp;ПД {(&amp;ПД)},
+				Состояние = ЗНАЧЕНИЕ(Перечисление.СостоянияСтудента.Учится)
+					И Студент = &amp;Студент) КАК СостояниеСтудентаСрезПервых
+		ПО ОбучениеСрезПоследних.Студент = СостояниеСтудентаСрезПервых.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СостояниеСтудента.СрезПоследних(
+				,
+				(Состояние = ЗНАЧЕНИЕ(Перечисление.СостоянияСтудента.Окончил)
+					ИЛИ Состояние = ЗНАЧЕНИЕ(Перечисление.СостоянияСтудента.Отчислен))
+					И Студент = &amp;Студент) КАК СостояниеСтудентаСрезПоследних
+		ПО ОбучениеСрезПоследних.Студент = СостояниеСтудентаСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Факультеты КАК Факультеты
+		ПО ОбучениеСрезПоследних.Факультет = Факультеты.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ФИОФизЛиц.СрезПоследних(, ) КАК ФИОФизЛицСрезПоследних
+		ПО ОбучениеСрезПоследних.Студент.ФизЛицо = ФИОФизЛицСрезПоследних.ФизЛицо
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.УровеньОбразования КАК УровеньОбразованияСпр
+		ПО ОбучениеСрезПоследних.УровеньОбразования = УровеньОбразованияСпр.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Специальности КАК Специальности
+		ПО ОбучениеСрезПоследних.Специальность = Специальности.Ссылка</query>
+	</dataSet>
+	<parameter>
+		<name>Студент</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Студент</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Студенты</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>Номер</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Номер</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:string</v8:Type>
+			<v8:StringQualifiers>
+				<v8:Length>10</v8:Length>
+				<v8:AllowedLength>Variable</v8:AllowedLength>
+			</v8:StringQualifiers>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ПД</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>ПД</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Справка о прошлом обучении</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЗамДекана</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Пол</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РегистраторДатаПриказаОкончание</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РегистраторНомерПриказаОкончание</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РегистраторДатаПриказа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РегистраторНомерПриказа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СпециализацияПрефикс</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Специальность</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СпециальностьКодСпециальности</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СрокОбученияКоличествоЛет</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Студент</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтудентПредставление</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Факультет</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФизЛицо</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормаОбучения</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Студент</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>835fe0fe-0717-4dc9-b4e2-198779d6b060</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Номер</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>31371b97-75e3-4fe0-adac-e0fbc03ff86f</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

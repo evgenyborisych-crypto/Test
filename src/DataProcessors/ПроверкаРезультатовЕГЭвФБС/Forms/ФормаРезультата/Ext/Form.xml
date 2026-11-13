@@ -1,0 +1,340 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаСохранитьРезультаты" id="107">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.СохранитьРезультаты</CommandName>
+				<ExtendedTooltip name="ФормаСохранитьРезультатыРасширеннаяПодсказка" id="108"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="Результаты" id="13">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.Результаты</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="РезультатыКонтекстноеМеню" id="14"/>
+			<AutoCommandBar name="РезультатыКоманднаяПанель" id="15">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="РезультатыРасширеннаяПодсказка" id="109"/>
+			<SearchStringAddition name="РезультатыСтрокаПоиска" id="110">
+				<AdditionSource>
+					<Item>Результаты</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="РезультатыСтрокаПоискаКонтекстноеМеню" id="111"/>
+				<ExtendedTooltip name="РезультатыСтрокаПоискаРасширеннаяПодсказка" id="112"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="РезультатыСостояниеПросмотра" id="113">
+				<AdditionSource>
+					<Item>Результаты</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="РезультатыСостояниеПросмотраКонтекстноеМеню" id="114"/>
+				<ExtendedTooltip name="РезультатыСостояниеПросмотраРасширеннаяПодсказка" id="115"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="РезультатыУправлениеПоиском" id="116">
+				<AdditionSource>
+					<Item>Результаты</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="РезультатыУправлениеПоискомКонтекстноеМеню" id="117"/>
+				<ExtendedTooltip name="РезультатыУправлениеПоискомРасширеннаяПодсказка" id="118"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="РезультатыНомерСтроки" id="16">
+					<DataPath>Объект.Результаты.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатыНомерСтрокиКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="РезультатыНомерСтрокиРасширеннаяПодсказка" id="119"/>
+				</LabelField>
+				<ColumnGroup name="РезультатыГруппа2" id="91">
+					<ExtendedTooltip name="РезультатыГруппа2РасширеннаяПодсказка" id="123"/>
+					<ChildItems>
+						<InputField name="РезультатыСерияДокумента" id="22">
+							<DataPath>Объект.Результаты.СерияДокумента</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="РезультатыСерияДокументаКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="РезультатыСерияДокументаРасширеннаяПодсказка" id="124"/>
+						</InputField>
+						<InputField name="РезультатыНомерДокумента" id="24">
+							<DataPath>Объект.Результаты.НомерДокумента</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="РезультатыНомерДокументаКонтекстноеМеню" id="25"/>
+							<ExtendedTooltip name="РезультатыНомерДокументаРасширеннаяПодсказка" id="125"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа3" id="92">
+					<ExtendedTooltip name="РезультатыГруппа3РасширеннаяПодсказка" id="126"/>
+					<ChildItems>
+						<InputField name="РезультатыГодВыдачи" id="28">
+							<DataPath>Объект.Результаты.ГодВыдачи</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="РезультатыГодВыдачиКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="РезультатыГодВыдачиРасширеннаяПодсказка" id="128"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа4" id="93">
+					<ExtendedTooltip name="РезультатыГруппа4РасширеннаяПодсказка" id="130"/>
+					<ChildItems>
+						<InputField name="Результаты_1" id="32">
+							<DataPath>Объект.Результаты.Предмет</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_1КонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="Результаты_1РасширеннаяПодсказка" id="131"/>
+						</InputField>
+						<InputField name="Результаты_1А" id="34">
+							<DataPath>Объект.Результаты.Балл</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_1АКонтекстноеМеню" id="35"/>
+							<ExtendedTooltip name="Результаты_1АРасширеннаяПодсказка" id="132"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа5" id="94">
+					<ExtendedTooltip name="РезультатыГруппа5РасширеннаяПодсказка" id="133"/>
+					<ChildItems>
+						<InputField name="Результаты_2" id="36">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_2КонтекстноеМеню" id="37"/>
+							<ExtendedTooltip name="Результаты_2РасширеннаяПодсказка" id="134"/>
+						</InputField>
+						<InputField name="Результаты_2А" id="38">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_2АКонтекстноеМеню" id="39"/>
+							<ExtendedTooltip name="Результаты_2АРасширеннаяПодсказка" id="135"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа6" id="95">
+					<ExtendedTooltip name="РезультатыГруппа6РасширеннаяПодсказка" id="136"/>
+					<ChildItems>
+						<InputField name="Результаты_3" id="40">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_3КонтекстноеМеню" id="41"/>
+							<ExtendedTooltip name="Результаты_3РасширеннаяПодсказка" id="137"/>
+						</InputField>
+						<InputField name="Результаты_3А" id="42">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_3АКонтекстноеМеню" id="43"/>
+							<ExtendedTooltip name="Результаты_3АРасширеннаяПодсказка" id="138"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа7" id="96">
+					<ExtendedTooltip name="РезультатыГруппа7РасширеннаяПодсказка" id="139"/>
+					<ChildItems>
+						<InputField name="Результаты_4" id="44">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_4КонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="Результаты_4РасширеннаяПодсказка" id="140"/>
+						</InputField>
+						<InputField name="Результаты_4А" id="46">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_4АКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="Результаты_4АРасширеннаяПодсказка" id="141"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа8" id="97">
+					<ExtendedTooltip name="РезультатыГруппа8РасширеннаяПодсказка" id="142"/>
+					<ChildItems>
+						<InputField name="Результаты_5" id="48">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_5КонтекстноеМеню" id="49"/>
+							<ExtendedTooltip name="Результаты_5РасширеннаяПодсказка" id="143"/>
+						</InputField>
+						<InputField name="Результаты_5А" id="50">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_5АКонтекстноеМеню" id="51"/>
+							<ExtendedTooltip name="Результаты_5АРасширеннаяПодсказка" id="144"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа9" id="98">
+					<ExtendedTooltip name="РезультатыГруппа9РасширеннаяПодсказка" id="145"/>
+					<ChildItems>
+						<InputField name="Результаты_6" id="52">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_6КонтекстноеМеню" id="53"/>
+							<ExtendedTooltip name="Результаты_6РасширеннаяПодсказка" id="146"/>
+						</InputField>
+						<InputField name="Результаты_6А" id="54">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_6АКонтекстноеМеню" id="55"/>
+							<ExtendedTooltip name="Результаты_6АРасширеннаяПодсказка" id="147"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа10" id="99">
+					<ExtendedTooltip name="РезультатыГруппа10РасширеннаяПодсказка" id="148"/>
+					<ChildItems>
+						<InputField name="Результаты_7" id="56">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_7КонтекстноеМеню" id="57"/>
+							<ExtendedTooltip name="Результаты_7РасширеннаяПодсказка" id="149"/>
+						</InputField>
+						<InputField name="Результаты_7А" id="58">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_7АКонтекстноеМеню" id="59"/>
+							<ExtendedTooltip name="Результаты_7АРасширеннаяПодсказка" id="150"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа11" id="100">
+					<ExtendedTooltip name="РезультатыГруппа11РасширеннаяПодсказка" id="151"/>
+					<ChildItems>
+						<InputField name="Результаты_8" id="60">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_8КонтекстноеМеню" id="61"/>
+							<ExtendedTooltip name="Результаты_8РасширеннаяПодсказка" id="152"/>
+						</InputField>
+						<InputField name="Результаты_8А" id="62">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_8АКонтекстноеМеню" id="63"/>
+							<ExtendedTooltip name="Результаты_8АРасширеннаяПодсказка" id="153"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа12" id="101">
+					<ExtendedTooltip name="РезультатыГруппа12РасширеннаяПодсказка" id="154"/>
+					<ChildItems>
+						<InputField name="Результаты_9" id="64">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_9КонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="Результаты_9РасширеннаяПодсказка" id="155"/>
+						</InputField>
+						<InputField name="Результаты_9А" id="66">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_9АКонтекстноеМеню" id="67"/>
+							<ExtendedTooltip name="Результаты_9АРасширеннаяПодсказка" id="156"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа13" id="102">
+					<ExtendedTooltip name="РезультатыГруппа13РасширеннаяПодсказка" id="157"/>
+					<ChildItems>
+						<InputField name="Результаты_10" id="68">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_10КонтекстноеМеню" id="69"/>
+							<ExtendedTooltip name="Результаты_10РасширеннаяПодсказка" id="158"/>
+						</InputField>
+						<InputField name="Результаты_10А" id="70">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_10АКонтекстноеМеню" id="71"/>
+							<ExtendedTooltip name="Результаты_10АРасширеннаяПодсказка" id="159"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа14" id="103">
+					<ExtendedTooltip name="РезультатыГруппа14РасширеннаяПодсказка" id="160"/>
+					<ChildItems>
+						<InputField name="Результаты_11" id="72">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_11КонтекстноеМеню" id="73"/>
+							<ExtendedTooltip name="Результаты_11РасширеннаяПодсказка" id="161"/>
+						</InputField>
+						<InputField name="Результаты_11А" id="74">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_11АКонтекстноеМеню" id="75"/>
+							<ExtendedTooltip name="Результаты_11АРасширеннаяПодсказка" id="162"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа15" id="104">
+					<ExtendedTooltip name="РезультатыГруппа15РасширеннаяПодсказка" id="163"/>
+					<ChildItems>
+						<InputField name="Результаты_12" id="76">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_12КонтекстноеМеню" id="77"/>
+							<ExtendedTooltip name="Результаты_12РасширеннаяПодсказка" id="164"/>
+						</InputField>
+						<InputField name="Результаты_12А" id="78">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_12АКонтекстноеМеню" id="79"/>
+							<ExtendedTooltip name="Результаты_12АРасширеннаяПодсказка" id="165"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа16" id="105">
+					<ExtendedTooltip name="РезультатыГруппа16РасширеннаяПодсказка" id="166"/>
+					<ChildItems>
+						<InputField name="Результаты_13" id="80">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_13КонтекстноеМеню" id="81"/>
+							<ExtendedTooltip name="Результаты_13РасширеннаяПодсказка" id="167"/>
+						</InputField>
+						<InputField name="Результаты_13А" id="82">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_13АКонтекстноеМеню" id="83"/>
+							<ExtendedTooltip name="Результаты_13АРасширеннаяПодсказка" id="168"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<ColumnGroup name="РезультатыГруппа17" id="106">
+					<ExtendedTooltip name="РезультатыГруппа17РасширеннаяПодсказка" id="169"/>
+					<ChildItems>
+						<InputField name="Результаты_14" id="84">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_14КонтекстноеМеню" id="85"/>
+							<ExtendedTooltip name="Результаты_14РасширеннаяПодсказка" id="170"/>
+						</InputField>
+						<InputField name="Результаты_14А" id="86">
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="Результаты_14АКонтекстноеМеню" id="87"/>
+							<ExtendedTooltip name="Результаты_14АРасширеннаяПодсказка" id="171"/>
+						</InputField>
+					</ChildItems>
+				</ColumnGroup>
+				<InputField name="РезультатыФИО" id="88">
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатыФИОКонтекстноеМеню" id="89"/>
+					<ExtendedTooltip name="РезультатыФИОРасширеннаяПодсказка" id="172"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПроверкаРезультатовЕГЭвФБС</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СохранитьРезультаты" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить результаты</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить результаты</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СохранитьРезультаты</Action>
+		</Command>
+	</Commands>
+</Form>

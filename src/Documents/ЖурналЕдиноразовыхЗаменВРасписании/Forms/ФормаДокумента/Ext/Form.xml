@@ -1,0 +1,284 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Кафедра" id="38">
+			<DataPath>Объект.Кафедра</DataPath>
+			<ContextMenu name="КафедраКонтекстноеМеню" id="39"/>
+			<ExtendedTooltip name="КафедраРасширеннаяПодсказка" id="43"/>
+			<Events>
+				<Event name="OnChange">РасписаниеПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="Группа4" id="40">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="44"/>
+			<ChildItems>
+				<UsualGroup name="Группа5" id="41">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="45"/>
+				</UsualGroup>
+				<UsualGroup name="Группа6" id="42">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="46"/>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа3" id="27">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="47"/>
+			<ChildItems>
+				<UsualGroup name="Группа1" id="25">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="48"/>
+					<ChildItems>
+						<InputField name="Номер" id="1">
+							<DataPath>Объект.Number</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="49"/>
+						</InputField>
+						<InputField name="Расписание" id="5">
+							<DataPath>Объект.Расписание</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="РасписаниеКонтекстноеМеню" id="6"/>
+							<ExtendedTooltip name="РасписаниеРасширеннаяПодсказка" id="50"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<UsualGroup name="Группа7" id="69">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа7РасширеннаяПодсказка" id="70"/>
+							<ChildItems>
+								<InputField name="Полугодие" id="66">
+									<DataPath>Объект.Полугодие</DataPath>
+									<ClearButton>true</ClearButton>
+									<ContextMenu name="ПолугодиеКонтекстноеМеню" id="67"/>
+									<ExtendedTooltip name="ПолугодиеРасширеннаяПодсказка" id="68"/>
+								</InputField>
+								<InputField name="Пара" id="21">
+									<DataPath>Объект.Пара</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПараКонтекстноеМеню" id="22"/>
+									<ExtendedTooltip name="ПараРасширеннаяПодсказка" id="51"/>
+									<Events>
+										<Event name="OnChange">РасписаниеПриИзменении</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ДатаВремяНачалаЗанятия" id="23">
+							<DataPath>Объект.ДатаВремяНачалаЗанятия</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаВремяНачалаЗанятияКонтекстноеМеню" id="24"/>
+							<ExtendedTooltip name="ДатаВремяНачалаЗанятияРасширеннаяПодсказка" id="52"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ВидЗанятий" id="15">
+							<DataPath>Объект.ВидЗанятий</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ВидЗанятийКонтекстноеМеню" id="16"/>
+							<ExtendedTooltip name="ВидЗанятийРасширеннаяПодсказка" id="53"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ПотокГруппа" id="13">
+							<DataPath>Объект.ПотокГруппа</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ПотокГруппаКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ПотокГруппаРасширеннаяПодсказка" id="54"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ПреподавательСтарый" id="7">
+							<DataPath>Объект.ПреподавательСтарый</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ПреподавательСтарыйКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ПреподавательСтарыйРасширеннаяПодсказка" id="55"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа2" id="26">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="56"/>
+					<ChildItems>
+						<InputField name="Дата" id="3">
+							<DataPath>Объект.Date</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата документа</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="57"/>
+						</InputField>
+						<InputField name="ПланЗвонков" id="19">
+							<DataPath>Объект.ПланЗвонков</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<QuickChoice>true</QuickChoice>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ПланЗвонковКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="ПланЗвонковРасширеннаяПодсказка" id="58"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Дисциплина" id="11">
+							<DataPath>Объект.Дисциплина</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ДисциплинаКонтекстноеМеню" id="12"/>
+							<ExtendedTooltip name="ДисциплинаРасширеннаяПодсказка" id="59"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ДатаВремяОкончанияЗанятия" id="28">
+							<DataPath>ДатаВремяОкончанияЗанятия</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="ДатаВремяОкончанияЗанятияКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ДатаВремяОкончанияЗанятияРасширеннаяПодсказка" id="60"/>
+						</InputField>
+						<InputField name="ВидНагрузки" id="17">
+							<DataPath>Объект.ВидНагрузки</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ВидНагрузкиКонтекстноеМеню" id="18"/>
+							<ExtendedTooltip name="ВидНагрузкиРасширеннаяПодсказка" id="61"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Аудитория" id="32">
+							<DataPath>Объект.Аудитория</DataPath>
+							<ClearButton>true</ClearButton>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="АудиторияКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="АудиторияРасширеннаяПодсказка" id="62"/>
+							<Events>
+								<Event name="StartChoice">АудиторияНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="ПреподавательНовый" id="9">
+							<DataPath>Объект.ПреподавательНовый</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ПреподавательНовыйКонтекстноеМеню" id="10"/>
+							<ExtendedTooltip name="ПреподавательНовыйРасширеннаяПодсказка" id="63"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ПричинаЗамены" id="36">
+			<DataPath>Объект.ПричинаЗамены</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>4</Height>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="ПричинаЗаменыКонтекстноеМеню" id="37"/>
+			<ExtendedTooltip name="ПричинаЗаменыРасширеннаяПодсказка" id="64"/>
+		</InputField>
+		<InputField name="Ответсвенный" id="34">
+			<DataPath>Объект.Ответственный</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветсвенныйКонтекстноеМеню" id="35"/>
+			<ExtendedTooltip name="ОтветсвенныйРасширеннаяПодсказка" id="65"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ЖурналЕдиноразовыхЗаменВРасписании</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="ДатаВремяОкончанияЗанятия" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата время окончания занятия</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>DateTime</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СписокВыбораАудиторий" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список выбора аудиторий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription">
+				<v8:Type>cfg:CatalogRef.Помещения</v8:Type>
+			</Settings>
+		</Attribute>
+	</Attributes>
+</Form>

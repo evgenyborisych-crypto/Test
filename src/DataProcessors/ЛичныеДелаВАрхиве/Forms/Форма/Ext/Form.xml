@@ -1,0 +1,513 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Шапка" id="56">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ШапкаРасширеннаяПодсказка" id="97"/>
+			<ChildItems>
+				<InputField name="Дата" id="24">
+					<DataPath>Объект.Дата</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>На дату</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="98"/>
+					<Events>
+						<Event name="OnChange">ДатаПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Список" id="57">
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>58</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="58"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="59">
+				<ChildItems>
+					<Button name="НастоитьСписок" id="94">
+						<Type>CommandBarButton</Type>
+						<Representation>PictureAndText</Representation>
+						<CommandName>Form.Item.Список.StandardCommand.ListSettings</CommandName>
+						<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+						<ExtendedTooltip name="НастоитьСписокРасширеннаяПодсказка" id="99"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="100"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="101">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="102"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="103"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="104">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="105"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="106"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="107">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="108"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="109"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">СписокВыбор</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="Период" id="60">
+					<DataPath>Список.Period</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата перевода</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПериодКонтекстноеМеню" id="61"/>
+					<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="110"/>
+				</LabelField>
+				<LabelField name="Студент" id="88">
+					<DataPath>Список.Студент</DataPath>
+					<ContextMenu name="СтудентКонтекстноеМеню" id="89"/>
+					<ExtendedTooltip name="СтудентРасширеннаяПодсказка" id="111"/>
+				</LabelField>
+				<LabelField name="КемПередано" id="64">
+					<DataPath>Список.КемПередано</DataPath>
+					<ContextMenu name="КемПереданоКонтекстноеМеню" id="65"/>
+					<ExtendedTooltip name="КемПереданоРасширеннаяПодсказка" id="112"/>
+				</LabelField>
+				<LabelField name="НомерКурса" id="68">
+					<DataPath>Список.НомерКурса</DataPath>
+					<ContextMenu name="НомерКурсаКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="НомерКурсаРасширеннаяПодсказка" id="113"/>
+				</LabelField>
+				<LabelField name="Состояние" id="78">
+					<DataPath>Список.Состояние</DataPath>
+					<ContextMenu name="СостояниеКонтекстноеМеню" id="79"/>
+					<ExtendedTooltip name="СостояниеРасширеннаяПодсказка" id="114"/>
+				</LabelField>
+				<LabelField name="НомерЛичногоДелаВАрхиве" id="72">
+					<DataPath>Список.НомерЛичногоДелаВАрхиве</DataPath>
+					<ContextMenu name="НомерЛичногоДелаВАрхивеКонтекстноеМеню" id="73"/>
+					<ExtendedTooltip name="НомерЛичногоДелаВАрхивеРасширеннаяПодсказка" id="115"/>
+				</LabelField>
+				<LabelField name="НомерАктаПриемаПередачи" id="66">
+					<DataPath>Список.НомерАктаПриемаПередачи</DataPath>
+					<ContextMenu name="НомерАктаПриемаПередачиКонтекстноеМеню" id="67"/>
+					<ExtendedTooltip name="НомерАктаПриемаПередачиРасширеннаяПодсказка" id="116"/>
+				</LabelField>
+				<LabelField name="НомерОписи" id="74">
+					<DataPath>Список.НомерОписи</DataPath>
+					<ContextMenu name="НомерОписиКонтекстноеМеню" id="75"/>
+					<ExtendedTooltip name="НомерОписиРасширеннаяПодсказка" id="117"/>
+				</LabelField>
+				<LabelField name="ДатаОписи" id="95">
+					<DataPath>Список.ДатаОписи</DataPath>
+					<ContextMenu name="ДатаОписиКонтекстноеМеню" id="96"/>
+					<ExtendedTooltip name="ДатаОписиРасширеннаяПодсказка" id="118"/>
+				</LabelField>
+				<LabelField name="СрокХранения" id="86">
+					<DataPath>Список.СрокХранения</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Срок хранения, лет</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СрокХраненияКонтекстноеМеню" id="87"/>
+					<ExtendedTooltip name="СрокХраненияРасширеннаяПодсказка" id="119"/>
+				</LabelField>
+				<LabelField name="ВидФинансирования" id="62">
+					<DataPath>Список.ВидФинансирования</DataPath>
+					<ContextMenu name="ВидФинансированияКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="ВидФинансированияРасширеннаяПодсказка" id="120"/>
+				</LabelField>
+				<LabelField name="ПрограммаОбучения" id="76">
+					<DataPath>Список.ПрограммаОбучения</DataPath>
+					<ContextMenu name="ПрограммаОбученияКонтекстноеМеню" id="77"/>
+					<ExtendedTooltip name="ПрограммаОбученияРасширеннаяПодсказка" id="121"/>
+				</LabelField>
+				<LabelField name="Специализация" id="80">
+					<DataPath>Список.Специализация</DataPath>
+					<ContextMenu name="СпециализацияКонтекстноеМеню" id="81"/>
+					<ExtendedTooltip name="СпециализацияРасширеннаяПодсказка" id="122"/>
+				</LabelField>
+				<LabelField name="Специальность" id="82">
+					<DataPath>Список.Специальность</DataPath>
+					<ContextMenu name="СпециальностьКонтекстноеМеню" id="83"/>
+					<ExtendedTooltip name="СпециальностьРасширеннаяПодсказка" id="123"/>
+				</LabelField>
+				<LabelField name="СрокОбучения" id="84">
+					<DataPath>Список.СрокОбучения</DataPath>
+					<ContextMenu name="СрокОбученияКонтекстноеМеню" id="85"/>
+					<ExtendedTooltip name="СрокОбученияРасширеннаяПодсказка" id="124"/>
+				</LabelField>
+				<LabelField name="УровеньОбразования" id="90">
+					<DataPath>Список.УровеньОбразования</DataPath>
+					<ContextMenu name="УровеньОбразованияКонтекстноеМеню" id="91"/>
+					<ExtendedTooltip name="УровеньОбразованияРасширеннаяПодсказка" id="125"/>
+				</LabelField>
+				<LabelField name="ФормаОбучения" id="92">
+					<DataPath>Список.ФормаОбучения</DataPath>
+					<ContextMenu name="ФормаОбученияКонтекстноеМеню" id="93"/>
+					<ExtendedTooltip name="ФормаОбученияРасширеннаяПодсказка" id="126"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ЛичныеДелаВАрхиве</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Список" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	СостояниеСтудентаСрезПоследних.Состояние,
+	ЛичныеДелаВАрхивеСрезПоследних.Период,
+	ЛичныеДелаВАрхивеСрезПоследних.НомерОписи,
+	ЛичныеДелаВАрхивеСрезПоследних.НомерЛичногоДелаВАрхиве,
+	ЛичныеДелаВАрхивеСрезПоследних.НомерАктаПриемаПередачи,
+	ЛичныеДелаВАрхивеСрезПоследних.СрокХранения,
+	ЛичныеДелаВАрхивеСрезПоследних.НомерЛичногоДела,
+	ЛичныеДелаВАрхивеСрезПоследних.КемПередано КАК КемПередано,
+	ОбучениеСрезПоследних.ФормаОбучения,
+	ОбучениеСрезПоследних.НомерКурса,
+	ОбучениеСрезПоследних.Специальность,
+	ОбучениеСрезПоследних.ВидФинансирования,
+	ОбучениеСрезПоследних.Специализация,
+	ОбучениеСрезПоследних.УровеньОбразования,
+	ОбучениеСрезПоследних.ПрограммаОбучения,
+	ОбучениеСрезПоследних.СрокОбучения,
+	ЛичныеДелаВАрхивеСрезПоследних.Студент,
+	ГодНабораПотокаСтудентаСрезПоследних.ГодНабораПотока,
+	ЛичныеДелаВАрхивеСрезПоследних.ДатаОписи,
+	Студенты.Ссылка
+ИЗ
+	РегистрСведений.ЛичныеДелаВАрхиве.СрезПоследних(, ) КАК ЛичныеДелаВАрхивеСрезПоследних
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СостояниеСтудента.СрезПоследних(, ) КАК СостояниеСтудентаСрезПоследних
+		ПО ЛичныеДелаВАрхивеСрезПоследних.Студент = СостояниеСтудентаСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.Обучение.СрезПоследних(, ) КАК ОбучениеСрезПоследних
+		ПО ЛичныеДелаВАрхивеСрезПоследних.Студент = ОбучениеСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГодНабораПотокаСтудента.СрезПоследних КАК ГодНабораПотокаСтудентаСрезПоследних
+		ПО ЛичныеДелаВАрхивеСрезПоследних.Студент = ГодНабораПотокаСтудентаСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Студенты КАК Студенты
+		ПО ЛичныеДелаВАрхивеСрезПоследних.Студент = Студенты.Ссылка
+{ГДЕ
+	ОбучениеСрезПоследних.СрокОбучения.*,
+	ОбучениеСрезПоследних.ПрограммаОбучения.*,
+	ОбучениеСрезПоследних.УровеньОбразования.*,
+	ОбучениеСрезПоследних.Специализация.*,
+	ОбучениеСрезПоследних.ВидФинансирования.*,
+	ОбучениеСрезПоследних.Специальность.*,
+	ОбучениеСрезПоследних.НомерКурса.*,
+	ОбучениеСрезПоследних.ФормаОбучения.*,
+	ЛичныеДелаВАрхивеСрезПоследних.КемПередано.*,
+	ЛичныеДелаВАрхивеСрезПоследних.НомерЛичногоДела,
+	ЛичныеДелаВАрхивеСрезПоследних.СрокХранения,
+	ЛичныеДелаВАрхивеСрезПоследних.НомерАктаПриемаПередачи,
+	ЛичныеДелаВАрхивеСрезПоследних.НомерЛичногоДелаВАрхиве,
+	ЛичныеДелаВАрхивеСрезПоследних.НомерОписи,
+	ЛичныеДелаВАрхивеСрезПоследних.Период,
+	СостояниеСтудентаСрезПоследних.Состояние.*}</QueryText>
+				<MainTable>InformationRegister.ЛичныеДелаВАрхиве.SliceLast</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Состояние</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Специализация</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">ПрограммаОбучения</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Специальность</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">ВидФинансирования</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">КемПередано</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">УровеньОбразования</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">ФормаОбучения</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Специализация</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Специальность</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">ГодНабораПотока</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:use>false</dcsset:use>
+								<dcsset:field>Состояние</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:StructureItemGroup">
+							<dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:use>false</dcsset:use>
+									<dcsset:field>Специализация</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+							</dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:StructureItemGroup">
+								<dcsset:groupItems>
+									<dcsset:item xsi:type="dcsset:GroupItemField">
+										<dcsset:use>false</dcsset:use>
+										<dcsset:field>ВидФинансирования</dcsset:field>
+										<dcsset:groupType>Items</dcsset:groupType>
+										<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+										<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+										<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+									</dcsset:item>
+								</dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:StructureItemGroup">
+									<dcsset:groupItems>
+										<dcsset:item xsi:type="dcsset:GroupItemField">
+											<dcsset:use>false</dcsset:use>
+											<dcsset:field>Специальность</dcsset:field>
+											<dcsset:groupType>Items</dcsset:groupType>
+											<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+											<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+											<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+										</dcsset:item>
+									</dcsset:groupItems>
+									<dcsset:item xsi:type="dcsset:StructureItemGroup">
+										<dcsset:groupItems>
+											<dcsset:item xsi:type="dcsset:GroupItemField">
+												<dcsset:use>false</dcsset:use>
+												<dcsset:field>НомерКурса</dcsset:field>
+												<dcsset:groupType>Items</dcsset:groupType>
+												<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+												<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+												<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+											</dcsset:item>
+										</dcsset:groupItems>
+										<dcsset:item xsi:type="dcsset:StructureItemGroup">
+											<dcsset:groupItems>
+												<dcsset:item xsi:type="dcsset:GroupItemField">
+													<dcsset:use>false</dcsset:use>
+													<dcsset:field>КемПередано</dcsset:field>
+													<dcsset:groupType>Items</dcsset:groupType>
+													<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+													<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+													<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+												</dcsset:item>
+											</dcsset:groupItems>
+											<dcsset:item xsi:type="dcsset:StructureItemGroup">
+												<dcsset:groupItems>
+													<dcsset:item xsi:type="dcsset:GroupItemField">
+														<dcsset:use>false</dcsset:use>
+														<dcsset:field>СрокХранения</dcsset:field>
+														<dcsset:groupType>Items</dcsset:groupType>
+														<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+														<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+														<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+													</dcsset:item>
+												</dcsset:groupItems>
+												<dcsset:item xsi:type="dcsset:StructureItemGroup">
+													<dcsset:groupItems>
+														<dcsset:item xsi:type="dcsset:GroupItemField">
+															<dcsset:use>false</dcsset:use>
+															<dcsset:field>СрокОбучения</dcsset:field>
+															<dcsset:groupType>Items</dcsset:groupType>
+															<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+															<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+															<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+														</dcsset:item>
+													</dcsset:groupItems>
+													<dcsset:item xsi:type="dcsset:StructureItemGroup">
+														<dcsset:groupItems>
+															<dcsset:item xsi:type="dcsset:GroupItemField">
+																<dcsset:use>false</dcsset:use>
+																<dcsset:field>УровеньОбразования</dcsset:field>
+																<dcsset:groupType>Items</dcsset:groupType>
+																<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+																<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+																<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+															</dcsset:item>
+														</dcsset:groupItems>
+														<dcsset:item xsi:type="dcsset:StructureItemGroup">
+															<dcsset:groupItems>
+																<dcsset:item xsi:type="dcsset:GroupItemField">
+																	<dcsset:use>false</dcsset:use>
+																	<dcsset:field>ФормаОбучения</dcsset:field>
+																	<dcsset:groupType>Items</dcsset:groupType>
+																	<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+																	<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+																	<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+																</dcsset:item>
+															</dcsset:groupItems>
+															<dcsset:item xsi:type="dcsset:StructureItemGroup">
+																<dcsset:groupItems>
+																	<dcsset:item xsi:type="dcsset:GroupItemField">
+																		<dcsset:use>false</dcsset:use>
+																		<dcsset:field>ГодНабораПотока</dcsset:field>
+																		<dcsset:groupType>Items</dcsset:groupType>
+																		<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+																		<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+																		<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+																	</dcsset:item>
+																</dcsset:groupItems>
+															</dcsset:item>
+														</dcsset:item>
+													</dcsset:item>
+												</dcsset:item>
+											</dcsset:item>
+										</dcsset:item>
+									</dcsset:item>
+								</dcsset:item>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СкрытьНастройки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скрыть настройки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скрыть настройки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СкрытьНастройки</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<Parameters>
+		<Parameter name="Период">
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>DateTime</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Parameter>
+	</Parameters>
+</Form>

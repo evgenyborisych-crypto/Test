@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Источник" id="1">
+			<DataPath>Источник</DataPath>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ContextMenu name="ИсточникКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ИсточникРасширеннаяПодсказка" id="3"/>
+			<Events>
+				<Event name="OnChange">ИсточникПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="Подписка" id="9">
+			<DataPath>Подписка</DataPath>
+			<ContextMenu name="ПодпискаКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="ПодпискаРасширеннаяПодсказка" id="11"/>
+			<Events>
+				<Event name="OnChange">ПодпискаПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="ТипОбъекта" id="4">
+			<DataPath>ТипОбъекта</DataPath>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ContextMenu name="ТипОбъектаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ТипОбъектаРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<CheckBoxField name="Используется" id="21">
+			<DataPath>Используется</DataPath>
+			<ThreeState>true</ThreeState>
+			<ContextMenu name="ИспользуетсяКонтекстноеМеню" id="22"/>
+			<ExtendedTooltip name="ИспользуетсяРасширеннаяПодсказка" id="23"/>
+		</CheckBoxField>
+		<CheckBoxField name="ОтложеннаяОбработка" id="15">
+			<DataPath>ОтложеннаяОбработка</DataPath>
+			<ThreeState>true</ThreeState>
+			<ContextMenu name="ОтложеннаяОбработкаКонтекстноеМеню" id="16"/>
+			<ExtendedTooltip name="ОтложеннаяОбработкаРасширеннаяПодсказка" id="17"/>
+		</CheckBoxField>
+		<CheckBoxField name="ОперативнаяОтправка" id="18">
+			<DataPath>ОперативнаяОтправка</DataPath>
+			<ThreeState>true</ThreeState>
+			<ContextMenu name="ОперативнаяОтправкаКонтекстноеМеню" id="19"/>
+			<ExtendedTooltip name="ОперативнаяОтправкаРасширеннаяПодсказка" id="20"/>
+		</CheckBoxField>
+		<InputField name="ОтборЗапроса" id="12">
+			<DataPath>ОтборЗапроса</DataPath>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="ОтборЗапросаКонтекстноеМеню" id="13"/>
+			<ExtendedTooltip name="ОтборЗапросаРасширеннаяПодсказка" id="14"/>
+		</InputField>
+		<Button name="СгенерироватьСобытия" id="7">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.СгенерироватьСобытия</CommandName>
+			<ExtendedTooltip name="СгенерироватьСобытияРасширеннаяПодсказка" id="8"/>
+		</Button>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.БИТ_СОД_ГенераторСобытий</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="Источник" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Источник</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТипОбъекта" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип объекта</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.БИТ_СОД_ТипыОбъектов</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Подписка" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подписка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.БИТ_СОД_ПодпискиСобытий</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтборЗапроса" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отбор запроса</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтложеннаяОбработка" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отложенная обработка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ОперативнаяОтправка" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оперативная отправка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Используется" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Используется</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СгенерироватьСобытия" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сгенерировать события</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сгенерировать события</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СгенерироватьСобытия</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

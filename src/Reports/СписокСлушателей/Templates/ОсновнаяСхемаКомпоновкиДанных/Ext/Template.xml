@@ -1,0 +1,295 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>Слушатели</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидПрограммы</dataPath>
+			<field>ВидПрограммы</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Группа</dataPath>
+			<field>Группа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаЗаключенияДоговора</dataPath>
+			<field>ДатаЗаключенияДоговора</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаНачалаДоговора</dataPath>
+			<field>ДатаНачалаДоговора</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаОкончанияДоговора</dataPath>
+			<field>ДатаОкончанияДоговора</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Договор</dataPath>
+			<field>Договор</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Кафедра</dataPath>
+			<field>Кафедра</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Курс</dataPath>
+			<field>Курс</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПриказОбОтчислении</dataPath>
+			<field>ПриказОбОтчислении</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПриказОбУходеВАкадем</dataPath>
+			<field>ПриказОбУходеВАкадем</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Приказ об уходе в АО</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПриказОВосстановлении</dataPath>
+			<field>ПриказОВосстановлении</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПриказОВыходеИзАкадем</dataPath>
+			<field>ПриказОВыходеИзАкадем</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Приказ о выходе из АО</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПриказОЗачислении</dataPath>
+			<field>ПриказОЗачислении</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Программа</dataPath>
+			<field>Программа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Слушатель</dataPath>
+			<field>Слушатель</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Состояние</dataPath>
+			<field>Состояние</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Факультет</dataPath>
+			<field>Факультет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Этап</dataPath>
+			<field>Этап</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидРесурса</dataPath>
+			<field>ВидРесурса</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидПриказа</dataPath>
+			<field>ВидПриказа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидФинансирования</dataPath>
+			<field>ВидФинансирования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ИсточникФинансирования</dataPath>
+			<field>ИсточникФинансирования</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	СлушателиКурсов.Ссылка КАК Слушатель,
+	ДоговорыСлушателейСрезПоследних.ДоговорСлушателя КАК Договор,
+	ДоговорыСлушателейСрезПоследних.ДоговорСлушателя.ДатаНачала КАК ДатаНачалаДоговора,
+	ДоговорыСлушателейСрезПоследних.ДоговорСлушателя.ДатаОкончания КАК ДатаОкончанияДоговора,
+	ДоговорыСлушателейСрезПоследних.ДоговорСлушателя.Дата КАК ДатаЗаключенияДоговора,
+	ЕСТЬNULL(СлушателиКурсовСрезПоследних2.Значение, ПриказыПоСлушателямСрезПоследних.Приказ.Факультет) КАК Факультет,
+	ЕСТЬNULL(СлушателиКурсовСрезПоследних3.Значение, ПриказыПоСлушателямСрезПоследних.Приказ.ЦиклДПО.ФормаОбучения) КАК ФормаОбучения,
+	ЕСТЬNULL(СлушателиКурсовСрезПоследних4.Значение, ПриказыПоСлушателямСрезПоследних.Приказ.ЦиклДПО.Кафедра) КАК Кафедра,
+	ЕСТЬNULL(СлушателиКурсовСрезПоследних5.Значение, ЗНАЧЕНИЕ(Перечисление.НомераКурсов.ПустаяСсылка)) КАК Курс,
+	ЕСТЬNULL(СлушателиКурсовСрезПоследних6.Значение, 0) КАК Этап,
+	ЕСТЬNULL(СлушателиКурсовСрезПоследних7.Значение, ЗНАЧЕНИЕ(Перечисление.СостоянияСтудента.ПустаяСсылка)) КАК Состояние,
+	ЕСТЬNULL(СлушателиКурсовСрезПоследних9.Значение, ПриказПоСлушателямСлушатели.ВидФинансирования) КАК ВидФинансирования,
+	ЕСТЬNULL(СлушателиКурсовСрезПоследних10.Значение, ПриказПоСлушателямСлушатели.ИсточникФинансирования) КАК ИсточникФинансирования,
+	ГруппаСлушателяСрезПоследних.Группа КАК Группа,
+	ПриказыПоСлушателямСрезПоследних.Приказ КАК ПриказОЗачислении,
+	ПриказыПоСлушателямСрезПоследних1.Приказ КАК ПриказОВосстановлении,
+	ПриказыПоСлушателямСрезПоследних2.Приказ КАК ПриказОбУходеВАкадем,
+	ПриказыПоСлушателямСрезПоследних3.Приказ КАК ПриказОВыходеИзАкадем,
+	ПриказыПоСлушателямСрезПоследних4.Приказ КАК ПриказОбОтчислении,
+	ЦиклыДПО.Ссылка КАК Программа,
+	ЦиклыДПО.ВидПрограммы КАК ВидПрограммы
+ИЗ
+	Документ.ПриказПоСлушателям.Слушатели КАК ПриказПоСлушателямСлушатели
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.СлушателиКурсов КАК СлушателиКурсов
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ДоговорыСлушателей.СрезПоследних(
+					,
+					ВЫБОР
+						КОГДА ДоговорСлушателя.ДатаЗакрытия = ДАТАВРЕМЯ(1, 1, 1)
+							ТОГДА ИСТИНА
+						ИНАЧЕ ДоговорСлушателя.ДатаЗакрытия &gt;= &amp;Период
+					КОНЕЦ) КАК ДоговорыСлушателейСрезПоследних
+				ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ЦиклыДПО КАК ЦиклыДПО
+				ПО ДоговорыСлушателейСрезПоследних.ДоговорСлушателя.ПрограммаОбучения = ЦиклыДПО.Ссылка
+			ПО (ДоговорыСлушателейСрезПоследних.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СлушателиКурсов.СрезПоследних(, ВидРесурса = ЗНАЧЕНИЕ(Перечисление.ВидРесурсаДляДПО.Факультет)) КАК СлушателиКурсовСрезПоследних2
+			ПО (СлушателиКурсовСрезПоследних2.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СлушателиКурсов.СрезПоследних(, ВидРесурса = ЗНАЧЕНИЕ(Перечисление.ВидРесурсаДляДПО.ФормаОбучения)) КАК СлушателиКурсовСрезПоследних3
+			ПО (СлушателиКурсовСрезПоследних3.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СлушателиКурсов.СрезПоследних(, ВидРесурса = ЗНАЧЕНИЕ(Перечисление.ВидРесурсаДляДПО.Кафедра)) КАК СлушателиКурсовСрезПоследних4
+			ПО (СлушателиКурсовСрезПоследних4.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СлушателиКурсов.СрезПоследних(, ВидРесурса = ЗНАЧЕНИЕ(Перечисление.ВидРесурсаДляДПО.Курс)) КАК СлушателиКурсовСрезПоследних5
+			ПО (СлушателиКурсовСрезПоследних5.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СлушателиКурсов.СрезПоследних(, ВидРесурса = ЗНАЧЕНИЕ(Перечисление.ВидРесурсаДляДПО.Этап)) КАК СлушателиКурсовСрезПоследних6
+			ПО (СлушателиКурсовСрезПоследних6.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СлушателиКурсов.СрезПоследних(, ВидРесурса = ЗНАЧЕНИЕ(Перечисление.ВидРесурсаДляДПО.Состояние)) КАК СлушателиКурсовСрезПоследних7
+			ПО (СлушателиКурсовСрезПоследних7.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СлушателиКурсов.СрезПоследних(, ВидРесурса = ЗНАЧЕНИЕ(Перечисление.ВидРесурсаДляДПО.Программа)) КАК СлушателиКурсовСрезПоследних8
+			ПО (СлушателиКурсовСрезПоследних8.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГруппаСлушателя.СрезПоследних КАК ГруппаСлушателяСрезПоследних
+			ПО СлушателиКурсов.Ссылка = ГруппаСлушателяСрезПоследних.Слушатель
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ПриказыПоСлушателям.СрезПоследних(, ВидПриказа = ЗНАЧЕНИЕ(Перечисление.ВидПриказа.Зачисление)) КАК ПриказыПоСлушателямСрезПоследних
+			ПО (ПриказыПоСлушателямСрезПоследних.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ПриказыПоСлушателям.СрезПоследних(, ВидПриказа = ЗНАЧЕНИЕ(Перечисление.ВидПриказа.Восстановление)) КАК ПриказыПоСлушателямСрезПоследних1
+			ПО (ПриказыПоСлушателямСрезПоследних1.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ПриказыПоСлушателям.СрезПоследних(, ВидПриказа = ЗНАЧЕНИЕ(Перечисление.ВидПриказа.УходВАкадемическийОтпуск)) КАК ПриказыПоСлушателямСрезПоследних2
+			ПО (ПриказыПоСлушателямСрезПоследних2.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ПриказыПоСлушателям.СрезПоследних(, ВидПриказа = ЗНАЧЕНИЕ(Перечисление.ВидПриказа.ВыходИзАкадемическогоОтпуска)) КАК ПриказыПоСлушателямСрезПоследних3
+			ПО (ПриказыПоСлушателямСрезПоследних3.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ПриказыПоСлушателям.СрезПоследних(, ВидПриказа = ЗНАЧЕНИЕ(Перечисление.ВидПриказа.Отчисление)) КАК ПриказыПоСлушателямСрезПоследних4
+			ПО (ПриказыПоСлушателямСрезПоследних4.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СлушателиКурсов.СрезПоследних(, ВидРесурса = ЗНАЧЕНИЕ(Перечисление.ВидРесурсаДляДПО.ВидФинансирования)) КАК СлушателиКурсовСрезПоследних9
+			ПО (СлушателиКурсовСрезПоследних9.Слушатель = СлушателиКурсов.Ссылка)
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СлушателиКурсов.СрезПоследних(, ВидРесурса = ЗНАЧЕНИЕ(Перечисление.ВидРесурсаДляДПО.ИсточникФинансирования)) КАК СлушателиКурсовСрезПоследних10
+			ПО (СлушателиКурсовСрезПоследних10.Слушатель = СлушателиКурсов.Ссылка)
+		ПО ПриказПоСлушателямСлушатели.Слушатель = СлушателиКурсов.Ссылка
+ГДЕ
+	ВЫБОР
+			КОГДА &amp;ПоказыватьСлушателейБезДоговора
+				ТОГДА ИСТИНА
+			ИНАЧЕ НЕ ДоговорыСлушателейСрезПоследних.ДоговорСлушателя ЕСТЬ NULL
+		КОНЕЦ</query>
+	</dataSet>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ПоказыватьСлушателейБезДоговора</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Показывать слушателей без договора</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Список слушателей</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СистемныеПоля.НомерПоПорядку</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Слушатель</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Договор</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Программа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Факультет</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Кафедра</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФормаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Группа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Состояние</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ПоказыватьСлушателейБезДоговора</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					<dcsset:userSettingID>481c903f-4a20-47e1-9540-340bde99decb</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Слушатель.Наименование</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">МакетОформленияСхемы</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Список слушателей</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

@@ -1,0 +1,736 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<HorizontalAlign>Right</HorizontalAlign>
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаКодыДисциплин" id="20">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПредставленияДисциплинЕГЭ</CommandName>
+				<ExtendedTooltip name="ФормаКодыДисциплинРасширеннаяПодсказка" id="231"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="Группа1" id="11">
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="232"/>
+			<ChildItems>
+				<Page name="ГруппаАбитуриенты" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Абитуриенты</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа абитуриенты</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаАбитуриентыРасширеннаяПодсказка" id="233"/>
+					<ChildItems>
+						<Table name="Абитуриенты" id="1">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Абитуриенты</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="АбитуриентыКонтекстноеМеню" id="2"/>
+							<AutoCommandBar name="АбитуриентыКоманднаяПанель" id="3">
+								<ChildItems>
+									<Button name="АбитуриентыЗаполнитьСписок" id="13">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ЗаполнитьСписок</CommandName>
+										<ExtendedTooltip name="АбитуриентыЗаполнитьСписокРасширеннаяПодсказка" id="234"/>
+									</Button>
+									<Popup name="ЗаполнитьНепровереннымиПодменю" id="287">
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Заполнить непроверенными</v8:content>
+											</v8:item>
+										</Title>
+										<ToolTip>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Заполнить непроверенными подменю</v8:content>
+											</v8:item>
+										</ToolTip>
+										<ExtendedTooltip name="ЗаполнитьНепровереннымиПодменюРасширеннаяПодсказка" id="288"/>
+										<ChildItems>
+											<Button name="АбитуриентыЗаполнитьНепровереннымиПоПредоставленнымРезЕГЭ" id="289">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ЗаполнитьНепровереннымиПоПредоставленнымРезЕГЭ</CommandName>
+												<ExtendedTooltip name="АбитуриентыЗаполнитьНепровереннымиПоПредоставленнымРезЕГЭРасширеннаяПодсказка" id="290"/>
+											</Button>
+											<Button name="АбитуриентыЗаполнитьПоНепредоставленнымРезЕГЭБакСпецРФ" id="302">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ЗаполнитьПоНепредоставленнымРезЕГЭБакСпецРФ</CommandName>
+												<ExtendedTooltip name="АбитуриентыЗаполнитьПоНепредоставленнымРезЕГЭБакСпецРФРасширеннаяПодсказка" id="303"/>
+											</Button>
+											<Button name="АбитуриентыЗаполнитьПоНепредоставленнымРезЕГЭ" id="291">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ЗаполнитьПоНепредоставленнымРезЕГЭ</CommandName>
+												<ExtendedTooltip name="АбитуриентыЗаполнитьПоНепредоставленнымРезЕГЭРасширеннаяПодсказка" id="292"/>
+											</Button>
+											<Button name="АбитуриентыЗаполнитьЗаявлениямиСоСтатусомНаРассмотрении" id="304">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ЗаполнитьЗаявлениямиСоСтатусомНаРассмотрении</CommandName>
+												<ExtendedTooltip name="АбитуриентыЗаполнитьЗаявлениямиСоСтатусомНаРассмотренииРасширеннаяПодсказка" id="305"/>
+											</Button>
+										</ChildItems>
+									</Popup>
+									<Button name="АбитуриентыСоздатьФайлПроверки" id="18">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СоздатьФайлПроверки</CommandName>
+										<ExtendedTooltip name="АбитуриентыСоздатьФайлПроверкиРасширеннаяПодсказка" id="236"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="АбитуриентыРасширеннаяПодсказка" id="237"/>
+							<SearchStringAddition name="АбитуриентыСтрокаПоиска" id="238">
+								<AdditionSource>
+									<Item>Абитуриенты</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="АбитуриентыСтрокаПоискаКонтекстноеМеню" id="239"/>
+								<ExtendedTooltip name="АбитуриентыСтрокаПоискаРасширеннаяПодсказка" id="240"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="АбитуриентыСостояниеПросмотра" id="241">
+								<AdditionSource>
+									<Item>Абитуриенты</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="АбитуриентыСостояниеПросмотраКонтекстноеМеню" id="242"/>
+								<ExtendedTooltip name="АбитуриентыСостояниеПросмотраРасширеннаяПодсказка" id="243"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="АбитуриентыУправлениеПоиском" id="244">
+								<AdditionSource>
+									<Item>Абитуриенты</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="АбитуриентыУправлениеПоискомКонтекстноеМеню" id="245"/>
+								<ExtendedTooltip name="АбитуриентыУправлениеПоискомРасширеннаяПодсказка" id="246"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="АбитуриентыНомерСтроки" id="4">
+									<DataPath>Объект.Абитуриенты.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="АбитуриентыНомерСтрокиКонтекстноеМеню" id="5"/>
+									<ExtendedTooltip name="АбитуриентыНомерСтрокиРасширеннаяПодсказка" id="247"/>
+								</LabelField>
+								<InputField name="АбитуриентыАбитуриент" id="6">
+									<DataPath>Объект.Абитуриенты.Абитуриент</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="АбитуриентыАбитуриентКонтекстноеМеню" id="7"/>
+									<ExtendedTooltip name="АбитуриентыАбитуриентРасширеннаяПодсказка" id="248"/>
+								</InputField>
+								<InputField name="АбитуриентыНомерЛичногоДела" id="8">
+									<DataPath>Объект.Абитуриенты.НомерЛичногоДела</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<Format>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧЦ=5; ЧВН=; ЧГ=</v8:content>
+										</v8:item>
+									</Format>
+									<EditFormat>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ЧЦ=5; ЧВН=; ЧГ=</v8:content>
+										</v8:item>
+									</EditFormat>
+									<ContextMenu name="АбитуриентыНомерЛичногоДелаКонтекстноеМеню" id="9"/>
+									<ExtendedTooltip name="АбитуриентыНомерЛичногоДелаРасширеннаяПодсказка" id="249"/>
+								</InputField>
+								<InputField name="АбитуриентыСерияДокумента" id="293">
+									<DataPath>Объект.Абитуриенты.СерияДокумента</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="АбитуриентыСерияДокументаКонтекстноеМеню" id="294"/>
+									<ExtendedTooltip name="АбитуриентыСерияДокументаРасширеннаяПодсказка" id="295"/>
+								</InputField>
+								<InputField name="АбитуриентыНомерДокумента" id="296">
+									<DataPath>Объект.Абитуриенты.НомерДокумента</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="АбитуриентыНомерДокументаКонтекстноеМеню" id="297"/>
+									<ExtendedTooltip name="АбитуриентыНомерДокументаРасширеннаяПодсказка" id="298"/>
+								</InputField>
+								<InputField name="АбитуриентыКампус" id="299">
+									<DataPath>Объект.Абитуриенты.Кампус</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="АбитуриентыКампусКонтекстноеМеню" id="300"/>
+									<ExtendedTooltip name="АбитуриентыКампусРасширеннаяПодсказка" id="301"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаРезультаты" id="21">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Результаты</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа результаты</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаРезультатыРасширеннаяПодсказка" id="250"/>
+					<ChildItems>
+						<UsualGroup name="Группа2" id="117">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="251"/>
+							<ChildItems>
+								<UsualGroup name="Группа3" id="118">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>StrongSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="252"/>
+									<ChildItems>
+										<Button name="АбитуриентыОткрытьФайлРезультата" id="19">
+											<Type>UsualButton</Type>
+											<Representation>PictureAndText</Representation>
+											<CommandName>Form.Command.ОткрытьФайлРезультата</CommandName>
+											<ExtendedTooltip name="АбитуриентыОткрытьФайлРезультатаРасширеннаяПодсказка" id="253"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа4" id="119">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>StrongSeparation</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="254"/>
+									<ChildItems>
+										<Button name="СохранитьРезультатыВБазе" id="116">
+											<Type>UsualButton</Type>
+											<CommandName>Form.Command.СохранитьРезультатыВБазе</CommandName>
+											<ExtendedTooltip name="СохранитьРезультатыВБазеРасширеннаяПодсказка" id="255"/>
+										</Button>
+										<CheckBoxField name="ПересчитыватьПоказателиРанжирования" id="228">
+											<DataPath>НеПересчитыватьПоказателиРанжирования</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПересчитыватьПоказателиРанжированияКонтекстноеМеню" id="229"/>
+											<ExtendedTooltip name="ПересчитыватьПоказателиРанжированияРасширеннаяПодсказка" id="256"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="Результаты1" id="22">
+							<Representation>List</Representation>
+							<ReadOnly>true</ReadOnly>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Результаты</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="Результаты1КонтекстноеМеню" id="23"/>
+							<AutoCommandBar name="Результаты1КоманднаяПанель" id="24">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="Результаты1РасширеннаяПодсказка" id="257"/>
+							<SearchStringAddition name="Результаты1СтрокаПоиска" id="258">
+								<AdditionSource>
+									<Item>Результаты1</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="Результаты1СтрокаПоискаКонтекстноеМеню" id="259"/>
+								<ExtendedTooltip name="Результаты1СтрокаПоискаРасширеннаяПодсказка" id="260"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="Результаты1СостояниеПросмотра" id="261">
+								<AdditionSource>
+									<Item>Результаты1</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="Результаты1СостояниеПросмотраКонтекстноеМеню" id="262"/>
+								<ExtendedTooltip name="Результаты1СостояниеПросмотраРасширеннаяПодсказка" id="263"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="Результаты1УправлениеПоиском" id="264">
+								<AdditionSource>
+									<Item>Результаты1</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="Результаты1УправлениеПоискомКонтекстноеМеню" id="265"/>
+								<ExtendedTooltip name="Результаты1УправлениеПоискомРасширеннаяПодсказка" id="266"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="РезультатыНомерСтроки" id="25">
+									<DataPath>Объект.Результаты.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РезультатыНомерСтрокиКонтекстноеМеню" id="26"/>
+									<ExtendedTooltip name="РезультатыНомерСтрокиРасширеннаяПодсказка" id="267"/>
+								</LabelField>
+								<ColumnGroup name="Группа5" id="120">
+									<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="268"/>
+									<ChildItems>
+										<InputField name="РезультатыФамилия" id="121">
+											<DataPath>Объект.Результаты.Фамилия</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыФамилияКонтекстноеМеню" id="122"/>
+											<ExtendedTooltip name="РезультатыФамилияРасширеннаяПодсказка" id="269"/>
+										</InputField>
+										<InputField name="РезультатыИмя" id="123">
+											<DataPath>Объект.Результаты.Имя</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыИмяКонтекстноеМеню" id="124"/>
+											<ExtendedTooltip name="РезультатыИмяРасширеннаяПодсказка" id="270"/>
+										</InputField>
+										<InputField name="РезультатыОтчество" id="125">
+											<DataPath>Объект.Результаты.Отчество</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыОтчествоКонтекстноеМеню" id="126"/>
+											<ExtendedTooltip name="РезультатыОтчествоРасширеннаяПодсказка" id="271"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="РезультатыГруппа2" id="32">
+									<ExtendedTooltip name="РезультатыГруппа2РасширеннаяПодсказка" id="272"/>
+									<ChildItems>
+										<InputField name="РезультатыСерияДокумента" id="33">
+											<DataPath>Объект.Результаты.СерияДокумента</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыСерияДокументаКонтекстноеМеню" id="34"/>
+											<ExtendedTooltip name="РезультатыСерияДокументаРасширеннаяПодсказка" id="273"/>
+										</InputField>
+										<InputField name="РезультатыНомерДокумента" id="35">
+											<DataPath>Объект.Результаты.НомерДокумента</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыНомерДокументаКонтекстноеМеню" id="36"/>
+											<ExtendedTooltip name="РезультатыНомерДокументаРасширеннаяПодсказка" id="274"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="РезультатыГруппа4" id="44">
+									<ExtendedTooltip name="РезультатыГруппа4РасширеннаяПодсказка" id="275"/>
+									<ChildItems>
+										<InputField name="РезультатыПредмет" id="218">
+											<DataPath>Объект.Результаты.Предмет</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыПредметКонтекстноеМеню" id="219"/>
+											<ExtendedTooltip name="РезультатыПредметРасширеннаяПодсказка" id="276"/>
+										</InputField>
+										<InputField name="РезультатыБалл" id="223">
+											<DataPath>Объект.Результаты.Балл</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыБаллКонтекстноеМеню" id="224"/>
+											<ExtendedTooltip name="РезультатыБаллРасширеннаяПодсказка" id="277"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="РезультатыГруппа3" id="37">
+									<ExtendedTooltip name="РезультатыГруппа3РасширеннаяПодсказка" id="278"/>
+									<ChildItems>
+										<InputField name="РезультатыГодВыдачи" id="40">
+											<DataPath>Объект.Результаты.ГодВыдачи</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыГодВыдачиКонтекстноеМеню" id="41"/>
+											<ExtendedTooltip name="РезультатыГодВыдачиРасширеннаяПодсказка" id="279"/>
+										</InputField>
+										<InputField name="РезультатыРегион" id="38">
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыРегионКонтекстноеМеню" id="39"/>
+											<ExtendedTooltip name="РезультатыРегионРасширеннаяПодсказка" id="280"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="РезультатыГруппа5" id="221">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Результаты группа5</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Результаты группа5</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="РезультатыГруппа5РасширеннаяПодсказка" id="281"/>
+									<ChildItems>
+										<InputField name="РезультатыСтатус" id="42">
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыСтатусКонтекстноеМеню" id="43"/>
+											<ExtendedTooltip name="РезультатыСтатусРасширеннаяПодсказка" id="282"/>
+										</InputField>
+										<InputField name="РезультатыАпелляция" id="226">
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыАпелляцияКонтекстноеМеню" id="227"/>
+											<ExtendedTooltip name="РезультатыАпелляцияРасширеннаяПодсказка" id="283"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="РезультатыГруппа1" id="27">
+									<ExtendedTooltip name="РезультатыГруппа1РасширеннаяПодсказка" id="284"/>
+									<ChildItems>
+										<InputField name="РезультатыНомерСвидетельства" id="28">
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыНомерСвидетельстваКонтекстноеМеню" id="29"/>
+											<ExtendedTooltip name="РезультатыНомерСвидетельстваРасширеннаяПодсказка" id="285"/>
+										</InputField>
+										<InputField name="РезультатыТипографскийНомер" id="30">
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="РезультатыТипографскийНомерКонтекстноеМеню" id="31"/>
+											<ExtendedTooltip name="РезультатыТипографскийНомерРасширеннаяПодсказка" id="286"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПроверкаРезультатовЕГЭвФБС</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="НеПересчитыватьПоказателиРанжирования" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не пересчитывать показатели ранжирования</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>НеПересчитыватьПоказателиРанжирования</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="НастройкиКД" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настройки КД</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>РезультатыСтатус</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Результаты.Статус</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Действующий</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ПросроченныеДанныеЦвет</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+				<dcsset:presentation xsi:type="xs:string">Не действующие результаты</dcsset:presentation>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>РезультатыСтатус</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Результаты.Статус</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Действующий</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:ForestGreen</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+				<dcsset:presentation xsi:type="xs:string">Действующие результаты</dcsset:presentation>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>РезультатыБалл</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Результаты.Балл</dcsset:left>
+							<dcsset:comparisonType>Contains</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">!</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Результаты.Балл</dcsset:left>
+							<dcsset:comparisonType>Contains</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Ошбика</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:SpecialTextColor</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+				<dcsset:presentation xsi:type="xs:string">Недостаточные баллы</dcsset:presentation>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:use>false</dcsset:use>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Абитуриенты</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Абитуриенты.СерияДокумента</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Абитуриенты.НомерДокумента</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:LightPink</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+				<dcsset:presentation xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Выделить незаполненные</v8:content>
+					</v8:item>
+				</dcsset:presentation>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьСписок" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить список</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить список</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.DataCompositionSettingsWizard</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ЗаполнитьСписок</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СоздатьФайлПроверки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать файл проверки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать файл проверки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SaveFile</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СоздатьФайлПроверки</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОткрытьФайлРезультата" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть файл результатов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть файл результата</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.OpenFile</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОткрытьФайлРезультата</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ПредставленияДисциплинЕГЭ" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Привязка представлений ФИС</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Представления дисциплин ЕГЭ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.DataCompositionOutputParameters</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ПредставленияДисциплинЕГЭ</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СохранитьРезультатыВБазе" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить результаты в базе</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить результаты в базе</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Post</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СохранитьРезультатыВБазе</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ЗаполнитьНепроверенными" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить непроверенными</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить непроверенными</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьНепроверенными</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ЗаполнитьНепровереннымиПоПредоставленнымРезЕГЭ" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить непроверенными по предоставленным рез ЕГЭ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить непроверенными по предоставленным рез ЕГЭ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьНепровереннымиПоПредоставленнымРезЕГЭ</Action>
+		</Command>
+		<Command name="ЗаполнитьПоНепредоставленнымРезЕГЭ" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по непредоставленным рез ЕГЭ (все)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по непредоставленным рез ЕГЭ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьПоНепредоставленнымРезЕГЭ</Action>
+		</Command>
+		<Command name="ЗаполнитьПоНепредоставленнымРезЕГЭБакСпецРФ" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по непредоставленным рез ЕГЭ (бак., спец., граждане РФ)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить по непредоставленным рез ЕГЭБак спец РФ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьПоНепредоставленнымРезЕГЭБакСпецРФ</Action>
+		</Command>
+		<Command name="ЗаполнитьЗаявлениямиСоСтатусомНаРассмотрении" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить заявлениями со статусом ССПВО "На рассмотрении"</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить заявлениями со статусом на рассмотрении</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьЗаявлениямиСоСтатусомНаРассмотрении</Action>
+		</Command>
+	</Commands>
+</Form>

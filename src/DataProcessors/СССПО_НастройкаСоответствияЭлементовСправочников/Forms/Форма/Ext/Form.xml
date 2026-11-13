@@ -1,0 +1,722 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаЗаписать" id="25">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.Записать</CommandName>
+				<ExtendedTooltip name="ФормаЗаписатьРасширеннаяПодсказка" id="26"/>
+			</Button>
+			<Button name="Подобрать" id="23">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Подобрать</CommandName>
+				<ExtendedTooltip name="ПодобратьРасширеннаяПодсказка" id="24"/>
+			</Button>
+			<Button name="ФормаПоказатьСкрыть" id="64">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПоказатьСкрыть</CommandName>
+				<ExtendedTooltip name="ФормаПоказатьСкрытьРасширеннаяПодсказка" id="65"/>
+			</Button>
+			<Button name="ФормаОбновитьСвязи" id="66">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОбновитьСвязи</CommandName>
+				<ExtendedTooltip name="ФормаОбновитьСвязиРасширеннаяПодсказка" id="67"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="82">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="83"/>
+			<ChildItems>
+				<InputField name="СправочникСС" id="1">
+					<DataPath>Справочник</DataPath>
+					<ContextMenu name="СправочникССКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="СправочникССРасширеннаяПодсказка" id="3"/>
+					<Events>
+						<Event name="OnChange">СправочникПриИзменении</Event>
+					</Events>
+				</InputField>
+				<LabelField name="СправочникИС" id="87">
+					<DataPath>СправочникИС</DataPath>
+					<ContextMenu name="СправочникИСКонтекстноеМеню" id="88"/>
+					<ExtendedTooltip name="СправочникИСРасширеннаяПодсказка" id="89"/>
+				</LabelField>
+				<LabelField name="СправочникНаименование" id="90">
+					<DataPath>СправочникНаименование</DataPath>
+					<ContextMenu name="СправочникНаименованиеКонтекстноеМеню" id="91"/>
+					<ExtendedTooltip name="СправочникНаименованиеРасширеннаяПодсказка" id="92"/>
+				</LabelField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ОбъектыБезСвязей" id="30">
+			<EnableContentChange>true</EnableContentChange>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объекты без связей</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объекты без связей</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ОбъектыБезСвязейРасширеннаяПодсказка" id="31"/>
+			<ChildItems>
+				<Table name="ОбъектыИС" id="32">
+					<Representation>List</Representation>
+					<ChangeRowSet>false</ChangeRowSet>
+					<SelectionMode>SingleRow</SelectionMode>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>ОбъектыИС</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ОбъектыИСКонтекстноеМеню" id="33"/>
+					<AutoCommandBar name="ОбъектыИСКоманднаяПанель" id="34">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ОбъектыИСРасширеннаяПодсказка" id="35"/>
+					<SearchStringAddition name="ОбъектыИССтрокаПоиска" id="36">
+						<AdditionSource>
+							<Item>ОбъектыИС</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ОбъектыИССтрокаПоискаКонтекстноеМеню" id="37"/>
+						<ExtendedTooltip name="ОбъектыИССтрокаПоискаРасширеннаяПодсказка" id="38"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ОбъектыИССостояниеПросмотра" id="39">
+						<AdditionSource>
+							<Item>ОбъектыИС</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ОбъектыИССостояниеПросмотраКонтекстноеМеню" id="40"/>
+						<ExtendedTooltip name="ОбъектыИССостояниеПросмотраРасширеннаяПодсказка" id="41"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ОбъектыИСУправлениеПоиском" id="42">
+						<AdditionSource>
+							<Item>ОбъектыИС</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ОбъектыИСУправлениеПоискомКонтекстноеМеню" id="43"/>
+						<ExtendedTooltip name="ОбъектыИСУправлениеПоискомРасширеннаяПодсказка" id="44"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="ОбъектыИСОбъектИС" id="45">
+							<DataPath>ОбъектыИС.ОбъектИС</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<DropListButton>false</DropListButton>
+							<ChoiceButton>false</ChoiceButton>
+							<ClearButton>false</ClearButton>
+							<SpinButton>false</SpinButton>
+							<OpenButton>true</OpenButton>
+							<CreateButton>false</CreateButton>
+							<TextEdit>false</TextEdit>
+							<ContextMenu name="ОбъектыИСОбъектИСКонтекстноеМеню" id="46"/>
+							<ExtendedTooltip name="ОбъектыИСОбъектИСРасширеннаяПодсказка" id="47"/>
+						</InputField>
+						<InputField name="ОбъектыИСКодИС" id="74">
+							<DataPath>ОбъектыИС.КодИС</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<DropListButton>false</DropListButton>
+							<ChoiceButton>false</ChoiceButton>
+							<ClearButton>false</ClearButton>
+							<SpinButton>false</SpinButton>
+							<CreateButton>false</CreateButton>
+							<TextEdit>false</TextEdit>
+							<ContextMenu name="ОбъектыИСКодИСКонтекстноеМеню" id="75"/>
+							<ExtendedTooltip name="ОбъектыИСКодИСРасширеннаяПодсказка" id="76"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+				<Button name="СопоставитьВыделенные" id="80">
+					<Type>UsualButton</Type>
+					<GroupVerticalAlign>Bottom</GroupVerticalAlign>
+					<CommandName>Form.Command.СопоставитьВыделенные</CommandName>
+					<ExtendedTooltip name="СопоставитьВыделенныеРасширеннаяПодсказка" id="81"/>
+				</Button>
+				<Table name="ОбъектыСС" id="48">
+					<Representation>List</Representation>
+					<ChangeRowSet>false</ChangeRowSet>
+					<SelectionMode>SingleRow</SelectionMode>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>ОбъектыСС</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ОбъектыССКонтекстноеМеню" id="49"/>
+					<AutoCommandBar name="ОбъектыССКоманднаяПанель" id="50">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ОбъектыССРасширеннаяПодсказка" id="51"/>
+					<SearchStringAddition name="ОбъектыСССтрокаПоиска" id="52">
+						<AdditionSource>
+							<Item>ОбъектыСС</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ОбъектыСССтрокаПоискаКонтекстноеМеню" id="53"/>
+						<ExtendedTooltip name="ОбъектыСССтрокаПоискаРасширеннаяПодсказка" id="54"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ОбъектыСССостояниеПросмотра" id="55">
+						<AdditionSource>
+							<Item>ОбъектыСС</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ОбъектыСССостояниеПросмотраКонтекстноеМеню" id="56"/>
+						<ExtendedTooltip name="ОбъектыСССостояниеПросмотраРасширеннаяПодсказка" id="57"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ОбъектыССУправлениеПоиском" id="58">
+						<AdditionSource>
+							<Item>ОбъектыСС</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ОбъектыССУправлениеПоискомКонтекстноеМеню" id="59"/>
+						<ExtendedTooltip name="ОбъектыССУправлениеПоискомРасширеннаяПодсказка" id="60"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="ОбъектыССОбъект" id="61">
+							<DataPath>ОбъектыСС.ОбъектСС</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<DropListButton>false</DropListButton>
+							<ChoiceButton>false</ChoiceButton>
+							<ClearButton>false</ClearButton>
+							<SpinButton>false</SpinButton>
+							<OpenButton>true</OpenButton>
+							<CreateButton>false</CreateButton>
+							<TextEdit>false</TextEdit>
+							<ContextMenu name="ОбъектыССОбъектКонтекстноеМеню" id="62"/>
+							<ExtendedTooltip name="ОбъектыССОбъектРасширеннаяПодсказка" id="63"/>
+						</InputField>
+						<InputField name="ОбъектыССКодСС" id="77">
+							<DataPath>ОбъектыСС.КодСС</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<DropListButton>false</DropListButton>
+							<ChoiceButton>false</ChoiceButton>
+							<ClearButton>false</ClearButton>
+							<SpinButton>false</SpinButton>
+							<CreateButton>false</CreateButton>
+							<TextEdit>false</TextEdit>
+							<ContextMenu name="ОбъектыССКодССКонтекстноеМеню" id="78"/>
+							<ExtendedTooltip name="ОбъектыССКодССРасширеннаяПодсказка" id="79"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Соответствия" id="99">
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.Соответствия</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СоответствияКонтекстноеМеню" id="100"/>
+			<AutoCommandBar name="СоответствияКоманднаяПанель" id="101"/>
+			<ExtendedTooltip name="СоответствияРасширеннаяПодсказка" id="102"/>
+			<SearchStringAddition name="СоответствияСтрокаПоиска" id="103">
+				<AdditionSource>
+					<Item>Соответствия</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СоответствияСтрокаПоискаКонтекстноеМеню" id="104"/>
+				<ExtendedTooltip name="СоответствияСтрокаПоискаРасширеннаяПодсказка" id="105"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СоответствияСостояниеПросмотра" id="106">
+				<AdditionSource>
+					<Item>Соответствия</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СоответствияСостояниеПросмотраКонтекстноеМеню" id="107"/>
+				<ExtendedTooltip name="СоответствияСостояниеПросмотраРасширеннаяПодсказка" id="108"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СоответствияУправлениеПоиском" id="109">
+				<AdditionSource>
+					<Item>Соответствия</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СоответствияУправлениеПоискомКонтекстноеМеню" id="110"/>
+				<ExtendedTooltip name="СоответствияУправлениеПоискомРасширеннаяПодсказка" id="111"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="OnStartEdit">СоответствияПриНачалеРедактирования</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="СоответствияНомерСтроки" id="112">
+					<DataPath>Объект.Соответствия.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоответствияНомерСтрокиКонтекстноеМеню" id="113"/>
+					<ExtendedTooltip name="СоответствияНомерСтрокиРасширеннаяПодсказка" id="114"/>
+				</LabelField>
+				<InputField name="СоответствияОбъектИС" id="118">
+					<DataPath>Объект.Соответствия.ОбъектИС</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ChoiceParameters>
+						<app:item name="Отбор.ПометкаУдаления">
+							<app:value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:boolean">false</Value>
+							</app:value>
+						</app:item>
+						<app:item name="Отбор.ЭтоГруппа">
+							<app:value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:boolean">false</Value>
+							</app:value>
+						</app:item>
+					</ChoiceParameters>
+					<ContextMenu name="СоответствияОбъектИСКонтекстноеМеню" id="119"/>
+					<ExtendedTooltip name="СоответствияОбъектИСРасширеннаяПодсказка" id="120"/>
+					<Events>
+						<Event name="OnChange">СоответствияОбъектИСПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="СоответствияКодИС" id="121">
+					<DataPath>Объект.Соответствия.КодИС</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоответствияКодИСКонтекстноеМеню" id="122"/>
+					<ExtendedTooltip name="СоответствияКодИСРасширеннаяПодсказка" id="123"/>
+				</InputField>
+				<InputField name="СоответствияОбъектСС" id="115">
+					<DataPath>Объект.Соответствия.ОбъектСС</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ClearButton>true</ClearButton>
+					<ChoiceParameterLinks>
+						<xr:Link>
+							<xr:Name>Отбор.Владелец</xr:Name>
+							<xr:DataPath xsi:type="xs:string">Справочник</xr:DataPath>
+							<xr:ValueChange>Clear</xr:ValueChange>
+						</xr:Link>
+					</ChoiceParameterLinks>
+					<ChoiceParameters>
+						<app:item name="Отбор.ПометкаУдаления">
+							<app:value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xs:boolean">false</Value>
+							</app:value>
+						</app:item>
+					</ChoiceParameters>
+					<ContextMenu name="СоответствияОбъектССКонтекстноеМеню" id="116"/>
+					<ExtendedTooltip name="СоответствияОбъектССРасширеннаяПодсказка" id="117"/>
+					<Events>
+						<Event name="OnChange">СоответствияОбъектССПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="СоответствияКодСС" id="124">
+					<DataPath>Объект.Соответствия.КодСС</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоответствияКодССКонтекстноеМеню" id="125"/>
+					<ExtendedTooltip name="СоответствияКодССРасширеннаяПодсказка" id="126"/>
+				</InputField>
+				<InputField name="СоответствияНаправлениеСвязи" id="127">
+					<DataPath>Объект.Соответствия.НаправлениеСвязи</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СоответствияНаправлениеСвязиКонтекстноеМеню" id="128"/>
+					<ExtendedTooltip name="СоответствияНаправлениеСвязиРасширеннаяПодсказка" id="129"/>
+				</InputField>
+				<InputField name="СоответствияДопОтборыПоРеквизитамТиповДокументов" id="130">
+					<DataPath>Объект.Соответствия.ДопОтборыПоРеквизитамТиповДокументов</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ChoiceButton>true</ChoiceButton>
+					<TextEdit>false</TextEdit>
+					<ContextMenu name="СоответствияДопОтборыПоРеквизитамТиповДокументовКонтекстноеМеню" id="131"/>
+					<ExtendedTooltip name="СоответствияДопОтборыПоРеквизитамТиповДокументовРасширеннаяПодсказка" id="132"/>
+					<Events>
+						<Event name="StartChoice">СоответствияДопОтборыПоРеквизитамТиповДокументовНачалоВыбора</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.СССПО_НастройкаСоответствияЭлементовСправочников</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="Справочник" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Справочник</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.СССПО_Справочники</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОбъектыИС" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объекты ИС</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ОбъектИС" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Объект ИС</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:TypeSet>cfg:EnumRef</v8:TypeSet>
+						<v8:TypeSet>cfg:CatalogRef</v8:TypeSet>
+					</Type>
+				</Column>
+				<Column name="КодИС" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код ИС</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>100</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ОбъектыСС" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объекты СС</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ОбъектСС" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Объект СС</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.СССПО_ЭлементыСправочников</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КодСС" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код СС</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>100</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СправочникНаименование" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Справочник наименование</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>150</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СправочникИС" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Справочник ИС</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>150</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СоответствиеТиповДокументовДопОтборыПоЗначениямРеквизитов" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Соответствие типов документов доп отборы по значениям реквизитов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ТипДокументаИС" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип документа ИС</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ТипыДокументовФизическихЛиц</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТипДокументаСС" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип документа СС</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.СССПО_ЭлементыСправочников</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Реквизит" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Реквизит</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:ChartOfCharacteristicTypesRef.РеквизитыДокументов</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Значение" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:TypeSet>cfg:DefinedType.ЗначениеРеквизитаДокумента</v8:TypeSet>
+					</Type>
+				</Column>
+				<Column name="ИДСтроки" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ИДСтроки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВидСравнения" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид сравнения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>ent:ComparisonType</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НомерГруппы" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер группы</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ТипГруппы" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип группы</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>3</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Соответствия</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Соответствия.ОбъектСС</dcsset:left>
+						<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:SpecialTextColor</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СоответствияДопОтборыПоРеквизитамТиповДокументов</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Соответствия.НаправлениеСвязи</dcsset:left>
+						<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.БИТ_СС_НаправлениеСвязи.ИзИС</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="Подобрать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Подобрать</Action>
+		</Command>
+		<Command name="Записать" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Записать</Action>
+		</Command>
+		<Command name="ПоказатьСкрыть" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать/скрыть объекты без связи</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать скрыть</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SwitchActivity</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ПоказатьСкрыть</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ОбновитьСвязи" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список объектов без  связи</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить связи</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОбновитьСвязи</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="СопоставитьВыделенные" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сопоставить выделенные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сопоставить выделенные</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.MoveDown</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СопоставитьВыделенные</Action>
+			<Representation>Picture</Representation>
+		</Command>
+	</Commands>
+</Form>

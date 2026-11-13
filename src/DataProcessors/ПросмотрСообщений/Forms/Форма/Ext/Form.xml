@@ -1,0 +1,1035 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="Обновить" id="92">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Обновить</CommandName>
+				<ExtendedTooltip name="ОбновитьРасширеннаяПодсказка" id="93"/>
+			</Button>
+			<Button name="ФормаОбщее" id="1">
+				<Type>CommandBarButton</Type>
+				<Enabled>false</Enabled>
+				<CommandName>Form.Command.Общее</CommandName>
+				<ExtendedTooltip name="ФормаОбщееРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="ФормаТелеграм" id="5">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Телеграм</CommandName>
+				<ExtendedTooltip name="ФормаТелеграмРасширеннаяПодсказка" id="6"/>
+			</Button>
+			<Button name="ФормаВконтакте" id="3">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Вконтакте</CommandName>
+				<ExtendedTooltip name="ФормаВконтактеРасширеннаяПодсказка" id="4"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<LabelField name="ФормаОбновилась" id="94">
+			<DataPath>ФормаОбновилась</DataPath>
+			<Enabled>false</Enabled>
+			<ContextMenu name="ФормаОбновиласьКонтекстноеМеню" id="95"/>
+			<ExtendedTooltip name="ФормаОбновиласьРасширеннаяПодсказка" id="96"/>
+		</LabelField>
+		<UsualGroup name="ГруппаКоличествоСообщений" id="75">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа количество сообщений</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа количество сообщений</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКоличествоСообщенийРасширеннаяПодсказка" id="76"/>
+			<ChildItems>
+				<LabelField name="КоличествоСообщенийОбщее" id="72">
+					<DataPath>КоличествоСообщенийОбщее</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Общее</v8:content>
+						</v8:item>
+					</Title>
+					<Width>2</Width>
+					<ContextMenu name="КоличествоСообщенийОбщееКонтекстноеМеню" id="73"/>
+					<ExtendedTooltip name="КоличествоСообщенийОбщееРасширеннаяПодсказка" id="74"/>
+				</LabelField>
+				<PictureDecoration name="КартинкаТелеграм" id="83">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Картинка телеграм</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>CommonPicture.Телеграм16х16</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="КартинкаТелеграмКонтекстноеМеню" id="84"/>
+					<ExtendedTooltip name="КартинкаТелеграмРасширеннаяПодсказка" id="85"/>
+				</PictureDecoration>
+				<LabelField name="КоличествоСообщенийТелеграм" id="77">
+					<DataPath>КоличествоСообщенийТелеграм</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<Width>2</Width>
+					<ContextMenu name="КоличествоСообщенийТелеграмКонтекстноеМеню" id="78"/>
+					<ExtendedTooltip name="КоличествоСообщенийТелеграмРасширеннаяПодсказка" id="79"/>
+				</LabelField>
+				<PictureDecoration name="КартинкаВк" id="86">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Картинка вк</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>CommonPicture.ВКонтакте16</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ContextMenu name="КартинкаВкКонтекстноеМеню" id="87"/>
+					<ExtendedTooltip name="КартинкаВкРасширеннаяПодсказка" id="88"/>
+				</PictureDecoration>
+				<LabelField name="КоличествоСообщенийВк" id="80">
+					<DataPath>КоличествоСообщенийВк</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<Width>2</Width>
+					<ContextMenu name="КоличествоСообщенийВкКонтекстноеМеню" id="81"/>
+					<ExtendedTooltip name="КоличествоСообщенийВкРасширеннаяПодсказка" id="82"/>
+				</LabelField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаКнопкиВзаимодействияССообщениями" id="32">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа кнопки взаимодействия с сообщениями</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа кнопки взаимодействия с сообщениями</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКнопкиВзаимодействияССообщениямиРасширеннаяПодсказка" id="33"/>
+			<ChildItems>
+				<Button name="ОтветитьНаСообщение" id="34">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ОтветитьНаСообщение</CommandName>
+					<ExtendedTooltip name="ОтветитьНаСообщениеРасширеннаяПодсказка" id="35"/>
+				</Button>
+				<Button name="ПоказыватьНовые" id="36">
+					<Type>UsualButton</Type>
+					<Enabled>false</Enabled>
+					<CommandName>Form.Command.ПоказыватьНовые</CommandName>
+					<ExtendedTooltip name="ПоказыватьНовыеРасширеннаяПодсказка" id="37"/>
+				</Button>
+				<Button name="ПоказыватьВсе" id="38">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ПоказыватьВсе</CommandName>
+					<ExtendedTooltip name="ПоказыватьВсеРасширеннаяПодсказка" id="39"/>
+				</Button>
+				<Button name="ОтметитьПрочитанным" id="97">
+					<Type>UsualButton</Type>
+					<Width>12</Width>
+					<CommandName>Form.Command.ОтметитьПрочитанным</CommandName>
+					<ExtendedTooltip name="ОтметитьПрочитаннымРасширеннаяПодсказка" id="98"/>
+				</Button>
+				<Button name="ОтметитьНепрочитанным" id="99">
+					<Type>UsualButton</Type>
+					<Width>14</Width>
+					<CommandName>Form.Command.ОтметитьНепрочитанным</CommandName>
+					<ExtendedTooltip name="ОтметитьНепрочитаннымРасширеннаяПодсказка" id="100"/>
+				</Button>
+				<Button name="СнятьСЗаглушки" id="117">
+					<Type>UsualButton</Type>
+					<Visible>false</Visible>
+					<Width>14</Width>
+					<CommandName>Form.Command.СнятьСЗаглушки</CommandName>
+					<BackColor>style:ЦветФонаКорректногоЗначенияБИП</BackColor>
+					<ExtendedTooltip name="СнятьСЗаглушкиРасширеннаяПодсказка" id="118"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаОбщая" id="61">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа общая</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа общая</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаОбщаяРасширеннаяПодсказка" id="62"/>
+			<ChildItems>
+				<Table name="ФизЛица" id="42">
+					<Representation>List</Representation>
+					<ChangeRowSet>false</ChangeRowSet>
+					<ChangeRowOrder>false</ChangeRowOrder>
+					<Width>20</Width>
+					<DataPath>ФизЛица</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ФизЛицаКонтекстноеМеню" id="43"/>
+					<AutoCommandBar name="ФизЛицаКоманднаяПанель" id="44"/>
+					<ExtendedTooltip name="ФизЛицаРасширеннаяПодсказка" id="45"/>
+					<SearchStringAddition name="ФизЛицаСтрокаПоиска" id="46">
+						<AdditionSource>
+							<Item>ФизЛица</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ФизЛицаСтрокаПоискаКонтекстноеМеню" id="47"/>
+						<ExtendedTooltip name="ФизЛицаСтрокаПоискаРасширеннаяПодсказка" id="48"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ФизЛицаСостояниеПросмотра" id="49">
+						<AdditionSource>
+							<Item>ФизЛица</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ФизЛицаСостояниеПросмотраКонтекстноеМеню" id="50"/>
+						<ExtendedTooltip name="ФизЛицаСостояниеПросмотраРасширеннаяПодсказка" id="51"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ФизЛицаУправлениеПоиском" id="52">
+						<AdditionSource>
+							<Item>ФизЛица</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ФизЛицаУправлениеПоискомКонтекстноеМеню" id="53"/>
+						<ExtendedTooltip name="ФизЛицаУправлениеПоискомРасширеннаяПодсказка" id="54"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="OnActivateRow">ФизЛицаПриАктивизацииСтроки</Event>
+					</Events>
+					<ChildItems>
+						<ColumnGroup name="ФизЛицаГруппаЗарегистрирован" id="115">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Зарегистрирован</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Физ лица группа зарегистрирован</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ExtendedTooltip name="ФизЛицаГруппаЗарегистрированРасширеннаяПодсказка" id="116"/>
+						</ColumnGroup>
+						<InputField name="ФизЛицаНовыхСообщений" id="69">
+							<DataPath>ФизЛица.НовыхСообщений</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<TitleLocation>None</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Количество новых сообщений</v8:content>
+								</v8:item>
+							</ToolTip>
+							<EditMode>EnterOnInput</EditMode>
+							<HeaderPicture>
+								<xr:Ref>StdPicture.Message</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</HeaderPicture>
+							<Width>1</Width>
+							<ContextMenu name="ФизЛицаНовыхСообщенийКонтекстноеМеню" id="70"/>
+							<ExtendedTooltip name="ФизЛицаНовыхСообщенийРасширеннаяПодсказка" id="71"/>
+						</InputField>
+						<PictureField name="ФизЛицаВК" id="101">
+							<DataPath>ФизЛица.ВК</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подключен Вконтакте
+</v8:content>
+								</v8:item>
+							</ToolTip>
+							<EditMode>EnterOnInput</EditMode>
+							<HeaderPicture>
+								<xr:Ref>CommonPicture.ВКонтакте16</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</HeaderPicture>
+							<Width>1</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<MaxWidth>1</MaxWidth>
+							<HorizontalStretch>false</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<ContextMenu name="ФизЛицаВККонтекстноеМеню" id="102"/>
+							<ExtendedTooltip name="ФизЛицаВКРасширеннаяПодсказка" id="103"/>
+						</PictureField>
+						<PictureField name="ФизЛицаТГ" id="104">
+							<DataPath>ФизЛица.ТГ</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подключен Телеграм</v8:content>
+								</v8:item>
+							</ToolTip>
+							<EditMode>EnterOnInput</EditMode>
+							<HeaderPicture>
+								<xr:Ref>CommonPicture.Телеграм16х16</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</HeaderPicture>
+							<Width>1</Width>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<MaxWidth>1</MaxWidth>
+							<HorizontalStretch>false</HorizontalStretch>
+							<VerticalStretch>false</VerticalStretch>
+							<ContextMenu name="ФизЛицаТГКонтекстноеМеню" id="105"/>
+							<ExtendedTooltip name="ФизЛицаТГРасширеннаяПодсказка" id="106"/>
+						</PictureField>
+						<PictureField name="ФизЛицаЛКА" id="119">
+							<DataPath>ФизЛица.ЛКА</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Подключен к ЛКА</v8:content>
+								</v8:item>
+							</ToolTip>
+							<EditMode>EnterOnInput</EditMode>
+							<HeaderPicture>
+								<xr:Ref>CommonPicture.ВебСтраница</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</HeaderPicture>
+							<ContextMenu name="ФизЛицаЛКАКонтекстноеМеню" id="120"/>
+							<ExtendedTooltip name="ФизЛицаЛКАРасширеннаяПодсказка" id="121"/>
+						</PictureField>
+						<InputField name="ФизЛицаФизЛицо" id="55">
+							<DataPath>ФизЛица.ФизЛицо</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ФизЛицаФизЛицоКонтекстноеМеню" id="56"/>
+							<ExtendedTooltip name="ФизЛицаФизЛицоРасширеннаяПодсказка" id="57"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+				<Table name="СообщенияФизЛиц" id="7">
+					<Representation>Tree</Representation>
+					<ChangeRowSet>false</ChangeRowSet>
+					<DataPath>СообщенияФизЛиц</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="СообщенияФизЛицКонтекстноеМеню" id="8"/>
+					<AutoCommandBar name="СообщенияФизЛицКоманднаяПанель" id="9">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="СообщенияФизЛицРасширеннаяПодсказка" id="10"/>
+					<SearchStringAddition name="СообщенияФизЛицСтрокаПоиска" id="11">
+						<AdditionSource>
+							<Item>СообщенияФизЛиц</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СообщенияФизЛицСтрокаПоискаКонтекстноеМеню" id="12"/>
+						<ExtendedTooltip name="СообщенияФизЛицСтрокаПоискаРасширеннаяПодсказка" id="13"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="СообщенияФизЛицСостояниеПросмотра" id="14">
+						<AdditionSource>
+							<Item>СообщенияФизЛиц</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СообщенияФизЛицСостояниеПросмотраКонтекстноеМеню" id="15"/>
+						<ExtendedTooltip name="СообщенияФизЛицСостояниеПросмотраРасширеннаяПодсказка" id="16"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="СообщенияФизЛицУправлениеПоиском" id="17">
+						<AdditionSource>
+							<Item>СообщенияФизЛиц</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="СообщенияФизЛицУправлениеПоискомКонтекстноеМеню" id="18"/>
+						<ExtendedTooltip name="СообщенияФизЛицУправлениеПоискомРасширеннаяПодсказка" id="19"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="Selection">СообщенияФизЛицВыбор</Event>
+					</Events>
+					<ChildItems>
+						<PictureField name="СообщенияФизЛицПользователь" id="63">
+							<DataPath>СообщенияФизЛиц.ВходИлиИсход</DataPath>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СообщенияФизЛицПользовательКонтекстноеМеню" id="64"/>
+							<ExtendedTooltip name="СообщенияФизЛицПользовательРасширеннаяПодсказка" id="65"/>
+						</PictureField>
+						<InputField name="СообщенияФизЛицПериод" id="66">
+							<DataPath>СообщенияФизЛиц.Период</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<Width>4</Width>
+							<ContextMenu name="СообщенияФизЛицПериодКонтекстноеМеню" id="67"/>
+							<ExtendedTooltip name="СообщенияФизЛицПериодРасширеннаяПодсказка" id="68"/>
+						</InputField>
+						<InputField name="СообщенияФизЛицТекстСообщения" id="58">
+							<DataPath>СообщенияФизЛиц.ТекстСообщения</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Height>2</Height>
+							<ContextMenu name="СообщенияФизЛицТекстСообщенияКонтекстноеМеню" id="59"/>
+							<ExtendedTooltip name="СообщенияФизЛицТекстСообщенияРасширеннаяПодсказка" id="60"/>
+						</InputField>
+						<InputField name="СообщенияФизЛицКоличествоФайлов" id="29">
+							<DataPath>СообщенияФизЛиц.КоличествоФайлов</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Файлов</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СообщенияФизЛицКоличествоФайловКонтекстноеМеню" id="30"/>
+							<ExtendedTooltip name="СообщенияФизЛицКоличествоФайловРасширеннаяПодсказка" id="31"/>
+						</InputField>
+						<InputField name="СообщенияФизЛицКудаДоставлено" id="89">
+							<DataPath>СообщенияФизЛиц.КудаДоставлено</DataPath>
+							<Visible>false</Visible>
+							<EditMode>EnterOnInput</EditMode>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<MaxWidth>15</MaxWidth>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="СообщенияФизЛицКудаДоставленоКонтекстноеМеню" id="90"/>
+							<ExtendedTooltip name="СообщенияФизЛицКудаДоставленоРасширеннаяПодсказка" id="91"/>
+						</InputField>
+						<ColumnGroup name="СообщенияФизЛицГруппаДоставлен" id="113">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Доставлен</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сообщения физ лиц группа доставлен</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Width>2</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<Group>Horizontal</Group>
+							<ShowInHeader>true</ShowInHeader>
+							<ExtendedTooltip name="СообщенияФизЛицГруппаДоставленРасширеннаяПодсказка" id="114"/>
+							<ChildItems>
+								<PictureField name="СообщенияФизЛицДоставленТГ" id="110">
+									<DataPath>СообщенияФизЛиц.ДоставленТГ</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ShowInHeader>false</ShowInHeader>
+									<ShowInFooter>false</ShowInFooter>
+									<Width>1</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>1</MaxWidth>
+									<HorizontalStretch>false</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<ContextMenu name="СообщенияФизЛицДоставленТГКонтекстноеМеню" id="111"/>
+									<ExtendedTooltip name="СообщенияФизЛицДоставленТГРасширеннаяПодсказка" id="112"/>
+								</PictureField>
+								<PictureField name="СообщенияФизЛицДоставленВК" id="107">
+									<DataPath>СообщенияФизЛиц.ДоставленВК</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ShowInHeader>false</ShowInHeader>
+									<ShowInFooter>false</ShowInFooter>
+									<Width>1</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>1</MaxWidth>
+									<HorizontalStretch>false</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<ContextMenu name="СообщенияФизЛицДоставленВККонтекстноеМеню" id="108"/>
+									<ExtendedTooltip name="СообщенияФизЛицДоставленВКРасширеннаяПодсказка" id="109"/>
+								</PictureField>
+							</ChildItems>
+						</ColumnGroup>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПросмотрСообщений</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="СообщенияФизЛиц" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сообщения физ лиц</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ТекстСообщения" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Текст сообщения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоФайлов" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество файлов</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>3</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Новое" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Новое</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СообщениеЛК" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сообщение ЛК</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.СообщенияЛКА</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Период" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВходИлиИсход" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вход или исход</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8ui:Picture</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НеДоставлено" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Не доставлено</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КудаДоставлено" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Доставлен</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДоставленВК" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Доставлен ВК</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8ui:Picture</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ДоставленТГ" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Доставлен ТГ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8ui:Picture</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ФизЛица" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Физ лица</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ФизЛицо" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Физическое лицо</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НовыхСообщений" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Новые сообщения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>5</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВК" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ВК</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8ui:Picture</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ТГ" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ТГ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8ui:Picture</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЗаглушенВК" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заглушен ВК</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЗаглушенТГ" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заглушен ТГ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЛКА" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЛКА</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8ui:Picture</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="КоличествоСообщенийВк" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество сообщений вк</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>5</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КоличествоСообщенийТелеграм" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество сообщений телеграм</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>5</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КоличествоСообщенийОбщее" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество сообщений общее</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>5</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ФормаОбновилась" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма обновилась</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>DateTime</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СообщенияФизЛиц</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СообщенияФизЛиц.Новое</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:AuxiliaryNavigationColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СообщенияФизЛиц</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СообщенияФизЛиц.НеДоставлено</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ТекстЗапрещеннойЯчейкиЦвет</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="false" italic="true" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ФизЛицаВК</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ФизЛица.ЗаглушенВК</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:SpecialTextColor</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ФизЛицаТГ</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ФизЛица.ЗаглушенТГ</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:SpecialTextColor</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="Телеграм" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Телеграм</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Телеграм</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.Телеграм16х16</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>Телеграм</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="Вконтакте" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вконтакте</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вконтакте</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ВКонтакте16</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>Вконтакте</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="Общее" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общее</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общее</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Общее</Action>
+		</Command>
+		<Command name="ОтветитьНаСообщение" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить сообщение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ответить на сообщение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтветитьНаСообщение</Action>
+		</Command>
+		<Command name="ПоказыватьНовые" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показывать новые</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показывать новые</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПоказыватьНовые</Action>
+		</Command>
+		<Command name="ПоказыватьВсе" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показывать все</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показывать все</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПоказыватьВсе</Action>
+		</Command>
+		<Command name="Обновить" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Shortcut>F5</Shortcut>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>Обновить</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ОтметитьПрочитанным" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прочитать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить прочитанным</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.AppearanceCheckBox</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОтметитьПрочитанным</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ОтметитьНепрочитанным" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Непрочитанное</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить непрочитанным</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.фНет</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОтметитьНепрочитанным</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="СнятьСЗаглушки" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять с заглушки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять с заглушки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СнятьСЗаглушки</Action>
+		</Command>
+	</Commands>
+</Form>

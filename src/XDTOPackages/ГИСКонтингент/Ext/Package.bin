@@ -1,0 +1,160 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://contingent.bit.ru">
+	<property xmlns:d2p1="http://contingent.bit.ru" name="ISVUZ" type="d2p1:ISVUZ"/>
+	<valueType name="Text" base="xs:string">
+		<pattern>[А-ЯЁа-яё\s"\.,\-/\\«»№0-9]+</pattern>
+	</valueType>
+	<valueType name="EmptyText" base="xs:string">
+		<pattern>\s?|[А-ЯЁа-яё\s"\.,\-/\\«»№0-9]+</pattern>
+	</valueType>
+	<valueType name="FI" base="xs:string">
+		<pattern>[А-ЯЁа-яё\s\-]+</pattern>
+	</valueType>
+	<valueType name="MiddleName" base="xs:string">
+		<pattern>\s?|[А-ЯЁа-яё\s\-]+</pattern>
+	</valueType>
+	<valueType name="Gender" base="xs:string">
+		<enumeration xsi:type="xs:string">1</enumeration>
+		<enumeration xsi:type="xs:string">2</enumeration>
+	</valueType>
+	<valueType name="PassportSeries" base="xs:string">
+		<pattern>\d{4}</pattern>
+	</valueType>
+	<valueType name="PassportNumber" base="xs:string">
+		<pattern>\d{6}</pattern>
+	</valueType>
+	<valueType name="UnitCode" base="xs:string">
+		<pattern>\s?|\d{3}(-\d{3})?</pattern>
+	</valueType>
+	<valueType name="InvalidGroupEnum" base="xs:string">
+		<enumeration xsi:type="xs:string">0</enumeration>
+		<enumeration>1</enumeration>
+		<enumeration>2</enumeration>
+		<enumeration>3</enumeration>
+		<enumeration>4</enumeration>
+	</valueType>
+	<valueType name="SnilsNumber" base="xs:string">
+		<pattern>\d{3}-\d{3}-\d{3}\s\d{2}|^\d{11}</pattern>
+	</valueType>
+	<valueType name="FormStudyRestriction" base="xs:string">
+		<enumeration xsi:type="xs:string">0</enumeration>
+		<enumeration>1</enumeration>
+		<enumeration>2</enumeration>
+		<enumeration>3</enumeration>
+	</valueType>
+	<valueType name="TypeOrderTransfer" base="xs:string">
+		<enumeration xsi:type="xs:string">0</enumeration>
+		<enumeration>1</enumeration>
+		<enumeration>2</enumeration>
+	</valueType>
+	<valueType name="SpecificGroupEnum" base="xs:string">
+		<enumeration xsi:type="xs:string">0</enumeration>
+		<enumeration>1</enumeration>
+	</valueType>
+	<valueType name="LongTreatmentGroupEnum" base="xs:string">
+		<enumeration xsi:type="xs:string">0</enumeration>
+		<enumeration>1</enumeration>
+	</valueType>
+	<valueType name="SubjectMark" base="xs:string">
+		<pattern>([1-9]|[1-9][0-9]|100)</pattern>
+	</valueType>
+	<objectType name="ISVUZ">
+		<property xmlns:d3p1="http://contingent.bit.ru" name="Person" type="d3p1:Person" upperBound="-1"/>
+	</objectType>
+	<objectType name="Person">
+		<property xmlns:d3p1="http://contingent.bit.ru" name="Data" type="d3p1:Data"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="Docs" type="d3p1:Docs"/>
+	</objectType>
+	<objectType name="Data">
+		<property xmlns:d3p1="http://contingent.bit.ru" name="LastName" type="d3p1:FI"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="FirstName" type="d3p1:FI"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="MiddleName" type="d3p1:MiddleName" lowerBound="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="BirthPlace" type="d3p1:Text"/>
+		<property name="BirthDate" type="xs:date"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="Gender" type="d3p1:Gender"/>
+	</objectType>
+	<objectType name="Docs">
+		<property name="Document" type="xs:anyType" upperBound="-1"/>
+	</objectType>
+	<objectType name="Document">
+		<property xmlns:d3p1="http://contingent.bit.ru" name="PassportRF" type="d3p1:PassportRF" lowerBound="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="SNILS" type="d3p1:SNILS" lowerBound="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="OrderAdmission" type="d3p1:OrderAdmission" lowerBound="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="OrderDismissal" type="d3p1:OrderDismissal" lowerBound="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="OrderTransfer" type="d3p1:OrderTransfer" lowerBound="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="HealthInformation" type="d3p1:HealthInformation" lowerBound="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="CertificationCSE" type="d3p1:CertificationCSE" lowerBound="0"/>
+	</objectType>
+	<objectType name="PassportRF">
+		<property name="type" type="xs:string" form="Attribute"/>
+		<property name="ver" type="xs:string" form="Attribute"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_11_1_Series" type="d3p1:PassportSeries"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_11_1_Number" type="d3p1:PassportNumber"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_11_1_LastName" type="d3p1:FI"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_11_1_FirstName" type="d3p1:FI"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_11_1_MiddleName" type="d3p1:MiddleName" lowerBound="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_11_1_IssuedBy" type="d3p1:Text"/>
+		<property name="d_11_1_IssueDate" type="xs:date"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_11_1_UnitCode" type="d3p1:UnitCode" lowerBound="0"/>
+	</objectType>
+	<objectType name="SNILS">
+		<property name="type" type="xs:string" form="Attribute"/>
+		<property name="ver" type="xs:string" form="Attribute"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_12_1_Number" type="d3p1:SnilsNumber"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_12_1_LastName" type="d3p1:FI"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_12_1_FirstName" type="d3p1:FI"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_12_1_MiddleName" type="d3p1:FI" lowerBound="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_12_1_BirthPlace" type="d3p1:Text"/>
+		<property name="d_12_1_BirthDate" type="xs:date"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_12_1_Gender" type="d3p1:Gender"/>
+		<property name="d_12_1_IssueDate" type="xs:date" lowerBound="0"/>
+	</objectType>
+	<objectType name="OrderAdmission">
+		<property name="type" type="xs:string" form="Attribute"/>
+		<property name="ver" type="xs:string" form="Attribute"/>
+		<property name="d_14_1_DateAdmission" type="xs:date"/>
+		<property name="d_14_1_DateOrderEnrollment" type="xs:date"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_14_1_DetailsAdministrativeAct" type="d3p1:Text"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_14_1_Specialty" type="d3p1:Text"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_14_1_FormFinancing" type="d3p1:Text"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_14_1_FormStudy" type="d3p1:FormStudyRestriction"/>
+	</objectType>
+	<objectType name="OrderDismissal">
+		<property name="type" type="xs:string" form="Attribute"/>
+		<property name="ver" type="xs:string" form="Attribute"/>
+		<property name="d_18_1_OrderDateDismissal" type="xs:date"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_18_1_NumberOrderDismissal" type="d3p1:Text"/>
+	</objectType>
+	<objectType name="OrderTransfer">
+		<property name="type" type="xs:string" form="Attribute"/>
+		<property name="ver" type="xs:string" form="Attribute"/>
+		<property name="d_19_1_OrderDate" type="xs:date"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_19_1_NumberOrder" type="d3p1:Text"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_19_1_TypeOrder" type="d3p1:TypeOrderTransfer"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_19_1_Specialty" type="d3p1:EmptyText"/>
+	</objectType>
+	<objectType name="HealthInformation">
+		<property name="type" type="xs:string" form="Attribute"/>
+		<property name="ver" type="xs:string" form="Attribute"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_29_1_HealthGroup" type="d3p1:Text"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_29_1_PhysicalGroupCode" type="d3p1:Text"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_29_1_InvalidGroup" type="d3p1:InvalidGroupEnum" default="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_29_1_InvalidGroupDoc" type="d3p1:EmptyText" default="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_29_1_SpecificGroup" type="d3p1:SpecificGroupEnum" default="0"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_29_1_LongTreatmentGroup" type="d3p1:LongTreatmentGroupEnum" default="0"/>
+	</objectType>
+	<objectType name="CertificationCSE">
+		<property name="type" type="xs:string" form="Attribute"/>
+		<property name="ver" type="xs:string" form="Attribute"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_20_1_Number" type="d3p1:Text"/>
+		<property name="d_20_1_IssueDate" type="xs:date"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_20_1_IssuedBy" type="d3p1:Text"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_20_1_Subjects" type="d3p1:Subjects" upperBound="100"/>
+	</objectType>
+	<objectType name="Subjects">
+		<property xmlns:d3p1="http://contingent.bit.ru" name="Subject" type="d3p1:Subject" upperBound="-1"/>
+	</objectType>
+	<objectType name="Subject">
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_20_1_SubjectName" type="d3p1:Text"/>
+		<property xmlns:d3p1="http://contingent.bit.ru" name="d_20_1_SubjectMark" type="d3p1:SubjectMark"/>
+	</objectType>
+</package>

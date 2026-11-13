@@ -1,0 +1,234 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://localhost/wsabiturs">
+	<objectType name="Абитуриент">
+		<property name="GUID" type="xs:string"/>
+		<property name="Фамилия" type="xs:string"/>
+		<property name="Имя" type="xs:string"/>
+		<property name="Отчество" type="xs:string"/>
+		<property name="ДатаРождения" type="xs:date"/>
+		<property name="МестоРождения" type="xs:string"/>
+		<property name="Пол" type="xs:string"/>
+		<property name="ИндексР" type="xs:string"/>
+		<property name="РегионР" type="xs:string"/>
+		<property name="ГородР" type="xs:string"/>
+		<property name="НасПунктР" type="xs:string"/>
+		<property name="УлицаР" type="xs:string"/>
+		<property name="ДомР" type="xs:string"/>
+		<property name="КорпусР" type="xs:string"/>
+		<property name="КвартираР" type="xs:string"/>
+		<property name="ИндексП" type="xs:string"/>
+		<property name="РегионП" type="xs:string"/>
+		<property name="ГородП" type="xs:string"/>
+		<property name="НасПунктП" type="xs:string"/>
+		<property name="УлицаП" type="xs:string"/>
+		<property name="ДомП" type="xs:string"/>
+		<property name="КорпусП" type="xs:string"/>
+		<property name="КвартираП" type="xs:string"/>
+		<property name="ТелефонКонтактный" type="xs:string"/>
+		<property name="ТелефонДомашний" type="xs:string"/>
+		<property name="ТелефонСлужебный" type="xs:string"/>
+		<property name="ЭлПочта" type="xs:string"/>
+		<property name="НужноОбщежитие" type="xs:boolean"/>
+		<property name="СемейноеПоложение" type="xs:string"/>
+		<property name="ПосещениеПодготовительныхКурсов" type="xs:string"/>
+		<property name="ЗаведениеПодготовительныхКурсов" type="xs:string"/>
+		<property name="МестоРаботы" type="xs:string"/>
+		<property name="Должность" type="xs:string"/>
+		<property name="ОтношениеКВоинскойСлужбе" type="xs:string"/>
+		<property name="ВидДокументаВС" type="xs:string"/>
+		<property name="ДокументВСНомер" type="xs:string"/>
+		<property name="ДокументВСДата" type="xs:date"/>
+		<property name="ДокументВСМестоВыдачи" type="xs:string"/>
+		<property name="Военкомат" type="xs:string"/>
+		<property name="ВоинскоеЗвание" type="xs:string"/>
+		<property name="КатегорияЗапаса" type="xs:string"/>
+		<property name="КатегорияГодностиКВоеннойСлужбе" type="xs:string"/>
+		<property name="РегионДляФИС" type="xs:string"/>
+		<property name="ТипНаселенногоПунктаДляФИС" type="xs:string"/>
+		<property name="СтатусЗаявки" type="xs:string"/>
+		<property name="IDMain" type="xs:int"/>
+		<property name="IDUser" type="xs:int"/>
+	</objectType>
+	<objectType name="Заявления">
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Заявление" type="d3p1:Заявление" upperBound="-1"/>
+	</objectType>
+	<objectType name="Заявление">
+		<property name="НаправлениеПодготовки" type="xs:string"/>
+		<property name="GUIDНП" type="xs:string"/>
+		<property name="ФормаОбучения" type="xs:string"/>
+		<property name="GUIDФО" type="xs:string"/>
+		<property name="ЗаявлениеПроверено" type="xs:boolean"/>
+		<property name="КонкурснаяГруппа" type="xs:string"/>
+		<property name="GUIDКГ" type="xs:string"/>
+		<property name="УровеньОбразования" type="xs:string"/>
+		<property name="GUIDУО" type="xs:string"/>
+		<property name="Состояние" type="xs:string"/>
+		<property name="РегНомер" type="xs:string"/>
+		<property name="ДатаЗаявления" type="xs:date"/>
+		<property name="ДатаОтзываЗаявления" type="xs:date"/>
+		<property name="НаличиеПодлинника" type="xs:boolean"/>
+		<property name="СогласиеНаЗачисление" type="xs:boolean"/>
+		<property name="ДатаСогласиеНаЗачисление" type="xs:date"/>
+		<property name="ДатаОтзываСогласиеНаЗачисление" type="xs:date"/>
+		<property name="ВыбранныйИнститут" type="xs:string"/>
+		<property name="ВыбранныйПрофиль" type="xs:string"/>
+		<property name="GUIDПрофиль" type="xs:string"/>
+		<property name="ВидФинансирования" type="xs:string"/>
+		<property name="ЦелевойПрием" type="xs:boolean"/>
+		<property name="ОсобаяКвота" type="xs:boolean"/>
+		<property name="ПутьКФайлу" type="xs:string"/>
+		<property name="ДатаИзменения" type="xs:date"/>
+		<property name="RequestStatus" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыОтчета">
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Абитуриент" type="d3p1:Абитуриент"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Заявления" type="d3p1:Заявления" lowerBound="0" upperBound="1" nillable="true"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="ИностранныеЯзыки" type="d3p1:ИностранныеЯзыки" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="РезультатыЕГЭ" type="d3p1:РезультатыЕГЭ" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="СоставСемьи" type="d3p1:СоставСемьи" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="ПоданныеДокументы" type="d3p1:ПоданныеДокументы" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="ФайлыАбитуриента" type="d3p1:ФайлыАбитуриента" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ТаблицаОтчета">
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Состав" type="d3p1:СтрокаТаблицыОтчета" upperBound="-1"/>
+	</objectType>
+	<objectType name="ИностранныеЯзыки">
+		<property name="ИностранныйЯзык" type="xs:string"/>
+		<property name="Основной" type="xs:boolean"/>
+	</objectType>
+	<objectType name="РезультатыЕГЭ">
+		<property name="Дисциплина" type="xs:string"/>
+		<property name="Отметка" type="xs:int"/>
+	</objectType>
+	<objectType name="СоставСемьи">
+		<property name="СтепеньРодства" type="xs:string"/>
+		<property name="ФИО" type="xs:string"/>
+		<property name="МестоРаботы" type="xs:string"/>
+		<property name="Телефон" type="xs:string"/>
+		<property name="Адрес" type="xs:string"/>
+	</objectType>
+	<objectType name="ПоданныеДокументы">
+		<property name="ВидДокумента" type="xs:string"/>
+		<property name="Серия" type="xs:string"/>
+		<property name="Номер" type="xs:string"/>
+		<property name="Дата" type="xs:date"/>
+	</objectType>
+	<objectType name="ФайлыАбитуриента">
+		<property name="ПутьКФайлу" type="xs:string"/>
+	</objectType>
+	<objectType name="ТаблицаДокументов">
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Состав" type="d3p1:СтрокаТаблицыДокументов" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыДокументов">
+		<property name="GUIDАбитуриента" type="xs:string"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="ДокументОбОбразовании" type="d3p1:ДокументОбОбразовании"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="ЦелевоеНаправление" type="d3p1:ЦелевоеНаправление" lowerBound="0" upperBound="1" nillable="true"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Льготы" type="d3p1:Льготы" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Олимпиады" type="d3p1:Олимпиады" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="ИндивидуальныеДостижения" type="d3p1:ИндивидуальныеДостижения" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Преимущества" type="d3p1:Преимущества" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="ДополнительныеДокументы" type="d3p1:ДополнительныеДокументы" lowerBound="0" upperBound="-1" nillable="true"/>
+	</objectType>
+	<objectType name="ДокументОбОбразовании">
+		<property name="Наименование" type="xs:string"/>
+		<property name="ВидДокумента" type="xs:string"/>
+		<property name="НаличиеПодлинника" type="xs:boolean"/>
+		<property name="СреднийБалл" type="xs:float"/>
+		<property name="УровеньОбразования" type="xs:string"/>
+		<property name="БазовоеОбразование" type="xs:string"/>
+		<property name="ИДСОтличием" type="xs:boolean"/>
+		<property name="МестоВыдачи" type="xs:string"/>
+		<property name="Специальность" type="xs:string"/>
+		<property name="ГдеВыдан" type="xs:string"/>
+	</objectType>
+	<objectType name="ЦелевоеНаправление">
+		<property name="Серия" type="xs:string"/>
+		<property name="Номер" type="xs:string"/>
+		<property name="Дата" type="xs:date"/>
+		<property name="НаправляющаяОрганизация" type="xs:string"/>
+		<property name="Оригинал" type="xs:boolean"/>
+	</objectType>
+	<objectType name="Льготы">
+		<property name="Серия" type="xs:string"/>
+		<property name="Номер" type="xs:string"/>
+		<property name="Дата" type="xs:date"/>
+		<property name="КемВыдан" type="xs:string"/>
+		<property name="Категория" type="xs:string"/>
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="Олимпиады">
+		<property name="Серия" type="xs:string"/>
+		<property name="Номер" type="xs:string"/>
+		<property name="Дата" type="xs:date"/>
+		<property name="Оригинал" type="xs:boolean"/>
+		<property name="ТипДиплома" type="xs:string"/>
+		<property name="НаименованиеОлимпиады" type="xs:string"/>
+	</objectType>
+	<objectType name="ИндивидуальныеДостижения">
+		<property name="НаименованиеДостижения" type="xs:string"/>
+		<property name="Дата" type="xs:date"/>
+	</objectType>
+	<objectType name="Преимущества">
+		<property name="НаименованиеПреимущества" type="xs:string"/>
+		<property name="Дата" type="xs:date"/>
+		<property name="ГдеВыдан" type="xs:string"/>
+	</objectType>
+	<objectType name="ДополнительныеДокументы">
+		<property name="Наименование" type="xs:string"/>
+		<property name="Дата" type="xs:date"/>
+		<property name="Количество" type="xs:int"/>
+		<property name="ГдеВыдан" type="xs:string"/>
+		<property name="Фамилия" type="xs:string"/>
+		<property name="Имя" type="xs:string"/>
+	</objectType>
+	<objectType name="ТаблицаБаллов">
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Состав" type="d3p1:СтрокаТаблицыБаллов" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыБаллов">
+		<property name="GUIDАбитуриента" type="xs:string"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Дисциплины" type="d3p1:Дисциплины" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Достижения" type="d3p1:Достижения" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property name="СреднийБаллДО" type="xs:float"/>
+		<property name="ПреимущественноеПраво" type="xs:int"/>
+		<property name="СуммаБаллов" type="xs:int"/>
+	</objectType>
+	<objectType name="Дисциплины">
+		<property name="Дисциплина" type="xs:string"/>
+		<property name="ИсточникРезультата" type="xs:string"/>
+		<property name="Балл" type="xs:int"/>
+	</objectType>
+	<objectType name="Достижения">
+		<property name="Достижение" type="xs:string"/>
+		<property name="Балл" type="xs:int"/>
+	</objectType>
+	<objectType name="ТаблицаЭкзаменов">
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Состав" type="d3p1:СтрокаТаблицыЭкзаменов" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыЭкзаменов">
+		<property name="GUIDАбитуриента" type="xs:string"/>
+		<property name="Дисциплина" type="xs:string"/>
+		<property name="Результат" type="xs:int"/>
+		<property name="ДатаЭкзамена" type="xs:dateTime"/>
+		<property name="НомерГруппы" type="xs:string"/>
+		<property name="АудиторияЭкзамена" type="xs:string"/>
+		<property name="ДатаКонсультации" type="xs:dateTime"/>
+		<property name="АудиторияКонсультации" type="xs:string"/>
+	</objectType>
+	<objectType name="ТаблицаСообщений">
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Состав" type="d3p1:СтрокаТаблицыСообщений" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыСообщений">
+		<property name="Адресат" type="xs:string"/>
+		<property name="ДатаСообщения" type="xs:dateTime"/>
+		<property name="Тема" type="xs:string"/>
+		<property name="ТелоПисьма" type="xs:string"/>
+	</objectType>
+	<objectType name="ТаблицаСтатусов">
+		<property xmlns:d3p1="http://localhost/wsabiturs" name="Состав" type="d3p1:СтрокаТаблицыСтатусов" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыСтатусов">
+		<property name="IDUser" type="xs:int"/>
+		<property name="IDMain" type="xs:int"/>
+		<property name="IDAdd" type="xs:int"/>
+		<property name="Status" type="xs:string"/>
+	</objectType>
+</package>

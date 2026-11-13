@@ -1,0 +1,305 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://university_api.std.msr.com/schemas">
+	<property xmlns:d2p1="http://university_api.std.msr.com/schemas" name="countPersonSearchRequest" type="d2p1:PersonSearchRequest" nillable="true"/>
+	<property xmlns:d2p1="http://university_api.std.msr.com/schemas" name="countResponse" type="d2p1:CountSearchPersonResponse" nillable="true"/>
+	<property xmlns:d2p1="http://university_api.std.msr.com/schemas" name="pagedPersonSearchRequest" type="d2p1:PagedPersonSearchRequest" nillable="true"/>
+	<property xmlns:d2p1="http://university_api.std.msr.com/schemas" name="personIdSearchRequest" type="d2p1:PersonIdSearchRequest" nillable="true"/>
+	<property xmlns:d2p1="http://university_api.std.msr.com/schemas" name="personResponse" type="d2p1:RecordResponse" nillable="true"/>
+	<property xmlns:d2p1="http://university_api.std.msr.com/schemas" name="savePersonFault" type="d2p1:SavePersonException" nillable="true"/>
+	<property xmlns:d2p1="http://university_api.std.msr.com/schemas" name="savePersonRequest" type="d2p1:Record" nillable="true"/>
+	<property xmlns:d2p1="http://university_api.std.msr.com/schemas" name="savePersonResponse" type="d2p1:SavePersonResponse" nillable="true"/>
+	<property xmlns:d2p1="http://university_api.std.msr.com/schemas" name="saveSignDataRequest" type="d2p1:SaveSignDataRequest" nillable="true"/>
+	<property xmlns:d2p1="http://university_api.std.msr.com/schemas" name="searchPersonResponse" type="d2p1:SearchPersonResponse" nillable="true"/>
+	<property xmlns:d2p1="http://university_api.std.msr.com/schemas" name="simpleFault" type="d2p1:SimpleException" nillable="true"/>
+	<objectType name="Address" ordered="false" sequenced="true">
+		<property name="addressText" type="xs:string" lowerBound="0"/>
+		<property name="countryName" type="xs:string" lowerBound="0"/>
+		<property name="countryCode" type="xs:int" lowerBound="0"/>
+		<property name="regionName" type="xs:string" lowerBound="0"/>
+		<property name="regionCode" type="xs:string" lowerBound="0"/>
+		<property name="districtName" type="xs:string" lowerBound="0"/>
+		<property name="districtCode" type="xs:string" lowerBound="0"/>
+		<property name="cityName" type="xs:string" lowerBound="0"/>
+		<property name="cityCode" type="xs:string" lowerBound="0"/>
+		<property name="placeName" type="xs:string" lowerBound="0"/>
+		<property name="placeCode" type="xs:string" lowerBound="0"/>
+		<property name="streetName" type="xs:string" lowerBound="0"/>
+		<property name="streetCode" type="xs:string" lowerBound="0"/>
+		<property name="extraName" type="xs:string" lowerBound="0"/>
+		<property name="extraCode" type="xs:string" lowerBound="0"/>
+		<property name="childExtraName" type="xs:string" lowerBound="0"/>
+		<property name="childExtraCode" type="xs:string" lowerBound="0"/>
+		<property name="index" type="xs:string" lowerBound="0"/>
+		<property name="house" type="xs:string" lowerBound="0"/>
+		<property name="building" type="xs:string" lowerBound="0"/>
+		<property name="corp" type="xs:string" lowerBound="0"/>
+		<property name="flat" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="AddressForResponse">
+		<property name="addressText" type="xs:string" lowerBound="0"/>
+		<property name="countryName" type="xs:string" lowerBound="0"/>
+		<property name="countryCode" type="xs:string" lowerBound="0"/>
+		<property name="regionName" type="xs:string" lowerBound="0"/>
+		<property name="regionCode" type="xs:string" lowerBound="0"/>
+		<property name="districtName" type="xs:string" lowerBound="0"/>
+		<property name="districtCode" type="xs:string" lowerBound="0"/>
+		<property name="cityName" type="xs:string" lowerBound="0"/>
+		<property name="cityCode" type="xs:string" lowerBound="0"/>
+		<property name="placeName" type="xs:string" lowerBound="0"/>
+		<property name="placeCode" type="xs:string" lowerBound="0"/>
+		<property name="streetName" type="xs:string" lowerBound="0"/>
+		<property name="streetCode" type="xs:string" lowerBound="0"/>
+		<property name="extraName" type="xs:string" lowerBound="0"/>
+		<property name="extraCode" type="xs:string" lowerBound="0"/>
+		<property name="childExtraName" type="xs:string" lowerBound="0"/>
+		<property name="childExtraCode" type="xs:string" lowerBound="0"/>
+		<property name="index" type="xs:string" lowerBound="0"/>
+		<property name="house" type="xs:string" lowerBound="0"/>
+		<property name="building" type="xs:string" lowerBound="0"/>
+		<property name="corp" type="xs:string" lowerBound="0"/>
+		<property name="flat" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="ClientInfo">
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="name" type="d3p1:Name"/>
+		<property name="dateOfBirth" type="xs:date"/>
+		<property name="sex">
+			<typeDef xsi:type="ValueType" base="xs:int" variety="Atomic">
+				<enumeration>1</enumeration>
+				<enumeration>2</enumeration>
+			</typeDef>
+		</property>
+		<property name="citizenship" type="xs:int" lowerBound="0"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="document" type="d3p1:Document"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="registrationAddress" type="d3p1:Address" lowerBound="0"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="residenceAddress" type="d3p1:Address" lowerBound="0"/>
+		<property name="photo" type="xs:base64Binary" lowerBound="0"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="contacts" type="d3p1:Contacts" lowerBound="0"/>
+		<property name="insuranceNumber" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="ClientInfoForResponse">
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="name" type="d3p1:NameForResponse" lowerBound="0"/>
+		<property name="dateOfBirth" type="xs:date" lowerBound="0"/>
+		<property name="sex" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:int" variety="Atomic">
+				<enumeration>1</enumeration>
+				<enumeration>2</enumeration>
+			</typeDef>
+		</property>
+		<property name="citizenship" type="xs:int" lowerBound="0"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="document" type="d3p1:DocumentForResponse" lowerBound="0"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="registrationAddress" type="d3p1:AddressForResponse" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="residenceAddress" type="d3p1:AddressForResponse" lowerBound="0" nillable="true"/>
+		<property name="photo" type="xs:base64Binary" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="contacts" type="d3p1:Contacts" lowerBound="0" nillable="true"/>
+		<property name="insuranceNumber" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="Contacts">
+		<property name="phone" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="mobilePhone" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="email" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="CountSearchPersonResponse">
+		<property name="totalCount" type="xs:int"/>
+	</objectType>
+	<objectType name="Document">
+		<property name="code" type="xs:int"/>
+		<property name="series" type="xs:string" lowerBound="0"/>
+		<property name="number" type="xs:string"/>
+		<property name="issueDate" type="xs:date"/>
+		<property name="issuedBy" type="xs:string"/>
+		<property name="unitCode" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="DocumentForResponse">
+		<property name="code" type="xs:int"/>
+		<property name="series" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="number" type="xs:string" lowerBound="0"/>
+		<property name="issueDate" type="xs:date" lowerBound="0" nillable="true"/>
+		<property name="issuedBy" type="xs:string" lowerBound="0"/>
+		<property name="unitCode" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="Name">
+		<property name="lastName" type="xs:string"/>
+		<property name="firstName" type="xs:string"/>
+		<property name="middleName" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="NameForResponse">
+		<property name="lastName" type="xs:string" lowerBound="0"/>
+		<property name="firstName" type="xs:string" lowerBound="0"/>
+		<property name="middleName" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="OrderInfo">
+		<property name="number" type="xs:string"/>
+		<property name="date" type="xs:date"/>
+		<property name="type" type="xs:int"/>
+	</objectType>
+	<objectType name="OrderInfoForResponse">
+		<property name="number" type="xs:string" lowerBound="0"/>
+		<property name="date" type="xs:date" lowerBound="0"/>
+		<property name="type" type="xs:int" lowerBound="0"/>
+	</objectType>
+	<objectType xmlns:d2p1="http://university_api.std.msr.com/schemas" name="PagedPersonSearchRequest" base="d2p1:PersonSearchRequest">
+		<property name="first" type="xs:int"/>
+		<property name="count" type="xs:int"/>
+	</objectType>
+	<objectType name="PersonIdSearchRequest">
+		<property name="personId" type="xs:long"/>
+	</objectType>
+	<objectType name="PersonSearchBean">
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="name" type="d3p1:SearchName" lowerBound="0"/>
+		<property name="dateOfBirth" type="xs:date" lowerBound="0"/>
+		<property name="sex" type="xs:int" lowerBound="0"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="document" type="d3p1:SearchDocument" lowerBound="0"/>
+		<property name="mobilePhone" type="xs:string" lowerBound="0"/>
+		<property name="email" type="xs:string" lowerBound="0"/>
+		<property name="insuranceNumber" type="xs:string" lowerBound="0"/>
+		<property name="state" type="xs:string" lowerBound="0" upperBound="-1"/>
+		<property name="educationState" type="xs:string" lowerBound="0"/>
+		<property name="course" type="xs:int" lowerBound="0"/>
+		<property name="studentId" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="PersonSearchRequest">
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="universityInfo" type="d3p1:SearchUniversityInfo"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="personSearchBean" type="d3p1:PersonSearchBean" lowerBound="0"/>
+	</objectType>
+	<objectType name="PersonSimple">
+		<property name="id" type="xs:long"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="name" type="d3p1:NameForResponse" lowerBound="0"/>
+		<property name="dateOfBirth" type="xs:date" lowerBound="0"/>
+		<property name="sex" type="xs:int"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="document" type="d3p1:DocumentForResponse" lowerBound="0"/>
+		<property name="insuranceNumber" type="xs:string" lowerBound="0"/>
+		<property name="mobilePhone" type="xs:string" lowerBound="0"/>
+		<property name="phone" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="universityInfo" type="d3p1:UniversityInfoSimple" lowerBound="0"/>
+		<property name="state" type="xs:string"/>
+	</objectType>
+	<objectType name="Record">
+		<property name="personId" type="xs:long" lowerBound="0"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="clientInfo" type="d3p1:ClientInfo"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="universityInfo" type="d3p1:UniversityInfo"/>
+	</objectType>
+	<objectType name="RecordResponse">
+		<property name="personId" type="xs:long"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="clientInfo" type="d3p1:ClientInfoForResponse" lowerBound="0"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="universityInfo" type="d3p1:UniversityInfoForResponse" lowerBound="0"/>
+		<property name="state" type="xs:string"/>
+		<property name="personErrors" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property xmlns:d5p1="http://university_api.std.msr.com/schemas" name="personError" type="d5p1:RejectionReason" upperBound="-1"/>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="RejectionReason">
+		<property name="code" type="xs:int"/>
+		<property name="message" type="xs:string"/>
+		<property name="comment" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="SavePersonException">
+		<property name="rejectionReasons" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property xmlns:d5p1="http://university_api.std.msr.com/schemas" name="rejectionReason" type="d5p1:RejectionReason" upperBound="-1"/>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="SavePersonResponse">
+		<property name="personId" type="xs:long"/>
+	</objectType>
+	<objectType name="SaveSignDataRequest">
+		<property name="personId" type="xs:long"/>
+		<property name="signData" type="xs:base64Binary"/>
+	</objectType>
+	<objectType name="SearchDocument">
+		<property name="code" type="xs:int"/>
+		<property name="series" type="xs:string" lowerBound="0"/>
+		<property name="number" type="xs:string" lowerBound="0"/>
+		<property name="issueDate" type="xs:date" lowerBound="0"/>
+		<property name="issuedBy" type="xs:string" lowerBound="0"/>
+		<property name="unitCode" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="SearchName">
+		<property name="lastName" type="xs:string" lowerBound="0"/>
+		<property name="firstName" type="xs:string" lowerBound="0"/>
+		<property name="middleName" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="SearchPersonResponse">
+		<property name="persons" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property xmlns:d5p1="http://university_api.std.msr.com/schemas" name="person" type="d5p1:PersonSimple" upperBound="-1"/>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="SearchUniversityInfo">
+		<property name="universityCode" type="xs:string"/>
+		<property name="facultyCodes" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="facultyCode" type="xs:string" upperBound="-1"/>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="SimpleException" ordered="false" sequenced="true"/>
+	<objectType name="UniversityInfo">
+		<property name="universityCode" type="xs:string"/>
+		<property name="facultyCode" type="xs:string"/>
+		<property name="profCode" type="xs:string"/>
+		<property name="studentCardNumber" type="xs:string" lowerBound="0"/>
+		<property name="status">
+			<typeDef xsi:type="ObjectType">
+				<property name="code" type="xs:unsignedInt"/>
+				<property name="date" type="xs:date"/>
+			</typeDef>
+		</property>
+		<property name="startDate" type="xs:date"/>
+		<property name="endDate" type="xs:date"/>
+		<property name="course" type="xs:int"/>
+		<property name="educationType">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic">
+				<enumeration>DAYTIME</enumeration>
+				<enumeration>EVENING_TIME</enumeration>
+				<enumeration>DISTANT</enumeration>
+				<enumeration>DISTANT_ONLINE</enumeration>
+				<enumeration>EXTERNAL</enumeration>
+			</typeDef>
+		</property>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="order" type="d3p1:OrderInfo" lowerBound="0" upperBound="-1"/>
+		<property name="studentId" type="xs:string" lowerBound="0"/>
+		<property name="educationProgram" type="xs:int"/>
+		<property name="locationUniversity" type="xs:int"/>
+	</objectType>
+	<objectType name="UniversityInfoForResponse">
+		<property name="universityCode" type="xs:string"/>
+		<property name="facultyCode" type="xs:string" lowerBound="0"/>
+		<property name="studentCardNumber" type="xs:string" lowerBound="0"/>
+		<property name="status" lowerBound="0">
+			<typeDef xsi:type="ObjectType">
+				<property name="code" type="xs:unsignedInt" lowerBound="0"/>
+				<property name="date" type="xs:date" lowerBound="0"/>
+			</typeDef>
+		</property>
+		<property name="startDate" type="xs:date" lowerBound="0"/>
+		<property name="course" type="xs:int" lowerBound="0"/>
+		<property name="educationType" lowerBound="0">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic">
+				<enumeration>DAYTIME</enumeration>
+				<enumeration>EVENING_TIME</enumeration>
+				<enumeration>DISTANT</enumeration>
+				<enumeration>DISTANT_ONLINE</enumeration>
+				<enumeration>EXTERNAL</enumeration>
+			</typeDef>
+		</property>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="order" type="d3p1:OrderInfoForResponse" lowerBound="0" upperBound="-1"/>
+		<property name="studentId" type="xs:string" lowerBound="0"/>
+		<property name="educationProgram" type="xs:int" lowerBound="0"/>
+		<property name="locationUniversity" type="xs:int" lowerBound="0"/>
+	</objectType>
+	<objectType name="UniversityInfoSimple">
+		<property name="universityCode" type="xs:string"/>
+		<property name="facultyCode" type="xs:string" lowerBound="0"/>
+		<property name="educationState" type="xs:string" lowerBound="0"/>
+		<property name="course" type="xs:int" lowerBound="0"/>
+		<property name="educationType" type="xs:string" lowerBound="0"/>
+		<property name="educationProgram" type="xs:int" lowerBound="0"/>
+		<property name="locationUniversity" type="xs:int" lowerBound="0"/>
+		<property name="studentCardNumber" type="xs:string" lowerBound="0"/>
+		<property name="studentId" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://university_api.std.msr.com/schemas" name="lastOrder" type="d3p1:OrderInfoForResponse" lowerBound="0"/>
+	</objectType>
+</package>

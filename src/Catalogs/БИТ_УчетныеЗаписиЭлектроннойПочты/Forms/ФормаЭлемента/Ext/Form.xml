@@ -1,0 +1,384 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Учетная запись электронной почты</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ЗаполнитьПоУмолчанию" id="70">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ЗаполнитьПоУмолчанию</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Настройки по умолчанию</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ЗаполнитьПоУмолчаниюРасширеннаяПодсказка" id="75"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Наименование" id="1">
+			<DataPath>Объект.Description</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Наименование</v8:content>
+				</v8:item>
+			</Title>
+			<TitleLocation>Left</TitleLocation>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Наименование учетной записи</v8:content>
+				</v8:item>
+			</ToolTip>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Wrap>false</Wrap>
+			<AutoMarkIncomplete>true</AutoMarkIncomplete>
+			<ChooseType>false</ChooseType>
+			<TypeDomainEnabled>false</TypeDomainEnabled>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="76"/>
+		</InputField>
+		<UsualGroup name="ОбщаяГруппировка" id="49">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общая группировка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общая группировка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ОбщаяГруппировкаРасширеннаяПодсказка" id="77"/>
+			<ChildItems>
+				<UsualGroup name="Основное" id="35">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основное</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основное</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ОсновноеРасширеннаяПодсказка" id="78"/>
+					<ChildItems>
+						<UsualGroup name="СведенияОПользователе" id="31">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сведения о пользователе</v8:content>
+								</v8:item>
+							</Title>
+							<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сведения о пользователе</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="СведенияОПользователеРасширеннаяПодсказка" id="79"/>
+							<ChildItems>
+								<InputField name="ИмяПользователя" id="3">
+									<DataPath>Объект.ИмяПользователя</DataPath>
+									<Visible>false</Visible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Имя </v8:content>
+										</v8:item>
+									</Title>
+									<Width>15</Width>
+									<HorizontalStretch>false</HorizontalStretch>
+									<Wrap>false</Wrap>
+									<ContextMenu name="ИмяПользователяКонтекстноеМеню" id="4"/>
+									<ExtendedTooltip name="ИмяПользователяРасширеннаяПодсказка" id="80"/>
+								</InputField>
+								<InputField name="АдресЭлектроннойПочты" id="5">
+									<DataPath>Объект.АдресЭлектроннойПочты</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Почтовый адрес</v8:content>
+										</v8:item>
+									</Title>
+									<Width>15</Width>
+									<HorizontalStretch>false</HorizontalStretch>
+									<Wrap>false</Wrap>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<ContextMenu name="АдресЭлектроннойПочтыКонтекстноеМеню" id="6"/>
+									<ExtendedTooltip name="АдресЭлектроннойПочтыРасширеннаяПодсказка" id="81"/>
+								</InputField>
+								<InputField name="Пользователь" id="15">
+									<DataPath>Объект.Пользователь</DataPath>
+									<Width>20</Width>
+									<HorizontalStretch>false</HorizontalStretch>
+									<Wrap>false</Wrap>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<ContextMenu name="ПользовательКонтекстноеМеню" id="16"/>
+									<ExtendedTooltip name="ПользовательРасширеннаяПодсказка" id="82"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="Пароль" id="17">
+							<DataPath>Объект.Пароль</DataPath>
+							<Width>20</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<Wrap>false</Wrap>
+							<PasswordMode>true</PasswordMode>
+							<ContextMenu name="ПарольКонтекстноеМеню" id="18"/>
+							<ExtendedTooltip name="ПарольРасширеннаяПодсказка" id="83"/>
+						</InputField>
+						<UsualGroup name="ПользовательПароль" id="40">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Аутентификация</v8:content>
+								</v8:item>
+							</Title>
+							<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="ПользовательПарольРасширеннаяПодсказка" id="84"/>
+							<ChildItems>
+								<InputField name="СпособPOP3Аутентификации" id="67">
+									<DataPath>Объект.СпособPOP3Аутентификации</DataPath>
+									<ContextMenu name="СпособPOP3АутентификацииКонтекстноеМеню" id="68"/>
+									<ExtendedTooltip name="СпособPOP3АутентификацииРасширеннаяПодсказка" id="85"/>
+								</InputField>
+								<InputField name="ПарольSMTP" id="71">
+									<DataPath>Объект.ПарольSMTP</DataPath>
+									<Visible>false</Visible>
+									<Width>20</Width>
+									<ContextMenu name="ПарольSMTPКонтекстноеМеню" id="72"/>
+									<ExtendedTooltip name="ПарольSMTPРасширеннаяПодсказка" id="86"/>
+								</InputField>
+								<InputField name="ПользовательSMTP" id="73">
+									<DataPath>Объект.ПользовательSMTP</DataPath>
+									<Visible>false</Visible>
+									<Width>20</Width>
+									<ContextMenu name="ПользовательSMTPКонтекстноеМеню" id="74"/>
+									<ExtendedTooltip name="ПользовательSMTPРасширеннаяПодсказка" id="87"/>
+								</InputField>
+								<CheckBoxField name="ЗапомнитьПароль" id="36">
+									<DataPath>ЗапомнитьПароль</DataPath>
+									<Visible>false</Visible>
+									<TitleLocation>Right</TitleLocation>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Запомнить пароль в учетной записи</v8:content>
+										</v8:item>
+									</ToolTip>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ЗапомнитьПарольКонтекстноеМеню" id="37"/>
+									<ExtendedTooltip name="ЗапомнитьПарольРасширеннаяПодсказка" id="88"/>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Аутентификация" id="27">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Аутентификация</v8:content>
+						</v8:item>
+					</Title>
+					<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="АутентификацияРасширеннаяПодсказка" id="89"/>
+					<ChildItems>
+						<UsualGroup name="СведенияОСервере" id="28">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сведения о сервере почты</v8:content>
+								</v8:item>
+							</Title>
+							<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="СведенияОСервереРасширеннаяПодсказка" id="90"/>
+							<ChildItems>
+								<InputField name="СерверВходящейПочтыPOP3" id="9">
+									<DataPath>1/0:14aa599d-d842-4e1c-8eab-bdc2a82b6c04</DataPath>
+									<Visible>false</Visible>
+									<Width>15</Width>
+									<HorizontalStretch>false</HorizontalStretch>
+									<Wrap>false</Wrap>
+									<ContextMenu name="СерверВходящейПочтыPOP3КонтекстноеМеню" id="10"/>
+									<ExtendedTooltip name="СерверВходящейПочтыPOP3РасширеннаяПодсказка" id="91"/>
+								</InputField>
+								<InputField name="СерверИсходящейПочтыSMTP" id="7">
+									<DataPath>Объект.СерверИсходящейПочтыSMTP</DataPath>
+									<Width>15</Width>
+									<HorizontalStretch>false</HorizontalStretch>
+									<Wrap>false</Wrap>
+									<AutoMarkIncomplete>true</AutoMarkIncomplete>
+									<ContextMenu name="СерверИсходящейПочтыSMTPКонтекстноеМеню" id="8"/>
+									<ExtendedTooltip name="СерверИсходящейПочтыSMTPРасширеннаяПодсказка" id="92"/>
+								</InputField>
+								<UsualGroup name="Группа1" id="69">
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="93"/>
+									<ChildItems>
+										<InputField name="ПортSMTP" id="61">
+											<DataPath>Объект.ПортSMTP</DataPath>
+											<ContextMenu name="ПортSMTPКонтекстноеМеню" id="62"/>
+											<ExtendedTooltip name="ПортSMTPРасширеннаяПодсказка" id="94"/>
+										</InputField>
+										<InputField name="ПортPOP3" id="59">
+											<DataPath>Объект.ПортPOP3</DataPath>
+											<ContextMenu name="ПортPOP3КонтекстноеМеню" id="60"/>
+											<ExtendedTooltip name="ПортPOP3РасширеннаяПодсказка" id="95"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<InputField name="SMTPАутентификация" id="65">
+									<DataPath>Объект.SMTPАутентификация</DataPath>
+									<ContextMenu name="SMTPАутентификацияКонтекстноеМеню" id="66"/>
+									<ExtendedTooltip name="SMTPАутентификацияРасширеннаяПодсказка" id="96"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ДополнительныеПараметрыУчетнойЗаписи" id="57">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дополнительные параметры учетной записи</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дополнительные параметры учетной записи</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ДополнительныеПараметрыУчетнойЗаписиРасширеннаяПодсказка" id="97"/>
+							<ChildItems>
+								<UsualGroup name="ИспользованиеУчетнойЗаписи" id="58">
+									<Visible>false</Visible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Использование учетной записи</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Использование учетной записи</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Horizontal</Group>
+									<Behavior>Usual</Behavior>
+									<ExtendedTooltip name="ИспользованиеУчетнойЗаписиРасширеннаяПодсказка" id="98"/>
+									<ChildItems>
+										<CheckBoxField name="ИспользоватьДляОтправки" id="51">
+											<DataPath>Объект.ИспользоватьДляОтправки</DataPath>
+											<DefaultItem>true</DefaultItem>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ИспользоватьДляОтправкиКонтекстноеМеню" id="52"/>
+											<ExtendedTooltip name="ИспользоватьДляОтправкиРасширеннаяПодсказка" id="99"/>
+										</CheckBoxField>
+										<CheckBoxField name="ИспользоватьДляПолучения" id="53">
+											<DataPath>1/0:87296d8a-f73b-44f7-ac2f-49f7e4930e09</DataPath>
+											<Enabled>false</Enabled>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ИспользоватьДляПолученияКонтекстноеМеню" id="54"/>
+											<ExtendedTooltip name="ИспользоватьДляПолученияРасширеннаяПодсказка" id="100"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.БИТ_УчетныеЗаписиЭлектроннойПочты</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ЗапомнитьПароль" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Запомнить пароль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьПоУмолчанию" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить настройками по умолчанию</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Редактировать дополнительные настройки почтового сервера</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьПоУмолчанию</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

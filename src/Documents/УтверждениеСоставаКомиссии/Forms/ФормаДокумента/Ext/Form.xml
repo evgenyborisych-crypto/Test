@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Номер" id="1">
+			<DataPath>Объект.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Дата" id="4">
+			<DataPath>Объект.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ТипКомиссии" id="7">
+			<DataPath>Объект.ТипКомиссии</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ТипКомиссииКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ТипКомиссииРасширеннаяПодсказка" id="9"/>
+			<Events>
+				<Event name="OnChange">ТипКомиссииПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="Факультет" id="10">
+			<DataPath>Объект.Факультет</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ФакультетКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ФакультетРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="Специальность" id="44">
+			<DataPath>Объект.Специальность</DataPath>
+			<ContextMenu name="СпециальностьКонтекстноеМеню" id="45"/>
+			<ExtendedTooltip name="СпециальностьРасширеннаяПодсказка" id="46"/>
+		</InputField>
+		<InputField name="Председатель" id="13">
+			<DataPath>Объект.Председатель</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ПредседательКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ПредседательРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="Секретарь" id="16">
+			<DataPath>Объект.Секретарь</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="СекретарьКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="СекретарьРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="ЗаместительПредседателя" id="19">
+			<DataPath>Объект.ЗаместительПредседателя</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ЗаместительПредседателяКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="ЗаместительПредседателяРасширеннаяПодсказка" id="21"/>
+		</InputField>
+		<Table name="ЧленыКомиссии" id="22">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ЧленыКомиссии</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ЧленыКомиссииКонтекстноеМеню" id="23"/>
+			<AutoCommandBar name="ЧленыКомиссииКоманднаяПанель" id="24"/>
+			<ExtendedTooltip name="ЧленыКомиссииРасширеннаяПодсказка" id="25"/>
+			<SearchStringAddition name="ЧленыКомиссииСтрокаПоиска" id="26">
+				<AdditionSource>
+					<Item>ЧленыКомиссии</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЧленыКомиссииСтрокаПоискаКонтекстноеМеню" id="27"/>
+				<ExtendedTooltip name="ЧленыКомиссииСтрокаПоискаРасширеннаяПодсказка" id="28"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ЧленыКомиссииСостояниеПросмотра" id="29">
+				<AdditionSource>
+					<Item>ЧленыКомиссии</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ЧленыКомиссииСостояниеПросмотраКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="ЧленыКомиссииСостояниеПросмотраРасширеннаяПодсказка" id="31"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ЧленыКомиссииУправлениеПоиском" id="32">
+				<AdditionSource>
+					<Item>ЧленыКомиссии</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ЧленыКомиссииУправлениеПоискомКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="ЧленыКомиссииУправлениеПоискомРасширеннаяПодсказка" id="34"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ЧленыКомиссииНомерСтроки" id="35">
+					<DataPath>Объект.ЧленыКомиссии.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЧленыКомиссииНомерСтрокиКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ЧленыКомиссииНомерСтрокиРасширеннаяПодсказка" id="37"/>
+				</LabelField>
+				<InputField name="ЧленыКомиссииЧленКомиссии" id="38">
+					<DataPath>Объект.ЧленыКомиссии.ЧленКомиссии</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЧленыКомиссииЧленКомиссииКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ЧленыКомиссииЧленКомиссииРасширеннаяПодсказка" id="40"/>
+				</InputField>
+				<InputField name="ЧленыКомиссииФакультет" id="41">
+					<DataPath>Объект.ЧленыКомиссии.Факультет</DataPath>
+					<Visible>false</Visible>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЧленыКомиссииФакультетКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="ЧленыКомиссииФакультетРасширеннаяПодсказка" id="43"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.УтверждениеСоставаКомиссии</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+</Form>

@@ -1,0 +1,509 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Шапка" id="36">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шапка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ШапкаExtendedTooltip" id="46"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаНомерФилиал" id="34">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа номер филиал</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа номер филиал</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаНомерФилиалExtendedTooltip" id="47"/>
+					<ChildItems>
+						<InputField name="Номер" id="1">
+							<DataPath>Объект.Number</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="НомерExtendedTooltip" id="48"/>
+						</InputField>
+						<InputField name="Филиал" id="11">
+							<DataPath>Объект.Филиал</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ФилиалКонтекстноеМеню" id="12"/>
+							<ExtendedTooltip name="ФилиалExtendedTooltip" id="49"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаДатаФакультет" id="35">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа дата факультет</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа дата факультет</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаДатаФакультетExtendedTooltip" id="50"/>
+					<ChildItems>
+						<InputField name="Дата" id="3">
+							<DataPath>Объект.Date</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+							<ExtendedTooltip name="ДатаExtendedTooltip" id="51"/>
+						</InputField>
+						<InputField name="Факультет" id="7">
+							<DataPath>Объект.Факультет</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ФакультетКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ФакультетExtendedTooltip" id="52"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="Страницы" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыExtendedTooltip" id="53"/>
+			<ChildItems>
+				<Page name="СтраницаГруппы" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница группы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаГруппыExtendedTooltip" id="54"/>
+					<ChildItems>
+						<Table name="Группы" id="15">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Группы</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ГруппыКонтекстноеМеню" id="16"/>
+							<AutoCommandBar name="ГруппыКоманднаяПанель" id="17">
+								<ChildItems>
+									<Popup name="ЗаполнитьСтудентовГруппы" id="39">
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Заполнить</v8:content>
+											</v8:item>
+										</Title>
+										<ToolTip>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Заполнить студентов группы</v8:content>
+											</v8:item>
+										</ToolTip>
+										<ExtendedTooltip name="ЗаполнитьСтудентовГруппыExtendedTooltip" id="55"/>
+										<ChildItems>
+											<Button name="СтудентыЗаполнитьСписокСРасширеннымОтборомГруппы" id="40">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ЗаполнитьГруппыСРасширеннымОтбором</CommandName>
+												<ExtendedTooltip name="СтудентыЗаполнитьСписокСРасширеннымОтборомГруппыExtendedTooltip" id="56"/>
+											</Button>
+											<Button name="СтудентыДобавитьВСписокСРасширеннымОтборомГруппы" id="41">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ДобавитьВГруппыСРасширеннымОтбором</CommandName>
+												<ExtendedTooltip name="СтудентыДобавитьВСписокСРасширеннымОтборомГруппыExtendedTooltip" id="57"/>
+											</Button>
+										</ChildItems>
+									</Popup>
+									<Button name="ГруппыСформироватьГруппы" id="37">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СформироватьГруппы</CommandName>
+										<ExtendedTooltip name="ГруппыСформироватьГруппыExtendedTooltip" id="58"/>
+									</Button>
+									<Button name="ПодгруппыУдалитьСтудентовУжеСформированнымиГруппами" id="45">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.УдалитьСтудентовУжеСформированнымиГруппами</CommandName>
+										<ExtendedTooltip name="ПодгруппыУдалитьСтудентовУжеСформированнымиГруппамиExtendedTooltip" id="59"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ГруппыExtendedTooltip" id="60"/>
+							<SearchStringAddition name="ГруппыСтрокаПоиска" id="75">
+								<AdditionSource>
+									<Item>Группы</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ГруппыСтрокаПоискаКонтекстноеМеню" id="76"/>
+								<ExtendedTooltip name="ГруппыСтрокаПоискаРасширеннаяПодсказка" id="77"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ГруппыСостояниеПросмотра" id="78">
+								<AdditionSource>
+									<Item>Группы</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ГруппыСостояниеПросмотраКонтекстноеМеню" id="79"/>
+								<ExtendedTooltip name="ГруппыСостояниеПросмотраРасширеннаяПодсказка" id="80"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ГруппыУправлениеПоиском" id="81">
+								<AdditionSource>
+									<Item>Группы</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ГруппыУправлениеПоискомКонтекстноеМеню" id="82"/>
+								<ExtendedTooltip name="ГруппыУправлениеПоискомРасширеннаяПодсказка" id="83"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnEditEnd">ГруппыПриОкончанииРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="ГруппыНомерСтроки" id="18">
+									<DataPath>Объект.Группы.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГруппыНомерСтрокиКонтекстноеМеню" id="19"/>
+									<ExtendedTooltip name="ГруппыНомерСтрокиExtendedTooltip" id="61"/>
+								</LabelField>
+								<InputField name="ГруппыСтудент" id="20">
+									<DataPath>Объект.Группы.Студент</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГруппыСтудентКонтекстноеМеню" id="21"/>
+									<ExtendedTooltip name="ГруппыСтудентExtendedTooltip" id="62"/>
+									<Events>
+										<Event name="OnChange">ГруппыСтудентПриИзменении</Event>
+										<Event name="StartChoice">ГруппыСтудентНачалоВыбора</Event>
+										<Event name="ChoiceProcessing">ГруппыСтудентОбработкаВыбора</Event>
+									</Events>
+								</InputField>
+								<InputField name="ГруппыГруппа" id="22">
+									<DataPath>Объект.Группы.Группа</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГруппыГруппаКонтекстноеМеню" id="23"/>
+									<ExtendedTooltip name="ГруппыГруппаExtendedTooltip" id="63"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаПодгруппы" id="24">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Подгруппы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница подгруппы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаПодгруппыExtendedTooltip" id="64"/>
+					<ChildItems>
+						<Table name="Подгруппы" id="25">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.Подгруппы</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПодгруппыКонтекстноеМеню" id="26"/>
+							<AutoCommandBar name="ПодгруппыКоманднаяПанель" id="27">
+								<ChildItems>
+									<Popup name="ЗаполнитьСтудентовПодгруппы" id="42">
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Заполнить</v8:content>
+											</v8:item>
+										</Title>
+										<ToolTip>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Заполнить студентов</v8:content>
+											</v8:item>
+										</ToolTip>
+										<ExtendedTooltip name="ЗаполнитьСтудентовПодгруппыExtendedTooltip" id="65"/>
+										<ChildItems>
+											<Button name="СтудентыЗаполнитьСписокСРасширеннымОтборомПодгруппы" id="43">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ЗаполнитьПодгруппыСРасширеннымОтбором</CommandName>
+												<ExtendedTooltip name="СтудентыЗаполнитьСписокСРасширеннымОтборомПодгруппыExtendedTooltip" id="66"/>
+											</Button>
+											<Button name="СтудентыДобавитьВСписокСРасширеннымОтборомПодгруппы" id="44">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ДобавитьВПодгруппыСРасширеннымОтбором</CommandName>
+												<ExtendedTooltip name="СтудентыДобавитьВСписокСРасширеннымОтборомПодгруппыExtendedTooltip" id="67"/>
+											</Button>
+										</ChildItems>
+									</Popup>
+									<Button name="ПодгруппыСформироватьПодгруппы" id="38">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СформироватьПодгруппы</CommandName>
+										<ExtendedTooltip name="ПодгруппыСформироватьПодгруппыExtendedTooltip" id="68"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ПодгруппыExtendedTooltip" id="69"/>
+							<SearchStringAddition name="ПодгруппыСтрокаПоиска" id="84">
+								<AdditionSource>
+									<Item>Подгруппы</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПодгруппыСтрокаПоискаКонтекстноеМеню" id="85"/>
+								<ExtendedTooltip name="ПодгруппыСтрокаПоискаРасширеннаяПодсказка" id="86"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПодгруппыСостояниеПросмотра" id="87">
+								<AdditionSource>
+									<Item>Подгруппы</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПодгруппыСостояниеПросмотраКонтекстноеМеню" id="88"/>
+								<ExtendedTooltip name="ПодгруппыСостояниеПросмотраРасширеннаяПодсказка" id="89"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПодгруппыУправлениеПоиском" id="90">
+								<AdditionSource>
+									<Item>Подгруппы</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПодгруппыУправлениеПоискомКонтекстноеМеню" id="91"/>
+								<ExtendedTooltip name="ПодгруппыУправлениеПоискомРасширеннаяПодсказка" id="92"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ПодгруппыНомерСтроки" id="28">
+									<DataPath>Объект.Подгруппы.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПодгруппыНомерСтрокиКонтекстноеМеню" id="29"/>
+									<ExtendedTooltip name="ПодгруппыНомерСтрокиExtendedTooltip" id="70"/>
+								</LabelField>
+								<InputField name="ПодгруппыСтудент" id="30">
+									<DataPath>Объект.Подгруппы.Студент</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПодгруппыСтудентКонтекстноеМеню" id="31"/>
+									<ExtendedTooltip name="ПодгруппыСтудентExtendedTooltip" id="71"/>
+									<Events>
+										<Event name="StartChoice">ПодгруппыСтудентНачалоВыбора</Event>
+										<Event name="ChoiceProcessing">ПодгруппыСтудентОбработкаВыбора</Event>
+									</Events>
+								</InputField>
+								<InputField name="ПодгруппыПодгруппа" id="32">
+									<DataPath>Объект.Подгруппы.Подгруппа</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПодгруппыПодгруппаКонтекстноеМеню" id="33"/>
+									<ExtendedTooltip name="ПодгруппыПодгруппаExtendedTooltip" id="72"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+		<InputField name="Ответственный" id="9">
+			<DataPath>Объект.Ответственный</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="ОтветственныйExtendedTooltip" id="73"/>
+		</InputField>
+		<InputField name="Комментарий" id="5">
+			<DataPath>Объект.Комментарий</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="КомментарийExtendedTooltip" id="74"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ФормированиеГруппИПодгрупп</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="СформироватьГруппы" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить группу</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить группы студентов</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СформироватьГруппы</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СформироватьПодгруппы" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить подгруппу</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить подгруппы студентов</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СформироватьПодгруппы</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ДобавитьВГруппыСРасширеннымОтбором" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>добавить студентов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить в группы с расширенным отбором</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДобавитьВГруппыСРасширеннымОтбором</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ЗаполнитьГруппыСРасширеннымОтбором" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>заполнить студентов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить группы с расширенным отбором</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьГруппыСРасширеннымОтбором</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ДобавитьВПодгруппыСРасширеннымОтбором" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>добавить студентов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить в подгруппы с расширенным отбором</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДобавитьВПодгруппыСРасширеннымОтбором</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ЗаполнитьПодгруппыСРасширеннымОтбором" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>заполнить студентов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить подгруппы с расширенным отбором</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьПодгруппыСРасширеннымОтбором</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="УдалитьСтудентовУжеСформированнымиГруппами" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить распределённых</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить студентов уже распределённых по группами</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УдалитьСтудентовУжеСформированнымиГруппами</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>InformationRegister.ГруппаСтудента.StandardCommand.OpenByRecorder</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>InformationRegister.ПодгруппаСтудента.StandardCommand.OpenByRecorder</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

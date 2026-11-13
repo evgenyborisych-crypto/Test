@@ -1,0 +1,678 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Должность</dataPath>
+			<field>Должность</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Ставка</dataPath>
+			<field>Ставка</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Преподаватель</dataPath>
+			<field>Преподаватель</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Кафедра</dataPath>
+			<field>Кафедра</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПлановаяПочасовка</dataPath>
+			<field>ПлановаяПочасовка</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Часы сверх ставки (почасовка)/недостаток часов на ставку</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПлановаяНагрузка</dataPath>
+			<field>ПлановаяНагрузка</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кол-во часов запланировано</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Филиал</dataPath>
+			<field>Филиал</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ШтатнаяНагрузка</dataPath>
+			<field>ШтатнаяНагрузка</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кол-во часов на ставку (долю ставки)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФактическаяНагрузка</dataPath>
+			<field>ФактическаяНагрузка</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кол-во часов выполнено</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФактическаяПочасовка</dataPath>
+			<field>ФактическаяПочасовка</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Часы сверх ставки (почасовка)/недовыполнены часы на ставку </v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерМесяца</dataPath>
+			<field>НомерМесяца</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НагрузкаЗаМесяц</dataPath>
+			<field>НагрузкаЗаМесяц</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнено за месяц</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПериодДляСортировки</dataPath>
+			<field>ПериодДляСортировки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Месяц</v8:content>
+				</v8:item>
+			</title>
+			<presentationExpression>Выбор Когда ПериодДляСортировки = ДатаВремя(1,1,1,0,0,0) Тогда "" Когда Месяц(ПериодДляСортировки) = 9 Тогда "Сентябрь" Когда Месяц(ПериодДляСортировки) = 10 Тогда "Октябрь" Когда Месяц(ПериодДляСортировки) = 11 Тогда "Ноябрь"  Когда Месяц(ПериодДляСортировки) = 12 Тогда "Декабрь" Когда Месяц(ПериодДляСортировки) = 1 Тогда "Январь"  Когда Месяц(ПериодДляСортировки) = 2 Тогда "Февраль" Когда Месяц(ПериодДляСортировки) = 3 Тогда "Март"   Когда Месяц(ПериодДляСортировки) = 4 Тогда "Апрель"  Когда Месяц(ПериодДляСортировки) = 5 Тогда "Май" Когда Месяц(ПериодДляСортировки) = 6 Тогда "Июнь"  Когда Месяц(ПериодДляСортировки) = 7 Тогда "Июль" Когда Месяц(ПериодДляСортировки) = 8 Тогда "Август" Конец</presentationExpression>
+			<orderExpression>
+				<dcscom:expression>ПериодДляСортировки</dcscom:expression>
+				<dcscom:orderType>Asc</dcscom:orderType>
+				<dcscom:autoOrder>true</dcscom:autoOrder>
+			</orderExpression>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ДанныеПоПреподавателюСрезПоследних.Кафедра,
+	ДанныеПоПреподавателюСрезПоследних.Преподаватель,
+	ДанныеПоПреподавателюСрезПоследних.Должность,
+	ДанныеПоПреподавателюСрезПоследних.Ставка,
+	ДанныеПоПреподавателюСрезПоследних.НагрузкаЗаГод
+ПОМЕСТИТЬ ШтатнаяНагрузка
+ИЗ
+	РегистрСведений.ДанныеПоПреподавателю.СрезПоследних({(&amp;НаДату)}, ) КАК ДанныеПоПреподавателюСрезПоследних
+ГДЕ
+	ТИПЗНАЧЕНИЯ(ДанныеПоПреподавателюСрезПоследних.Кафедра) = ТИП(справочник.КафедрыДПО)
+{ГДЕ
+	ДанныеПоПреподавателюСрезПоследних.Кафедра.*,
+	ДанныеПоПреподавателюСрезПоследних.Преподаватель.*,
+	ДанныеПоПреподавателюСрезПоследних.Должность.*}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ПлановаяНагрузкаПреподавателей_ДПО.Кафедра,
+	ПлановаяНагрузкаПреподавателей_ДПО.Преподаватель,
+	ПлановаяНагрузкаПреподавателей_ДПО.Должность,
+	СУММА(ПлановаяНагрузкаПреподавателей_ДПО.ЗначениеВидаЗанятия) КАК ЗначениеВидаЗанятия
+ПОМЕСТИТЬ ПлановаяНагрузка
+ИЗ
+	РегистрСведений.ПлановаяНагрузкаПреподавателей_ДПО КАК ПлановаяНагрузкаПреподавателей_ДПО
+ГДЕ
+	ПлановаяНагрузкаПреподавателей_ДПО.УчебныйГод = &amp;УчебныйГод
+{ГДЕ
+	ПлановаяНагрузкаПреподавателей_ДПО.Филиал.*,
+	ПлановаяНагрузкаПреподавателей_ДПО.Кафедра.*,
+	ПлановаяНагрузкаПреподавателей_ДПО.Должность.*}
+
+СГРУППИРОВАТЬ ПО
+	ПлановаяНагрузкаПреподавателей_ДПО.Кафедра,
+	ПлановаяНагрузкаПреподавателей_ДПО.Преподаватель,
+	ПлановаяНагрузкаПреподавателей_ДПО.Должность
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Кафедра,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Преподаватель,
+	СУММА(ФиксацияФактическойНагрузки_ДПОСрезПоследних.Нагрузка) КАК Нагрузка,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Должность
+ПОМЕСТИТЬ ФактическаяНагрузкаИтог
+ИЗ
+	РегистрСведений.ФиксацияФактическойНагрузки_ДПО.СрезПоследних({(&amp;НаДату)}, УчебныйГод = &amp;УчебныйГод) КАК ФиксацияФактическойНагрузки_ДПОСрезПоследних
+{ГДЕ
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Кафедра.*,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Преподаватель.*,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Должность.*}
+
+СГРУППИРОВАТЬ ПО
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Кафедра,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Преподаватель,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Должность
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Кафедра,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Преподаватель,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.НомерМесяца,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Должность,
+	СУММА(ФиксацияФактическойНагрузки_ДПОСрезПоследних.Нагрузка) КАК Нагрузка,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Период
+ПОМЕСТИТЬ ФактическаяНагрузкаПомесячно
+ИЗ
+	РегистрСведений.ФиксацияФактическойНагрузки_ДПО.СрезПоследних({(&amp;НаДату)}, УчебныйГод = &amp;УчебныйГод) КАК ФиксацияФактическойНагрузки_ДПОСрезПоследних
+{ГДЕ
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Кафедра.*,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Преподаватель.*}
+
+СГРУППИРОВАТЬ ПО
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Кафедра,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Преподаватель,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.НомерМесяца,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Должность,
+	ФиксацияФактическойНагрузки_ДПОСрезПоследних.Период
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ЕСТЬNULL(ШтатнаяНагрузка.Кафедра, ПлановаяНагрузка.Кафедра) КАК Кафедра,
+	ЕСТЬNULL(ШтатнаяНагрузка.Преподаватель, ПлановаяНагрузка.Преподаватель) КАК Преподаватель,
+	ЕСТЬNULL(ШтатнаяНагрузка.Должность, ПлановаяНагрузка.Должность) КАК Должность,
+	СУММА(ЕСТЬNULL(ШтатнаяНагрузка.Ставка, 0)) КАК Ставка,
+	СУММА(ЕСТЬNULL(ШтатнаяНагрузка.НагрузкаЗаГод, 0)) КАК ШтатнаяНагрузка,
+	СУММА(ЕСТЬNULL(ПлановаяНагрузка.ЗначениеВидаЗанятия, 0)) КАК ПлановаяНагрузка,
+	СУММА(ЕСТЬNULL(ПлановаяНагрузка.ЗначениеВидаЗанятия, 0) - ЕСТЬNULL(ШтатнаяНагрузка.НагрузкаЗаГод, 0)) КАК ПлановаяПочасовка
+ПОМЕСТИТЬ ШтатнаяИПлан
+ИЗ
+	ШтатнаяНагрузка КАК ШтатнаяНагрузка
+		ПОЛНОЕ СОЕДИНЕНИЕ ПлановаяНагрузка КАК ПлановаяНагрузка
+		ПО ШтатнаяНагрузка.Кафедра = ПлановаяНагрузка.Кафедра
+			И ШтатнаяНагрузка.Преподаватель = ПлановаяНагрузка.Преподаватель
+			И ШтатнаяНагрузка.Должность = ПлановаяНагрузка.Должность
+
+СГРУППИРОВАТЬ ПО
+	ЕСТЬNULL(ШтатнаяНагрузка.Кафедра, ПлановаяНагрузка.Кафедра),
+	ЕСТЬNULL(ШтатнаяНагрузка.Преподаватель, ПлановаяНагрузка.Преподаватель),
+	ЕСТЬNULL(ШтатнаяНагрузка.Должность, ПлановаяНагрузка.Должность)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ЕСТЬNULL(ШтатнаяИПлан.Кафедра, ФактическаяНагрузкаИтог.Кафедра) КАК Кафедра,
+	ЕСТЬNULL(ШтатнаяИПлан.Преподаватель, ФактическаяНагрузкаИтог.Преподаватель) КАК Преподаватель,
+	ЕСТЬNULL(ШтатнаяИПлан.Должность, ФактическаяНагрузкаИтог.Должность) КАК Должность,
+	ЕСТЬNULL(ШтатнаяИПлан.Ставка, 0) КАК Ставка,
+	ЕСТЬNULL(ШтатнаяИПлан.ШтатнаяНагрузка, 0) КАК ШтатнаяНагрузка,
+	ЕСТЬNULL(ШтатнаяИПлан.ПлановаяНагрузка, 0) КАК ПлановаяНагрузка,
+	ЕСТЬNULL(ШтатнаяИПлан.ПлановаяПочасовка, 0) КАК ПлановаяПочасовка,
+	ЕСТЬNULL(ФактическаяНагрузкаИтог.Нагрузка, 0) КАК ФактическаяНагрузка,
+	ЕСТЬNULL(ФактическаяНагрузкаИтог.Нагрузка, 0) - ЕСТЬNULL(ШтатнаяИПлан.ШтатнаяНагрузка, 0) КАК ФактическаяПочасовка,
+	ЕСТЬNULL(ФактическаяНагрузкаПомесячноСентябрь.Нагрузка, 0) КАК НагрузкаЗаМесяц,
+	ЕСТЬNULL(ФактическаяНагрузкаПомесячноСентябрь.НомерМесяца, 0) КАК НомерМесяца,
+	ЕСТЬNULL(ФактическаяНагрузкаПомесячноСентябрь.Период, ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)) КАК ПериодДляСортировки
+ИЗ
+	ШтатнаяИПлан КАК ШтатнаяИПлан
+		ПОЛНОЕ СОЕДИНЕНИЕ ФактическаяНагрузкаИтог КАК ФактическаяНагрузкаИтог
+			ЛЕВОЕ СОЕДИНЕНИЕ ФактическаяНагрузкаПомесячно КАК ФактическаяНагрузкаПомесячноСентябрь
+			ПО ФактическаяНагрузкаИтог.Кафедра = ФактическаяНагрузкаПомесячноСентябрь.Кафедра
+				И ФактическаяНагрузкаИтог.Преподаватель = ФактическаяНагрузкаПомесячноСентябрь.Преподаватель
+				И ФактическаяНагрузкаИтог.Должность = ФактическаяНагрузкаПомесячноСентябрь.Должность
+		ПО ШтатнаяИПлан.Преподаватель = ФактическаяНагрузкаИтог.Преподаватель
+			И ШтатнаяИПлан.Кафедра = ФактическаяНагрузкаИтог.Кафедра
+			И ШтатнаяИПлан.Должность = ФактическаяНагрузкаИтог.Должность</query>
+	</dataSet>
+	<calculatedField>
+		<dataPath>Месяц</dataPath>
+		<expression>Выбор Когда НомерМесяца = 1 Тогда "Январь" Когда НомерМесяца = 2 тогда "Февраль" КОгда НомерМесяца = 9 Тогда "Сентябрь" Когда НомерМесяца = 10 Тогда "Октябрь"  Когда НомерМесяца = 11 Тогда "Ноябрь" Когда НомерМесяца = 12 Тогда "Декабрь" Когда НомерМесяца = 3 Тогда "Март" Когда НомерМесяца = 4 Тогда "Апрель" Когда НомерМесяца = 6 Тогда "Июнь" Когда НомерМесяца = 5 тогда "Май" Когда НомерМесяца = 7 Тогда "Июль" Когда НомерМесяца = 8 Тогда "Август"  Иначе "" КОнец</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Месяц</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<totalField>
+		<dataPath>НагрузкаЗаМесяц</dataPath>
+		<expression>Сумма(НагрузкаЗаМесяц)</expression>
+	</totalField>
+	<parameter>
+		<name>НаДату</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>На дату</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>УчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.УчебныеГоды</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Отчет по нагрузке</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Кафедра</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Преподаватель</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Должность</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Ставка</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ШтатнаяНагрузка</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Плановая нагрузка</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ПлановаяНагрузка</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ПлановаяПочасовка</dcsset:field>
+					</dcsset:item>
+					<dcsset:placement>Horizontally</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Фактическое выполнение</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ФактическаяНагрузка</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ФактическаяПочасовка</dcsset:field>
+					</dcsset:item>
+					<dcsset:placement>Horizontally</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НагрузкаЗаМесяц</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Должность</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>37f366c8-9cd7-4c9b-8165-9bf5e2246708</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Кафедра</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>beea7495-ff80-4853-b37e-dc6c6678ed74</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Преподаватель</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>0c2903fe-1966-48f5-9ff8-48973b97a8f7</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Филиал</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>НаДату</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>1e6a3be0-f3c4-4402-858a-dd9097887020</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>1ba9c367-5ae9-4602-8131-d3a653106a00</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ПериодДляСортировки</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ПлановаяПочасовка</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ПлановаяПочасовка</dcsset:left>
+							<dcsset:comparisonType>Greater</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветТекста</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">#008100</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+					<dcsset:useInHierarchicalGroup>DontUse</dcsset:useInHierarchicalGroup>
+					<dcsset:useInFieldsHeader>DontUse</dcsset:useInFieldsHeader>
+					<dcsset:useInHeader>DontUse</dcsset:useInHeader>
+					<dcsset:useInParameters>DontUse</dcsset:useInParameters>
+					<dcsset:useInFilter>DontUse</dcsset:useInFilter>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ПлановаяПочасовка</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ПлановаяПочасовка</dcsset:left>
+							<dcsset:comparisonType>Less</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветТекста</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">#FF0100</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+					<dcsset:useInHierarchicalGroup>DontUse</dcsset:useInHierarchicalGroup>
+					<dcsset:useInFieldsHeader>DontUse</dcsset:useInFieldsHeader>
+					<dcsset:useInHeader>DontUse</dcsset:useInHeader>
+					<dcsset:useInParameters>DontUse</dcsset:useInParameters>
+					<dcsset:useInFilter>DontUse</dcsset:useInFilter>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ФактическаяПочасовка</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ФактическаяПочасовка</dcsset:left>
+							<dcsset:comparisonType>Greater</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветТекста</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">#008100</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+					<dcsset:useInHierarchicalGroup>DontUse</dcsset:useInHierarchicalGroup>
+					<dcsset:useInFieldsHeader>DontUse</dcsset:useInFieldsHeader>
+					<dcsset:useInHeader>DontUse</dcsset:useInHeader>
+					<dcsset:useInParameters>DontUse</dcsset:useInParameters>
+					<dcsset:useInFilter>DontUse</dcsset:useInFilter>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ФактическаяПочасовка</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ФактическаяПочасовка</dcsset:left>
+							<dcsset:comparisonType>Less</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветТекста</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">#FF0100</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+					<dcsset:useInHierarchicalGroup>DontUse</dcsset:useInHierarchicalGroup>
+					<dcsset:useInFieldsHeader>DontUse</dcsset:useInFieldsHeader>
+					<dcsset:useInHeader>DontUse</dcsset:useInHeader>
+					<dcsset:useInParameters>DontUse</dcsset:useInParameters>
+					<dcsset:useInFilter>DontUse</dcsset:useInFilter>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>НагрузкаЗаМесяц</dcsset:field>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:field>Месяц</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ПериодДляСортировки</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="v8:StandardBeginningDate">
+								<v8:variant xsi:type="v8:StandardBeginningDateVariant">Custom</v8:variant>
+								<v8:date>0001-01-01T00:00:00</v8:date>
+							</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>МинимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">-0.05</dcscor:value>
+						</dcscor:item>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">-0.05</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:use>false</dcsset:use>
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Кафедра</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:item>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:StructureItemTable">
+				<dcsset:column>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ПериодДляСортировки</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>ПериодДляСортировки</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:column>
+				<dcsset:row>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>Кафедра</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item>
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Преподаватель</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Должность</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Ставка</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ШтатнаяНагрузка</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ПлановаяНагрузка</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ПлановаяПочасовка</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ФактическаяНагрузка</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ФактическаяПочасовка</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+					</dcsset:item>
+				</dcsset:row>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

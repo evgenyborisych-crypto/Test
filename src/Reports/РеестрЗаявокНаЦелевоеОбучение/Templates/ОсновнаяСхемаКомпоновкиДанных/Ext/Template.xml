@@ -1,0 +1,312 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПоданоВузом</dataPath>
+			<field>ПоданоВузом</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подано вузом</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Филиал</dataPath>
+			<field>Филиал</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КонкурснаяГруппа</dataPath>
+			<field>КонкурснаяГруппа</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Конкурсная группа</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Абитуриент</dataPath>
+			<field>Абитуриент</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Абитуриент</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаЗаявки</dataPath>
+			<field>ДатаЗаявки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата заявки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерПредложенияЗаказчика</dataPath>
+			<field>НомерПредложенияЗаказчика</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Заказчик</dataPath>
+			<field>Заказчик</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заказчик</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПланПриема</dataPath>
+			<field>ПланПриема</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаПредложенияЗаказчика</dataPath>
+			<field>ДатаПредложенияЗаказчика</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КвотаДетализирована</dataPath>
+			<field>КвотаДетализирована</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НеДействующий</dataPath>
+			<field>НеДействующий</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Не действующий</v8:content>
+				</v8:item>
+			</title>
+			<useRestriction>
+				<field>true</field>
+			</useRestriction>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Работодатель</dataPath>
+			<field>Работодатель</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Работодатель</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ДокументыФизическихЛиц.Ссылка КАК ДФЛ,
+	ДокументыФизическихЛиц.ИсточникДанных КАК СпособПодачи,
+	ДокументыФизическихЛиц.ФизЛицо КАК ФизЛицо,
+	ДокументыФизическихЛиц.Дата КАК Дата,
+	МАКСИМУМ(ВЫБОР
+			КОГДА ДокументыФизическихЛицРеквизиты.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДокументов.Действующая)
+				ТОГДА ДокументыФизическихЛицРеквизиты.Значение
+			ИНАЧЕ НЕОПРЕДЕЛЕНО
+		КОНЕЦ) КАК Действующая,
+	МАКСИМУМ(ВЫБОР
+			КОГДА ДокументыФизическихЛицРеквизиты.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДокументов.КонкурснаяГруппа)
+				ТОГДА ДокументыФизическихЛицРеквизиты.Значение
+			ИНАЧЕ НЕОПРЕДЕЛЕНО
+		КОНЕЦ) КАК КонкурснаяГруппа,
+	МАКСИМУМ(ВЫБОР
+			КОГДА ДокументыФизическихЛицРеквизиты.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДокументов.Заказчик)
+				ТОГДА ДокументыФизическихЛицРеквизиты.Значение
+			ИНАЧЕ НЕОПРЕДЕЛЕНО
+		КОНЕЦ) КАК Заказчик,
+	МАКСИМУМ(ВЫБОР
+			КОГДА ДокументыФизическихЛицРеквизиты.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДокументов.ПоданоВузом)
+				ТОГДА ДокументыФизическихЛицРеквизиты.Значение
+			ИНАЧЕ НЕОПРЕДЕЛЕНО
+		КОНЕЦ) КАК ПоданоВузом,
+	МАКСИМУМ(ВЫБОР
+			КОГДА ДокументыФизическихЛицРеквизиты.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДокументов.ЗаявкаОтправленаПочтовымУведомлениемЗаказчику)
+				ТОГДА ДокументыФизическихЛицРеквизиты.Значение
+			ИНАЧЕ НЕОПРЕДЕЛЕНО
+		КОНЕЦ) КАК ЗаявкаОтправленаПочтовымУведомлениемЗаказчику,
+	МАКСИМУМ(ВЫБОР
+			КОГДА ДокументыФизическихЛицРеквизиты.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДокументов.ПолученоПодтверждениеОВрученииЗаявкиЗаказчику)
+				ТОГДА ДокументыФизическихЛицРеквизиты.Значение
+			ИНАЧЕ НЕОПРЕДЕЛЕНО
+		КОНЕЦ) КАК ПолученоПодтверждениеОВрученииЗаявкиЗаказчику,
+	ВЫБОР
+		КОГДА ДокументыФизическихЛицРеквизиты.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДокументов.Работодатель)
+			ТОГДА ДокументыФизическихЛицРеквизиты.Значение
+		ИНАЧЕ НЕОПРЕДЕЛЕНО
+	КОНЕЦ КАК Работодатель,
+	ЗаявкаНаЦелевоеОбучение.Документ ЕСТЬ NULL КАК НеДействующий
+ПОМЕСТИТЬ ДокументыЗаявкаНаЦО
+ИЗ
+	Документ.ДокументыФизическихЛиц.Реквизиты КАК ДокументыФизическихЛицРеквизиты
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.ДокументыФизическихЛиц КАК ДокументыФизическихЛиц
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ЗаявкиНаЦелевоеОбучение КАК ЗаявкаНаЦелевоеОбучение
+			ПО (ЗаявкаНаЦелевоеОбучение.Документ = ДокументыФизическихЛиц.Ссылка)
+		ПО ДокументыФизическихЛицРеквизиты.Ссылка = ДокументыФизическихЛиц.Ссылка
+ГДЕ
+	ДокументыФизическихЛиц.ТипДокумента = ЗНАЧЕНИЕ(Справочник.ТипыДокументовФизическихЛиц.ЗаявкаНаЦелевоеОбучение)
+	И НЕ ДокументыФизическихЛиц.ПометкаУдаления
+
+СГРУППИРОВАТЬ ПО
+	ДокументыФизическихЛиц.Ссылка,
+	ДокументыФизическихЛиц.Дата,
+	ДокументыФизическихЛиц.ФизЛицо,
+	ДокументыФизическихЛиц.ИсточникДанных,
+	ЗаявкаНаЦелевоеОбучение.Документ ЕСТЬ NULL,
+	ВЫБОР
+		КОГДА ДокументыФизическихЛицРеквизиты.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДокументов.Работодатель)
+			ТОГДА ДокументыФизическихЛицРеквизиты.Значение
+		ИНАЧЕ НЕОПРЕДЕЛЕНО
+	КОНЕЦ
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	КонкурсныеГруппы.Филиал КАК Филиал,
+	КонкурсныеГруппы.Ссылка КАК КонкурснаяГруппа,
+	ДокументыЗаявкаНаЦО.ФизЛицо КАК Абитуриент,
+	ДокументыЗаявкаНаЦО.Дата КАК ДатаЗаявки,
+	ДокументыЗаявкаНаЦО.ПоданоВузом КАК ПоданоВузом,
+	ДокументыЗаявкаНаЦО.Заказчик КАК Заказчик,
+	МАКСИМУМ(КонкурсныеГруппыНаправляющиеОрганизации.НомерПредложенияЗаказчика) КАК НомерПредложенияЗаказчика,
+	МАКСИМУМ(КонкурсныеГруппыНаправляющиеОрганизации.ДатаПредложенияЗаказчика) КАК ДатаПредложенияЗаказчика,
+	МАКСИМУМ(КонкурсныеГруппыНаправляющиеОрганизации.ПланПриема) КАК ПланПриема,
+	МАКСИМУМ(КонкурсныеГруппыНаправляющиеОрганизации.КвотаДетализирована) КАК КвотаДетализирована,
+	ДокументыЗаявкаНаЦО.Работодатель КАК Работодатель,
+	ДокументыЗаявкаНаЦО.НеДействующий КАК НеДействующий
+ИЗ
+	ДокументыЗаявкаНаЦО КАК ДокументыЗаявкаНаЦО
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Справочник.КонкурсныеГруппы КАК КонкурсныеГруппы
+			ЛЕВОЕ СОЕДИНЕНИЕ Справочник.КонкурсныеГруппы.НаправляющиеОрганизации КАК КонкурсныеГруппыНаправляющиеОрганизации
+			ПО (КонкурсныеГруппыНаправляющиеОрганизации.Ссылка = КонкурсныеГруппы.Ссылка)
+		ПО ДокументыЗаявкаНаЦО.КонкурснаяГруппа = КонкурсныеГруппы.Ссылка
+
+СГРУППИРОВАТЬ ПО
+	КонкурсныеГруппы.Филиал,
+	КонкурсныеГруппы.Ссылка,
+	ДокументыЗаявкаНаЦО.ФизЛицо,
+	ДокументыЗаявкаНаЦО.Дата,
+	ДокументыЗаявкаНаЦО.ПоданоВузом,
+	ДокументыЗаявкаНаЦО.Заказчик,
+	ДокументыЗаявкаНаЦО.НеДействующий,
+	ДокументыЗаявкаНаЦО.Работодатель</query>
+	</dataSet>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Филиал</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>ef02a18a-a8e2-4ea6-8cde-24a6ce7999e8</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">КонкурснаяГруппа</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>aaf4ce6e-fa78-43a9-837b-7a9fa8d79f4d</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Заказчик</dcsset:left>
+					<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+					<dcsset:userSettingID>3c024da2-2da2-4aba-91d9-08b8477ed7da</dcsset:userSettingID>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection/>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">НеДействующий</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>Шрифт</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Филиал</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>КонкурснаяГруппа</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>Абитуриент</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>ДатаЗаявки</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>ПоданоВузом</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>Заказчик</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>Работодатель</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>НомерПредложенияЗаказчика</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>ДатаПредложенияЗаказчика</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>ПланПриема</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>КвотаДетализирована</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

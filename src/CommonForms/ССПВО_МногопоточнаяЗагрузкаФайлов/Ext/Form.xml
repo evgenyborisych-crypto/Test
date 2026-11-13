@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<LabelDecoration name="ОписаниеОпции" id="10">
+			<Width>50</Width>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>3</Height>
+			<HorizontalStretch>false</HorizontalStretch>
+			<Title formatted="true">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>&lt;fontsize 10&gt;&lt;color #ff00ff&gt;Многопоточная загрузка файлов является дополнительной опцией к функционалу "Отложенной загрузки файлов", выполняется в рамках регламентного задания «&lt;/&gt;&lt;/&gt;&lt;fontsize 10&gt;&lt;color #ff00ff&gt;(ССПВО) &lt;/&gt;&lt;/&gt;&lt;fontsize 10&gt;&lt;color #ff00ff&gt;Отложенная загрузка файлов».&lt;/&gt;&lt;/&gt;</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ОписаниеОпцииКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ОписаниеОпцииРасширеннаяПодсказка" id="12"/>
+		</LabelDecoration>
+		<CheckBoxField name="ССПВО_МногопоточнаяЗагрузкаФайлов" id="1">
+			<DataPath>НаборКонстант.ССПВО_МногопоточнаяЗагрузкаФайлов</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Включить многопоточную загрузку файлов</v8:content>
+				</v8:item>
+			</Title>
+			<TitleLocation>Right</TitleLocation>
+			<ToolTipRepresentation>ShowTop</ToolTipRepresentation>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>CheckBox</CheckBoxType>
+			<ContextMenu name="ССПВО_МногопоточнаяЗагрузкаФайловКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ССПВО_МногопоточнаяЗагрузкаФайловРасширеннаяПодсказка" id="3"/>
+		</CheckBoxField>
+		<InputField name="ССПВО_МногопоточнаяЗагрузкаФайловКоличествоПотоков" id="4">
+			<DataPath>НаборКонстант.ССПВО_МногопоточнаяЗагрузкаФайловКоличествоПотоков</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество потоков</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalAlign>Center</HorizontalAlign>
+			<EditMode>EnterOnInput</EditMode>
+			<Width>5</Width>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<SpinButton>true</SpinButton>
+			<ContextMenu name="ССПВО_МногопоточнаяЗагрузкаФайловКоличествоПотоковКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ССПВО_МногопоточнаяЗагрузкаФайловКоличествоПотоковРасширеннаяПодсказка" id="6"/>
+			<Events>
+				<Event name="OnChange">ССПВО_МногопоточнаяЗагрузкаФайловДФЛКоличествоПотоковПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="ССПВО_МногопоточнаяЗагрузкаФайловКоличествоФайловВПотоке" id="7">
+			<DataPath>НаборКонстант.ССПВО_МногопоточнаяЗагрузкаФайловКоличествоФайловВПотоке</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество файлов в потоке</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Если "0", тогда общее количество ожидающих загрузку файлов распределяется равномерно на каждый поток.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ToolTipRepresentation>ShowRight</ToolTipRepresentation>
+			<HorizontalAlign>Center</HorizontalAlign>
+			<EditMode>EnterOnInput</EditMode>
+			<Width>5</Width>
+			<SpinButton>true</SpinButton>
+			<ContextMenu name="ССПВО_МногопоточнаяЗагрузкаФайловКоличествоФайловВПотокеКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ССПВО_МногопоточнаяЗагрузкаФайловКоличествоФайловВПотокеРасширеннаяПодсказка" id="9"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="НаборКонстант" id="1">
+			<Type>
+				<v8:Type>cfg:ConstantsSet</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>НаборКонстант.Адрес</Field>
+				<Field>НаборКонстант.Месторасположение</Field>
+				<Field>НаборКонстант.НаименованиеМинистерства</Field>
+				<Field>НаборКонстант.НомерАккредитации</Field>
+				<Field>НаборКонстант.НомерЛицензии</Field>
+				<Field>НаборКонстант.ПрефиксУзлаРаспределеннойИнформационнойБазы</Field>
+				<Field>НаборКонстант.Телефон</Field>
+				<Field>НаборКонстант.ЧислоДнейПроверкиПриказов</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+</Form>

@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="ДоговорОбучения" id="1">
+			<DataPath>Запись.ДоговорОбучения</DataPath>
+			<ContextMenu name="ДоговорОбученияКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ДоговорОбученияРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="ТипДокумента" id="4">
+			<DataPath>Запись.ТипДокумента</DataPath>
+			<ContextMenu name="ТипДокументаКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ТипДокументаРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<UsualGroup name="ГруппаСкан" id="28">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа скан</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа скан</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаСканРасширеннаяПодсказка" id="29"/>
+			<ChildItems>
+				<InputField name="СканПК" id="7">
+					<DataPath>Запись.СканПК</DataPath>
+					<ContextMenu name="СканПККонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="СканПКРасширеннаяПодсказка" id="9"/>
+					<Events>
+						<Event name="OnChange">СканПКПриИзменении</Event>
+						<Event name="StartChoice">СканПКНачалоВыбора</Event>
+					</Events>
+				</InputField>
+				<InputField name="НомерВерсии" id="10">
+					<DataPath>Запись.НомерВерсии</DataPath>
+					<ContextMenu name="НомерВерсииКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="НомерВерсииРасширеннаяПодсказка" id="12"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ДатаОтправки" id="25">
+			<DataPath>Запись.ДатаОтправки</DataPath>
+			<ContextMenu name="ДатаОтправкиКонтекстноеМеню" id="26"/>
+			<ExtendedTooltip name="ДатаОтправкиРасширеннаяПодсказка" id="27"/>
+		</InputField>
+		<UsualGroup name="ГруппаАбитуриент" id="30">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Абитуриент</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа абитуриент</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="ГруппаАбитуриентРасширеннаяПодсказка" id="31"/>
+			<ChildItems>
+				<InputField name="ПринятоАбитуриентом" id="13">
+					<DataPath>Запись.ПринятоАбитуриентом</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Принято</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПринятоАбитуриентомКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="ПринятоАбитуриентомРасширеннаяПодсказка" id="15"/>
+				</InputField>
+				<InputField name="ДатаОтветаАбитуриента" id="19">
+					<DataPath>Запись.ДатаОтветаАбитуриента</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата ответа</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДатаОтветаАбитуриентаКонтекстноеМеню" id="20"/>
+					<ExtendedTooltip name="ДатаОтветаАбитуриентаРасширеннаяПодсказка" id="21"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаЗаказчик" id="32">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заказчик</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа абитуриент</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="ГруппаЗаказчикРасширеннаяПодсказка" id="33"/>
+			<ChildItems>
+				<InputField name="ПринятоЗаказчиком" id="16">
+					<DataPath>Запись.ПринятоЗаказчиком</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Принято</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПринятоЗаказчикомКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ПринятоЗаказчикомРасширеннаяПодсказка" id="18"/>
+				</InputField>
+				<InputField name="ДатаОтветаЗаказчика" id="22">
+					<DataPath>Запись.ДатаОтветаЗаказчика</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата ответа</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ДатаОтветаЗаказчикаКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ДатаОтветаЗаказчикаРасширеннаяПодсказка" id="24"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Запись" id="1">
+			<Type>
+				<v8:Type>cfg:InformationRegisterRecordManager.ЭлектронноеЗаключениеДоговоровОбучения</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

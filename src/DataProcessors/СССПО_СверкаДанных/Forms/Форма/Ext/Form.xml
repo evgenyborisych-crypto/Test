@@ -1,0 +1,2352 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<ScalingMode>Compact</ScalingMode>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаФилиал" id="236">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа филиал</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа филиал</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ShowTitle>false</ShowTitle>
+			<BackColor>web:WhiteSmoke</BackColor>
+			<ExtendedTooltip name="ГруппаФилиалРасширеннаяПодсказка" id="237"/>
+			<ChildItems>
+				<InputField name="Филиал" id="233">
+					<DataPath>Филиал</DataPath>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<Font bold="true" kind="AutoFont"/>
+					<ContextMenu name="ФилиалКонтекстноеМеню" id="234"/>
+					<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="235"/>
+					<Events>
+						<Event name="OnChange">ФилиалПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="ГруппаСтраницы" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<Page name="ГруппаСверкаЗаявленийИСпециальностей" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сверка заявлений и специальностей</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа сверка заявлений и специальностей</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаСверкаЗаявленийИСпециальностейРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаЗагрузитьДанныеСССПО" id="44">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Загрузить (обновить) данные из файла выгрузки (*.xlsx)</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа загрузить данные СССПО</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>AlwaysHorizontal</Group>
+							<BackColor>web:WhiteSmoke</BackColor>
+							<ExtendedTooltip name="ГруппаЗагрузитьДанныеСССПОРасширеннаяПодсказка" id="45"/>
+							<ChildItems>
+								<InputField name="ПутьКФайлу" id="5">
+									<DataPath>СверкаЗаявлений_ПутьКФайлу</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Путь к файлу</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Путь к файлу выгрузки вида "Заявления_и_специальности_2025-13-08_03-08-01.xlsx" полученному из ЛК СССПО.</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ToolTipRepresentation>Button</ToolTipRepresentation>
+									<Width>1</Width>
+									<HorizontalStretch>true</HorizontalStretch>
+									<ChoiceButton>true</ChoiceButton>
+									<ContextMenu name="ПутьКФайлуКонтекстноеМеню" id="6"/>
+									<ExtendedTooltip name="ПутьКФайлуРасширеннаяПодсказка" id="7"/>
+									<Events>
+										<Event name="StartChoice">ПутьКФайлуНачалоВыбора</Event>
+									</Events>
+								</InputField>
+								<Button name="СверкаЗаявлений_ЗагрузитьДанныеСССПО" id="8">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.СверкаЗаявлений_ЗагрузитьДанныеСССПО</CommandName>
+									<BackColor>#FFCC00</BackColor>
+									<BorderColor>#666699</BorderColor>
+									<Font ref="style:TextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+									<ExtendedTooltip name="СверкаЗаявлений_ЗагрузитьДанныеСССПОРасширеннаяПодсказка" id="9"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<Pages name="ГруппаСверкаЗаявленияСпециальности" id="92">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Единые заявления абитуриентов (заявления в СССПО)</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа сверка заявления специальности</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ExtendedTooltip name="ГруппаСверкаЗаявленияСпециальностиРасширеннаяПодсказка" id="93"/>
+							<ChildItems>
+								<Page name="ЕдиныеЗаявленияАбиутриентов" id="94">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Единые заявления абитуриентов (заявления в СССПО)</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Единые заявления абиутриентов</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="ЕдиныеЗаявленияАбиутриентовРасширеннаяПодсказка" id="95"/>
+									<ChildItems>
+										<Table name="СверкаЗаявлений_ТЗЗаявления" id="10">
+											<Representation>List</Representation>
+											<ChangeRowSet>false</ChangeRowSet>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>СверкаЗаявлений_ТЗЗаявления</DataPath>
+											<CommandSet>
+												<ExcludedCommand>MoveDown</ExcludedCommand>
+												<ExcludedCommand>MoveUp</ExcludedCommand>
+											</CommandSet>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияКонтекстноеМеню" id="11"/>
+											<AutoCommandBar name="СверкаЗаявлений_ТЗЗаявленияКоманднаяПанель" id="12">
+												<ChildItems>
+													<Button name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ЗаполнитьСверкуЗаявлений" id="46">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.СверкаЗаявлений_ЗаполнитьСверкуЗаявлений</CommandName>
+														<Font ref="style:TextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ЗаполнитьСверкуЗаявленийРасширеннаяПодсказка" id="47"/>
+													</Button>
+													<ButtonGroup name="СверкаЗаявлений_ТЗЗаявленияГруппаСнятУстановитьФлажки" id="76">
+														<Title>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Сверка заявлений ТЗЗаявления группа снят установить флажки</v8:content>
+															</v8:item>
+														</Title>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияГруппаСнятУстановитьФлажкиРасширеннаяПодсказка" id="77"/>
+														<ChildItems>
+															<Button name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_УстановитьФлажки" id="78">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.СверкаЗаявлений_УстановитьФлажки</CommandName>
+																<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_УстановитьФлажкиРасширеннаяПодсказка" id="79"/>
+															</Button>
+															<Button name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_СнятьФлажки" id="80">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.СверкаЗаявлений_СнятьФлажки</CommandName>
+																<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_СнятьФлажкиРасширеннаяПодсказка" id="81"/>
+															</Button>
+														</ChildItems>
+													</ButtonGroup>
+													<Button name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ПоказатьТолькоНесопоставленные" id="57">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.СверкаЗаявлений_ПоказатьТолькоНесопоставленные</CommandName>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ПоказатьТолькоНесопоставленныеРасширеннаяПодсказка" id="58"/>
+													</Button>
+													<Button name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ПоказатьТолькоНесовпадениеСтатусов" id="71">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.СверкаЗаявлений_ПоказатьТолькоНесовпадениеСтатусов</CommandName>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ПоказатьТолькоНесовпадениеСтатусовРасширеннаяПодсказка" id="72"/>
+													</Button>
+													<Button name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ПоказатьТолькоНесовпадениеОтзывовЗаявлений" id="264">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.СверкаЗаявлений_ПоказатьТолькоНесовпадениеОтзывовЗаявлений</CommandName>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ПоказатьТолькоНесовпадениеОтзывовЗаявленийРасширеннаяПодсказка" id="265"/>
+													</Button>
+													<Popup name="СверкаЗаявлений_ТЗЗаявленияГруппаВыполнитьДляОтмеченных" id="82">
+														<Title>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Выполнить для отмеченных</v8:content>
+															</v8:item>
+														</Title>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияГруппаВыполнитьДляОтмеченныхРасширеннаяПодсказка" id="83"/>
+														<ChildItems>
+															<Button name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_УстановитьВЕДЗИсточникУказанныйВСССПО" id="84">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.СверкаЗаявлений_УстановитьВЕДЗИсточникУказанныйВСССПО</CommandName>
+																<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_УстановитьВЕДЗИсточникУказанныйВСССПОРасширеннаяПодсказка" id="85"/>
+															</Button>
+															<Button name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ОтозватьЕДЗСПодтвержденнымОтклоняющимСтатусомСССПО" id="271">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.СверкаЗаявлений_ОтозватьЕДЗСПодтвержденнымОтклоняющимСтатусомСССПО</CommandName>
+																<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ОтозватьЕДЗСПодтвержденнымОтклоняющимСтатусомСССПОРасширеннаяПодсказка" id="272"/>
+															</Button>
+															<Popup name="СверкаЗаявлений_ТЗЗаявленияГруппаСтатусыЗаявлений" id="86">
+																<Title>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Статусы ЕДЗ (заявлений)</v8:content>
+																	</v8:item>
+																</Title>
+																<ToolTip>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Сверка заявлений ТЗЗаявления группа статусы заявлений</v8:content>
+																	</v8:item>
+																</ToolTip>
+																<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияГруппаСтатусыЗаявленийРасширеннаяПодсказка" id="87"/>
+																<ChildItems>
+																	<Button name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ПодтвердитьСтатусы" id="88">
+																		<Type>CommandBarButton</Type>
+																		<CommandName>Form.Command.СверкаЗаявлений_ПодтвердитьСтатусы</CommandName>
+																		<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_ПодтвердитьСтатусыРасширеннаяПодсказка" id="89"/>
+																	</Button>
+																	<Button name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_УстановитьСтатусыСССПОЕслиОниСледующие" id="90">
+																		<Type>CommandBarButton</Type>
+																		<CommandName>Form.Command.СверкаЗаявлений_УстановитьСтатусыСССПОЕслиОниСледующие</CommandName>
+																		<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_УстановитьСтатусыСССПОЕслиОниСледующиеРасширеннаяПодсказка" id="91"/>
+																	</Button>
+																</ChildItems>
+															</Popup>
+														</ChildItems>
+													</Popup>
+												</ChildItems>
+											</AutoCommandBar>
+											<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияРасширеннаяПодсказка" id="13"/>
+											<SearchStringAddition name="СверкаЗаявлений_ТЗЗаявленияСтрокаПоиска" id="14">
+												<AdditionSource>
+													<Item>СверкаЗаявлений_ТЗЗаявления</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияСтрокаПоискаКонтекстноеМеню" id="15"/>
+												<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСтрокаПоискаРасширеннаяПодсказка" id="16"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="СверкаЗаявлений_ТЗЗаявленияСостояниеПросмотра" id="17">
+												<AdditionSource>
+													<Item>СверкаЗаявлений_ТЗЗаявления</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияСостояниеПросмотраКонтекстноеМеню" id="18"/>
+												<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСостояниеПросмотраРасширеннаяПодсказка" id="19"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="СверкаЗаявлений_ТЗЗаявленияУправлениеПоиском" id="20">
+												<AdditionSource>
+													<Item>СверкаЗаявлений_ТЗЗаявления</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияУправлениеПоискомКонтекстноеМеню" id="21"/>
+												<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияУправлениеПоискомРасширеннаяПодсказка" id="22"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<CheckBoxField name="СверкаЗаявлений_ТЗЗаявленияОтметка" id="73">
+													<DataPath>СверкаЗаявлений_ТЗЗаявления.Отметка</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<EditMode>EnterOnInput</EditMode>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияОтметкаКонтекстноеМеню" id="74"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияОтметкаРасширеннаяПодсказка" id="75"/>
+												</CheckBoxField>
+												<InputField name="СверкаЗаявлений_ТЗЗаявленияИС_ЕДЗФилиал" id="51">
+													<DataPath>СверкаЗаявлений_ТЗЗаявления.ИС_ЕДЗ.Филиал</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>(ИС) Филиал</v8:content>
+														</v8:item>
+													</Title>
+													<TitleBackColor>#FFFF99</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<DropListButton>false</DropListButton>
+													<ChoiceButton>false</ChoiceButton>
+													<ClearButton>false</ClearButton>
+													<SpinButton>false</SpinButton>
+													<OpenButton>true</OpenButton>
+													<CreateButton>false</CreateButton>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<TextEdit>false</TextEdit>
+													<BorderColor>#808080</BorderColor>
+													<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+													<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияИС_ЕДЗФилиалКонтекстноеМеню" id="52"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияИС_ЕДЗФилиалРасширеннаяПодсказка" id="53"/>
+												</InputField>
+												<ColumnGroup name="СверкаЗаявлений_ТЗЗаявленияГруппаИСАбитуриентЗаявление" id="254">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗЗаявления группа ИСАбитуриент заявление</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗЗаявления группа ИСАбитуриент заявление</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияГруппаИСАбитуриентЗаявлениеРасширеннаяПодсказка" id="255"/>
+													<ChildItems>
+														<InputField name="СверкаЗаявлений_ТЗЗаявленияИС_ЕДЗАбитуриент" id="48">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления.ИС_ЕДЗ.Абитуриент</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>(ИС) Абитуриент</v8:content>
+																</v8:item>
+															</Title>
+															<TitleBackColor>#FFFF99</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<DropListButton>false</DropListButton>
+															<ChoiceButton>false</ChoiceButton>
+															<ClearButton>false</ClearButton>
+															<SpinButton>false</SpinButton>
+															<OpenButton>true</OpenButton>
+															<CreateButton>false</CreateButton>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<TextEdit>false</TextEdit>
+															<BorderColor>#808080</BorderColor>
+															<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияИС_ЕДЗАбитуриентКонтекстноеМеню" id="49"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияИС_ЕДЗАбитуриентРасширеннаяПодсказка" id="50"/>
+														</InputField>
+														<InputField name="СверкаЗаявлений_ТЗЗаявленияИС_ЕДЗ" id="23">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления.ИС_ЕДЗ</DataPath>
+															<TitleBackColor>#FFFF99</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<DropListButton>false</DropListButton>
+															<ChoiceButton>false</ChoiceButton>
+															<ClearButton>false</ClearButton>
+															<SpinButton>false</SpinButton>
+															<OpenButton>true</OpenButton>
+															<CreateButton>false</CreateButton>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<TextEdit>false</TextEdit>
+															<BorderColor>#808080</BorderColor>
+															<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияИС_ЕДЗКонтекстноеМеню" id="24"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияИС_ЕДЗРасширеннаяПодсказка" id="25"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="СверкаЗаявлений_ТЗЗаявленияГруппаИСОтзыв" id="258">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗЗаявления группа ИСОтзыв</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗЗаявления группа ИСОтзыв</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияГруппаИСОтзывРасширеннаяПодсказка" id="259"/>
+													<ChildItems>
+														<CheckBoxField name="СверкаЗаявлений_ТЗЗаявленияИС_Отозвано" id="238">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления.ИС_Отозвано</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>#FFFF99</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<CheckBoxType>Auto</CheckBoxType>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияИС_ОтозваноКонтекстноеМеню" id="239"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияИС_ОтозваноРасширеннаяПодсказка" id="240"/>
+														</CheckBoxField>
+														<InputField name="СверкаЗаявлений_ТЗЗаявленияИС_ДатаОтзыва" id="241">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления.ИС_ДатаОтзыва</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>#FFFF99</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияИС_ДатаОтзываКонтекстноеМеню" id="242"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияИС_ДатаОтзываРасширеннаяПодсказка" id="243"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="СверкаЗаявлений_ТЗЗаявленияГруппаИССтатус" id="256">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗЗаявления группа ИССтатус</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗЗаявления группа ИССтатус</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияГруппаИССтатусРасширеннаяПодсказка" id="257"/>
+													<ChildItems>
+														<InputField name="СверкаЗаявлений_ТЗЗаявленияИС_Статус" id="62">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления.ИС_Статус</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>#FFFF99</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<BorderColor>#808080</BorderColor>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияИС_СтатусКонтекстноеМеню" id="63"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияИС_СтатусРасширеннаяПодсказка" id="64"/>
+														</InputField>
+														<CheckBoxField name="СверкаЗаявлений_ТЗЗаявленияИС_СтатусПодтвержден" id="65">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления.ИС_СтатусПодтвержден</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>#FFFF99</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<CheckBoxType>Auto</CheckBoxType>
+															<BorderColor>#808080</BorderColor>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияИС_СтатусПодтвержденКонтекстноеМеню" id="66"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияИС_СтатусПодтвержденРасширеннаяПодсказка" id="67"/>
+														</CheckBoxField>
+													</ChildItems>
+												</ColumnGroup>
+												<InputField name="СверкаЗаявлений_ТЗЗаявленияИС_Источник" id="59">
+													<DataPath>СверкаЗаявлений_ТЗЗаявления.ИС_Источник</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<TitleBackColor>#FFFF99</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<BorderColor>#808080</BorderColor>
+													<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияИС_ИсточникКонтекстноеМеню" id="60"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияИС_ИсточникРасширеннаяПодсказка" id="61"/>
+												</InputField>
+												<InputField name="СверкаЗаявлений_ТЗЗаявленияСССПО_Абитуриент" id="32">
+													<DataPath>СверкаЗаявлений_ТЗЗаявления.СССПО_Абитуриент</DataPath>
+													<TitleBackColor>web:LightBlue</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<DropListButton>false</DropListButton>
+													<ChoiceButton>false</ChoiceButton>
+													<ClearButton>false</ClearButton>
+													<SpinButton>false</SpinButton>
+													<OpenButton>true</OpenButton>
+													<CreateButton>false</CreateButton>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<TextEdit>false</TextEdit>
+													<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+													<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияСССПО_АбитуриентКонтекстноеМеню" id="33"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСССПО_АбитуриентРасширеннаяПодсказка" id="34"/>
+												</InputField>
+												<ColumnGroup name="СверкаЗаявлений_ТЗЗаявленияГруппаСССПОIDПоступающегоIDЗаявления" id="260">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗЗаявления группа СССПОIDПоступающего IDЗаявления</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗЗаявления группа СССПОIDПоступающего IDЗаявления</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияГруппаСССПОIDПоступающегоIDЗаявленияРасширеннаяПодсказка" id="261"/>
+													<ChildItems>
+														<InputField name="СверкаЗаявлений_ТЗЗаявленияСССПО_ID_ПрофиляПоступающего" id="29">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления.СССПО_ID_ПрофиляПоступающего</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>web:LightBlue</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияСССПО_ID_ПрофиляПоступающегоКонтекстноеМеню" id="30"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСССПО_ID_ПрофиляПоступающегоРасширеннаяПодсказка" id="31"/>
+														</InputField>
+														<InputField name="СверкаЗаявлений_ТЗЗаявленияСССПО_ID_Заявления" id="26">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления.СССПО_ID_Заявления</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>web:LightBlue</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияСССПО_ID_ЗаявленияКонтекстноеМеню" id="27"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСССПО_ID_ЗаявленияРасширеннаяПодсказка" id="28"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+												<InputField name="СверкаЗаявлений_ТЗЗаявленияСССПО_СтатусЗаявления" id="68">
+													<DataPath>СверкаЗаявлений_ТЗЗаявления.СССПО_СтатусЗаявления</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<TitleBackColor>web:LightBlue</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияСССПО_СтатусЗаявленияКонтекстноеМеню" id="69"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСССПО_СтатусЗаявленияРасширеннаяПодсказка" id="70"/>
+												</InputField>
+												<InputField name="СверкаЗаявлений_ТЗЗаявленияСССПО_Источник" id="35">
+													<DataPath>СверкаЗаявлений_ТЗЗаявления.СССПО_Источник</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<TitleBackColor>web:LightBlue</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияСССПО_ИсточникКонтекстноеМеню" id="36"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСССПО_ИсточникРасширеннаяПодсказка" id="37"/>
+												</InputField>
+												<ColumnGroup name="СверкаЗаявлений_ТЗЗаявленияГруппаСССПОДаты" id="262">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗЗаявления группа СССПОДаты</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗЗаявления группа СССПОДаты</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияГруппаСССПОДатыРасширеннаяПодсказка" id="263"/>
+													<ChildItems>
+														<InputField name="СверкаЗаявлений_ТЗЗаявленияСССПО_ДатаРегистрации" id="38">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления.СССПО_ДатаРегистрации</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>web:LightBlue</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияСССПО_ДатаРегистрацииКонтекстноеМеню" id="39"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСССПО_ДатаРегистрацииРасширеннаяПодсказка" id="40"/>
+														</InputField>
+														<InputField name="СверкаЗаявлений_ТЗЗаявленияСССПО_ДатаИзменения" id="41">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления.СССПО_ДатаИзменения</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>web:LightBlue</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявленияСССПО_ДатаИзмененияКонтекстноеМеню" id="42"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСССПО_ДатаИзмененияРасширеннаяПодсказка" id="43"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+											</ChildItems>
+										</Table>
+										<UsualGroup name="ГруппаСверкаЕДЗИтоги" id="104">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа сверка ЕДЗ итоги</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа сверка ЕДЗИтоги</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаСверкаЕДЗИтогиРасширеннаяПодсказка" id="105"/>
+											<ChildItems>
+												<UsualGroup name="Группа1" id="106">
+													<Group>AlwaysHorizontal</Group>
+													<ShowTitle>false</ShowTitle>
+													<BackColor>web:WhiteSmoke</BackColor>
+													<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="107"/>
+													<ChildItems>
+														<LabelField name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсего" id="98">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления_КоличествоВсего</DataPath>
+															<HorizontalAlign>Left</HorizontalAlign>
+															<Width>5</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<Format>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>ЧН=0; ЧГ=0</v8:content>
+																</v8:item>
+															</Format>
+															<Font bold="true" kind="AutoFont"/>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоКонтекстноеМеню" id="99"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоРасширеннаяПодсказка" id="100"/>
+														</LabelField>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_КоличествоВсегоНесопоставленоГруппа" id="108">
+													<Group>AlwaysHorizontal</Group>
+													<ShowTitle>false</ShowTitle>
+													<BackColor>web:WhiteSmoke</BackColor>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_КоличествоВсегоНесопоставленоГруппаРасширеннаяПодсказка" id="109"/>
+													<ChildItems>
+														<LabelField name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесопоставлено" id="101">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесопоставлено</DataPath>
+															<HorizontalAlign>Left</HorizontalAlign>
+															<Width>5</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<Format>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>ЧН=нет; ЧГ=0</v8:content>
+																</v8:item>
+															</Format>
+															<TextColor>#FF0000</TextColor>
+															<Font bold="true" kind="AutoFont"/>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесопоставленоКонтекстноеМеню" id="102"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесопоставленоРасширеннаяПодсказка" id="103"/>
+														</LabelField>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_КоличествоВсегоНесовпаденийСтатусовГруппа" id="110">
+													<Group>AlwaysHorizontal</Group>
+													<ShowTitle>false</ShowTitle>
+													<BackColor>web:WhiteSmoke</BackColor>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_КоличествоВсегоНесовпаденийСтатусовГруппаРасширеннаяПодсказка" id="111"/>
+													<ChildItems>
+														<LabelField name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесовпаденийСтатусов" id="112">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесовпаденийСтатусов</DataPath>
+															<HorizontalAlign>Left</HorizontalAlign>
+															<Width>5</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<Format>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>ЧН=нет; ЧГ=0</v8:content>
+																</v8:item>
+															</Format>
+															<TextColor>#FF0000</TextColor>
+															<Font bold="true" kind="AutoFont"/>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесовпаденийСтатусовКонтекстноеМеню" id="113"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесовпаденийСтатусовРасширеннаяПодсказка" id="114"/>
+														</LabelField>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_КоличествоВсегоНесовпаденийОтзывовЗаявленийГруппа" id="266">
+													<Group>AlwaysHorizontal</Group>
+													<ShowTitle>false</ShowTitle>
+													<BackColor>web:WhiteSmoke</BackColor>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявленияСверкаЗаявлений_КоличествоВсегоНесовпаденийОтзывовЗаявленийГруппаРасширеннаяПодсказка" id="267"/>
+													<ChildItems>
+														<LabelField name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесовпаденийОтзывовЗаявлений" id="268">
+															<DataPath>СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесовпаденийОтзывовЗаявлений</DataPath>
+															<HorizontalAlign>Left</HorizontalAlign>
+															<Width>5</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<TextColor>#FF0000</TextColor>
+															<Font ref="style:TextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+															<ContextMenu name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесовпаденийОтзывовЗаявленийКонтекстноеМеню" id="269"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесовпаденийОтзывовЗаявленийРасширеннаяПодсказка" id="270"/>
+														</LabelField>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</Page>
+								<Page name="Заявления" id="96">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Заявления (специальности в СССПО)</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Заявления</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="ЗаявленияРасширеннаяПодсказка" id="97"/>
+									<ChildItems>
+										<Table name="СверкаЗаявлений_ТЗСпециальности" id="115">
+											<Representation>List</Representation>
+											<ChangeRowSet>false</ChangeRowSet>
+											<AutoInsertNewRow>true</AutoInsertNewRow>
+											<EnableStartDrag>true</EnableStartDrag>
+											<EnableDrag>true</EnableDrag>
+											<DataPath>СверкаЗаявлений_ТЗСпециальности</DataPath>
+											<CommandSet>
+												<ExcludedCommand>MoveDown</ExcludedCommand>
+												<ExcludedCommand>MoveUp</ExcludedCommand>
+											</CommandSet>
+											<RowFilter xsi:nil="true"/>
+											<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиКонтекстноеМеню" id="116"/>
+											<AutoCommandBar name="СверкаЗаявлений_ТЗСпециальностиКоманднаяПанель" id="117">
+												<ChildItems>
+													<Button name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_ЗаполнитьСверкуСпециальностей" id="173">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.СверкаЗаявлений_ЗаполнитьСверкуСпециальностей</CommandName>
+														<Font ref="style:TextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_ЗаполнитьСверкуСпециальностейРасширеннаяПодсказка" id="174"/>
+													</Button>
+													<ButtonGroup name="СверкаЗаявлений_ТЗСпециальностиГруппаСнятьУстановитьФлажки" id="207">
+														<Title>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Сверка заявлений ТЗСпециальности группа снять установить флажки</v8:content>
+															</v8:item>
+														</Title>
+														<ToolTip>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Сверка заявлений ТЗСпециальности группа снять установить флажки</v8:content>
+															</v8:item>
+														</ToolTip>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиГруппаСнятьУстановитьФлажкиРасширеннаяПодсказка" id="208"/>
+														<ChildItems>
+															<Button name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_СпециальностиУстановитьФлажки" id="209">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.СверкаЗаявлений_СпециальностиУстановитьФлажки</CommandName>
+																<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_СпециальностиУстановитьФлажкиРасширеннаяПодсказка" id="210"/>
+															</Button>
+															<Button name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_СпециальностиСнятьФлажки" id="211">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.СверкаЗаявлений_СпециальностиСнятьФлажки</CommandName>
+																<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_СпециальностиСнятьФлажкиРасширеннаяПодсказка" id="212"/>
+															</Button>
+														</ChildItems>
+													</ButtonGroup>
+													<Button name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_ПоказатьТолькоНесопоставленные" id="213">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.СверкаЗаявлений_СпециальностиПоказатьТолькоНесопоставленные</CommandName>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_ПоказатьТолькоНесопоставленныеРасширеннаяПодсказка" id="214"/>
+													</Button>
+													<Button name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_ПоказатьТолькоНесовпадениеСтатусов" id="215">
+														<Type>CommandBarButton</Type>
+														<CommandName>Form.Command.СверкаЗаявлений_СпециальностиПоказатьТолькоНесовпадениеСтатусов</CommandName>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_ПоказатьТолькоНесовпадениеСтатусовРасширеннаяПодсказка" id="216"/>
+													</Button>
+													<Button name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_ПоказатьТолькоНесовпадениеОтзывовЗаявлений" id="278">
+														<Type>CommandBarButton</Type>
+														<Visible>false</Visible>
+														<CommandName>Form.Command.СверкаЗаявлений_ПоказатьТолькоНесовпадениеОтзывовЗаявлений</CommandName>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_ПоказатьТолькоНесовпадениеОтзывовЗаявленийРасширеннаяПодсказка" id="279"/>
+													</Button>
+													<Popup name="СверкаЗаявлений_ТЗСпециальностиГруппаВыполнитьДляОтмеченных" id="217">
+														<Title>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Выполнить для отмеченных</v8:content>
+															</v8:item>
+														</Title>
+														<ToolTip>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Сверка заявлений ТЗСпециальности группа выполнить для отмеченных</v8:content>
+															</v8:item>
+														</ToolTip>
+														<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиГруппаВыполнитьДляОтмеченныхРасширеннаяПодсказка" id="218"/>
+														<ChildItems>
+															<Button name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_СпециальностиУстановитьВЕДЗИсточникУказанныйВСССПО" id="219">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.СверкаЗаявлений_СпециальностиУстановитьВЕДЗИсточникУказанныйВСССПО</CommandName>
+																<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_СпециальностиУстановитьВЕДЗИсточникУказанныйВСССПОРасширеннаяПодсказка" id="220"/>
+															</Button>
+															<Popup name="СверкаЗаявлений_ТЗСпециальностиГруппаСтатусыЗаявлений" id="221">
+																<Title>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Статусы заявлений (специальностей)</v8:content>
+																	</v8:item>
+																</Title>
+																<ToolTip>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Сверка заявлений ТЗСпециальности группа статусы заявлений</v8:content>
+																	</v8:item>
+																</ToolTip>
+																<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиГруппаСтатусыЗаявленийРасширеннаяПодсказка" id="222"/>
+																<ChildItems>
+																	<Button name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_СпециальностиПодтвердитьСтатусы" id="229">
+																		<Type>CommandBarButton</Type>
+																		<CommandName>Form.Command.СверкаЗаявлений_СпециальностиПодтвердитьСтатусы</CommandName>
+																		<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_СпециальностиПодтвердитьСтатусыРасширеннаяПодсказка" id="230"/>
+																	</Button>
+																	<Button name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_СпециальностьУстановитьСтатусыСССПОЕслиОниСледующие" id="231">
+																		<Type>CommandBarButton</Type>
+																		<CommandName>Form.Command.СверкаЗаявлений_СпециальностьУстановитьСтатусыСССПОЕслиОниСледующие</CommandName>
+																		<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_СпециальностьУстановитьСтатусыСССПОЕслиОниСледующиеРасширеннаяПодсказка" id="232"/>
+																	</Button>
+																</ChildItems>
+															</Popup>
+														</ChildItems>
+													</Popup>
+												</ChildItems>
+											</AutoCommandBar>
+											<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиРасширеннаяПодсказка" id="118"/>
+											<SearchStringAddition name="СверкаЗаявлений_ТЗСпециальностиСтрокаПоиска" id="119">
+												<AdditionSource>
+													<Item>СверкаЗаявлений_ТЗСпециальности</Item>
+													<Type>SearchStringRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиСтрокаПоискаКонтекстноеМеню" id="120"/>
+												<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСтрокаПоискаРасширеннаяПодсказка" id="121"/>
+											</SearchStringAddition>
+											<ViewStatusAddition name="СверкаЗаявлений_ТЗСпециальностиСостояниеПросмотра" id="122">
+												<AdditionSource>
+													<Item>СверкаЗаявлений_ТЗСпециальности</Item>
+													<Type>ViewStatusRepresentation</Type>
+												</AdditionSource>
+												<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиСостояниеПросмотраКонтекстноеМеню" id="123"/>
+												<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСостояниеПросмотраРасширеннаяПодсказка" id="124"/>
+											</ViewStatusAddition>
+											<SearchControlAddition name="СверкаЗаявлений_ТЗСпециальностиУправлениеПоиском" id="125">
+												<AdditionSource>
+													<Item>СверкаЗаявлений_ТЗСпециальности</Item>
+													<Type>SearchControl</Type>
+												</AdditionSource>
+												<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиУправлениеПоискомКонтекстноеМеню" id="126"/>
+												<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиУправлениеПоискомРасширеннаяПодсказка" id="127"/>
+											</SearchControlAddition>
+											<ChildItems>
+												<CheckBoxField name="СверкаЗаявлений_ТЗСпециальностиОтметка" id="170">
+													<DataPath>СверкаЗаявлений_ТЗСпециальности.Отметка</DataPath>
+													<TitleLocation>None</TitleLocation>
+													<EditMode>EnterOnInput</EditMode>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиОтметкаКонтекстноеМеню" id="171"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиОтметкаРасширеннаяПодсказка" id="172"/>
+												</CheckBoxField>
+												<InputField name="СверкаЗаявлений_ТЗСпециальностиИС_ЗаявлениеФилиал" id="201">
+													<DataPath>СверкаЗаявлений_ТЗСпециальности.ИС_Заявление.Филиал</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>(ИС) Филиал</v8:content>
+														</v8:item>
+													</Title>
+													<TitleBackColor>#FFFF99</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<DropListButton>false</DropListButton>
+													<ChoiceButton>false</ChoiceButton>
+													<ClearButton>false</ClearButton>
+													<SpinButton>false</SpinButton>
+													<OpenButton>true</OpenButton>
+													<CreateButton>false</CreateButton>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<TextEdit>false</TextEdit>
+													<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+													<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиИС_ЗаявлениеФилиалКонтекстноеМеню" id="202"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиИС_ЗаявлениеФилиалРасширеннаяПодсказка" id="203"/>
+												</InputField>
+												<ColumnGroup name="СверкаЗаявлений_ТЗСпециальностиГруппаИСАбитуриентЗаявление" id="248">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности группа ИСАбитуриент заявление</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности группа ИСАбитуриент заявление</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиГруппаИСАбитуриентЗаявлениеРасширеннаяПодсказка" id="249"/>
+													<ChildItems>
+														<InputField name="СверкаЗаявлений_ТЗСпециальностиИС_ЗаявлениеАбитуриент" id="204">
+															<DataPath>СверкаЗаявлений_ТЗСпециальности.ИС_Заявление.Абитуриент</DataPath>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>(ИС) Абитуриент</v8:content>
+																</v8:item>
+															</Title>
+															<TitleBackColor>#FFFF99</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<DropListButton>false</DropListButton>
+															<ChoiceButton>false</ChoiceButton>
+															<ClearButton>false</ClearButton>
+															<SpinButton>false</SpinButton>
+															<OpenButton>true</OpenButton>
+															<CreateButton>false</CreateButton>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<TextEdit>false</TextEdit>
+															<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+															<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиИС_ЗаявлениеАбитуриентКонтекстноеМеню" id="205"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиИС_ЗаявлениеАбитуриентРасширеннаяПодсказка" id="206"/>
+														</InputField>
+														<InputField name="СверкаЗаявлений_ТЗСпециальностиИС_Заявление" id="128">
+															<DataPath>СверкаЗаявлений_ТЗСпециальности.ИС_Заявление</DataPath>
+															<TitleBackColor>#FFFF99</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<DropListButton>false</DropListButton>
+															<ChoiceButton>false</ChoiceButton>
+															<ClearButton>false</ClearButton>
+															<SpinButton>false</SpinButton>
+															<OpenButton>true</OpenButton>
+															<CreateButton>false</CreateButton>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<TextEdit>false</TextEdit>
+															<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+															<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиИС_ЗаявлениеКонтекстноеМеню" id="129"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиИС_ЗаявлениеРасширеннаяПодсказка" id="130"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+												<ColumnGroup name="СверкаЗаявлений_ТЗСпециальностиГруппаИССтатус" id="244">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности группа ИССтатус</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности группа ИССтатус</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиГруппаИССтатусРасширеннаяПодсказка" id="245"/>
+													<ChildItems>
+														<InputField name="СверкаЗаявлений_ТЗСпециальностиИС_Статус" id="143">
+															<DataPath>СверкаЗаявлений_ТЗСпециальности.ИС_Статус</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>#FFFF99</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиИС_СтатусКонтекстноеМеню" id="144"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиИС_СтатусРасширеннаяПодсказка" id="145"/>
+														</InputField>
+														<ColumnGroup name="СверкаЗаявлений_ТЗСпециальностиГруппаИССтатусПодтвержденКомментарий" id="246">
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Сверка заявлений ТЗСпециальности группа ИССтатус подтвержден комментарий</v8:content>
+																</v8:item>
+															</Title>
+															<ToolTip>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Сверка заявлений ТЗСпециальности группа ИССтатус подтвержден комментарий</v8:content>
+																</v8:item>
+															</ToolTip>
+															<Group>Horizontal</Group>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиГруппаИССтатусПодтвержденКомментарийРасширеннаяПодсказка" id="247"/>
+															<ChildItems>
+																<CheckBoxField name="СверкаЗаявлений_ТЗСпециальностиИС_СтатусПодтвержден" id="149">
+																	<DataPath>СверкаЗаявлений_ТЗСпециальности.ИС_СтатусПодтвержден</DataPath>
+																	<ReadOnly>true</ReadOnly>
+																	<TitleBackColor>#FFFF99</TitleBackColor>
+																	<EditMode>EnterOnInput</EditMode>
+																	<CheckBoxType>Auto</CheckBoxType>
+																	<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиИС_СтатусПодтвержденКонтекстноеМеню" id="150"/>
+																	<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиИС_СтатусПодтвержденРасширеннаяПодсказка" id="151"/>
+																</CheckBoxField>
+																<InputField name="СверкаЗаявлений_ТЗСпециальностиИС_КомментарийКСтатусу" id="223">
+																	<DataPath>СверкаЗаявлений_ТЗСпециальности.ИС_КомментарийКСтатусу</DataPath>
+																	<ReadOnly>true</ReadOnly>
+																	<TitleBackColor>#FFFF99</TitleBackColor>
+																	<EditMode>EnterOnInput</EditMode>
+																	<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+																	<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиИС_КомментарийКСтатусуКонтекстноеМеню" id="224"/>
+																	<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиИС_КомментарийКСтатусуРасширеннаяПодсказка" id="225"/>
+																</InputField>
+															</ChildItems>
+														</ColumnGroup>
+													</ChildItems>
+												</ColumnGroup>
+												<InputField name="СверкаЗаявлений_ТЗСпециальностиИС_Источник" id="155">
+													<DataPath>СверкаЗаявлений_ТЗСпециальности.ИС_Источник</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<TitleBackColor>#FFFF99</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиИС_ИсточникКонтекстноеМеню" id="156"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиИС_ИсточникРасширеннаяПодсказка" id="157"/>
+												</InputField>
+												<InputField name="СверкаЗаявлений_ТЗСпециальностиСССПО_Абитуриент" id="137">
+													<DataPath>СверкаЗаявлений_ТЗСпециальности.СССПО_Абитуриент</DataPath>
+													<TitleBackColor>web:LightBlue</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<DropListButton>false</DropListButton>
+													<ChoiceButton>false</ChoiceButton>
+													<ClearButton>false</ClearButton>
+													<SpinButton>false</SpinButton>
+													<OpenButton>true</OpenButton>
+													<CreateButton>false</CreateButton>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<TextEdit>false</TextEdit>
+													<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+													<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиСССПО_АбитуриентКонтекстноеМеню" id="138"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСССПО_АбитуриентРасширеннаяПодсказка" id="139"/>
+												</InputField>
+												<ColumnGroup name="СверкаЗаявлений_ТЗСпециальностиГруппаСССПОIDЗаявленияIDСпециальности" id="250">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности группа СССПОIDЗаявления IDСпециальности</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности группа СССПОIDЗаявления IDСпециальности</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиГруппаСССПОIDЗаявленияIDСпециальностиРасширеннаяПодсказка" id="251"/>
+													<ChildItems>
+														<InputField name="СверкаЗаявлений_ТЗСпециальностиСССПО_ID_Заявления" id="134">
+															<DataPath>СверкаЗаявлений_ТЗСпециальности.СССПО_ID_Заявления</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>web:LightBlue</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиСССПО_ID_ЗаявленияКонтекстноеМеню" id="135"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСССПО_ID_ЗаявленияРасширеннаяПодсказка" id="136"/>
+														</InputField>
+														<InputField name="СверкаЗаявлений_ТЗСпециальностиСССПО_ID_Специальности" id="140">
+															<DataPath>СверкаЗаявлений_ТЗСпециальности.СССПО_ID_Специальности</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>web:LightBlue</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиСССПО_ID_СпециальностиКонтекстноеМеню" id="141"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСССПО_ID_СпециальностиРасширеннаяПодсказка" id="142"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+												<InputField name="СверкаЗаявлений_ТЗСпециальностиСССПО_КонкурснаяГруппа" id="161">
+													<DataPath>СверкаЗаявлений_ТЗСпециальности.СССПО_КонкурснаяГруппа</DataPath>
+													<TitleBackColor>web:LightBlue</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<DropListButton>false</DropListButton>
+													<ChoiceButton>false</ChoiceButton>
+													<ClearButton>false</ClearButton>
+													<SpinButton>false</SpinButton>
+													<OpenButton>true</OpenButton>
+													<CreateButton>false</CreateButton>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<TextEdit>false</TextEdit>
+													<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+													<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиСССПО_КонкурснаяГруппаКонтекстноеМеню" id="162"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСССПО_КонкурснаяГруппаРасширеннаяПодсказка" id="163"/>
+												</InputField>
+												<ColumnGroup name="СверкаЗаявлений_ТЗСпециальностиГруппаСССПОСтатус" id="252">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности группа СССПОСтатус</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности группа СССПОСтатус</v8:content>
+														</v8:item>
+													</ToolTip>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиГруппаСССПОСтатусРасширеннаяПодсказка" id="253"/>
+													<ChildItems>
+														<InputField name="СверкаЗаявлений_ТЗСпециальностиСССПО_СтатусСпециальностиЗаявления" id="146">
+															<DataPath>СверкаЗаявлений_ТЗСпециальности.СССПО_СтатусСпециальностиЗаявления</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<TitleBackColor>web:LightBlue</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиСССПО_СтатусСпециальностиЗаявленияКонтекстноеМеню" id="147"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСССПО_СтатусСпециальностиЗаявленияРасширеннаяПодсказка" id="148"/>
+														</InputField>
+														<InputField name="СверкаЗаявлений_ТЗСпециальностиСССПО_КомментарийКСтатусуСпециальностиЗаявления" id="226">
+															<DataPath>СверкаЗаявлений_ТЗСпециальности.СССПО_КомментарийКСтатусуСпециальностиЗаявления</DataPath>
+															<TitleBackColor>web:LightBlue</TitleBackColor>
+															<EditMode>EnterOnInput</EditMode>
+															<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+															<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиСССПО_КомментарийКСтатусуСпециальностиЗаявленияКонтекстноеМеню" id="227"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСССПО_КомментарийКСтатусуСпециальностиЗаявленияРасширеннаяПодсказка" id="228"/>
+														</InputField>
+													</ChildItems>
+												</ColumnGroup>
+												<InputField name="СверкаЗаявлений_ТЗСпециальностиСССПО_Источник" id="152">
+													<DataPath>СверкаЗаявлений_ТЗСпециальности.СССПО_Источник</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<TitleBackColor>web:LightBlue</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиСССПО_ИсточникКонтекстноеМеню" id="153"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСССПО_ИсточникРасширеннаяПодсказка" id="154"/>
+												</InputField>
+												<InputField name="СверкаЗаявлений_ТЗСпециальностиСССПО_ДатаРегистрации" id="158">
+													<DataPath>СверкаЗаявлений_ТЗСпециальности.СССПО_ДатаРегистрации</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<TitleBackColor>web:LightBlue</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="СверкаЗаявлений_ТЗСпециальностиСССПО_ДатаРегистрацииКонтекстноеМеню" id="159"/>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСССПО_ДатаРегистрацииРасширеннаяПодсказка" id="160"/>
+												</InputField>
+											</ChildItems>
+										</Table>
+										<UsualGroup name="ГруппаСверкаЗаявленийИтоги" id="175">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа сверка заявлений итоги</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа сверка ЕДЗИтоги</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>AlwaysHorizontal</Group>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаСверкаЗаявленийИтогиРасширеннаяПодсказка" id="176"/>
+											<ChildItems>
+												<UsualGroup name="Группа2" id="177">
+													<Group>AlwaysHorizontal</Group>
+													<ShowTitle>false</ShowTitle>
+													<BackColor>web:WhiteSmoke</BackColor>
+													<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="178"/>
+													<ChildItems>
+														<LabelField name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсего" id="192">
+															<DataPath>СверкаЗаявлений_ТЗСпециальности_КоличествоВсего</DataPath>
+															<HorizontalAlign>Left</HorizontalAlign>
+															<Width>5</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<Format>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>ЧН=0; ЧГ=0</v8:content>
+																</v8:item>
+															</Format>
+															<Font bold="true" kind="AutoFont"/>
+															<ContextMenu name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоКонтекстноеМеню" id="193"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоРасширеннаяПодсказка" id="194"/>
+														</LabelField>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_КоличествоВсегоНесопоставленоГруппа" id="182">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности сверка заявлений количество всего несопоставлено группа</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности сверка заявлений количество всего несопоставлено группа</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>AlwaysHorizontal</Group>
+													<ShowTitle>false</ShowTitle>
+													<BackColor>web:WhiteSmoke</BackColor>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_КоличествоВсегоНесопоставленоГруппаРасширеннаяПодсказка" id="183"/>
+													<ChildItems>
+														<LabelField name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесопоставлено" id="198">
+															<DataPath>СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесопоставлено</DataPath>
+															<HorizontalAlign>Left</HorizontalAlign>
+															<Width>5</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<Format>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>ЧН=нет; ЧГ=0</v8:content>
+																</v8:item>
+															</Format>
+															<TextColor>#FF0000</TextColor>
+															<Font bold="true" kind="AutoFont"/>
+															<ContextMenu name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесопоставленоКонтекстноеМеню" id="199"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесопоставленоРасширеннаяПодсказка" id="200"/>
+														</LabelField>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_КоличествоВсегоНесовпаденийСтатусовГруппа" id="187">
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности сверка заявлений количество всего несовпадений статусов группа</v8:content>
+														</v8:item>
+													</Title>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Сверка заявлений ТЗСпециальности сверка заявлений количество всего несовпадений статусов группа</v8:content>
+														</v8:item>
+													</ToolTip>
+													<Group>AlwaysHorizontal</Group>
+													<ShowTitle>false</ShowTitle>
+													<BackColor>web:WhiteSmoke</BackColor>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_КоличествоВсегоНесовпаденийСтатусовГруппаРасширеннаяПодсказка" id="188"/>
+													<ChildItems>
+														<LabelField name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесовпаденийСтатусов" id="195">
+															<DataPath>СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесовпаденийСтатусов</DataPath>
+															<HorizontalAlign>Left</HorizontalAlign>
+															<Width>5</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<Format>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>ЧН=нет; ЧГ=0</v8:content>
+																</v8:item>
+															</Format>
+															<TextColor>#FF0000</TextColor>
+															<Font bold="true" kind="AutoFont"/>
+															<ContextMenu name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесовпаденийСтатусовКонтекстноеМеню" id="196"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесовпаденийСтатусовРасширеннаяПодсказка" id="197"/>
+														</LabelField>
+													</ChildItems>
+												</UsualGroup>
+												<UsualGroup name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_КоличествоВсегоНесовпаденийОтзывовЗаявленийГруппа" id="273">
+													<Visible>false</Visible>
+													<Group>AlwaysHorizontal</Group>
+													<ShowTitle>false</ShowTitle>
+													<BackColor>web:WhiteSmoke</BackColor>
+													<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальностиСверкаЗаявлений_КоличествоВсегоНесовпаденийОтзывовЗаявленийГруппаРасширеннаяПодсказка" id="274"/>
+													<ChildItems>
+														<LabelField name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесовпаденийОтзывовЗаявлений" id="275">
+															<DataPath>СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесовпаденийОтзывовЗаявлений</DataPath>
+															<HorizontalAlign>Left</HorizontalAlign>
+															<Width>5</Width>
+															<AutoMaxWidth>false</AutoMaxWidth>
+															<TextColor>#FF0000</TextColor>
+															<Font ref="style:TextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+															<ContextMenu name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесовпаденийОтзывовЗаявленийКонтекстноеМеню" id="276"/>
+															<ExtendedTooltip name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесовпаденийОтзывовЗаявленийРасширеннаяПодсказка" id="277"/>
+														</LabelField>
+													</ChildItems>
+												</UsualGroup>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</Page>
+							</ChildItems>
+						</Pages>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.СССПО_СверкаДанных</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_ТЗЗаявления" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Единые заявления абиутриентов (ЕДЗ)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ИС_ЕДЗ" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(ИС) ЕДЗ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ЕдиноеЗаявлениеАбитуриента</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СССПО_ID_Заявления" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) ID заявления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>36</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СССПО_ID_ПрофиляПоступающего" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) ID профиля поступающего</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>36</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СССПО_Абитуриент" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) Поступающий</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СССПО_Источник" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) Источник</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ИсточникиДанныхВнешнихСистем</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СССПО_ДатаРегистрации" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) Дата регистрации</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="СССПО_ДатаИзменения" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) Дата изменения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Сопоставлено" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сопоставлено</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИС_Источник" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(ИС) Источник</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ИсточникиДанныхВнешнихСистем</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СССПО_СтатусЗаявления" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) Статус заявления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.СССПО_СтатусыЗаявлений</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИС_Статус" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(ИС) Статус СССПО</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.СССПО_СтатусыЗаявлений</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИС_СтатусПодтвержден" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(ИС) Статус СССПО подтвержден</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СтатусыРавны" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статусы равны</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Отметка" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отметка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИС_Отозвано" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(ИС) ЕДЗ отозвано</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИС_ДатаОтзыва" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(ИС) Дата отзыва ЕДЗ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="НесовпадениеОтзываЗаявления" id="17">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Несовпадение отзыва заявления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_ПутьКФайлу" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Путь к файлу</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_ТЗСпециальности" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заявления (Специальсноти)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ИС_Заявление" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(ИС) Заявление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.Заявление</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СССПО_ID_Заявления" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) ID заявления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>36</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СССПО_Абитуриент" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) Поступающий</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СССПО_ID_Специальности" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) ID специальности (конкурсной группы)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>36</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ИС_Статус" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(ИС) Статус СССПО</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.СССПО_СтатусыСпециальностейЗаявлений</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СССПО_СтатусСпециальностиЗаявления" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) Статус специальности заявления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.СССПО_СтатусыСпециальностейЗаявлений</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИС_СтатусПодтвержден" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(ИС) Статус СССПО подтвержден</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СССПО_Источник" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) Источник</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ИсточникиДанныхВнешнихСистем</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ИС_Источник" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(ИС) Источник</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ИсточникиДанныхВнешнихСистем</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СССПО_ДатаРегистрации" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) Дата регистрации</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="СССПО_КонкурснаяГруппа" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) Специальность (конкурсная группа)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КонкурсныеГруппы</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Сопоставлено" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сопоставлено</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СтатусыРавны" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статусы равны</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Отметка" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отметка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СССПО_КомментарийКСтатусуСпециальностиЗаявления" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(СССПО) Комментарий к статусу специальности заявления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ИС_КомментарийКСтатусу" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>(ИС) Комментарий к статусу СССПО</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НесовпадениеОтзываЗаявления" id="17">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Несовпадение отзыва заявления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_АдресВХ" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес ВХ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_РасширениеФайла" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расширение файла</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсего" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Всего ЕДЗ (заявлений)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесопоставлено" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Всего несопоставлено ЕДЗ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесовпаденийСтатусов" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Всего несовпадений статусов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсего" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Всего заявлений (специальностей)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесовпаденийСтатусов" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Всего несовпадений статусов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесопоставлено" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Всего несопоставлено заявлений</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Филиал" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Филиал</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Филиалы</v8:Type>
+			</Type>
+			<FillCheck>ShowError</FillCheck>
+			<Save>
+				<Field>Филиал</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_ТЗЗаявления_КоличествоВсегоНесовпаденийОтзывовЗаявлений" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Всего несовпадений отзывов ЕДЗ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СверкаЗаявлений_ТЗСпециальности_КоличествоВсегоНесовпаденийОтзывовЗаявлений" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Всего несовпадений отзывов заявлений (специальностей)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗЗаявления</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">СверкаЗаявлений_ТЗЗаявления.ИС_ЕДЗ</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">СверкаЗаявлений_ТЗЗаявления.СССПО_ID_Заявления</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:MistyRose</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗЗаявленияИС_Источник</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗЗаявленияСССПО_Источник</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СверкаЗаявлений_ТЗЗаявления.ИС_Источник</dcsset:left>
+						<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:Field">СверкаЗаявлений_ТЗЗаявления.СССПО_Источник</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗЗаявленияИС_Статус</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗЗаявленияИС_СтатусПодтвержден</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗЗаявленияСССПО_СтатусЗаявления</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">СверкаЗаявлений_ТЗЗаявления.ИС_Статус</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:Field">СверкаЗаявлений_ТЗЗаявления.СССПО_СтатусЗаявления</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">СверкаЗаявлений_ТЗЗаявления.ИС_СтатусПодтвержден</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗСпециальности</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">СверкаЗаявлений_ТЗСпециальности.ИС_Заявление</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">СверкаЗаявлений_ТЗСпециальности.СССПО_ID_Заявления</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:MistyRose</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗСпециальностиИС_Источник</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗСпециальностиСССПО_Источник</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СверкаЗаявлений_ТЗСпециальности.ИС_Источник</dcsset:left>
+						<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:Field">СверкаЗаявлений_ТЗСпециальности.СССПО_Источник</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗСпециальностиИС_Статус</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗСпециальностиИС_СтатусПодтвержден</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗСпециальностиСССПО_СтатусСпециальностиЗаявления</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">СверкаЗаявлений_ТЗСпециальности.ИС_Статус</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:Field">СверкаЗаявлений_ТЗСпециальности.СССПО_СтатусСпециальностиЗаявления</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">СверкаЗаявлений_ТЗСпециальности.ИС_СтатусПодтвержден</dcsset:left>
+							<dcsset:comparisonType>Contains</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:string">Ложь</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗЗаявленияИС_Отозвано</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗЗаявленияИС_ДатаОтзыва</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗЗаявленияИС_Статус</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>СверкаЗаявлений_ТЗЗаявленияСССПО_СтатусЗаявления</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СверкаЗаявлений_ТЗЗаявления.НесовпадениеОтзываЗаявления</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">web:MistyRose</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="СверкаЗаявлений_ЗагрузитьДанныеСССПО" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить данные</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СверкаЗаявлений_ЗагрузитьДанныеСССПО</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_ЗаполнитьСверкуЗаявлений" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить сверку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить сверку ЕДЗ (заявлений)</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СверкаЗаявлений_ЗаполнитьСверкуЗаявлений</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_ПоказатьТолькоНесопоставленные" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать только несопоставленные</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СверкаЗаявлений_ПоказатьТолькоНесопоставленные</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_ПоказатьТолькоНесовпадениеСтатусов" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать только несовпадение статусов</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СверкаЗаявлений_ПоказатьТолькоНесовпадениеСтатусов</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_СнятьФлажки" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаЗаявлений_СнятьФлажки</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="СверкаЗаявлений_УстановитьФлажки" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаЗаявлений_УстановитьФлажки</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="СверкаЗаявлений_УстановитьВЕДЗИсточникУказанныйВСССПО" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить в ЕДЗ источник указанный в СССПО</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СверкаЗаявлений_УстановитьВЕДЗИсточникУказанныйВСССПО</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_ПодтвердитьСтатусы" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подтвердить статусы</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СверкаЗаявлений_ПодтвердитьСтатусы</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_УстановитьСтатусыСССПОЕслиОниСледующие" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить статусы СССПО, если они являются следующими</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить статусы СССПО, если они являются следующими</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СверкаЗаявлений_УстановитьСтатусыСССПОЕслиОниСледующие</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_ЗаполнитьСверкуСпециальностей" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить сверку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить сверку заявлений (специальностей)</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СверкаЗаявлений_ЗаполнитьСверкуСпециальностей</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_СпециальностиУстановитьФлажки" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаЗаявлений_СпециальностиУстановитьФлажки</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="СверкаЗаявлений_СпециальностиСнятьФлажки" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять флажки</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаЗаявлений_СпециальностиСнятьФлажки</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="СверкаЗаявлений_СпециальностиПоказатьТолькоНесовпадениеСтатусов" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать только несовпадение статусов</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СверкаЗаявлений_СпециальностиПоказатьТолькоНесовпадениеСтатусов</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_СпециальностиПоказатьТолькоНесопоставленные" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать только несопоставленные</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СверкаЗаявлений_СпециальностиПоказатьТолькоНесопоставленные</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_СпециальностиУстановитьВЕДЗИсточникУказанныйВСССПО" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить в заявления источник указанный в СССПО</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СверкаЗаявлений_СпециальностиУстановитьВЕДЗИсточникУказанныйВСССПО</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_СпециальностиПодтвердитьСтатусы" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подтвердить статусы</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СверкаЗаявлений_СпециальностиПодтвердитьСтатусы</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_СпециальностьУстановитьСтатусыСССПОЕслиОниСледующие" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить статусы СССПО, если они являются следующими</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установить статусы СССПО, если они являются следующими</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СверкаЗаявлений_СпециальностьУстановитьСтатусыСССПОЕслиОниСледующие</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_ПоказатьТолькоНесовпадениеОтзывовЗаявлений" id="18">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать только несовпадение отзывов заявлений</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка заявлений показать только несовпадение отзывов заявлений</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СверкаЗаявлений_ПоказатьТолькоНесовпадениеОтзывовЗаявлений</Action>
+		</Command>
+		<Command name="СверкаЗаявлений_ОтозватьЕДЗСПодтвержденнымОтклоняющимСтатусомСССПО" id="19">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отозвать ЕДЗ в подтвержденных статусах СССПО "Заявление отклонено", "Заявление отклонено (отправка на ЕПГУ)"</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отозвать ЕДЗ в статусах СССПО "Заявление отклонено", "Заявление отклонено (отправка на ЕПГУ)"</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СверкаЗаявлений_ОтозватьЕДЗСПодтвержденнымОтклоняющимСтатусомСССПО</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,515 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>Запрос</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Этап</dataPath>
+			<field>Этап</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаПорог</dataPath>
+			<field>СуммаПорог</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма порог</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаПлан</dataPath>
+			<field>СуммаПлан</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма план</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаДолгаЗаЭтап</dataPath>
+			<field>СуммаДолгаЗаЭтап</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма долга за этап</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаОплатыПлан</dataPath>
+			<field>ДатаОплатыПлан</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата оплаты план</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Договор</dataPath>
+			<field>Договор</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Плательщик</dataPath>
+			<field>Плательщик</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Плательщик</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрограммаОбучения</dataPath>
+			<field>ПрограммаОбучения</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Программа обучения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Слушатель</dataPath>
+			<field>Слушатель</field>
+			<useRestriction>
+				<condition>true</condition>
+			</useRestriction>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТипДоговора</dataPath>
+			<field>ТипДоговора</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип договора</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СлушателиКурсов</dataPath>
+			<field>СлушателиКурсов</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Слушатели курсов</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЕСТЬNULL(ДоговорСлушателяГрафикОплат.Этап, "") КАК Этап,
+	ЕСТЬNULL(ДоговорСлушателяГрафикОплат.ДатаОплаты, ДАТАВРЕМЯ(1, 1, 1)) КАК ДатаОплатыПлан,
+	ЕСТЬNULL(ДоговорСлушателяГрафикОплат.Сумма, 0) КАК СуммаПлан,
+	ДогСлушателя.Ссылка КАК Договор,
+	МАКСИМУМ(ВЫБОР
+			КОГДА ДогСлушателя.ГрупповойДоговор
+				ТОГДА "Список слушателей"
+			ИНАЧЕ ЕСТЬNULL(ДоговорыСлушателейСрезПоследних.Слушатель, "")
+		КОНЕЦ) КАК Слушатель
+ПОМЕСТИТЬ ВТГрафикОплат
+{ВЫБРАТЬ
+	Слушатель.* КАК СлушателиКурсов}
+ИЗ
+	Документ.ДоговорСлушателя КАК ДогСлушателя
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ДоговорСлушателя.ГрафикОплат КАК ДоговорСлушателяГрафикОплат
+		ПО (ДоговорСлушателяГрафикОплат.Ссылка = ДогСлушателя.Ссылка)
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ДоговорыСлушателей.СрезПоследних({(&amp;ДатаАнализаЗадолженности)}, ) КАК ДоговорыСлушателейСрезПоследних
+		ПО (ДоговорыСлушателейСрезПоследних.ДоговорСлушателя = ДогСлушателя.Ссылка)
+ГДЕ
+	ДогСлушателя.Проведен
+	И (ДоговорСлушателяГрафикОплат.ДатаОплаты &lt;= &amp;ДатаАнализаЗадолженности
+			ИЛИ ДоговорСлушателяГрафикОплат.ДатаОплаты ЕСТЬ NULL )
+	И ДогСлушателя.Финансирование = ЗНАЧЕНИЕ(Перечисление.ВидыФинансирования.СОплатойОбучения)
+{ГДЕ
+	ДоговорыСлушателейСрезПоследних.Слушатель.*}
+
+СГРУППИРОВАТЬ ПО
+	ЕСТЬNULL(ДоговорСлушателяГрафикОплат.ДатаОплаты, ДАТАВРЕМЯ(1, 1, 1)),
+	ДогСлушателя.Ссылка,
+	ЕСТЬNULL(ДоговорСлушателяГрафикОплат.Этап, ""),
+	ЕСТЬNULL(ДоговорСлушателяГрафикОплат.Сумма, 0)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТГрафикОплат.Договор,
+	ВТГрафикОплат.Этап,
+	ВТГрафикОплат.ДатаОплатыПлан,
+	ВТГрафикОплат.СуммаПлан,
+	СУММА(ЕСТЬNULL(ВТГрафикОплат1.СуммаПлан, 0)) КАК СуммаПорог,
+	ВТГрафикОплат.Слушатель КАК Слушатель
+ПОМЕСТИТЬ ВТГрафикСПорогом
+{ВЫБРАТЬ
+	Слушатель.* КАК СлушателиКурсов}
+ИЗ
+	ВТГрафикОплат КАК ВТГрафикОплат
+		ЛЕВОЕ СОЕДИНЕНИЕ ВТГрафикОплат КАК ВТГрафикОплат1
+		ПО (ВЫБОР
+				КОГДА ВТГрафикОплат.ДатаОплатыПлан &gt; ВТГрафикОплат1.ДатаОплатыПлан
+					ТОГДА ИСТИНА
+				КОГДА ВТГрафикОплат.ДатаОплатыПлан = ВТГрафикОплат1.ДатаОплатыПлан
+					ТОГДА ВТГрафикОплат.Этап &gt; ВТГрафикОплат1.Этап
+				ИНАЧЕ ЛОЖЬ
+			КОНЕЦ)
+			И ВТГрафикОплат.Договор = ВТГрафикОплат1.Договор
+{ГДЕ
+	ВТГрафикОплат.Слушатель.* КАК СлушателиКурсов}
+
+СГРУППИРОВАТЬ ПО
+	ВТГрафикОплат.Договор,
+	ВТГрафикОплат.Этап,
+	ВТГрафикОплат.ДатаОплатыПлан,
+	ВТГрафикОплат.СуммаПлан,
+	ВТГрафикОплат.Слушатель
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТГрафикСПорогом.Договор,
+	ВТГрафикСПорогом.Этап,
+	ВТГрафикСПорогом.ДатаОплатыПлан,
+	ВТГрафикСПорогом.СуммаПлан,
+	ВТГрафикСПорогом.СуммаПорог,
+	ВЫБОР
+		КОГДА ВТГрафикСПорогом.СуммаПорог &gt;= ЕСТЬNULL(ОплатыОбороты.СуммаОборот, 0)
+			ТОГДА ВТГрафикСПорогом.СуммаПлан
+		КОГДА ВТГрафикСПорогом.СуммаПорог + ВТГрафикСПорогом.СуммаПлан &lt;= ЕСТЬNULL(ОплатыОбороты.СуммаОборот, 0)
+			ТОГДА 0
+		КОГДА ВТГрафикСПорогом.СуммаПорог &lt; ЕСТЬNULL(ОплатыОбороты.СуммаОборот, 0)
+				И ЕСТЬNULL(ОплатыОбороты.СуммаОборот, 0) &lt; ВТГрафикСПорогом.СуммаПлан + ВТГрафикСПорогом.СуммаПорог
+			ТОГДА ВТГрафикСПорогом.СуммаПлан + ВТГрафикСПорогом.СуммаПорог - ЕСТЬNULL(ОплатыОбороты.СуммаОборот, 0)
+		ИНАЧЕ 0
+	КОНЕЦ КАК СуммаДолгаЗаЭтап,
+	ВТГрафикСПорогом.Слушатель КАК Слушатель
+ПОМЕСТИТЬ ВТДолгиПоПериодам
+{ВЫБРАТЬ
+	Слушатель.* КАК СлушателиКурсов}
+ИЗ
+	ВТГрафикСПорогом КАК ВТГрафикСПорогом
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.Оплаты.Обороты(
+				{(&amp;ПустаяДата)},
+				{(&amp;ДатаАнализаЗадолженности)},
+				Период,
+				Договор В
+					(ВЫБРАТЬ
+						ВТГрафикОплат.Договор
+					ИЗ
+						ВТГрафикОплат КАК ВТГрафикОплат)) КАК ОплатыОбороты
+		ПО ВТГрафикСПорогом.Договор = ОплатыОбороты.Договор
+{ГДЕ
+	ВТГрафикСПорогом.Слушатель.* КАК СлушателиКурсов}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТДолгиПоПериодам.Договор,
+	ВТДолгиПоПериодам.Этап,
+	ВТДолгиПоПериодам.ДатаОплатыПлан,
+	ВТДолгиПоПериодам.СуммаПлан,
+	ВТДолгиПоПериодам.СуммаПорог,
+	ВТДолгиПоПериодам.СуммаДолгаЗаЭтап,
+	ВТДолгиПоПериодам.Договор.Плательщик КАК Плательщик,
+	ВТДолгиПоПериодам.Договор.ТипДоговора КАК ТипДоговора,
+	ВТДолгиПоПериодам.Договор.ПрограммаОбучения КАК ПрограммаОбучения,
+	ВТДолгиПоПериодам.Слушатель КАК СлушательКурсов
+{ВЫБРАТЬ
+	СлушательКурсов.* КАК СлушателиКурсов}
+ИЗ
+	ВТДолгиПоПериодам КАК ВТДолгиПоПериодам
+ГДЕ
+	ВТДолгиПоПериодам.СуммаДолгаЗаЭтап &gt; 0
+{ГДЕ
+	ВТДолгиПоПериодам.Слушатель.* КАК СлушателиКурсов}</query>
+	</dataSet>
+	<totalField>
+		<dataPath>СуммаДолгаЗаЭтап</dataPath>
+		<expression>Сумма(СуммаДолгаЗаЭтап)</expression>
+	</totalField>
+	<parameter>
+		<name>ПустаяДата</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Пустая дата</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:01</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаАнализаЗадолженности</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата анализа задолженности</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>Date</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<template>
+		<name>Макет1</name>
+		<template xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:AreaTemplate">
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell/>
+				<dcsat:tableCell/>
+				<dcsat:tableCell/>
+				<dcsat:tableCell/>
+				<dcsat:tableCell/>
+			</dcsat:item>
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell/>
+				<dcsat:tableCell/>
+				<dcsat:tableCell/>
+				<dcsat:tableCell/>
+				<dcsat:tableCell>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Задолженность по оплате</v8:content>
+							</v8:item>
+						</dcsat:value>
+					</dcsat:item>
+					<dcsat:appearance>
+						<dcscor:item>
+							<dcscor:parameter>Шрифт</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Font" faceName="Arial" height="12" bold="true" italic="false" underline="false" strikeout="false" kind="Absolute" scale="100"/>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+						</dcscor:item>
+					</dcsat:appearance>
+				</dcsat:tableCell>
+			</dcsat:item>
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell/>
+				<dcsat:tableCell/>
+				<dcsat:tableCell/>
+				<dcsat:tableCell/>
+				<dcsat:tableCell>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>на дату </v8:content>
+							</v8:item>
+						</dcsat:value>
+					</dcsat:item>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="dcscor:Parameter">ДатаЗадолженности</dcsat:value>
+					</dcsat:item>
+					<dcsat:appearance>
+						<dcscor:item>
+							<dcscor:parameter>Шрифт</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Font" faceName="Arial" height="10" bold="true" italic="false" underline="false" strikeout="false" kind="Absolute" scale="100"/>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>ГоризонтальноеПоложение</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:HorizontalAlign">Center</dcscor:value>
+						</dcscor:item>
+					</dcsat:appearance>
+				</dcsat:tableCell>
+			</dcsat:item>
+		</template>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:ExpressionAreaTemplateParameter">
+			<dcsat:name>ДатаЗадолженности</dcsat:name>
+			<dcsat:expression>Формат(ПараметрыДанных.ДатаАнализаЗадолженности,"ДЛФ=D")</dcsat:expression>
+		</parameter>
+	</template>
+	<groupTemplate>
+		<groupName>Шапка</groupName>
+		<templateType>Header</templateType>
+		<template>Макет1</template>
+	</groupTemplate>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Задолженность по оплате договоров</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаОплатыПлан</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Договор</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Плательщик</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПрограммаОбучения</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Слушатель</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СуммаПлан</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СуммаПорог</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ТипДоговора</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Этап</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Слушатель</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СуммаДолгаЗаЭтап</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма долга</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:userSettingID>9b26e574-5fd6-4c84-91b1-0916dae46a58</dcsset:userSettingID>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ПустаяДата</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">2001-01-01T00:00:01</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ДатаАнализаЗадолженности</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>5df3be33-ad4f-4ead-ae14-e4e7ee0650aa</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Слушатель</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Договор</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ДатаОплатыПлан</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:name>Шапка</dcsset:name>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:outputParameters>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>МакетОформления</dcscor:parameter>
+						<dcscor:value xsi:type="xs:string">БезОформления</dcscor:value>
+					</dcscor:item>
+				</dcsset:outputParameters>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ПрограммаОбучения</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>Договор</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>Плательщик</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Этап</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ДатаОплатыПлан</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

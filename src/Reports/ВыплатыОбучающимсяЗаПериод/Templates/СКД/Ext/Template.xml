@@ -1,0 +1,921 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Приказ</dataPath>
+			<field>Приказ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Приказ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сумма</dataPath>
+			<field>Сумма</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидВыплаты</dataPath>
+			<field>ВидВыплаты</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид выплаты</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Студент</dataPath>
+			<field>Студент</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерПриказа</dataPath>
+			<field>НомерПриказа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаОкончанияВыплат</dataPath>
+			<field>ДатаОкончанияВыплат</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата окончания выплат</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>РеальноеОкончаниеВыплат</dataPath>
+			<field>РеальноеОкончаниеВыплат</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Реальное окончание выплат</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаНачалаВыплат</dataPath>
+			<field>ДатаНачалаВыплат</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата начала выплат</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаПриказа</dataPath>
+			<field>ДатаПриказа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Действующая</dataPath>
+			<field>Действующая</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Действующий</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Гражданство</dataPath>
+			<field>Гражданство</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидФинансирования</dataPath>
+			<field>ВидФинансирования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>АУП</dataPath>
+			<field>АУП</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>АУП</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Группа</dataPath>
+			<field>Группа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГодНабора</dataPath>
+			<field>ГодНабора</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Год набора</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрограммаОбучения</dataPath>
+			<field>ПрограммаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Профиль</dataPath>
+			<field>Профиль</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Профиль</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГВД</dataPath>
+			<field>ГВД</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ГВД</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Курс</dataPath>
+			<field>Курс</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Курс</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Факультет</dataPath>
+			<field>Факультет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ИностранныйГражданин</dataPath>
+			<field>ИностранныйГражданин</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Филиал</dataPath>
+			<field>Филиал</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УровеньОбразования</dataPath>
+			<field>УровеньОбразования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДистанционныеОбразовательныеТехнологии</dataPath>
+			<field>ДистанционныеОбразовательныеТехнологии</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СрокОбучения</dataPath>
+			<field>СрокОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специальность</dataPath>
+			<field>Специальность</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	СостояниеСтудентаСрезПоследних.Студент КАК Студент,
+	Студенты.ФизЛицо
+ПОМЕСТИТЬ ДанныеОбучающихся2
+ИЗ
+	РегистрСведений.СостояниеСтудента.СрезПоследних(&amp;ДатаСреза {(&amp;ДатаСреза)}, ) КАК СостояниеСтудентаСрезПоследних
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Справочник.Студенты КАК Студенты
+		ПО СостояниеСтудентаСрезПоследних.Студент = Студенты.Ссылка
+ГДЕ
+	СостояниеСтудентаСрезПоследних.Состояние В(&amp;мДопустимСост)
+{ГДЕ
+	СостояниеСтудентаСрезПоследних.Студент.*}
+
+ИНДЕКСИРОВАТЬ ПО
+	Студент
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ДанныеОбучающихся2.Студент КАК Студент,
+	ГодНабораПотокаСтудентаСрезПоследних.ГодНабораПотока КАК ГодНабора,
+	ОбучениеСрезПоследних.ВидФинансирования,
+	ОбучениеСрезПоследних.ГруппаВыходногоДня КАК ГВД,
+	ОбучениеСрезПоследних.НомерКурса КАК Курс,
+	ОбучениеСрезПоследних.ПрограммаОбучения,
+	ОбучениеСрезПоследних.Специализация КАК Профиль,
+	ОбучениеСрезПоследних.Специальность,
+	ОбучениеСрезПоследних.СрокОбучения,
+	ОбучениеСрезПоследних.УровеньОбразования,
+	ОбучениеСрезПоследних.Факультет,
+	ОбучениеСрезПоследних.Филиал,
+	ОбучениеСрезПоследних.ФормаОбучения,
+	ОбучениеСрезПоследних.ДистанционныеОбразовательныеТехнологии,
+	УчебныйПланСтудентаСрезПоследних.УчебныйПлан КАК АУП,
+	ГражданствоФизЛицСрезПоследних.Гражданство,
+	ГражданствоФизЛицСрезПоследних.ИностранныйГражданин,
+	ГруппаСтудентаСрезПоследних.Группа
+ПОМЕСТИТЬ ДанныеОбучающихся
+ИЗ
+	ДанныеОбучающихся2 КАК ДанныеОбучающихся2
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.Обучение.СрезПоследних(
+				&amp;ДатаСреза {(&amp;ДатаСреза)},
+				Студент В
+					(ВЫБРАТЬ
+						ДанныеОбучающихся2.Студент
+					ИЗ
+						ДанныеОбучающихся2 КАК ДанныеОбучающихся2)) КАК ОбучениеСрезПоследних
+		ПО ДанныеОбучающихся2.Студент = ОбучениеСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.УчебныйПланСтудента.СрезПоследних(
+				&amp;ДатаСреза {(&amp;ДатаСреза)},
+				Студент В
+					(ВЫБРАТЬ
+						ДанныеОбучающихся2.Студент
+					ИЗ
+						ДанныеОбучающихся2 КАК ДанныеОбучающихся2)) КАК УчебныйПланСтудентаСрезПоследних
+		ПО ДанныеОбучающихся2.Студент = УчебныйПланСтудентаСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГодНабораПотокаСтудента.СрезПоследних(
+				&amp;ДатаСреза {(&amp;ДатаСреза)},
+				Студент В
+					(ВЫБРАТЬ
+						ДанныеОбучающихся2.Студент
+					ИЗ
+						ДанныеОбучающихся2 КАК ДанныеОбучающихся2)) КАК ГодНабораПотокаСтудентаСрезПоследних
+		ПО ДанныеОбучающихся2.Студент = ГодНабораПотокаСтудентаСрезПоследних.Студент
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГражданствоФизЛиц.СрезПоследних(
+				&amp;ДатаСреза {(&amp;ДатаСреза)},
+				ФизЛицо В
+					(ВЫБРАТЬ
+						ДанныеОбучающихся2.ФизЛицо
+					ИЗ
+						ДанныеОбучающихся2 КАК ДанныеОбучающихся2)) КАК ГражданствоФизЛицСрезПоследних
+		ПО ДанныеОбучающихся2.ФизЛицо = ГражданствоФизЛицСрезПоследних.ФизЛицо
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГруппаСтудента.СрезПоследних(
+				&amp;ДатаСреза {(&amp;ДатаСреза)},
+				Студент В
+					(ВЫБРАТЬ
+						ДанныеОбучающихся2.Студент
+					ИЗ
+						ДанныеОбучающихся2 КАК ДанныеОбучающихся2)) КАК ГруппаСтудентаСрезПоследних
+		ПО ДанныеОбучающихся2.Студент = ГруппаСтудентаСрезПоследних.Студент
+{ГДЕ
+	ГодНабораПотокаСтудентаСрезПоследних.ГодНабораПотока.* КАК ГодНабора,
+	ОбучениеСрезПоследних.ВидФинансирования.*,
+	ОбучениеСрезПоследних.ГруппаВыходногоДня КАК ГВД,
+	ОбучениеСрезПоследних.НомерКурса.* КАК Курс,
+	ОбучениеСрезПоследних.ПрограммаОбучения.*,
+	ОбучениеСрезПоследних.Специализация.* КАК Профиль,
+	ОбучениеСрезПоследних.Специальность.*,
+	ОбучениеСрезПоследних.СрокОбучения.*,
+	ОбучениеСрезПоследних.УровеньОбразования.*,
+	ОбучениеСрезПоследних.Факультет.*,
+	ОбучениеСрезПоследних.Филиал.*,
+	ОбучениеСрезПоследних.ФормаОбучения.*,
+	ОбучениеСрезПоследних.ДистанционныеОбразовательныеТехнологии,
+	УчебныйПланСтудентаСрезПоследних.УчебныйПлан.* КАК АУП,
+	ГражданствоФизЛицСрезПоследних.Гражданство.*,
+	ГражданствоФизЛицСрезПоследних.ИностранныйГражданин,
+	ГруппаСтудентаСрезПоследних.Группа.*}
+
+ИНДЕКСИРОВАТЬ ПО
+	Студент
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	СтипендииСтудентов.Студент КАК Студент,
+	СтипендииСтудентов.ВидСтипендии КАК ВидСтипендии,
+	СтипендииСтудентов.Регистратор КАК ДокПриказ,
+	СтипендииСтудентов.Период КАК ДатаНачалаВыплат,
+	МАКСИМУМ(СтипендииСтудентов.ДатаЗавершения) КАК ДатаЗавершения,
+	МИНИМУМ(ВЫБОР
+			КОГДА СтипендииСтудентов_СледПриказ.Период ЕСТЬ NULL
+					ИЛИ СтипендииСтудентов.ДатаЗавершения &lt; СтипендииСтудентов_СледПриказ.Период
+				ТОГДА СтипендииСтудентов.ДатаЗавершения
+			ИНАЧЕ ДОБАВИТЬКДАТЕ(СтипендииСтудентов_СледПриказ.Период, СЕКУНДА, -1)
+		КОНЕЦ) КАК РеальнаяДатаЗавершения,
+	МАКСИМУМ(СтипендииСтудентов.Сумма) КАК Сумма
+ПОМЕСТИТЬ СтипендииСтудентаСДатамиОкончания
+ИЗ
+	ДанныеОбучающихся КАК ДанныеОбучающихся
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.СтипендииСтудентов КАК СтипендииСтудентов
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СтипендииСтудентов КАК СтипендииСтудентов_СледПриказ
+			ПО СтипендииСтудентов.Студент = СтипендииСтудентов_СледПриказ.Студент
+				И СтипендииСтудентов.ВидСтипендии = СтипендииСтудентов_СледПриказ.ВидСтипендии
+				И СтипендииСтудентов.Период &lt; СтипендииСтудентов_СледПриказ.Период
+				И СтипендииСтудентов.ДатаЗавершения &gt;= СтипендииСтудентов_СледПриказ.Период
+				И СтипендииСтудентов.Регистратор &lt;&gt; СтипендииСтудентов_СледПриказ.Регистратор
+		ПО ДанныеОбучающихся.Студент = СтипендииСтудентов.Студент
+			И (СтипендииСтудентов.Сумма &gt; 0)
+			И (СтипендииСтудентов.ДатаЗавершения &lt;&gt; ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0))
+			И (СтипендииСтудентов.Период &lt;= &amp;ДО)
+			И (СтипендииСтудентов.Период &gt;= &amp;ДН)
+{ГДЕ
+	СтипендииСтудентов.ВидСтипендии.* КАК ВидВыплаты}
+
+СГРУППИРОВАТЬ ПО
+	СтипендииСтудентов.Студент,
+	СтипендииСтудентов.Регистратор,
+	СтипендииСтудентов.ВидСтипендии,
+	СтипендииСтудентов.Период
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	СтипендииСтудентов.Студент,
+	СтипендииСтудентов.ВидСтипендии,
+	СтипендииСтудентов.Регистратор,
+	СтипендииСтудентов.Период,
+	МАКСИМУМ(СтипендииСтудентов.ДатаЗавершения),
+	МИНИМУМ(ЕСТЬNULL(ДОБАВИТЬКДАТЕ(СтипендииСтудентов_СледПриказ.Период, СЕКУНДА, -1), СтипендииСтудентов.ДатаЗавершения)),
+	МАКСИМУМ(СтипендииСтудентов.Сумма)
+ИЗ
+	ДанныеОбучающихся КАК ДанныеОбучающихся
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.СтипендииСтудентов КАК СтипендииСтудентов
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СтипендииСтудентов КАК СтипендииСтудентов_СледПриказ
+			ПО СтипендииСтудентов.Студент = СтипендииСтудентов_СледПриказ.Студент
+				И СтипендииСтудентов.ВидСтипендии = СтипендииСтудентов_СледПриказ.ВидСтипендии
+				И СтипендииСтудентов.Период &lt; СтипендииСтудентов_СледПриказ.Период
+				И СтипендииСтудентов.Регистратор &lt;&gt; СтипендииСтудентов_СледПриказ.Регистратор
+		ПО ДанныеОбучающихся.Студент = СтипендииСтудентов.Студент
+			И (СтипендииСтудентов.Сумма &gt; 0)
+			И (СтипендииСтудентов.ДатаЗавершения = ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0))
+			И (СтипендииСтудентов.Период &lt;= &amp;ДО)
+			И (СтипендииСтудентов.Период &gt;= &amp;ДН)
+{ГДЕ
+	СтипендииСтудентов.ВидСтипендии.* КАК ВидВыплаты}
+
+СГРУППИРОВАТЬ ПО
+	СтипендииСтудентов.Регистратор,
+	СтипендииСтудентов.Студент,
+	СтипендииСтудентов.ВидСтипендии,
+	СтипендииСтудентов.Период
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	СтипендииСтудентовСрезПоследних.Студент,
+	СтипендииСтудентовСрезПоследних.ВидСтипендии,
+	СтипендииСтудентовСрезПоследних.Регистратор,
+	СтипендииСтудентовСрезПоследних.Период,
+	МАКСИМУМ(СтипендииСтудентовСрезПоследних.ДатаЗавершения),
+	МИНИМУМ(ВЫБОР
+			КОГДА СтипендииСтудентов_СледПриказ.Период ЕСТЬ NULL
+					ИЛИ СтипендииСтудентовСрезПоследних.ДатаЗавершения &lt; СтипендииСтудентов_СледПриказ.Период
+				ТОГДА СтипендииСтудентовСрезПоследних.ДатаЗавершения
+			ИНАЧЕ ДОБАВИТЬКДАТЕ(СтипендииСтудентов_СледПриказ.Период, СЕКУНДА, -1)
+		КОНЕЦ),
+	МАКСИМУМ(СтипендииСтудентовСрезПоследних.Сумма)
+ИЗ
+	ДанныеОбучающихся КАК ДанныеОбучающихся
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.СтипендииСтудентов.СрезПоследних(
+				&amp;ДН {(&amp;ДН)},
+				Студент В
+					(ВЫБРАТЬ
+						ДанныеОбучающихся.Студент
+					ИЗ
+						ДанныеОбучающихся КАК ДанныеОбучающихся)) КАК СтипендииСтудентовСрезПоследних
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СтипендииСтудентов КАК СтипендииСтудентов_СледПриказ
+			ПО СтипендииСтудентовСрезПоследних.Студент = СтипендииСтудентов_СледПриказ.Студент
+				И СтипендииСтудентовСрезПоследних.ВидСтипендии = СтипендииСтудентов_СледПриказ.ВидСтипендии
+				И СтипендииСтудентовСрезПоследних.Период &lt; СтипендииСтудентов_СледПриказ.Период
+				И (СтипендииСтудентовСрезПоследних.ДатаЗавершения &gt;= СтипендииСтудентов_СледПриказ.Период
+					ИЛИ СтипендииСтудентовСрезПоследних.ДатаЗавершения = ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0))
+				И СтипендииСтудентовСрезПоследних.Регистратор &lt;&gt; СтипендииСтудентов_СледПриказ.Регистратор
+		ПО ДанныеОбучающихся.Студент = СтипендииСтудентовСрезПоследних.Студент
+			И (СтипендииСтудентовСрезПоследних.Сумма &gt; 0)
+			И (СтипендииСтудентовСрезПоследних.ДатаЗавершения = ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)
+				ИЛИ СтипендииСтудентовСрезПоследних.ДатаЗавершения &gt; &amp;ДН)
+{ГДЕ
+	СтипендииСтудентовСрезПоследних.ВидСтипендии.* КАК ВидВыплаты}
+
+СГРУППИРОВАТЬ ПО
+	СтипендииСтудентовСрезПоследних.Студент,
+	СтипендииСтудентовСрезПоследних.Регистратор,
+	СтипендииСтудентовСрезПоследних.ВидСтипендии,
+	СтипендииСтудентовСрезПоследних.Период
+
+ИНДЕКСИРОВАТЬ ПО
+	Студент
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	СтипендииСтудентаСДатамиОкончания.Студент,
+	СтипендииСтудентаСДатамиОкончания.ВидСтипендии КАК ВидВыплаты,
+	СтипендииСтудентаСДатамиОкончания.ДокПриказ КАК Приказ,
+	СтипендииСтудентаСДатамиОкончания.ДатаНачалаВыплат КАК ДатаНачалаВыплат,
+	СтипендииСтудентаСДатамиОкончания.ДатаЗавершения КАК ДатаОкончанияВыплат,
+	ВЫБОР
+		КОГДА СтипендииСтудентаСДатамиОкончания.РеальнаяДатаЗавершения = ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0)
+			ТОГДА NULL
+		ИНАЧЕ СтипендииСтудентаСДатамиОкончания.РеальнаяДатаЗавершения
+	КОНЕЦ КАК РеальноеОкончаниеВыплат,
+	СтипендииСтудентаСДатамиОкончания.Сумма,
+	ПриказПоСтипендии.ДатаПриказа,
+	ПриказПоСтипендии.НомерПриказа,
+	ВЫБОР
+		КОГДА СтипендииСтудентаСДатамиОкончания.ДатаНачалаВыплат &lt;= &amp;ДатаСреза
+				И (СтипендииСтудентаСДатамиОкончания.РеальнаяДатаЗавершения &gt;= &amp;ДатаСреза
+					ИЛИ СтипендииСтудентаСДатамиОкончания.РеальнаяДатаЗавершения = ДАТАВРЕМЯ(1, 1, 1, 0, 0, 0))
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК Действующая,
+	ДанныеОбучающихся.ГодНабора,
+	ДанныеОбучающихся.ВидФинансирования,
+	ДанныеОбучающихся.ГВД,
+	ДанныеОбучающихся.Курс,
+	ДанныеОбучающихся.ПрограммаОбучения,
+	ДанныеОбучающихся.Профиль,
+	ДанныеОбучающихся.Специальность,
+	ДанныеОбучающихся.СрокОбучения,
+	ДанныеОбучающихся.УровеньОбразования,
+	ДанныеОбучающихся.Факультет,
+	ДанныеОбучающихся.Филиал,
+	ДанныеОбучающихся.ФормаОбучения,
+	ДанныеОбучающихся.ДистанционныеОбразовательныеТехнологии,
+	ДанныеОбучающихся.АУП,
+	ДанныеОбучающихся.Гражданство,
+	ДанныеОбучающихся.ИностранныйГражданин,
+	ДанныеОбучающихся.Группа
+ИЗ
+	СтипендииСтудентаСДатамиОкончания КАК СтипендииСтудентаСДатамиОкончания
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.ПриказПоСтипендии КАК ПриказПоСтипендии
+		ПО СтипендииСтудентаСДатамиОкончания.ДокПриказ = ПриказПоСтипендии.Ссылка
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ ДанныеОбучающихся КАК ДанныеОбучающихся
+		ПО СтипендииСтудентаСДатамиОкончания.Студент = ДанныеОбучающихся.Студент</query>
+	</dataSet>
+	<parameter>
+		<name>ДатаСреза</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата среза</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДН</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>ДН</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДО</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>ДО</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>мДопустимСост</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Состояния обучающихся</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.СостоянияСтудента</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Учится</value>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.Восстановлен</value>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.СостоянияСтудента.ВернулсяИзАкадемическогоОтпуска</value>
+		<useRestriction>false</useRestriction>
+		<valueListAllowed>true</valueListAllowed>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>ВыплатыОбучающимсяЗаПериод</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Выплаты обучающимся за период</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВидВыплаты</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаНачалаВыплат</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаОкончанияВыплат</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>РеальноеОкончаниеВыплат</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Приказ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НомерПриказа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаПриказа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Действующая</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Сумма</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидВыплаты</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.ВидыСтипендий.Академическая</dcsset:right>
+					<dcsset:userSettingID>7481d009-8d75-4c29-a0d2-9286a659aea2</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Студент</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>22760291-fe96-4243-8669-4cbf3052b0af</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Приказ</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>01cac28d-810d-4cf9-958e-c5aa700edd0e</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Действующая</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					<dcsset:userSettingID>1e9cb73a-3c3b-4535-bedc-67054221ceb3</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидФинансирования</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ВидыФинансирования.Бюджетное</dcsset:right>
+					<dcsset:userSettingID>03764419-6b99-4d46-967f-784be1cabb2a</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Гражданство</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>e22095dd-5e68-4a48-bdd5-78c9775b2a05</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Сумма</dcsset:left>
+					<dcsset:comparisonType>GreaterOrEqual</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:decimal">500</dcsset:right>
+					<dcsset:userSettingID>de4cde57-eb17-4372-b314-7adae1cea0a2</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Группа</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>a887310c-b1ac-4784-b23d-c2c2664f37d9</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ГВД</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					<dcsset:userSettingID>9ddb0c08-7919-4ad9-964e-e09c4a876980</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ГодНабора</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>3a33601f-9281-4ea1-b5da-65b9dc007e4a</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ДистанционныеОбразовательныеТехнологии</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					<dcsset:userSettingID>b37a0bab-57ef-4fd6-9cc9-65c7d7df4686</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ИностранныйГражданин</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					<dcsset:userSettingID>27bddce0-e43a-4a6b-b2d9-8c11447f027d</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Курс</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>472cc637-73ed-4a6d-94c0-25da78767e2b</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Профиль</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>958d04d4-ad71-4050-86b8-81406c59df96</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Специальность</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>98280043-00f5-4062-9a70-51af8007b9c3</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">УровеньОбразования</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>ec3b0cd6-2821-4403-bbad-1920872e877e</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Факультет</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>93a0ef83-c120-49a0-990a-fe994f69be2b</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ФормаОбучения</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>86b643b1-9092-44a9-be3b-1b087a2831dd</dcsset:userSettingID>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Филиал</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>57e13833-1924-4b18-9f9f-fe8014254f41</dcsset:userSettingID>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ДатаСреза</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>4d01f9e0-ff3b-48d3-babd-90eb95d94cb9</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ДН</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>1744cdad-9427-4557-aff2-2ca3081f739c</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ДО</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>49d024c3-2827-411e-acfa-364544d6e848</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>мДопустимСост</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>853cb111-cca0-4a45-a45c-4cf053fd7b0e</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Студент</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ДатаНачалаВыплат</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ВидВыплаты</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>РеальноеОкончаниеВыплат</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Море</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>УровеньОбразования</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ФормаОбучения</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Факультет</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+						<dcsset:item xsi:type="dcsset:StructureItemGroup">
+							<dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>ГодНабора</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+							</dcsset:groupItems>
+							<dcsset:order>
+								<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+							</dcsset:order>
+							<dcsset:selection>
+								<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+							</dcsset:selection>
+							<dcsset:item xsi:type="dcsset:StructureItemGroup">
+								<dcsset:groupItems>
+									<dcsset:item xsi:type="dcsset:GroupItemField">
+										<dcsset:field>Группа</dcsset:field>
+										<dcsset:groupType>Items</dcsset:groupType>
+										<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+										<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+										<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+									</dcsset:item>
+								</dcsset:groupItems>
+								<dcsset:order>
+									<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+								</dcsset:order>
+								<dcsset:selection>
+									<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+								</dcsset:selection>
+								<dcsset:item xsi:type="dcsset:StructureItemGroup">
+									<dcsset:groupItems>
+										<dcsset:item xsi:type="dcsset:GroupItemField">
+											<dcsset:field>Студент</dcsset:field>
+											<dcsset:groupType>Items</dcsset:groupType>
+											<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+											<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+											<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+										</dcsset:item>
+										<dcsset:item xsi:type="dcsset:GroupItemField">
+											<dcsset:field>Гражданство</dcsset:field>
+											<dcsset:groupType>Items</dcsset:groupType>
+											<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+											<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+											<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+										</dcsset:item>
+										<dcsset:item xsi:type="dcsset:GroupItemField">
+											<dcsset:field>ВидФинансирования</dcsset:field>
+											<dcsset:groupType>Items</dcsset:groupType>
+											<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+											<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+											<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+										</dcsset:item>
+										<dcsset:item xsi:type="dcsset:GroupItemField">
+											<dcsset:field>Профиль</dcsset:field>
+											<dcsset:groupType>Items</dcsset:groupType>
+											<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+											<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+											<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+										</dcsset:item>
+										<dcsset:item xsi:type="dcsset:GroupItemField">
+											<dcsset:field>АУП</dcsset:field>
+											<dcsset:groupType>Items</dcsset:groupType>
+											<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+											<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+											<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+										</dcsset:item>
+										<dcsset:item xsi:type="dcsset:GroupItemField">
+											<dcsset:field>ИностранныйГражданин</dcsset:field>
+											<dcsset:groupType>Items</dcsset:groupType>
+											<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+											<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+											<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+										</dcsset:item>
+									</dcsset:groupItems>
+									<dcsset:order>
+										<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+									</dcsset:order>
+									<dcsset:selection>
+										<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+									</dcsset:selection>
+									<dcsset:conditionalAppearance>
+										<dcsset:item>
+											<dcsset:selection>
+												<dcsset:item>
+													<dcsset:field>Студент</dcsset:field>
+												</dcsset:item>
+											</dcsset:selection>
+											<dcsset:filter/>
+											<dcsset:appearance>
+												<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+													<dcscor:parameter>ЦветТекста</dcscor:parameter>
+													<dcscor:value xsi:type="v8ui:Color">#800080</dcscor:value>
+												</dcscor:item>
+											</dcsset:appearance>
+										</dcsset:item>
+									</dcsset:conditionalAppearance>
+									<dcsset:item xsi:type="dcsset:StructureItemGroup">
+										<dcsset:order>
+											<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+										</dcsset:order>
+										<dcsset:selection>
+											<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+										</dcsset:selection>
+										<dcsset:conditionalAppearance>
+											<dcsset:item>
+												<dcsset:selection/>
+												<dcsset:filter>
+													<dcsset:item xsi:type="dcsset:FilterItemComparison">
+														<dcsset:left xsi:type="dcscor:Field">Действующая</dcsset:left>
+														<dcsset:comparisonType>Equal</dcsset:comparisonType>
+														<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+													</dcsset:item>
+												</dcsset:filter>
+												<dcsset:appearance>
+													<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+														<dcscor:parameter>Шрифт</dcscor:parameter>
+														<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													</dcscor:item>
+												</dcsset:appearance>
+											</dcsset:item>
+										</dcsset:conditionalAppearance>
+									</dcsset:item>
+								</dcsset:item>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

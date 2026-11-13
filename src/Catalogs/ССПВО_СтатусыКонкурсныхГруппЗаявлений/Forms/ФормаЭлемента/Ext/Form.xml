@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<CheckBoxField name="КонечныйСтатус" id="26">
+			<DataPath>Объект.КонечныйСтатус</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="КонечныйСтатусКонтекстноеМеню" id="27"/>
+			<ExtendedTooltip name="КонечныйСтатусРасширеннаяПодсказка" id="28"/>
+		</CheckBoxField>
+		<CheckBoxField name="НачальныйСтатусВУЗа" id="29">
+			<DataPath>Объект.НачальныйСтатусВУЗа</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="НачальныйСтатусВУЗаКонтекстноеМеню" id="30"/>
+			<ExtendedTooltip name="НачальныйСтатусВУЗаРасширеннаяПодсказка" id="31"/>
+		</CheckBoxField>
+		<Table name="ПредыдущиеСтатусы" id="7">
+			<Representation>List</Representation>
+			<AutoAddIncomplete>false</AutoAddIncomplete>
+			<DataPath>Объект.ПредыдущиеСтатусы</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ПредыдущиеСтатусыКонтекстноеМеню" id="8"/>
+			<AutoCommandBar name="ПредыдущиеСтатусыКоманднаяПанель" id="9"/>
+			<ExtendedTooltip name="ПредыдущиеСтатусыРасширеннаяПодсказка" id="10"/>
+			<SearchStringAddition name="ПредыдущиеСтатусыСтрокаПоиска" id="11">
+				<AdditionSource>
+					<Item>ПредыдущиеСтатусы</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПредыдущиеСтатусыСтрокаПоискаКонтекстноеМеню" id="12"/>
+				<ExtendedTooltip name="ПредыдущиеСтатусыСтрокаПоискаРасширеннаяПодсказка" id="13"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ПредыдущиеСтатусыСостояниеПросмотра" id="14">
+				<AdditionSource>
+					<Item>ПредыдущиеСтатусы</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПредыдущиеСтатусыСостояниеПросмотраКонтекстноеМеню" id="15"/>
+				<ExtendedTooltip name="ПредыдущиеСтатусыСостояниеПросмотраРасширеннаяПодсказка" id="16"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ПредыдущиеСтатусыУправлениеПоиском" id="17">
+				<AdditionSource>
+					<Item>ПредыдущиеСтатусы</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ПредыдущиеСтатусыУправлениеПоискомКонтекстноеМеню" id="18"/>
+				<ExtendedTooltip name="ПредыдущиеСтатусыУправлениеПоискомРасширеннаяПодсказка" id="19"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ПредыдущиеСтатусыНомерСтроки" id="20">
+					<DataPath>Объект.ПредыдущиеСтатусы.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПредыдущиеСтатусыНомерСтрокиКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ПредыдущиеСтатусыНомерСтрокиРасширеннаяПодсказка" id="22"/>
+				</LabelField>
+				<InputField name="ПредыдущиеСтатусыСтатус" id="23">
+					<DataPath>Объект.ПредыдущиеСтатусы.Статус</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="ПредыдущиеСтатусыСтатусКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="ПредыдущиеСтатусыСтатусРасширеннаяПодсказка" id="25"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.ССПВО_СтатусыКонкурсныхГруппЗаявлений</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

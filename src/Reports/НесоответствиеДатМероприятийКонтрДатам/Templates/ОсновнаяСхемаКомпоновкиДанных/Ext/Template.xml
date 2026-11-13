@@ -1,0 +1,209 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаНачала</dataPath>
+			<field>ДатаНачала</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата начала мероприятия</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ=dd.MM.yyyy</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаОкончания</dataPath>
+			<field>ДатаОкончания</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата окончания мероприятия</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ=dd.MM.yyyy</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Мероприятие</dataPath>
+			<field>Мероприятие</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Мероприятие</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НачалоПриемаЗаявлений</dataPath>
+			<field>НачалоПриемаЗаявлений</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ=dd.MM.yyyy</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОкончаниеПриемаЗаявлений</dataPath>
+			<field>ОкончаниеПриемаЗаявлений</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ=dd.MM.yyyy</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КонкурснаяГруппа</dataPath>
+			<field>КонкурснаяГруппа</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Конкурсная группа</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ССПВО_Мероприятия.Ссылка КАК Мероприятие,
+	ПриемныеКампанииФИС.Ссылка КАК ПриемныеКампанииФИС,
+	ССПВО_Мероприятия.ДатаНачала КАК ДатаНачала,
+	ССПВО_Мероприятия.ДатаОкончания КАК ДатаОкончания,
+	ССПВО_Мероприятия.Филиал КАК Филиал,
+	ССПВО_Мероприятия.УровеньОбразования КАК УровеньОбразования,
+	ССПВО_Мероприятия.ФормаОбучения КАК ФормаОбучения,
+	ССПВО_Мероприятия.ДополнительныйНабор КАК ДополнительныйНабор
+ПОМЕСТИТЬ ВТ_Мероприятия
+ИЗ
+	Справочник.ПриемныеКампанииФИС КАК ПриемныеКампанииФИС
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Справочник.ССПВО_Мероприятия КАК ССПВО_Мероприятия
+		ПО (ССПВО_Мероприятия.ПометкаУдаления = ЛОЖЬ)
+			И (ПриемныеКампанииФИС.Владелец = &amp;ПриемнаяКомпания)
+			И ПриемныеКампанииФИС.ПриемнаяКампанияССПВО = ССПВО_Мероприятия.ПриемнаяКампания
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ВТ_Мероприятия.Мероприятие КАК Мероприятие,
+	КонкурсныеГруппы.Ссылка КАК КонкурснаяГруппа,
+	ВТ_Мероприятия.ДатаНачала КАК ДатаНачала,
+	КонкурсныеГруппы.НачалоПриемаЗаявлений КАК НачалоПриемаЗаявлений,
+	ВТ_Мероприятия.ДатаОкончания КАК ДатаОкончания,
+	КонкурсныеГруппы.ОкончаниеПриемаЗаявлений КАК ОкончаниеПриемаЗаявлений
+ИЗ
+	ВТ_Мероприятия КАК ВТ_Мероприятия
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Справочник.КонкурсныеГруппы КАК КонкурсныеГруппы
+		ПО ВТ_Мероприятия.ПриемныеКампанииФИС = КонкурсныеГруппы.ПриемнаяКампанияФИС
+			И ВТ_Мероприятия.Филиал = КонкурсныеГруппы.Филиал
+			И ВТ_Мероприятия.УровеньОбразования = КонкурсныеГруппы.УровеньОбразования
+			И ВТ_Мероприятия.ФормаОбучения = КонкурсныеГруппы.ФормаОбучения
+			И ВТ_Мероприятия.ДополнительныйНабор = КонкурсныеГруппы.ДополнительныйНабор
+			И (ВТ_Мероприятия.ДатаНачала &lt;&gt; КонкурсныеГруппы.НачалоПриемаЗаявлений
+				ИЛИ ВТ_Мероприятия.ДатаОкончания &lt;&gt; КонкурсныеГруппы.ОкончаниеПриемаЗаявлений)</query>
+	</dataSet>
+	<parameter>
+		<name>ПриемнаяКомпания</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Приемная компания</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ПриемныеКампании</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<use>Always</use>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>НеСоответствиеДат</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Несоответствие дат мероприятий контрольным датам</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Мероприятие</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>КонкурснаяГруппа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаНачала</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НачалоПриемаЗаявлений</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДатаОкончания</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОкончаниеПриемаЗаявлений</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ПриемнаяКомпания</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>6970d7e1-e2c9-4e64-9000-ce24919da15a</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:use>false</dcsset:use>
+					<dcsset:selection/>
+					<dcsset:filter/>
+					<dcsset:appearance/>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

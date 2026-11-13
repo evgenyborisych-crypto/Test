@@ -1,0 +1,670 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа2" id="86">
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="87"/>
+			<ChildItems>
+				<Button name="ФормаОбновитьСписокПользователей" id="84">
+					<Type>UsualButton</Type>
+					<Representation>Picture</Representation>
+					<CommandName>Form.Command.ОбновитьСписокПользователей</CommandName>
+					<Picture>
+						<xr:Ref>StdPicture.Refresh</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</Picture>
+					<ExtendedTooltip name="ФормаОбновитьСписокПользователейРасширеннаяПодсказка" id="85"/>
+				</Button>
+				<UsualGroup name="Группа3" id="94">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="95"/>
+					<ChildItems>
+						<InputField name="ТолькоНовыеСообщения" id="76">
+							<DataPath>ТолькоНовыеСообщения</DataPath>
+							<Width>1</Width>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ТолькоНовыеСообщенияКонтекстноеМеню" id="77"/>
+							<ExtendedTooltip name="ТолькоНовыеСообщенияРасширеннаяПодсказка" id="78"/>
+							<Events>
+								<Event name="OnChange">ТолькоНовыеСообщенияПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ЕстьПрисоединенныеФайлы" id="91">
+							<DataPath>ЕстьПрисоединенныеФайлы</DataPath>
+							<Width>1</Width>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ЕстьПрисоединенныеФайлыКонтекстноеМеню" id="92"/>
+							<ExtendedTooltip name="ЕстьПрисоединенныеФайлыРасширеннаяПодсказка" id="93"/>
+							<Events>
+								<Event name="OnChange">ЕстьПрикрепленныеФайлыПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа4" id="102">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="103"/>
+					<ChildItems>
+						<InputField name="ТемаСообщения" id="99">
+							<DataPath>ТемаСообщения</DataPath>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ТемаСообщенияКонтекстноеМеню" id="100"/>
+							<ExtendedTooltip name="ТемаСообщенияРасширеннаяПодсказка" id="101"/>
+							<Events>
+								<Event name="OnChange">ТемаСообщенияПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Период" id="121">
+							<DataPath>Период</DataPath>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="ПериодКонтекстноеМеню" id="122"/>
+							<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="123"/>
+							<Events>
+								<Event name="OnChange">ПериодПриИзменении</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="СписокКомпоновщикНастроекПользовательскиеНастройки" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа пользовательских настроек</v8:content>
+				</v8:item>
+			</Title>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="СписокКомпоновщикНастроекПользовательскиеНастройкиРасширеннаяПодсказка" id="2"/>
+		</UsualGroup>
+		<UsualGroup name="Группа1" id="74">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="75"/>
+			<ChildItems>
+				<Table name="ПользователиЛКА" id="43">
+					<TitleLocation>Auto</TitleLocation>
+					<ChangeRowSet>false</ChangeRowSet>
+					<ChangeRowOrder>false</ChangeRowOrder>
+					<UseAlternationRowColor>true</UseAlternationRowColor>
+					<EnableStartDrag>true</EnableStartDrag>
+					<DataPath>ПользователиЛКА</DataPath>
+					<RowPictureDataPath>ПользователиЛКА.DefaultPicture</RowPictureDataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Пользователи ЛКА</v8:content>
+						</v8:item>
+					</Title>
+					<CommandSet>
+						<ExcludedCommand>Change</ExcludedCommand>
+						<ExcludedCommand>CopyToClipboard</ExcludedCommand>
+					</CommandSet>
+					<AutoRefresh>false</AutoRefresh>
+					<AutoRefreshPeriod>60</AutoRefreshPeriod>
+					<Period>
+						<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+						<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+						<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+					</Period>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<RestoreCurrentRow>false</RestoreCurrentRow>
+					<TopLevelParent xsi:nil="true"/>
+					<ShowRoot>true</ShowRoot>
+					<AllowRootChoice>false</AllowRootChoice>
+					<UpdateOnDataChange>Auto</UpdateOnDataChange>
+					<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+					<ContextMenu name="ПользователиЛКАКонтекстноеМеню" id="44">
+						<Autofill>false</Autofill>
+					</ContextMenu>
+					<AutoCommandBar name="ПользователиЛКАКоманднаяПанель" id="45"/>
+					<ExtendedTooltip name="ПользователиЛКАРасширеннаяПодсказка" id="46"/>
+					<SearchStringAddition name="ПользователиЛКАСтрокаПоиска" id="47">
+						<AdditionSource>
+							<Item>ПользователиЛКА</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ПользователиЛКАСтрокаПоискаКонтекстноеМеню" id="48"/>
+						<ExtendedTooltip name="ПользователиЛКАСтрокаПоискаРасширеннаяПодсказка" id="49"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ПользователиЛКАСостояниеПросмотра" id="50">
+						<AdditionSource>
+							<Item>ПользователиЛКА</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ПользователиЛКАСостояниеПросмотраКонтекстноеМеню" id="51"/>
+						<ExtendedTooltip name="ПользователиЛКАСостояниеПросмотраРасширеннаяПодсказка" id="52"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ПользователиЛКАУправлениеПоиском" id="53">
+						<AdditionSource>
+							<Item>ПользователиЛКА</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ПользователиЛКАУправлениеПоискомКонтекстноеМеню" id="54"/>
+						<ExtendedTooltip name="ПользователиЛКАУправлениеПоискомРасширеннаяПодсказка" id="55"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="OnActivateRow">ПользователиЛКАПриАктивизацииСтроки</Event>
+					</Events>
+					<ChildItems>
+						<LabelField name="ПользователиЛКАНаименование" id="56">
+							<DataPath>~ПользователиЛКА.Ссылка</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Наименование</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПользователиЛКАНаименованиеКонтекстноеМеню" id="57"/>
+							<ExtendedTooltip name="ПользователиЛКАНаименованиеРасширеннаяПодсказка" id="58"/>
+						</LabelField>
+					</ChildItems>
+				</Table>
+				<Table name="Список" id="3">
+					<Representation>List</Representation>
+					<TitleLocation>Auto</TitleLocation>
+					<CommandBarLocation>None</CommandBarLocation>
+					<DefaultItem>true</DefaultItem>
+					<UseAlternationRowColor>true</UseAlternationRowColor>
+					<InitialTreeView>ExpandTopLevel</InitialTreeView>
+					<EnableStartDrag>true</EnableStartDrag>
+					<DataPath>Список</DataPath>
+					<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сообщения пользователей ЛКА</v8:content>
+						</v8:item>
+					</Title>
+					<AutoRefresh>true</AutoRefresh>
+					<AutoRefreshPeriod>60</AutoRefreshPeriod>
+					<Period>
+						<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+						<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+						<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+					</Period>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<RestoreCurrentRow>false</RestoreCurrentRow>
+					<TopLevelParent xsi:nil="true"/>
+					<ShowRoot>true</ShowRoot>
+					<AllowRootChoice>false</AllowRootChoice>
+					<UpdateOnDataChange>Auto</UpdateOnDataChange>
+					<UserSettingsGroup>СписокКомпоновщикНастроекПользовательскиеНастройки</UserSettingsGroup>
+					<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+					<ContextMenu name="СписокКонтекстноеМеню" id="4">
+						<ChildItems>
+							<Button name="СписокКонтекстноеМенюОбработатьВыделенныеСообщения" id="82">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ОтметитьКакОбработанное</CommandName>
+								<ExtendedTooltip name="СписокКонтекстноеМенюОбработатьВыделенныеСообщенияРасширеннаяПодсказка" id="83"/>
+							</Button>
+						</ChildItems>
+					</ContextMenu>
+					<AutoCommandBar name="СписокКоманднаяПанель" id="5">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
+					<SearchStringAddition name="СписокСтрокаПоиска" id="7">
+						<AdditionSource>
+							<Item>Список</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="8"/>
+						<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="СписокСостояниеПросмотра" id="10">
+						<AdditionSource>
+							<Item>Список</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="11"/>
+						<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="12"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="СписокУправлениеПоиском" id="13">
+						<AdditionSource>
+							<Item>Список</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="14"/>
+						<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="15"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="Код" id="16">
+							<DataPath>~Список.Код</DataPath>
+							<Visible>false</Visible>
+							<ContextMenu name="КодКонтекстноеМеню" id="17"/>
+							<ExtendedTooltip name="КодРасширеннаяПодсказка" id="18"/>
+						</InputField>
+						<LabelField name="Дата" id="40">
+							<DataPath>~Список.Дата</DataPath>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="41"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="42"/>
+						</LabelField>
+						<LabelField name="ВидСообщения" id="25">
+							<DataPath>~Список.ВидСообщения</DataPath>
+							<ContextMenu name="ВидСообщенияКонтекстноеМеню" id="26"/>
+							<ExtendedTooltip name="ВидСообщенияРасширеннаяПодсказка" id="27"/>
+						</LabelField>
+						<LabelField name="Тема" id="104">
+							<DataPath>~Список.Тема</DataPath>
+							<ContextMenu name="ТемаКонтекстноеМеню" id="105"/>
+							<ExtendedTooltip name="ТемаРасширеннаяПодсказка" id="106"/>
+						</LabelField>
+						<CheckBoxField name="ПрисоединенныеФайлы" id="96">
+							<DataPath>~Список.ПрисоедиенныеФайлы</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПрисоединенныеФайлыКонтекстноеМеню" id="97"/>
+							<ExtendedTooltip name="ПрисоединенныеФайлыРасширеннаяПодсказка" id="98"/>
+						</CheckBoxField>
+						<LabelField name="Владелец" id="22">
+							<DataPath>~Список.Владелец</DataPath>
+							<Visible>false</Visible>
+							<ContextMenu name="ВладелецКонтекстноеМеню" id="23"/>
+							<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="24"/>
+						</LabelField>
+						<LabelField name="Наименование" id="37">
+							<DataPath>~Список.Наименование</DataPath>
+							<Visible>false</Visible>
+							<ContextMenu name="НаименованиеКонтекстноеМеню" id="38"/>
+							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="39"/>
+						</LabelField>
+						<LabelField name="ТекстСообщения" id="19">
+							<DataPath>~Список.ТекстСообщения</DataPath>
+							<ContextMenu name="ТекстСообщенияКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="ТекстСообщенияРасширеннаяПодсказка" id="21"/>
+						</LabelField>
+						<LabelField name="Отправитель" id="28">
+							<DataPath>~Список.Отправитель</DataPath>
+							<ContextMenu name="ОтправительКонтекстноеМеню" id="29"/>
+							<ExtendedTooltip name="ОтправительРасширеннаяПодсказка" id="30"/>
+						</LabelField>
+						<ColumnGroup name="Группа5" id="110">
+							<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="111"/>
+							<ChildItems>
+								<CheckBoxField name="Обработано" id="79">
+									<DataPath>~Список.Обработано</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ОбработаноКонтекстноеМеню" id="80"/>
+									<ExtendedTooltip name="ОбработаноРасширеннаяПодсказка" id="81"/>
+								</CheckBoxField>
+								<LabelField name="ОбработаноПользователь" id="107">
+									<DataPath>~Список.ОбработаноПользователь</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Ответственный</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ОбработаноПользовательКонтекстноеМеню" id="108"/>
+									<ExtendedTooltip name="ОбработаноПользовательРасширеннаяПодсказка" id="109"/>
+								</LabelField>
+							</ChildItems>
+						</ColumnGroup>
+						<CheckBoxField name="Отвечено" id="31">
+							<DataPath>~Список.Отвечено</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ОтвеченоКонтекстноеМеню" id="32"/>
+							<ExtendedTooltip name="ОтвеченоРасширеннаяПодсказка" id="33"/>
+						</CheckBoxField>
+						<LabelField name="Статус" id="34">
+							<DataPath>~Список.Статус</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Статус исходящего</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СтатусКонтекстноеМеню" id="35"/>
+							<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="36"/>
+						</LabelField>
+						<LabelField name="Комментарий" id="124">
+							<DataPath>~Список.Комментарий</DataPath>
+							<ContextMenu name="КомментарийКонтекстноеМеню" id="125"/>
+							<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="126"/>
+						</LabelField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<UseAlways>
+				<Field>~Список.Владелец</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	СправочникСообщенияПользователяЛКА.Ссылка КАК Ссылка,
+	СправочникСообщенияПользователяЛКА.ПометкаУдаления КАК ПометкаУдаления,
+	СправочникСообщенияПользователяЛКА.Владелец КАК Владелец,
+	СправочникСообщенияПользователяЛКА.Код КАК Код,
+	СправочникСообщенияПользователяЛКА.Наименование КАК Наименование,
+	СправочникСообщенияПользователяЛКА.ПредыдущееСообщение КАК ПредыдущееСообщение,
+	СправочникСообщенияПользователяЛКА.Дата КАК Дата,
+	СправочникСообщенияПользователяЛКА.Отправитель КАК Отправитель,
+	СправочникСообщенияПользователяЛКА.ТекстСообщения КАК ТекстСообщения,
+	СправочникСообщенияПользователяЛКА.Тема КАК Тема,
+	СправочникСообщенияПользователяЛКА.Статус КАК Статус,
+	СправочникСообщенияПользователяЛКА.ВидСообщения КАК ВидСообщения,
+	СправочникСообщенияПользователяЛКА.IDВнешнейСистемы КАК IDВнешнейСистемы,
+	СправочникСообщенияПользователяЛКА.Отвечено КАК Отвечено,
+	СправочникСообщенияПользователяЛКА.Обработано КАК Обработано,
+	СправочникСообщенияПользователяЛКА.Предопределенный КАК Предопределенный,
+	СправочникСообщенияПользователяЛКА.ИмяПредопределенныхДанных КАК ИмяПредопределенныхДанных,
+	ВЫБОР
+		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
+				ИЛИ НЕ НаличиеФайлов.ЕстьФайлы
+			ТОГДА ЛОЖЬ
+		КОГДА НЕ НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
+				И НаличиеФайлов.ЕстьФайлы
+			ТОГДА ИСТИНА
+	КОНЕЦ КАК ПрисоедиенныеФайлы,
+	СправочникСообщенияПользователяЛКА.ОбработаноПользователь КАК ОбработаноПользователь,
+	СправочникСообщенияПользователяЛКА.Комментарий КАК Комментарий
+ИЗ
+	Справочник.СообщенияПользователя КАК СправочникСообщенияПользователяЛКА
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
+		ПО СправочникСообщенияПользователяЛКА.Ссылка = НаличиеФайлов.ОбъектСФайлами</QueryText>
+				<MainTable>Catalog.УдалитьСообщенияПользователя</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Отвечено</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:PaleGreen</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection/>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">ВидСообщения</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ВидыСообщений.Исходящее</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:Gold</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ПользователиЛКА" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пользователи ЛКА</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<UseAlways>
+				<Field>~ПользователиЛКА.Ссылка</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	СправочникПользователиЛКА.Ссылка КАК Ссылка,
+	МАКСИМУМ(СообщенияПользователяЛКА.Дата) КАК Дата,
+	МИНИМУМ(ВЫБОР
+			КОГДА ЕСТЬNULL(СообщенияПользователяЛКА.Обработано, ЛОЖЬ) = ЛОЖЬ
+				ТОГДА 0
+			КОГДА ЕСТЬNULL(СообщенияПользователяЛКА.Обработано, ЛОЖЬ) = ИСТИНА
+				ТОГДА 1
+		КОНЕЦ) КАК ЕстьНеОбработанные
+ИЗ
+	Справочник.ПользователиВнешнихСистем КАК СправочникПользователиЛКА
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.СообщенияПользователя КАК СообщенияПользователяЛКА
+		ПО СправочникПользователиЛКА.Ссылка = СообщенияПользователяЛКА.Владелец
+ГДЕ
+	СообщенияПользователяЛКА.ПометкаУдаления = ЛОЖЬ
+	И СообщенияПользователяЛКА.ВидСообщения = ЗНАЧЕНИЕ(Перечисление.ВидыСообщений.Входящее)
+
+СГРУППИРОВАТЬ ПО
+	СправочникПользователиЛКА.Ссылка</QueryText>
+				<MainTable>Catalog.ПользователиВнешнихСистем</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Дата</dcsset:field>
+							<dcsset:orderType>Desc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Ссылка</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Ссылка</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">ЕстьНеОбработанные</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:item>
+							<dcsset:selection>
+								<dcsset:item>
+									<dcsset:field>Ссылка</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+							<dcsset:filter>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">ЕстьНеОбработанные</dcsset:left>
+									<dcsset:comparisonType>Equal</dcsset:comparisonType>
+									<dcsset:right xsi:type="xs:decimal">1</dcsset:right>
+								</dcsset:item>
+							</dcsset:filter>
+							<dcsset:appearance>
+								<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+									<dcscor:parameter>ЦветФона</dcscor:parameter>
+									<dcscor:value xsi:type="v8ui:Color">web:PaleGreen</dcscor:value>
+								</dcscor:item>
+							</dcsset:appearance>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="ТолькоНовыеСообщения" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Есть необработанные сообщения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ДаНет</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ЕстьПрисоединенныеФайлы" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Есть присоединенные файлы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ДаНет</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТемаСообщения" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тема сообщения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription">
+				<v8:Type>cfg:CatalogRef.ТемыСообщений</v8:Type>
+			</Settings>
+		</Attribute>
+		<Attribute name="ПустойПользовательЛКА" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пустой пользователь ЛКА</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекСтрока" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тек строка</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="Период" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:StandardPeriod</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокКонтекстноеМенюОбработатьВыделенныеСообщения</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Список.ВидСообщения</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ВидыСообщений.Исходящее</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ОтметитьКакОбработанное" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить как обработанное</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить как обработанное</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтметитьКакОбработанное</Action>
+		</Command>
+		<Command name="ОбновитьСписокПользователей" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список пользователей</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список пользователей</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьСписокПользователей</Action>
+		</Command>
+	</Commands>
+</Form>

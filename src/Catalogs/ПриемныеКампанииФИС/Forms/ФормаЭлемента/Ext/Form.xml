@@ -1,0 +1,668 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="FillCheckProcessingAtServer">ОбработкаПроверкиЗаполненияНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="47"/>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="49"/>
+		</InputField>
+		<InputField name="Владелец" id="7">
+			<DataPath>Объект.Owner</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ВладелецКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ВладелецРасширеннаяПодсказка" id="48"/>
+		</InputField>
+		<InputField name="Филиал" id="81">
+			<DataPath>Объект.Филиал</DataPath>
+			<ContextMenu name="ФилиалКонтекстноеМеню" id="82"/>
+			<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="83"/>
+		</InputField>
+		<Pages name="ГруппаСтраницы" id="104">
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="105"/>
+			<ChildItems>
+				<Page name="ГруппаСтраницаОсновное" id="106">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основное</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа страница основное</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаСтраницаОсновноеРасширеннаяПодсказка" id="107"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаПериод" id="46">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа период</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа период</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПериодРасширеннаяПодсказка" id="51"/>
+							<ChildItems>
+								<InputField name="ГодНачала" id="10">
+									<DataPath>Объект.ГодНачала</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГодНачалаКонтекстноеМеню" id="11"/>
+									<ExtendedTooltip name="ГодНачалаРасширеннаяПодсказка" id="52"/>
+								</InputField>
+								<InputField name="ГодОкончания" id="13">
+									<DataPath>Объект.ГодОкончания</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ГодОкончанияКонтекстноеМеню" id="14"/>
+									<ExtendedTooltip name="ГодОкончанияРасширеннаяПодсказка" id="53"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ТипПриемнойКампании" id="44">
+							<DataPath>Объект.ТипПриемнойКампании</DataPath>
+							<ContextMenu name="ТипПриемнойКампанииКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="ТипПриемнойКампанииРасширеннаяПодсказка" id="54"/>
+						</InputField>
+						<InputField name="Статус" id="16">
+							<DataPath>Объект.Статус</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СтатусКонтекстноеМеню" id="17"/>
+							<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="50"/>
+						</InputField>
+						<InputField name="ПриемнаяКампанияССПВО" id="138">
+							<DataPath>Объект.ПриемнаяКампанияССПВО</DataPath>
+							<ContextMenu name="ПриемнаяКампанияССПВОКонтекстноеМеню" id="139"/>
+							<ExtendedTooltip name="ПриемнаяКампанияССПВОРасширеннаяПодсказка" id="140"/>
+							<Events>
+								<Event name="OnChange">ПриемнаяКампанияССПВОПриИзменении</Event>
+							</Events>
+						</InputField>
+						<CheckBoxField name="ОсобыеПрава" id="192">
+							<DataPath>Объект.ОсобыеПрава</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ОсобыеПраваКонтекстноеМеню" id="193"/>
+							<ExtendedTooltip name="ОсобыеПраваРасширеннаяПодсказка" id="194"/>
+						</CheckBoxField>
+						<CheckBoxField name="ИндивидуальныеДостижения" id="195">
+							<DataPath>Объект.ИндивидуальныеДостижения</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ИндивидуальныеДостиженияКонтекстноеМеню" id="196"/>
+							<ExtendedTooltip name="ИндивидуальныеДостиженияРасширеннаяПодсказка" id="197"/>
+						</CheckBoxField>
+						<CheckBoxField name="ПриемЧерезЕПГУ" id="56">
+							<DataPath>Объект.ПриемЧерезЕПГУ</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПриемЧерезЕПГУКонтекстноеМеню" id="57"/>
+							<ExtendedTooltip name="ПриемЧерезЕПГУРасширеннаяПодсказка" id="58"/>
+						</CheckBoxField>
+						<CheckBoxField name="ВыгружатьВФИС" id="198">
+							<DataPath>Объект.ВыгружатьВФИС</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ВыгружатьВФИСКонтекстноеМеню" id="199"/>
+							<ExtendedTooltip name="ВыгружатьВФИСРасширеннаяПодсказка" id="200"/>
+						</CheckBoxField>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаСтраницаУровниОбразования" id="190">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Уровни образования</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа страница уровни образования</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаСтраницаУровниОбразованияРасширеннаяПодсказка" id="191"/>
+					<ChildItems>
+						<Table name="УровниОбразования" id="59">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.УровниОбразования</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="УровниОбразованияКонтекстноеМеню" id="60"/>
+							<AutoCommandBar name="УровниОбразованияКоманднаяПанель" id="61"/>
+							<ExtendedTooltip name="УровниОбразованияРасширеннаяПодсказка" id="62"/>
+							<SearchStringAddition name="УровниОбразованияСтрокаПоиска" id="63">
+								<AdditionSource>
+									<Item>УровниОбразования</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="УровниОбразованияСтрокаПоискаКонтекстноеМеню" id="64"/>
+								<ExtendedTooltip name="УровниОбразованияСтрокаПоискаРасширеннаяПодсказка" id="65"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="УровниОбразованияСостояниеПросмотра" id="66">
+								<AdditionSource>
+									<Item>УровниОбразования</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="УровниОбразованияСостояниеПросмотраКонтекстноеМеню" id="67"/>
+								<ExtendedTooltip name="УровниОбразованияСостояниеПросмотраРасширеннаяПодсказка" id="68"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="УровниОбразованияУправлениеПоиском" id="69">
+								<AdditionSource>
+									<Item>УровниОбразования</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="УровниОбразованияУправлениеПоискомКонтекстноеМеню" id="70"/>
+								<ExtendedTooltip name="УровниОбразованияУправлениеПоискомРасширеннаяПодсказка" id="71"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnChange">УровниОбразованияПриИзменении</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="УровниОбразованияНомерСтроки" id="72">
+									<DataPath>Объект.УровниОбразования.LineNumber</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="УровниОбразованияНомерСтрокиКонтекстноеМеню" id="73"/>
+									<ExtendedTooltip name="УровниОбразованияНомерСтрокиРасширеннаяПодсказка" id="74"/>
+								</LabelField>
+								<InputField name="УровниОбразованияУровеньОбразования" id="75">
+									<DataPath>Объект.УровниОбразования.УровеньОбразования</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="УровниОбразованияУровеньОбразованияКонтекстноеМеню" id="76"/>
+									<ExtendedTooltip name="УровниОбразованияУровеньОбразованияРасширеннаяПодсказка" id="77"/>
+								</InputField>
+								<InputField name="УровниОбразованияМаксимальныйБаллИД" id="78">
+									<DataPath>Объект.УровниОбразования.МаксимальныйБаллИД</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Макс. ИД</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="УровниОбразованияМаксимальныйБаллИДКонтекстноеМеню" id="79"/>
+									<ExtendedTooltip name="УровниОбразованияМаксимальныйБаллИДРасширеннаяПодсказка" id="80"/>
+								</InputField>
+								<InputField name="УровниОбразованияМаксимальныйБаллЦИД" id="201">
+									<DataPath>Объект.УровниОбразования.МаксимальныйБаллЦИД</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Макс. ЦИД</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>аксимальный балл за целевые индивидуальные достижения</v8:content>
+										</v8:item>
+									</ToolTip>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="УровниОбразованияМаксимальныйБаллЦИДКонтекстноеМеню" id="202"/>
+									<ExtendedTooltip name="УровниОбразованияМаксимальныйБаллЦИДРасширеннаяПодсказка" id="203"/>
+								</InputField>
+								<InputField name="УровниОбразованияМаксКоличествоНаправлений" id="131">
+									<DataPath>Объект.УровниОбразования.МаксКоличествоНаправлений</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Макс. НПС</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="УровниОбразованияМаксКоличествоНаправленийКонтекстноеМеню" id="132"/>
+									<ExtendedTooltip name="УровниОбразованияМаксКоличествоНаправленийРасширеннаяПодсказка" id="133"/>
+								</InputField>
+								<CheckBoxField name="УровниОбразованияЕдиноеЗаявление" id="141">
+									<DataPath>Объект.УровниОбразования.ЕдиноеЗаявление</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Единое заявление</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="УровниОбразованияЕдиноеЗаявлениеКонтекстноеМеню" id="142"/>
+									<ExtendedTooltip name="УровниОбразованияЕдиноеЗаявлениеРасширеннаяПодсказка" id="143"/>
+								</CheckBoxField>
+								<ColumnGroup name="УровниОбразованияГруппаЕдиноеЗаявлениеОсновнойНабор" id="156">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Основной набор</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Подача единого заявления только в головной вуз во время основного набора</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Horizontal</Group>
+									<ShowInHeader>true</ShowInHeader>
+									<ExtendedTooltip name="УровниОбразованияГруппаЕдиноеЗаявлениеОсновнойНаборРасширеннаяПодсказка" id="157"/>
+									<ChildItems>
+										<CheckBoxField name="УровниОбразованияЕдиноеЗаявлениеБюджетОсновнойНабор" id="153">
+											<DataPath>Объект.УровниОбразования.ЕдиноеЗаявлениеБюджетОсновнойНабор</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Бюджет</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="УровниОбразованияЕдиноеЗаявлениеБюджетОсновнойНаборКонтекстноеМеню" id="154"/>
+											<ExtendedTooltip name="УровниОбразованияЕдиноеЗаявлениеБюджетОсновнойНаборРасширеннаяПодсказка" id="155"/>
+										</CheckBoxField>
+										<CheckBoxField name="УровниОбразованияЕдиноеЗаявлениеКонтрактОсновнойНабор" id="144">
+											<DataPath>Объект.УровниОбразования.ЕдиноеЗаявлениеКонтрактОсновнойНабор</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Контракт</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="УровниОбразованияЕдиноеЗаявлениеКонтрактОсновнойНаборКонтекстноеМеню" id="145"/>
+											<ExtendedTooltip name="УровниОбразованияЕдиноеЗаявлениеКонтрактОсновнойНаборРасширеннаяПодсказка" id="146"/>
+										</CheckBoxField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="УровниОбразованияГруппаЕдиноеЗаявлениеДопНабор" id="158">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Доп. набор</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Подача единого заявления только в головной вуз во время дополнительного набора</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Horizontal</Group>
+									<ShowInHeader>true</ShowInHeader>
+									<ExtendedTooltip name="УровниОбразованияГруппаЕдиноеЗаявлениеДопНаборРасширеннаяПодсказка" id="159"/>
+									<ChildItems>
+										<CheckBoxField name="УровниОбразованияЕдиноеЗаявлениеБюджетДопНабор" id="147">
+											<DataPath>Объект.УровниОбразования.ЕдиноеЗаявлениеБюджетДопНабор</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Бюджет</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="УровниОбразованияЕдиноеЗаявлениеБюджетДопНаборКонтекстноеМеню" id="148"/>
+											<ExtendedTooltip name="УровниОбразованияЕдиноеЗаявлениеБюджетДопНаборРасширеннаяПодсказка" id="149"/>
+										</CheckBoxField>
+										<CheckBoxField name="УровниОбразованияЕдиноеЗаявлениеКонтрактДопНабор" id="150">
+											<DataPath>Объект.УровниОбразования.ЕдиноеЗаявлениеКонтрактДопНабор</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Контракт</v8:content>
+												</v8:item>
+											</Title>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="УровниОбразованияЕдиноеЗаявлениеКонтрактДопНаборКонтекстноеМеню" id="151"/>
+											<ExtendedTooltip name="УровниОбразованияЕдиноеЗаявлениеКонтрактДопНаборРасширеннаяПодсказка" id="152"/>
+										</CheckBoxField>
+									</ChildItems>
+								</ColumnGroup>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаСтраницаСтатусы" id="160">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статусы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа страница статусы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаСтраницаСтатусыРасширеннаяПодсказка" id="161"/>
+					<ChildItems>
+						<Table name="Статусы" id="162">
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.Статусы</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СтатусыКонтекстноеМеню" id="163"/>
+							<AutoCommandBar name="СтатусыКоманднаяПанель" id="164"/>
+							<ExtendedTooltip name="СтатусыРасширеннаяПодсказка" id="165"/>
+							<SearchStringAddition name="СтатусыСтрокаПоиска" id="166">
+								<AdditionSource>
+									<Item>Статусы</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СтатусыСтрокаПоискаКонтекстноеМеню" id="167"/>
+								<ExtendedTooltip name="СтатусыСтрокаПоискаРасширеннаяПодсказка" id="168"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СтатусыСостояниеПросмотра" id="169">
+								<AdditionSource>
+									<Item>Статусы</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СтатусыСостояниеПросмотраКонтекстноеМеню" id="170"/>
+								<ExtendedTooltip name="СтатусыСостояниеПросмотраРасширеннаяПодсказка" id="171"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СтатусыУправлениеПоиском" id="172">
+								<AdditionSource>
+									<Item>Статусы</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СтатусыУправлениеПоискомКонтекстноеМеню" id="173"/>
+								<ExtendedTooltip name="СтатусыУправлениеПоискомРасширеннаяПодсказка" id="174"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="СтатусыНомерСтроки" id="175">
+									<DataPath>Объект.Статусы.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтатусыНомерСтрокиКонтекстноеМеню" id="176"/>
+									<ExtendedTooltip name="СтатусыНомерСтрокиРасширеннаяПодсказка" id="177"/>
+								</LabelField>
+								<InputField name="СтатусыИсточникФинансирования" id="178">
+									<DataPath>Объект.Статусы.ИсточникФинансирования</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтатусыИсточникФинансированияКонтекстноеМеню" id="179"/>
+									<ExtendedTooltip name="СтатусыИсточникФинансированияРасширеннаяПодсказка" id="180"/>
+								</InputField>
+								<InputField name="СтатусыФормаОбучения" id="181">
+									<DataPath>Объект.Статусы.ФормаОбучения</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтатусыФормаОбученияКонтекстноеМеню" id="182"/>
+									<ExtendedTooltip name="СтатусыФормаОбученияРасширеннаяПодсказка" id="183"/>
+								</InputField>
+								<CheckBoxField name="СтатусыДопНабор" id="184">
+									<DataPath>Объект.Статусы.ДопНабор</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СтатусыДопНаборКонтекстноеМеню" id="185"/>
+									<ExtendedTooltip name="СтатусыДопНаборРасширеннаяПодсказка" id="186"/>
+								</CheckBoxField>
+								<InputField name="СтатусыСтатус" id="187">
+									<DataPath>Объект.Статусы.Статус</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<DropListButton>true</DropListButton>
+									<ListChoiceMode>true</ListChoiceMode>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>создано(планируется набор)</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">1</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>набор открыт</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">2</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>набор закрыт</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">3</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="СтатусыСтатусКонтекстноеМеню" id="188"/>
+									<ExtendedTooltip name="СтатусыСтатусРасширеннаяПодсказка" id="189"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.ПриемныеКампанииФИС</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>УровниОбразованияЕдиноеЗаявлениеБюджетОсновнойНабор</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>УровниОбразованияЕдиноеЗаявлениеКонтрактОсновнойНабор</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>УровниОбразованияЕдиноеЗаявлениеБюджетДопНабор</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>УровниОбразованияЕдиноеЗаявлениеКонтрактДопНабор</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.УровниОбразования.ЕдиноеЗаявление</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Отображать</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>УровниОбразованияЕдиноеЗаявлениеБюджетОсновнойНабор</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>УровниОбразованияЕдиноеЗаявлениеКонтрактОсновнойНабор</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>УровниОбразованияЕдиноеЗаявлениеБюджетДопНабор</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>УровниОбразованияЕдиноеЗаявлениеКонтрактДопНабор</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>УровниОбразованияЕдиноеЗаявление</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>УровниОбразованияМаксКоличествоНаправлений</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ПриемнаяКампанияССПВО</dcsset:left>
+						<dcsset:comparisonType>Filled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ТолькоПросмотр</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СтатусыСтатус</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Статусы.Статус</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">1</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>создано(планируется набор)</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СтатусыСтатус</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Статусы.Статус</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">2</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>набор открыт</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СтатусыСтатус</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Статусы.Статус</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">3</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="v8:LocalStringType">
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>набор закрыт</v8:content>
+							</v8:item>
+						</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаписатьИЗакрыть" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и закрыть</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.WriteAndClose</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ЗаписатьИЗакрыть</Action>
+			<Representation>Text</Representation>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,550 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="65">
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="66"/>
+			<ChildItems>
+				<LabelField name="ПриемнаяКампания" id="67">
+					<DataPath>ПриемнаяКампания</DataPath>
+					<Hiperlink>true</Hiperlink>
+					<ContextMenu name="ПриемнаяКампанияКонтекстноеМеню" id="68"/>
+					<ExtendedTooltip name="ПриемнаяКампанияРасширеннаяПодсказка" id="69"/>
+				</LabelField>
+				<LabelField name="Абитуриент" id="1">
+					<DataPath>Абитуриент</DataPath>
+					<Hiperlink>true</Hiperlink>
+					<ContextMenu name="АбитуриентКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="АбитуриентРасширеннаяПодсказка" id="3"/>
+				</LabelField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="102">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="103"/>
+			<ChildItems>
+				<Table name="СписокЗаявлений" id="70">
+					<Representation>List</Representation>
+					<ChangeRowSet>false</ChangeRowSet>
+					<ChangeRowOrder>false</ChangeRowOrder>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>СписокЗаявлений</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="СписокЗаявленийКонтекстноеМеню" id="71"/>
+					<AutoCommandBar name="СписокЗаявленийКоманднаяПанель" id="72">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="СписокЗаявленийРасширеннаяПодсказка" id="73"/>
+					<SearchStringAddition name="СписокЗаявленийСтрокаПоиска" id="74">
+						<AdditionSource>
+							<Item>СписокЗаявлений</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокЗаявленийСтрокаПоискаКонтекстноеМеню" id="75"/>
+						<ExtendedTooltip name="СписокЗаявленийСтрокаПоискаРасширеннаяПодсказка" id="76"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="СписокЗаявленийСостояниеПросмотра" id="77">
+						<AdditionSource>
+							<Item>СписокЗаявлений</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокЗаявленийСостояниеПросмотраКонтекстноеМеню" id="78"/>
+						<ExtendedTooltip name="СписокЗаявленийСостояниеПросмотраРасширеннаяПодсказка" id="79"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="СписокЗаявленийУправлениеПоиском" id="80">
+						<AdditionSource>
+							<Item>СписокЗаявлений</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокЗаявленийУправлениеПоискомКонтекстноеМеню" id="81"/>
+						<ExtendedTooltip name="СписокЗаявленийУправлениеПоискомРасширеннаяПодсказка" id="82"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="OnActivateRow">СписокЗаявленийПриАктивизацииСтроки</Event>
+						<Event name="BeforeRowChange">СписокЗаявленийПередНачаломИзменения</Event>
+					</Events>
+					<ChildItems>
+						<ColumnGroup name="СписокЗаявленийГруппа1" id="98">
+							<ExtendedTooltip name="СписокЗаявленийГруппа1РасширеннаяПодсказка" id="99"/>
+							<ChildItems>
+								<InputField name="СписокЗаявленийЗаявление" id="83">
+									<DataPath>СписокЗаявлений.Заявление</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокЗаявленийЗаявлениеКонтекстноеМеню" id="84"/>
+									<ExtendedTooltip name="СписокЗаявленийЗаявлениеРасширеннаяПодсказка" id="85"/>
+								</InputField>
+								<InputField name="СписокЗаявленийЗаявлениеВидФинансирования" id="89">
+									<DataPath>СписокЗаявлений.Заявление.ВидФинансирования</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СписокЗаявленийЗаявлениеВидФинансированияКонтекстноеМеню" id="90"/>
+									<ExtendedTooltip name="СписокЗаявленийЗаявлениеВидФинансированияРасширеннаяПодсказка" id="91"/>
+								</InputField>
+							</ChildItems>
+						</ColumnGroup>
+						<ColumnGroup name="СписокЗаявленийГруппа2" id="100">
+							<ExtendedTooltip name="СписокЗаявленийГруппа2РасширеннаяПодсказка" id="101"/>
+							<ChildItems>
+								<CheckBoxField name="СписокЗаявленийПометкаУдаления" id="171">
+									<DataPath>СписокЗаявлений.ПометкаУдаления</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокЗаявленийПометкаУдаленияКонтекстноеМеню" id="172"/>
+									<ExtendedTooltip name="СписокЗаявленийПометкаУдаленияРасширеннаяПодсказка" id="173"/>
+								</CheckBoxField>
+								<CheckBoxField name="СписокЗаявленийЗаявлениеОтозвано" id="92">
+									<DataPath>СписокЗаявлений.Заявление.Отозвано</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокЗаявленийЗаявлениеОтозваноКонтекстноеМеню" id="93"/>
+									<ExtendedTooltip name="СписокЗаявленийЗаявлениеОтозваноРасширеннаяПодсказка" id="94"/>
+								</CheckBoxField>
+								<CheckBoxField name="СписокЗаявленийОпубликованоВЕПГУ" id="86">
+									<DataPath>СписокЗаявлений.ОпубликованоВЕПГУ</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокЗаявленийОпубликованоВЕПГУКонтекстноеМеню" id="87"/>
+									<ExtendedTooltip name="СписокЗаявленийОпубликованоВЕПГУРасширеннаяПодсказка" id="88"/>
+								</CheckBoxField>
+							</ChildItems>
+						</ColumnGroup>
+					</ChildItems>
+				</Table>
+				<Table name="СписокУведомлений" id="104">
+					<UseAlternationRowColor>true</UseAlternationRowColor>
+					<EnableStartDrag>true</EnableStartDrag>
+					<DataPath>СписокУведомлений</DataPath>
+					<RowPictureDataPath>СписокУведомлений.DefaultPicture</RowPictureDataPath>
+					<CommandSet>
+						<ExcludedCommand>Delete</ExcludedCommand>
+					</CommandSet>
+					<AutoRefresh>false</AutoRefresh>
+					<AutoRefreshPeriod>60</AutoRefreshPeriod>
+					<Period>
+						<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+						<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+						<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+					</Period>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<RestoreCurrentRow>false</RestoreCurrentRow>
+					<TopLevelParent xsi:nil="true"/>
+					<ShowRoot>true</ShowRoot>
+					<AllowRootChoice>false</AllowRootChoice>
+					<UpdateOnDataChange>Auto</UpdateOnDataChange>
+					<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+					<ContextMenu name="СписокУведомленийКонтекстноеМеню" id="105"/>
+					<AutoCommandBar name="СписокУведомленийКоманднаяПанель" id="106">
+						<ChildItems>
+							<Button name="СписокУведомленийПодтвердитьОтправкуДляВыделенныхУведомлений" id="183">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ПодтвердитьОтправкуДляВыделенныхУведомлений</CommandName>
+								<ExtendedTooltip name="СписокУведомленийПодтвердитьОтправкуДляВыделенныхУведомленийРасширеннаяПодсказка" id="184"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="СписокУведомленийРасширеннаяПодсказка" id="107"/>
+					<SearchStringAddition name="СписокУведомленийСтрокаПоиска" id="108">
+						<AdditionSource>
+							<Item>СписокУведомлений</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокУведомленийСтрокаПоискаКонтекстноеМеню" id="109"/>
+						<ExtendedTooltip name="СписокУведомленийСтрокаПоискаРасширеннаяПодсказка" id="110"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="СписокУведомленийСостояниеПросмотра" id="111">
+						<AdditionSource>
+							<Item>СписокУведомлений</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокУведомленийСостояниеПросмотраКонтекстноеМеню" id="112"/>
+						<ExtendedTooltip name="СписокУведомленийСостояниеПросмотраРасширеннаяПодсказка" id="113"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="СписокУведомленийУправлениеПоиском" id="114">
+						<AdditionSource>
+							<Item>СписокУведомлений</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокУведомленийУправлениеПоискомКонтекстноеМеню" id="115"/>
+						<ExtendedTooltip name="СписокУведомленийУправлениеПоискомРасширеннаяПодсказка" id="116"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="BeforeAddRow">СписокУведомленийПередНачаломДобавления</Event>
+						<Event name="BeforeDeleteRow">СписокУведомленийПередУдалением</Event>
+					</Events>
+					<ChildItems>
+						<LabelField name="СписокУведомленийКод" id="135">
+							<DataPath>СписокУведомлений.Код</DataPath>
+							<ContextMenu name="СписокУведомленийКодКонтекстноеМеню" id="136"/>
+							<ExtendedTooltip name="СписокУведомленийКодРасширеннаяПодсказка" id="137"/>
+						</LabelField>
+						<ColumnGroup name="СписокУведомленийГруппа4" id="194">
+							<ExtendedTooltip name="СписокУведомленийГруппа4РасширеннаяПодсказка" id="195"/>
+							<ChildItems>
+								<LabelField name="СписокУведомленийДатаФормирования" id="126">
+									<DataPath>СписокУведомлений.ДатаФормирования</DataPath>
+									<ContextMenu name="СписокУведомленийДатаФормированияКонтекстноеМеню" id="127"/>
+									<ExtendedTooltip name="СписокУведомленийДатаФормированияРасширеннаяПодсказка" id="128"/>
+								</LabelField>
+								<CheckBoxField name="СписокУведомленийОтправкаПодтверждена" id="141">
+									<DataPath>СписокУведомлений.ОтправкаПодтверждена</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокУведомленийОтправкаПодтвержденаКонтекстноеМеню" id="142"/>
+									<ExtendedTooltip name="СписокУведомленийОтправкаПодтвержденаРасширеннаяПодсказка" id="143"/>
+								</CheckBoxField>
+							</ChildItems>
+						</ColumnGroup>
+						<ColumnGroup name="СписокУведомленийГруппа1" id="185">
+							<ExtendedTooltip name="СписокУведомленийГруппа1РасширеннаяПодсказка" id="186"/>
+							<ChildItems>
+								<CheckBoxField name="СписокУведомленийВОчередиНаОтправку" id="177">
+									<DataPath>СписокУведомлений.ВОчередиНаОтправку</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокУведомленийВОчередиНаОтправкуКонтекстноеМеню" id="178"/>
+									<ExtendedTooltip name="СписокУведомленийВОчередиНаОтправкуРасширеннаяПодсказка" id="179"/>
+								</CheckBoxField>
+								<CheckBoxField name="СписокУведомленийОтправляется" id="180">
+									<DataPath>СписокУведомлений.Отправляется</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокУведомленийОтправляетсяКонтекстноеМеню" id="181"/>
+									<ExtendedTooltip name="СписокУведомленийОтправляетсяРасширеннаяПодсказка" id="182"/>
+								</CheckBoxField>
+							</ChildItems>
+						</ColumnGroup>
+						<ColumnGroup name="СписокУведомленийГруппа2" id="187">
+							<ExtendedTooltip name="СписокУведомленийГруппа2РасширеннаяПодсказка" id="188"/>
+							<ChildItems>
+								<CheckBoxField name="СписокУведомленийОтправлено" id="144">
+									<DataPath>СписокУведомлений.Отправлено</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокУведомленийОтправленоКонтекстноеМеню" id="145"/>
+									<ExtendedTooltip name="СписокУведомленийОтправленоРасширеннаяПодсказка" id="146"/>
+								</CheckBoxField>
+								<CheckBoxField name="СписокУведомленийВыполненоНаЕПГУ" id="117">
+									<DataPath>СписокУведомлений.ВыполненоНаЕПГУ</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокУведомленийВыполненоНаЕПГУКонтекстноеМеню" id="118"/>
+									<ExtendedTooltip name="СписокУведомленийВыполненоНаЕПГУРасширеннаяПодсказка" id="119"/>
+								</CheckBoxField>
+							</ChildItems>
+						</ColumnGroup>
+						<ColumnGroup name="СписокУведомленийГруппа3" id="189">
+							<ExtendedTooltip name="СписокУведомленийГруппа3РасширеннаяПодсказка" id="190"/>
+							<ChildItems>
+								<CheckBoxField name="СписокУведомленийОшибкаОтправки" id="147">
+									<DataPath>СписокУведомлений.ОшибкаОтправки</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СписокУведомленийОшибкаОтправкиКонтекстноеМеню" id="148"/>
+									<ExtendedTooltip name="СписокУведомленийОшибкаОтправкиРасширеннаяПодсказка" id="149"/>
+								</CheckBoxField>
+								<LabelField name="СписокУведомленийТекстОшибки" id="159">
+									<DataPath>СписокУведомлений.ТекстОшибки</DataPath>
+									<ContextMenu name="СписокУведомленийТекстОшибкиКонтекстноеМеню" id="160"/>
+									<ExtendedTooltip name="СписокУведомленийТекстОшибкиРасширеннаяПодсказка" id="161"/>
+								</LabelField>
+							</ChildItems>
+						</ColumnGroup>
+						<LabelField name="СписокУведомленийДатаПолученияОтветаНаОтправку" id="123">
+							<DataPath>СписокУведомлений.ДатаПолученияОтветаНаОтправку</DataPath>
+							<ContextMenu name="СписокУведомленийДатаПолученияОтветаНаОтправкуКонтекстноеМеню" id="124"/>
+							<ExtendedTooltip name="СписокУведомленийДатаПолученияОтветаНаОтправкуРасширеннаяПодсказка" id="125"/>
+						</LabelField>
+						<LabelField name="СписокУведомленийДатаПодтвержденияВыполненияНаЕПГУ" id="120">
+							<DataPath>СписокУведомлений.ДатаПодтвержденияВыполненияНаЕПГУ</DataPath>
+							<ContextMenu name="СписокУведомленийДатаПодтвержденияВыполненияНаЕПГУКонтекстноеМеню" id="121"/>
+							<ExtendedTooltip name="СписокУведомленийДатаПодтвержденияВыполненияНаЕПГУРасширеннаяПодсказка" id="122"/>
+						</LabelField>
+						<LabelField name="СписокУведомленийОтветственный" id="138">
+							<DataPath>СписокУведомлений.Ответственный</DataPath>
+							<ContextMenu name="СписокУведомленийОтветственныйКонтекстноеМеню" id="139"/>
+							<ExtendedTooltip name="СписокУведомленийОтветственныйРасширеннаяПодсказка" id="140"/>
+						</LabelField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="СписокУведомленийТипУведомления" id="191">
+			<DataPath>Items.СписокУведомлений.CurrentData.ТипУведомления</DataPath>
+			<ContextMenu name="СписокУведомленийТипУведомленияКонтекстноеМеню" id="192"/>
+			<ExtendedTooltip name="СписокУведомленийТипУведомленияРасширеннаяПодсказка" id="193"/>
+		</InputField>
+		<InputField name="СписокУведомленийТекстУведомления" id="174">
+			<DataPath>Items.СписокУведомлений.CurrentData.ТекстУведомления</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="СписокУведомленийТекстУведомленияКонтекстноеМеню" id="175"/>
+			<ExtendedTooltip name="СписокУведомленийТекстУведомленияРасширеннаяПодсказка" id="176"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Абитуриент" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Абитуриент</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПриемнаяКампания" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Приемная кампания</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ПриемныеКампании</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СписокЗаявлений" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список заявлений</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Заявление" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заявление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ЕдиноеЗаявлениеАбитуриента</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ОпубликованоВЕПГУ" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Опубликовано в ЕПГУ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ПометкаУдаления" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Пометка удаления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СписокУведомлений" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список уведомлений</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<UseAlways>
+				<Field>СписокУведомлений.ТекстУведомления</Field>
+				<Field>СписокУведомлений.ТипУведомления</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	СправочникБИТ_СС_Уведомления.Ссылка КАК Ссылка,
+	СправочникБИТ_СС_Уведомления.ПометкаУдаления КАК ПометкаУдаления,
+	СправочникБИТ_СС_Уведомления.Код КАК Код,
+	СправочникБИТ_СС_Уведомления.ЕдиноеЗаявление КАК ЕдиноеЗаявление,
+	СправочникБИТ_СС_Уведомления.ДатаФормирования КАК ДатаФормирования,
+	СправочникБИТ_СС_Уведомления.ДатаПолученияОтветаНаОтправку КАК ДатаПолученияОтветаНаОтправку,
+	СправочникБИТ_СС_Уведомления.ДатаПодтвержденияВыполненияНаЕПГУ КАК ДатаПодтвержденияВыполненияНаЕПГУ,
+	СправочникБИТ_СС_Уведомления.ТипУведомления КАК ТипУведомления,
+	СправочникБИТ_СС_Уведомления.ТекстУведомления КАК ТекстУведомления,
+	СправочникБИТ_СС_Уведомления.ВыполненоНаЕПГУ КАК ВыполненоНаЕПГУ,
+	СправочникБИТ_СС_Уведомления.Отправлено КАК Отправлено,
+	СправочникБИТ_СС_Уведомления.ОшибкаОтправки КАК ОшибкаОтправки,
+	СправочникБИТ_СС_Уведомления.ТекстОшибки КАК ТекстОшибки,
+	СправочникБИТ_СС_Уведомления.Ответственный КАК Ответственный,
+	СправочникБИТ_СС_Уведомления.ОтправкаПодтверждена КАК ОтправкаПодтверждена,
+	СправочникБИТ_СС_Уведомления.Предопределенный КАК Предопределенный,
+	СправочникБИТ_СС_Уведомления.ИмяПредопределенныхДанных КАК ИмяПредопределенныхДанных,
+	ВЫБОР
+		КОГДА ССПВО_РегистрацияИзменений.СинхронизируемыйОбъект ЕСТЬ НЕ NULL 
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК ВОчередиНаОтправку,
+	ЕСТЬNULL(ССПВО_РегистрацияИзменений.Синхронизируется, ЛОЖЬ) КАК Отправляется
+ИЗ
+	Справочник.ССПВО_Уведомления КАК СправочникБИТ_СС_Уведомления
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ССПВО_РегистрацияИзменений КАК ССПВО_РегистрацияИзменений
+		ПО СправочникБИТ_СС_Уведомления.Ссылка = ССПВО_РегистрацияИзменений.Ссылка
+			И (ССПВО_РегистрацияИзменений.СинхронизируемыйОбъект = ЗНАЧЕНИЕ(Справочник.ССПВО_СинхронизируемыеОбъекты.Уведомление))
+ГДЕ
+	СправочникБИТ_СС_Уведомления.ЕдиноеЗаявление = &amp;ЕдиноеЗаявление</QueryText>
+				<MainTable>Catalog.ССПВО_Уведомления</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокЗаявлений</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СписокЗаявлений.ПометкаУдаления</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:SpecialTextColor</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокЗаявлений</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СписокЗаявлений.ОпубликованоВЕПГУ</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#339966</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокУведомлений</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СписокУведомлений.ОшибкаОтправки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:NegativeTextColor</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокУведомлений</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СписокУведомлений.Отправлено</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:FieldSelectionBackColor</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокУведомлений</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СписокУведомлений.ВыполненоНаЕПГУ</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#339966</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ПодтвердитьОтправкуДляВыделенныхУведомлений" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подтвердить отправку для выделенных уведомлений</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подтвердить отправку для выделенных уведомлений</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПодтвердитьОтправкуДляВыделенныхУведомлений</Action>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,1942 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Назначение приказов</v8:content>
+		</v8:item>
+	</Title>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+		<Event name="OnClose">ПриЗакрытии</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаШапка" id="97">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа шапка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаШапкаРасширеннаяПодсказка" id="386"/>
+			<ChildItems>
+				<UsualGroup name="Группа1" id="100">
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="387"/>
+					<ChildItems>
+						<InputField name="Код" id="98">
+							<DataPath>Объект.Code</DataPath>
+							<ContextMenu name="КодКонтекстноеМеню" id="99"/>
+							<ExtendedTooltip name="КодРасширеннаяПодсказка" id="388"/>
+						</InputField>
+						<CheckBoxField name="МакетПриказаНеАктуален" id="103">
+							<DataPath>Объект.МакетПриказаНеАктуален</DataPath>
+							<Visible>false</Visible>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="МакетПриказаНеАктуаленКонтекстноеМеню" id="104"/>
+							<ExtendedTooltip name="МакетПриказаНеАктуаленРасширеннаяПодсказка" id="389"/>
+						</CheckBoxField>
+						<CheckBoxField name="МакетВыпискиНеАктуален" id="101">
+							<DataPath>Объект.МакетВыпискиНеАктуален</DataPath>
+							<Visible>false</Visible>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="МакетВыпискиНеАктуаленКонтекстноеМеню" id="102"/>
+							<ExtendedTooltip name="МакетВыпискиНеАктуаленРасширеннаяПодсказка" id="390"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="Наименование" id="105">
+					<DataPath>Объект.Description</DataPath>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="106"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="391"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="Страницы" id="66">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="392"/>
+			<ChildItems>
+				<Page name="ГруппаИзменяемыеПараметры" id="107">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Изменяемые параметры</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа изменяемые параметры</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаИзменяемыеПараметрыРасширеннаяПодсказка" id="393"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаОсновныеФлажки" id="113">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа основные флажки</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа основные флажки</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ChildItemsWidth>Equal</ChildItemsWidth>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаОсновныеФлажкиРасширеннаяПодсказка" id="394"/>
+							<ChildItems>
+								<UsualGroup name="Группа6" id="112">
+									<HorizontalStretch>true</HorizontalStretch>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="395"/>
+									<ChildItems>
+										<CheckBoxField name="ФлажокФилиал" id="114">
+											<DataPath>Объект.ФлажокФилиал</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Филиал</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокФилиалКонтекстноеМеню" id="115"/>
+											<ExtendedTooltip name="ФлажокФилиалРасширеннаяПодсказка" id="396"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокСостояние" id="118">
+											<DataPath>Объект.ФлажокСостояние</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Состояние</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокСостояниеКонтекстноеМеню" id="119"/>
+											<ExtendedTooltip name="ФлажокСостояниеРасширеннаяПодсказка" id="397"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокСтатус" id="276">
+											<DataPath>Объект.ФлажокСтатус</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Статус</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокСтатусКонтекстноеМеню" id="277"/>
+											<ExtendedTooltip name="ФлажокСтатусРасширеннаяПодсказка" id="398"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокПричина" id="376">
+											<DataPath>Объект.ФлажокПричина</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Причина</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокПричинаКонтекстноеМеню" id="377"/>
+											<ExtendedTooltip name="ФлажокПричинаРасширеннаяПодсказка" id="399"/>
+											<Events>
+												<Event name="OnChange">ФлажокПричинаПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокДистанционныеОбразовательныеТехнологии" id="472">
+											<DataPath>Объект.ФлажокДистанционныеОбразовательныеТехнологии</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Дистанционные образовательные технологии</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Дистанционные образовательные технологии</v8:content>
+												</v8:item>
+											</ToolTip>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокДистанционныеОбразовательныеТехнологииКонтекстноеМеню" id="473"/>
+											<ExtendedTooltip name="ФлажокДистанционныеОбразовательныеТехнологииРасширеннаяПодсказка" id="474"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа2" id="108">
+									<HorizontalStretch>true</HorizontalStretch>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="400"/>
+									<ChildItems>
+										<CheckBoxField name="ФлажокФакультет" id="120">
+											<DataPath>Объект.ФлажокФакультет</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Факультет</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокФакультетКонтекстноеМеню" id="121"/>
+											<ExtendedTooltip name="ФлажокФакультетРасширеннаяПодсказка" id="401"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокСпециальность" id="122">
+											<DataPath>Объект.ФлажокСпециальность</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Направление</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокСпециальностьКонтекстноеМеню" id="123"/>
+											<ExtendedTooltip name="ФлажокСпециальностьРасширеннаяПодсказка" id="402"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокСпециализация" id="124">
+											<DataPath>Объект.ФлажокСпециализация</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Профиль</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокСпециализацияКонтекстноеМеню" id="125"/>
+											<ExtendedTooltip name="ФлажокСпециализацияРасширеннаяПодсказка" id="403"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокФормаОбучения" id="126">
+											<DataPath>Объект.ФлажокФормаОбучения</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Форма обучения</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокФормаОбученияКонтекстноеМеню" id="127"/>
+											<ExtendedTooltip name="ФлажокФормаОбученияРасширеннаяПодсказка" id="404"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокКафедра" id="564">
+											<DataPath>Объект.ФлажокКафедра</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокКафедраКонтекстноеМеню" id="565"/>
+											<ExtendedTooltip name="ФлажокКафедраРасширеннаяПодсказка" id="566"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа3" id="109">
+									<HorizontalStretch>true</HorizontalStretch>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="405"/>
+									<ChildItems>
+										<CheckBoxField name="ФлажокПрограммаОбучения" id="128">
+											<DataPath>Объект.ФлажокПрограммаОбучения</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Программа обучения</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокПрограммаОбученияКонтекстноеМеню" id="129"/>
+											<ExtendedTooltip name="ФлажокПрограммаОбученияРасширеннаяПодсказка" id="406"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокВидФинансирования" id="130">
+											<DataPath>Объект.ФлажокВидФинансирования</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Вид финансирования</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокВидФинансированияКонтекстноеМеню" id="131"/>
+											<ExtendedTooltip name="ФлажокВидФинансированияРасширеннаяПодсказка" id="407"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокСрокОбучения" id="132">
+											<DataPath>Объект.ФлажокСрокОбучения</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Срок обучения</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокСрокОбученияКонтекстноеМеню" id="133"/>
+											<ExtendedTooltip name="ФлажокСрокОбученияРасширеннаяПодсказка" id="408"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокГруппаВыходногоДня" id="134">
+											<DataPath>Объект.ФлажокГруппаВыходногоДня</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа выходного дня</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокГруппаВыходногоДняКонтекстноеМеню" id="135"/>
+											<ExtendedTooltip name="ФлажокГруппаВыходногоДняРасширеннаяПодсказка" id="409"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокНаучныйРуководитель" id="567">
+											<DataPath>Объект.ФлажокНаучныйРуководитель</DataPath>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокНаучныйРуководительКонтекстноеМеню" id="568"/>
+											<ExtendedTooltip name="ФлажокНаучныйРуководительРасширеннаяПодсказка" id="569"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа4" id="110">
+									<EnableContentChange>true</EnableContentChange>
+									<HorizontalStretch>true</HorizontalStretch>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="410"/>
+									<ChildItems>
+										<CheckBoxField name="ФлажокГодНабораПотока" id="136">
+											<DataPath>Объект.ФлажокГодНабораПотока</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Год набора потока</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокГодНабораПотокаКонтекстноеМеню" id="137"/>
+											<ExtendedTooltip name="ФлажокГодНабораПотокаРасширеннаяПодсказка" id="411"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокКурс" id="138">
+											<DataPath>Объект.ФлажокКурс</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Курс</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокКурсКонтекстноеМеню" id="139"/>
+											<ExtendedTooltip name="ФлажокКурсРасширеннаяПодсказка" id="412"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокСеместр" id="140">
+											<DataPath>Объект.ФлажокСеместр</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Семестр</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокСеместрКонтекстноеМеню" id="141"/>
+											<ExtendedTooltip name="ФлажокСеместрРасширеннаяПодсказка" id="413"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокУровеньОбразования" id="142">
+											<DataPath>Объект.ФлажокУровеньОбразования</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Уровень образования</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокУровеньОбразованияКонтекстноеМеню" id="143"/>
+											<ExtendedTooltip name="ФлажокУровеньОбразованияРасширеннаяПодсказка" id="414"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа5" id="111">
+									<EnableContentChange>true</EnableContentChange>
+									<HorizontalStretch>true</HorizontalStretch>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="415"/>
+									<ChildItems>
+										<CheckBoxField name="ФлажокУчебныйПлан" id="144">
+											<DataPath>Объект.ФлажокУчебныйПлан</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Учебный план</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокУчебныйПланКонтекстноеМеню" id="145"/>
+											<ExtendedTooltip name="ФлажокУчебныйПланРасширеннаяПодсказка" id="416"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокГруппа" id="146">
+											<DataPath>Объект.ФлажокГруппа</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокГруппаКонтекстноеМеню" id="147"/>
+											<ExtendedTooltip name="ФлажокГруппаРасширеннаяПодсказка" id="417"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокПодгруппа" id="148">
+											<DataPath>Объект.ФлажокПодгруппа</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Подгруппа</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокПодгруппаКонтекстноеМеню" id="149"/>
+											<ExtendedTooltip name="ФлажокПодгруппаРасширеннаяПодсказка" id="418"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФлажокФИО" id="150">
+											<DataPath>Объект.ФлажокФИО</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>ФИО</v8:content>
+												</v8:item>
+											</Title>
+											<TitleLocation>Right</TitleLocation>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФлажокФИОКонтекстноеМеню" id="151"/>
+											<ExtendedTooltip name="ФлажокФИОРасширеннаяПодсказка" id="419"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<PictureDecoration name="Декорация1" id="154">
+							<Height>1</Height>
+							<HorizontalStretch>true</HorizontalStretch>
+							<FileDragMode>AsFile</FileDragMode>
+							<ContextMenu name="Декорация1КонтекстноеМеню" id="155"/>
+							<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="420"/>
+						</PictureDecoration>
+						<UsualGroup name="Группа9" id="186">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа9РасширеннаяПодсказка" id="421"/>
+							<ChildItems>
+								<LabelDecoration name="НадписьУстановитьСостояние" id="187">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Установить состояние</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="НадписьУстановитьСостояниеКонтекстноеМеню" id="188"/>
+									<ExtendedTooltip name="НадписьУстановитьСостояниеРасширеннаяПодсказка" id="422"/>
+								</LabelDecoration>
+								<PictureDecoration name="Декорация7" id="189">
+									<Width>4</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Height>1</Height>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="Декорация7КонтекстноеМеню" id="190"/>
+									<ExtendedTooltip name="Декорация7РасширеннаяПодсказка" id="423"/>
+								</PictureDecoration>
+								<InputField name="Состояние" id="152">
+									<DataPath>Объект.Состояние</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Установить состояние</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>None</TitleLocation>
+									<HorizontalStretch>true</HorizontalStretch>
+									<ClearButton>true</ClearButton>
+									<QuickChoice>true</QuickChoice>
+									<ContextMenu name="СостояниеКонтекстноеМеню" id="153"/>
+									<ExtendedTooltip name="СостояниеРасширеннаяПодсказка" id="424"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаПапкиПричин" id="379">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа папки причин</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа папки причин</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПапкиПричинРасширеннаяПодсказка" id="425"/>
+							<ChildItems>
+								<LabelDecoration name="НадписьПапкаПричин" id="381">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Папка причины по умолчанию</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="НадписьПапкаПричинКонтекстноеМеню" id="382"/>
+									<ExtendedTooltip name="НадписьПапкаПричинРасширеннаяПодсказка" id="426"/>
+								</LabelDecoration>
+								<InputField name="ПапкаПричины" id="384">
+									<DataPath>Объект.ПапкаПричины</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Папка "причин" по умолчанию</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>None</TitleLocation>
+									<ContextMenu name="ПапкаПричиныКонтекстноеМеню" id="385"/>
+									<ExtendedTooltip name="ПапкаПричиныРасширеннаяПодсказка" id="427"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<PictureDecoration name="Декорация2" id="156">
+							<Height>1</Height>
+							<HorizontalStretch>true</HorizontalStretch>
+							<FileDragMode>AsFile</FileDragMode>
+							<ContextMenu name="Декорация2КонтекстноеМеню" id="157"/>
+							<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="428"/>
+						</PictureDecoration>
+						<UsualGroup name="ГруппаШтрихкод" id="249">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Штрихкод</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа штрихкод</v8:content>
+								</v8:item>
+							</ToolTip>
+							<HorizontalStretch>true</HorizontalStretch>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ГруппаШтрихкодРасширеннаяПодсказка" id="429"/>
+							<ChildItems>
+								<LabelDecoration name="НадписьШиринаШтрихкода" id="250">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Ширина штрихкода:</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="НадписьШиринаШтрихкодаКонтекстноеМеню" id="251"/>
+									<ExtendedTooltip name="НадписьШиринаШтрихкодаРасширеннаяПодсказка" id="430"/>
+								</LabelDecoration>
+								<PictureDecoration name="Декорация4" id="252">
+									<Width>4</Width>
+									<Height>1</Height>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="Декорация4КонтекстноеМеню" id="253"/>
+									<ExtendedTooltip name="Декорация4РасширеннаяПодсказка" id="431"/>
+								</PictureDecoration>
+								<InputField name="ШиринаШтрихКода" id="254">
+									<DataPath>Объект.ШиринаШтрихКода</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<ContextMenu name="ШиринаШтрихКодаКонтекстноеМеню" id="255"/>
+									<ExtendedTooltip name="ШиринаШтрихКодаРасширеннаяПодсказка" id="432"/>
+								</InputField>
+								<PictureDecoration name="Декорация5" id="256">
+									<Width>3</Width>
+									<Height>1</Height>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="Декорация5КонтекстноеМеню" id="257"/>
+									<ExtendedTooltip name="Декорация5РасширеннаяПодсказка" id="433"/>
+								</PictureDecoration>
+								<LabelDecoration name="НадписьВысотаШтрихкода" id="258">
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Высота штрихкода:</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="НадписьВысотаШтрихкодаКонтекстноеМеню" id="259"/>
+									<ExtendedTooltip name="НадписьВысотаШтрихкодаРасширеннаяПодсказка" id="434"/>
+								</LabelDecoration>
+								<PictureDecoration name="Декорация6" id="260">
+									<Width>3</Width>
+									<Height>1</Height>
+									<FileDragMode>AsFile</FileDragMode>
+									<ContextMenu name="Декорация6КонтекстноеМеню" id="261"/>
+									<ExtendedTooltip name="Декорация6РасширеннаяПодсказка" id="435"/>
+								</PictureDecoration>
+								<InputField name="ВысотаШтрихКода" id="262">
+									<DataPath>Объект.ВысотаШтрихКода</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<ContextMenu name="ВысотаШтрихКодаКонтекстноеМеню" id="263"/>
+									<ExtendedTooltip name="ВысотаШтрихКодаРасширеннаяПодсказка" id="436"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаПечатныеФормы" id="437">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Печатные формы</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа печатные формы</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ГруппаПечатныеФормыРасширеннаяПодсказка" id="438"/>
+					<ChildItems>
+						<Table name="ПечатныеФормы" id="439">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ПечатныеФормы</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПечатныеФормыКонтекстноеМеню" id="440"/>
+							<AutoCommandBar name="ПечатныеФормыКоманднаяПанель" id="441">
+								<ChildItems>
+									<Button name="ПечатныеФормыИзменитьПечатнуюФорму" id="470">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ИзменитьПечатнуюФорму</CommandName>
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Изменить</v8:content>
+											</v8:item>
+										</Title>
+										<ExtendedTooltip name="ПечатныеФормыИзменитьПечатнуюФормуРасширеннаяПодсказка" id="471"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ПечатныеФормыРасширеннаяПодсказка" id="442"/>
+							<SearchStringAddition name="ПечатныеФормыСтрокаПоиска" id="443">
+								<AdditionSource>
+									<Item>ПечатныеФормы</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПечатныеФормыСтрокаПоискаКонтекстноеМеню" id="444"/>
+								<ExtendedTooltip name="ПечатныеФормыСтрокаПоискаРасширеннаяПодсказка" id="445"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПечатныеФормыСостояниеПросмотра" id="446">
+								<AdditionSource>
+									<Item>ПечатныеФормы</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПечатныеФормыСостояниеПросмотраКонтекстноеМеню" id="447"/>
+								<ExtendedTooltip name="ПечатныеФормыСостояниеПросмотраРасширеннаяПодсказка" id="448"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПечатныеФормыУправлениеПоиском" id="449">
+								<AdditionSource>
+									<Item>ПечатныеФормы</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПечатныеФормыУправлениеПоискомКонтекстноеМеню" id="450"/>
+								<ExtendedTooltip name="ПечатныеФормыУправлениеПоискомРасширеннаяПодсказка" id="451"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="BeforeDeleteRow">ПечатныеФормыПередУдалением</Event>
+								<Event name="OnStartEdit">ПечатныеФормыПриНачалеРедактирования</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="ПечатныеФормыНомерСтроки" id="452">
+									<DataPath>Объект.ПечатныеФормы.LineNumber</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>№</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<Width>1</Width>
+									<ContextMenu name="ПечатныеФормыНомерСтрокиКонтекстноеМеню" id="453"/>
+									<ExtendedTooltip name="ПечатныеФормыНомерСтрокиРасширеннаяПодсказка" id="454"/>
+								</LabelField>
+								<CheckBoxField name="ПечатныеФормыИспользование" id="455">
+									<DataPath>Объект.ПечатныеФормы.Использование</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ПечатныеФормыИспользованиеКонтекстноеМеню" id="456"/>
+									<ExtendedTooltip name="ПечатныеФормыИспользованиеРасширеннаяПодсказка" id="457"/>
+								</CheckBoxField>
+								<InputField name="ПечатныеФормыНаименование" id="458">
+									<DataPath>Объект.ПечатныеФормы.Наименование</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПечатныеФормыНаименованиеКонтекстноеМеню" id="459"/>
+									<ExtendedTooltip name="ПечатныеФормыНаименованиеРасширеннаяПодсказка" id="460"/>
+								</InputField>
+								<InputField name="ПечатныеФормыТипМакета" id="461">
+									<DataPath>Объект.ПечатныеФормы.ТипМакета</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПечатныеФормыТипМакетаКонтекстноеМеню" id="462"/>
+									<ExtendedTooltip name="ПечатныеФормыТипМакетаРасширеннаяПодсказка" id="463"/>
+								</InputField>
+								<InputField name="ПечатныеФормыАлгоритмПечати" id="464">
+									<DataPath>Объект.ПечатныеФормы.АлгоритмПечати</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПечатныеФормыАлгоритмПечатиКонтекстноеМеню" id="465"/>
+									<ExtendedTooltip name="ПечатныеФормыАлгоритмПечатиРасширеннаяПодсказка" id="466"/>
+								</InputField>
+								<CheckBoxField name="ПечатныеФормыВозможнаВыписка" id="558">
+									<DataPath>Объект.ПечатныеФормы.ВозможнаВыписка</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ПечатныеФормыВозможнаВыпискаКонтекстноеМеню" id="559"/>
+									<ExtendedTooltip name="ПечатныеФормыВозможнаВыпискаРасширеннаяПодсказка" id="560"/>
+								</CheckBoxField>
+								<InputField name="ПечатныеФормыКомментарий" id="467">
+									<DataPath>Объект.ПечатныеФормы.Комментарий</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПечатныеФормыКомментарийКонтекстноеМеню" id="468"/>
+									<ExtendedTooltip name="ПечатныеФормыКомментарийРасширеннаяПодсказка" id="469"/>
+								</InputField>
+								<InputField name="ПечатныеФормыИДСтроки" id="561">
+									<DataPath>Объект.ПечатныеФормы.ИДСтроки</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПечатныеФормыИДСтрокиКонтекстноеМеню" id="562"/>
+									<ExtendedTooltip name="ПечатныеФормыИДСтрокиРасширеннаяПодсказка" id="563"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ДопустимыеСостояния" id="475">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Допустимые состояния</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Допустимые состояния</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<ExtendedTooltip name="ДопустимыеСостоянияРасширеннаяПодсказка" id="476"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаДопустимыеСостоянияДоПриказа" id="477">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Допустимые состояния до приказа</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа допустимые состояния до приказа</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ГруппаДопустимыеСостоянияДоПриказаРасширеннаяПодсказка" id="478"/>
+							<ChildItems>
+								<Table name="ДопустимыеСостоянияДоПриказа" id="481">
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.ДопустимыеСостоянияДоПриказа</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ДопустимыеСостоянияДоПриказаКонтекстноеМеню" id="482"/>
+									<AutoCommandBar name="ДопустимыеСостоянияДоПриказаКоманднаяПанель" id="483"/>
+									<ExtendedTooltip name="ДопустимыеСостоянияДоПриказаРасширеннаяПодсказка" id="484"/>
+									<SearchStringAddition name="ДопустимыеСостоянияДоПриказаСтрокаПоиска" id="485">
+										<AdditionSource>
+											<Item>ДопустимыеСостоянияДоПриказа</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ДопустимыеСостоянияДоПриказаСтрокаПоискаКонтекстноеМеню" id="486"/>
+										<ExtendedTooltip name="ДопустимыеСостоянияДоПриказаСтрокаПоискаРасширеннаяПодсказка" id="487"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ДопустимыеСостоянияДоПриказаСостояниеПросмотра" id="488">
+										<AdditionSource>
+											<Item>ДопустимыеСостоянияДоПриказа</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ДопустимыеСостоянияДоПриказаСостояниеПросмотраКонтекстноеМеню" id="489"/>
+										<ExtendedTooltip name="ДопустимыеСостоянияДоПриказаСостояниеПросмотраРасширеннаяПодсказка" id="490"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ДопустимыеСостоянияДоПриказаУправлениеПоиском" id="491">
+										<AdditionSource>
+											<Item>ДопустимыеСостоянияДоПриказа</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ДопустимыеСостоянияДоПриказаУправлениеПоискомКонтекстноеМеню" id="492"/>
+										<ExtendedTooltip name="ДопустимыеСостоянияДоПриказаУправлениеПоискомРасширеннаяПодсказка" id="493"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="ДопустимыеСостоянияДоПриказаНомерСтроки" id="494">
+											<DataPath>Объект.ДопустимыеСостоянияДоПриказа.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДопустимыеСостоянияДоПриказаНомерСтрокиКонтекстноеМеню" id="495"/>
+											<ExtendedTooltip name="ДопустимыеСостоянияДоПриказаНомерСтрокиРасширеннаяПодсказка" id="496"/>
+										</LabelField>
+										<InputField name="ДопустимыеСостоянияДоПриказаСостояние" id="497">
+											<DataPath>Объект.ДопустимыеСостоянияДоПриказа.Состояние</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<InputHint>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Пустое состояние</v8:content>
+												</v8:item>
+											</InputHint>
+											<ContextMenu name="ДопустимыеСостоянияДоПриказаСостояниеКонтекстноеМеню" id="498"/>
+											<ExtendedTooltip name="ДопустимыеСостоянияДоПриказаСостояниеРасширеннаяПодсказка" id="499"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаДопустимыеСостоянияПослеПриказа" id="479">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Допустимые состояния после приказа</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа допустимые состояния после приказа</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="ГруппаДопустимыеСостоянияПослеПриказаРасширеннаяПодсказка" id="480"/>
+							<ChildItems>
+								<Table name="ДопустимыеСостоянияПослеПриказа" id="500">
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<EnableStartDrag>true</EnableStartDrag>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.ДопустимыеСостоянияПослеПриказа</DataPath>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ДопустимыеСостоянияПослеПриказаКонтекстноеМеню" id="501"/>
+									<AutoCommandBar name="ДопустимыеСостоянияПослеПриказаКоманднаяПанель" id="502"/>
+									<ExtendedTooltip name="ДопустимыеСостоянияПослеПриказаРасширеннаяПодсказка" id="503"/>
+									<SearchStringAddition name="ДопустимыеСостоянияПослеПриказаСтрокаПоиска" id="504">
+										<AdditionSource>
+											<Item>ДопустимыеСостоянияПослеПриказа</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ДопустимыеСостоянияПослеПриказаСтрокаПоискаКонтекстноеМеню" id="505"/>
+										<ExtendedTooltip name="ДопустимыеСостоянияПослеПриказаСтрокаПоискаРасширеннаяПодсказка" id="506"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ДопустимыеСостоянияПослеПриказаСостояниеПросмотра" id="507">
+										<AdditionSource>
+											<Item>ДопустимыеСостоянияПослеПриказа</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ДопустимыеСостоянияПослеПриказаСостояниеПросмотраКонтекстноеМеню" id="508"/>
+										<ExtendedTooltip name="ДопустимыеСостоянияПослеПриказаСостояниеПросмотраРасширеннаяПодсказка" id="509"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ДопустимыеСостоянияПослеПриказаУправлениеПоиском" id="510">
+										<AdditionSource>
+											<Item>ДопустимыеСостоянияПослеПриказа</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ДопустимыеСостоянияПослеПриказаУправлениеПоискомКонтекстноеМеню" id="511"/>
+										<ExtendedTooltip name="ДопустимыеСостоянияПослеПриказаУправлениеПоискомРасширеннаяПодсказка" id="512"/>
+									</SearchControlAddition>
+									<ChildItems>
+										<LabelField name="ДопустимыеСостоянияПослеПриказаНомерСтроки" id="513">
+											<DataPath>Объект.ДопустимыеСостоянияПослеПриказа.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДопустимыеСостоянияПослеПриказаНомерСтрокиКонтекстноеМеню" id="514"/>
+											<ExtendedTooltip name="ДопустимыеСостоянияПослеПриказаНомерСтрокиРасширеннаяПодсказка" id="515"/>
+										</LabelField>
+										<InputField name="ДопустимыеСостоянияПослеПриказаСостояние" id="516">
+											<DataPath>Объект.ДопустимыеСостоянияПослеПриказа.Состояние</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ДопустимыеСостоянияПослеПриказаСостояниеКонтекстноеМеню" id="517"/>
+											<ExtendedTooltip name="ДопустимыеСостоянияПослеПриказаСостояниеРасширеннаяПодсказка" id="518"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаКатегорииПриказа" id="522">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Категории приказа</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница категории приказа</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаКатегорииПриказаРасширеннаяПодсказка" id="523"/>
+					<ChildItems>
+						<Table name="КатегорииПриказа" id="524">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.КатегорииПриказа</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="КатегорииПриказаКонтекстноеМеню" id="525"/>
+							<AutoCommandBar name="КатегорииПриказаКоманднаяПанель" id="526"/>
+							<ExtendedTooltip name="КатегорииПриказаРасширеннаяПодсказка" id="527"/>
+							<SearchStringAddition name="КатегорииПриказаСтрокаПоиска" id="528">
+								<AdditionSource>
+									<Item>КатегорииПриказа</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="КатегорииПриказаСтрокаПоискаКонтекстноеМеню" id="529"/>
+								<ExtendedTooltip name="КатегорииПриказаСтрокаПоискаРасширеннаяПодсказка" id="530"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="КатегорииПриказаСостояниеПросмотра" id="531">
+								<AdditionSource>
+									<Item>КатегорииПриказа</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="КатегорииПриказаСостояниеПросмотраКонтекстноеМеню" id="532"/>
+								<ExtendedTooltip name="КатегорииПриказаСостояниеПросмотраРасширеннаяПодсказка" id="533"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="КатегорииПриказаУправлениеПоиском" id="534">
+								<AdditionSource>
+									<Item>КатегорииПриказа</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="КатегорииПриказаУправлениеПоискомКонтекстноеМеню" id="535"/>
+								<ExtendedTooltip name="КатегорииПриказаУправлениеПоискомРасширеннаяПодсказка" id="536"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="КатегорииПриказаНомерСтроки" id="537">
+									<DataPath>Объект.КатегорииПриказа.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="КатегорииПриказаНомерСтрокиКонтекстноеМеню" id="538"/>
+									<ExtendedTooltip name="КатегорииПриказаНомерСтрокиРасширеннаяПодсказка" id="539"/>
+								</LabelField>
+								<InputField name="КатегорииПриказаКатегорияПриказа" id="540">
+									<DataPath>Объект.КатегорииПриказа.КатегорияПриказа</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="КатегорииПриказаКатегорияПриказаКонтекстноеМеню" id="541"/>
+									<ExtendedTooltip name="КатегорииПриказаКатегорияПриказаРасширеннаяПодсказка" id="542"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.НазначениеПриказов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<Columns>
+				<AdditionalColumns table="Объект.ПечатныеФормы">
+					<Column name="Адрес" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Адрес</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>0</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+				<AdditionalColumns table="Объект.НастройкиПечати"/>
+			</Columns>
+		</Attribute>
+		<Attribute name="Макет" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Макет</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>1</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВременныйФайлПриказ" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Временный файл приказ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>255</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВременныйФайл" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Временный файл</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>255</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВременныйФайлОбразецВыписки" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Временный файл образец выписки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>255</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВременныйФайлОбразецПриказа" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Временный файл образец приказа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>255</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВременныйФайлВыписка" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Временный файл выписка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>255</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="WordДокумент" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Word документ</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="WordДокументВыписка" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Word документ выписка</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="СписокПараметровСпискаСтудентов" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список параметров списка студентов</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="СписокПараметровДокумента" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список параметров документа</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="ВыделятьСтроки" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выделять строки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресВременногоХранилища" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес временного хранилища</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СписокДополнительныхРеквизитов" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список дополнительных реквизитов</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="СписокАгрегатныхФункций" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список агрегатных функций</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметрУсловие</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиНовоеИмяЗначение</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиВидСравнения</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.РазделитьСписок</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Просклонять</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Преобразовать</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Формат</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C1C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметрУсловие</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.ВыделитьСписок</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C1C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметрУсловие</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиЗначение</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиВидСравнения</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.ДобавитьПараметр</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C1C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиЗначение</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиВидСравнения</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Соединить</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C1C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>Отображать</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметрУсловие</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиНовоеИмяЗначение</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиВидСравнения</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиЗначение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.ВыделитьСписок</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Просклонять</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Преобразовать</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Формат</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.ЗаменитьЗначение</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.ДобавитьПараметр</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Соединить</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.АгрегатнаяФункция</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C1C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Доступность</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметр</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemGroup">
+							<dcsset:groupType>OrGroup</dcsset:groupType>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.ВыделитьСписок</dcsset:right>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.РазделитьСписок</dcsset:right>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Просклонять</dcsset:right>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Преобразовать</dcsset:right>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Формат</dcsset:right>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.АгрегатнаяФункция</dcsset:right>
+							</dcsset:item>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.Параметр</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ButtonBackColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиЗначение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemGroup">
+							<dcsset:groupType>OrGroup</dcsset:groupType>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.ВыделитьСписок</dcsset:right>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.РазделитьСписок</dcsset:right>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Просклонять</dcsset:right>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Преобразовать</dcsset:right>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+								<dcsset:comparisonType>Equal</dcsset:comparisonType>
+								<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Формат</dcsset:right>
+							</dcsset:item>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.Значение</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ButtonBackColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметр</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.НовоеИмяЗначение</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.ДобавитьПараметр</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ButtonBackColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметр</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Соединить</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemGroup">
+							<dcsset:groupType>OrGroup</dcsset:groupType>
+							<dcsset:item xsi:type="dcsset:FilterItemGroup">
+								<dcsset:groupType>AndGroup</dcsset:groupType>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.НовоеИмяЗначение</dcsset:left>
+									<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.Параметр</dcsset:left>
+									<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+								</dcsset:item>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ПараметрУсловие</dcsset:left>
+								<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ButtonBackColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметрУсловие</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Соединить</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemGroup">
+							<dcsset:groupType>OrGroup</dcsset:groupType>
+							<dcsset:item xsi:type="dcsset:FilterItemGroup">
+								<dcsset:groupType>AndGroup</dcsset:groupType>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.НовоеИмяЗначение</dcsset:left>
+									<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.Параметр</dcsset:left>
+									<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+								</dcsset:item>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ПараметрУсловие</dcsset:left>
+								<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ButtonBackColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиНовоеИмяЗначение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Соединить</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemGroup">
+							<dcsset:groupType>OrGroup</dcsset:groupType>
+							<dcsset:item xsi:type="dcsset:FilterItemGroup">
+								<dcsset:groupType>AndGroup</dcsset:groupType>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.НовоеИмяЗначение</dcsset:left>
+									<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:FilterItemComparison">
+									<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.Параметр</dcsset:left>
+									<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+								</dcsset:item>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:FilterItemComparison">
+								<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ПараметрУсловие</dcsset:left>
+								<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ButtonBackColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметр</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Соединить</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.Параметр</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ПараметрУсловие</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ButtonBackColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметрУсловие</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Соединить</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.Параметр</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ПараметрУсловие</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ButtonBackColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметр</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.ВыделитьСписок</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.РазделитьСписок</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Просклонять</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Преобразовать</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Формат</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.ЗаменитьЗначение</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.ДобавитьПараметр</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.Соединить</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+							<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.АгрегатнаяФункция</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.Параметр</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ButtonBackColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиПараметрУсловие</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.АгрегатнаяФункция</dcsset:right>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ПараметрУсловие</dcsset:left>
+							<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ButtonBackColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>НастройкиПечатиНовоеИмяЗначение</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.ТипНастройки</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Перечисление.ТипыНастроекПечатиДокументаПриказ.АгрегатнаяФункция</dcsset:right>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.НастройкиПечати.НовоеИмяЗначение</dcsset:left>
+						<dcsset:comparisonType>NotFilled</dcsset:comparisonType>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">style:ButtonBackColor</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ОтметкаНезаполненного</dcscor:parameter>
+						<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ИзменитьПечатнуюФорму" id="18">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить печатную форму</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменить печатную форму</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Change</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ИзменитьПечатнуюФорму</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>0</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarImportant</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

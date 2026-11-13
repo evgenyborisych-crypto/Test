@@ -21,7 +21,7 @@ BasePath = "D:\Bases\MyBase"   # папка, где лежит 1Cv8.1CD
 .\tools\dump.ps1
 ```
 
-В `src\` появятся `config.xml`, `ConfigDumpInfo.xml` и папки объектов.
+В `src\` появятся `Configuration.xml`, `ConfigDumpInfo.xml` и папки объектов.
 
 То же самое можно сделать в Конфигураторе:
 **Конфигурация → Выгрузить конфигурацию в файлы** → указать `D:\OpenCode\Test\src`.

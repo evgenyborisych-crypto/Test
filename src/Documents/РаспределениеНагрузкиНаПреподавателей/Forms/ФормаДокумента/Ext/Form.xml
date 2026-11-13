@@ -1,0 +1,3357 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ДисциплиныКомандаЗаполнитьНагрузку" id="481">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.КомандаЗаполнитьНагрузку</CommandName>
+				<ExtendedTooltip name="ДисциплиныКомандаЗаполнитьНагрузкуРасширеннаяПодсказка" id="482"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="Страницы2" id="512">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы2</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы2</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="Страницы2РасширеннаяПодсказка" id="513"/>
+			<ChildItems>
+				<Page name="СтраницаШапка" id="514">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Шапка документа</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Шапка документа</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаШапкаРасширеннаяПодсказка" id="515"/>
+					<ChildItems>
+						<UsualGroup name="Группа3" id="224">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="239"/>
+							<ChildItems>
+								<UsualGroup name="ДатаНомерУчебныйГод" id="111">
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дата номер учебный год</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="ДатаНомерУчебныйГодРасширеннаяПодсказка" id="240"/>
+									<ChildItems>
+										<InputField name="Дата" id="3">
+											<DataPath>Объект.Date</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<Width>10</Width>
+											<HorizontalStretch>false</HorizontalStretch>
+											<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+											<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="241"/>
+										</InputField>
+										<InputField name="Филиал" id="237">
+											<DataPath>Объект.Филиал</DataPath>
+											<ContextMenu name="ФилиалКонтекстноеМеню" id="238"/>
+											<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="242"/>
+										</InputField>
+										<InputField name="ВидДокумента" id="148">
+											<DataPath>Объект.ВидДокумента</DataPath>
+											<ContextMenu name="ВидДокументаКонтекстноеМеню" id="149"/>
+											<ExtendedTooltip name="ВидДокументаРасширеннаяПодсказка" id="243"/>
+										</InputField>
+										<InputField name="ИтогЧасов" id="197">
+											<DataPath>Объект.ИтогЧасов</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<ContextMenu name="ИтогЧасовКонтекстноеМеню" id="198"/>
+											<ExtendedTooltip name="ИтогЧасовРасширеннаяПодсказка" id="244"/>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа1" id="184">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="245"/>
+									<ChildItems>
+										<UsualGroup name="Группа4" id="225">
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="246"/>
+											<ChildItems>
+												<InputField name="Номер" id="1">
+													<DataPath>Объект.Number</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+													<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="247"/>
+												</InputField>
+												<InputField name="УчебныйГод" id="5">
+													<DataPath>Объект.УчебныйГод</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="УчебныйГодКонтекстноеМеню" id="6"/>
+													<ExtendedTooltip name="УчебныйГодРасширеннаяПодсказка" id="248"/>
+													<Events>
+														<Event name="OnChange">КафедраПриИзменении</Event>
+													</Events>
+												</InputField>
+											</ChildItems>
+										</UsualGroup>
+										<InputField name="Кафедра" id="7">
+											<DataPath>Объект.Кафедра</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<HorizontalStretch>true</HorizontalStretch>
+											<ContextMenu name="КафедраКонтекстноеМеню" id="8"/>
+											<ExtendedTooltip name="КафедраРасширеннаяПодсказка" id="249"/>
+											<Events>
+												<Event name="OnChange">КафедраПриИзменении</Event>
+											</Events>
+										</InputField>
+										<UsualGroup name="Группа5" id="226">
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="250"/>
+											<ChildItems>
+												<CheckBoxField name="СкрыватьРаспределенные" id="182">
+													<DataPath>СкрыватьРаспределенные</DataPath>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="СкрыватьРаспределенныеКонтекстноеМеню" id="183"/>
+													<ExtendedTooltip name="СкрыватьРаспределенныеРасширеннаяПодсказка" id="251"/>
+													<Events>
+														<Event name="OnChange">СкрыватьРаспределенныеПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+												<CheckBoxField name="ОтображатьВидНагрузкиПоПреподавателю" id="227">
+													<DataPath>ОтображатьВидНагрузкиПоПреподавателю</DataPath>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Будет отображаться в списке нераспределенной нагрузки только нагрузка, которую преподаватель может читать согласно документа "Установка дисциплин преподавателя"</v8:content>
+														</v8:item>
+													</ToolTip>
+													<CheckBoxType>Auto</CheckBoxType>
+													<ContextMenu name="ОтображатьВидНагрузкиПоПреподавателюКонтекстноеМеню" id="228"/>
+													<ExtendedTooltip name="ОтображатьВидНагрузкиПоПреподавателюРасширеннаяПодсказка" id="252"/>
+													<Events>
+														<Event name="OnChange">ОтображатьВидНагрузкиПоПреподавателюПриИзменении</Event>
+													</Events>
+												</CheckBoxField>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа6" id="364">
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="365"/>
+							<ChildItems>
+								<InputField name="Ответственный" id="178">
+									<DataPath>Объект.Ответственный</DataPath>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="ОтветственныйКонтекстноеМеню" id="179"/>
+									<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="363"/>
+								</InputField>
+								<InputField name="Комментарий" id="366">
+									<DataPath>Объект.Комментарий</DataPath>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MultiLine>true</MultiLine>
+									<ContextMenu name="КомментарийКонтекстноеМеню" id="367"/>
+									<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="368"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаДанныеДокумента" id="106">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные документа</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные документа</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<ExtendedTooltip name="СтраницаДанныеДокументаРасширеннаяПодсказка" id="253"/>
+					<ChildItems>
+						<UsualGroup name="Группа2" id="199">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Преподаватели</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Преподаватели</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="254"/>
+							<ChildItems>
+								<Table name="Преподаватели" id="45">
+									<Representation>List</Representation>
+									<Width>60</Width>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<AutoAddIncomplete>false</AutoAddIncomplete>
+									<EnableDrag>true</EnableDrag>
+									<FileDragMode>AsFile</FileDragMode>
+									<DataPath>Объект.Преподаватели</DataPath>
+									<CommandSet>
+										<ExcludedCommand>Add</ExcludedCommand>
+										<ExcludedCommand>Copy</ExcludedCommand>
+										<ExcludedCommand>SortListAsc</ExcludedCommand>
+										<ExcludedCommand>SortListDesc</ExcludedCommand>
+									</CommandSet>
+									<SearchStringLocation>None</SearchStringLocation>
+									<ViewStatusLocation>None</ViewStatusLocation>
+									<SearchControlLocation>None</SearchControlLocation>
+									<RowFilter xsi:nil="true"/>
+									<ContextMenu name="ПреподавателиКонтекстноеМеню" id="46"/>
+									<AutoCommandBar name="ПреподавателиКоманднаяПанель" id="47">
+										<ChildItems>
+											<Button name="ПреподавателиКомандаЗаполнитьПреподавателей" id="180">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.КомандаЗаполнитьПреподавателей</CommandName>
+												<ExtendedTooltip name="ПреподавателиКомандаЗаполнитьПреподавателейРасширеннаяПодсказка" id="255"/>
+											</Button>
+											<Button name="СортироватьПреподавателей" id="506">
+												<Type>CommandBarButton</Type>
+												<Representation>PictureAndText</Representation>
+												<CommandName>Form.Command.СортироватьПреподавателей</CommandName>
+												<Picture>
+													<xr:Ref>StdPicture.SortListAsc</xr:Ref>
+													<xr:LoadTransparent>true</xr:LoadTransparent>
+												</Picture>
+												<Title>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Сортировать</v8:content>
+													</v8:item>
+												</Title>
+												<ExtendedTooltip name="СортироватьПреподавателейРасширеннаяПодсказка" id="507"/>
+											</Button>
+										</ChildItems>
+									</AutoCommandBar>
+									<ExtendedTooltip name="ПреподавателиРасширеннаяПодсказка" id="256"/>
+									<SearchStringAddition name="ПреподавателиСтрокаПоиска" id="257">
+										<AdditionSource>
+											<Item>Преподаватели</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ПреподавателиСтрокаПоискаКонтекстноеМеню" id="258"/>
+										<ExtendedTooltip name="ПреподавателиСтрокаПоискаРасширеннаяПодсказка" id="259"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="ПреподавателиСостояниеПросмотра" id="260">
+										<AdditionSource>
+											<Item>Преподаватели</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="ПреподавателиСостояниеПросмотраКонтекстноеМеню" id="261"/>
+										<ExtendedTooltip name="ПреподавателиСостояниеПросмотраРасширеннаяПодсказка" id="262"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="ПреподавателиУправлениеПоиском" id="263">
+										<AdditionSource>
+											<Item>Преподаватели</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="ПреподавателиУправлениеПоискомКонтекстноеМеню" id="264"/>
+										<ExtendedTooltip name="ПреподавателиУправлениеПоискомРасширеннаяПодсказка" id="265"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="DragCheck">ПреподавателиПроверкаПеретаскивания</Event>
+										<Event name="BeforeAddRow">ПреподавателиПередНачаломДобавления</Event>
+										<Event name="BeforeDeleteRow">ПреподавателиПередУдалением</Event>
+										<Event name="OnActivateRow">ПреподавателиПриАктивизацииСтроки</Event>
+										<Event name="DragStart">ПреподавателиНачалоПеретаскивания</Event>
+										<Event name="Drag">ПреподавателиПеретаскивание</Event>
+										<Event name="BeforeRowChange">ПреподавателиПередНачаломИзменения</Event>
+										<Event name="DragEnd">ПреподавателиОкончаниеПеретаскивания</Event>
+										<Event name="OnActivateCell">ПреподавателиПриАктивизацииЯчейки</Event>
+									</Events>
+									<ChildItems>
+										<LabelField name="ПреподавателиНомерСтроки" id="48">
+											<DataPath>Объект.Преподаватели.LineNumber</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<Width>2</Width>
+											<ContextMenu name="ПреподавателиНомерСтрокиКонтекстноеМеню" id="49"/>
+											<ExtendedTooltip name="ПреподавателиНомерСтрокиРасширеннаяПодсказка" id="266"/>
+										</LabelField>
+										<ColumnGroup name="ПреподавательДолжность" id="108">
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Преподаватель должность</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ExtendedTooltip name="ПреподавательДолжностьРасширеннаяПодсказка" id="267"/>
+											<ChildItems>
+												<InputField name="ПреподавателиПреподаватель" id="50">
+													<DataPath>Объект.Преподаватели.Преподаватель</DataPath>
+													<TitleHeight>16</TitleHeight>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Height>2</Height>
+													<ContextMenu name="ПреподавателиПреподавательКонтекстноеМеню" id="51"/>
+													<ExtendedTooltip name="ПреподавателиПреподавательРасширеннаяПодсказка" id="268"/>
+												</InputField>
+												<InputField name="ПреподавателиДолжность" id="58">
+													<DataPath>Объект.Преподаватели.Должность</DataPath>
+													<TitleHeight>17</TitleHeight>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Height>1</Height>
+													<VerticalStretch>false</VerticalStretch>
+													<ContextMenu name="ПреподавателиДолжностьКонтекстноеМеню" id="59"/>
+													<ExtendedTooltip name="ПреподавателиДолжностьРасширеннаяПодсказка" id="269"/>
+												</InputField>
+											</ChildItems>
+										</ColumnGroup>
+										<ColumnGroup name="ГруппаНормы" id="109">
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа нормы</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Width>2</Width>
+											<HorizontalStretch>false</HorizontalStretch>
+											<ExtendedTooltip name="ГруппаНормыРасширеннаяПодсказка" id="270"/>
+											<ChildItems>
+												<InputField name="ПреподавателиШтатный" id="52">
+													<DataPath>Объект.Преподаватели.Штатный</DataPath>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>1</Width>
+													<ContextMenu name="ПреподавателиШтатныйКонтекстноеМеню" id="53"/>
+													<ExtendedTooltip name="ПреподавателиШтатныйРасширеннаяПодсказка" id="271"/>
+												</InputField>
+												<InputField name="ПреподавателиВнутреннийСовместитель" id="56">
+													<DataPath>Объект.Преподаватели.ВнутреннийСовместитель</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Внутренний</v8:content>
+														</v8:item>
+													</Title>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>1</Width>
+													<ContextMenu name="ПреподавателиВнутреннийСовместительКонтекстноеМеню" id="57"/>
+													<ExtendedTooltip name="ПреподавателиВнутреннийСовместительРасширеннаяПодсказка" id="272"/>
+												</InputField>
+												<InputField name="ПреподавателиВнешнийСовместитель" id="60">
+													<DataPath>Объект.Преподаватели.ВнешнийСовместитель</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Внешний</v8:content>
+														</v8:item>
+													</Title>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>1</Width>
+													<ContextMenu name="ПреподавателиВнешнийСовместительКонтекстноеМеню" id="61"/>
+													<ExtendedTooltip name="ПреподавателиВнешнийСовместительРасширеннаяПодсказка" id="273"/>
+												</InputField>
+												<InputField name="ПреподавателиПочасовик" id="54">
+													<DataPath>Объект.Преподаватели.Почасовик</DataPath>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>1</Width>
+													<ContextMenu name="ПреподавателиПочасовикКонтекстноеМеню" id="55"/>
+													<ExtendedTooltip name="ПреподавателиПочасовикРасширеннаяПодсказка" id="274"/>
+												</InputField>
+												<InputField name="ПреподавателиПоДоговоруГПХ" id="516">
+													<DataPath>Объект.Преподаватели.ПоДоговоруГПХ</DataPath>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ПреподавателиПоДоговоруГПХКонтекстноеМеню" id="517"/>
+													<ExtendedTooltip name="ПреподавателиПоДоговоруГПХРасширеннаяПодсказка" id="518"/>
+												</InputField>
+												<InputField name="ПреподавателиИтогПлан" id="120">
+													<DataPath>Объект.Преподаватели.ИтогПлан</DataPath>
+													<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>1</Width>
+													<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<ContextMenu name="ПреподавателиИтогПланКонтекстноеМеню" id="121"/>
+													<ExtendedTooltip name="ПреподавателиИтогПланРасширеннаяПодсказка" id="275"/>
+												</InputField>
+											</ChildItems>
+										</ColumnGroup>
+										<ColumnGroup name="ГруппаЧасов" id="110">
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа часов</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ExtendedTooltip name="ГруппаЧасовРасширеннаяПодсказка" id="276"/>
+											<ChildItems>
+												<InputField name="ПреподавателиРаспределеноШтатный" id="62">
+													<DataPath>Объект.Преподаватели.РаспределеноШтатный</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Часов</v8:content>
+														</v8:item>
+													</Title>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>7</Width>
+													<ContextMenu name="ПреподавателиРаспределеноШтатныйКонтекстноеМеню" id="63"/>
+													<ExtendedTooltip name="ПреподавателиРаспределеноШтатныйРасширеннаяПодсказка" id="277"/>
+												</InputField>
+												<InputField name="ПреподавателиРаспределеноВнутреннийСовместитель" id="66">
+													<DataPath>Объект.Преподаватели.РаспределеноВнутреннийСовместитель</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Часов</v8:content>
+														</v8:item>
+													</Title>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>2</Width>
+													<ContextMenu name="ПреподавателиРаспределеноВнутреннийСовместительКонтекстноеМеню" id="67"/>
+													<ExtendedTooltip name="ПреподавателиРаспределеноВнутреннийСовместительРасширеннаяПодсказка" id="278"/>
+												</InputField>
+												<InputField name="ПреподавателиРаспределеноВнешнийСовместитель" id="68">
+													<DataPath>Объект.Преподаватели.РаспределеноВнешнийСовместитель</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Часов</v8:content>
+														</v8:item>
+													</Title>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>2</Width>
+													<ContextMenu name="ПреподавателиРаспределеноВнешнийСовместительКонтекстноеМеню" id="69"/>
+													<ExtendedTooltip name="ПреподавателиРаспределеноВнешнийСовместительРасширеннаяПодсказка" id="279"/>
+												</InputField>
+												<InputField name="ПреподавателиРаспределеноПочасовик" id="64">
+													<DataPath>Объект.Преподаватели.РаспределеноПочасовик</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Часов</v8:content>
+														</v8:item>
+													</Title>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>2</Width>
+													<ContextMenu name="ПреподавателиРаспределеноПочасовикКонтекстноеМеню" id="65"/>
+													<ExtendedTooltip name="ПреподавателиРаспределеноПочасовикРасширеннаяПодсказка" id="280"/>
+												</InputField>
+												<InputField name="ПреподавателиРаспределеноПоДоговоруГПХ" id="519">
+													<DataPath>Объект.Преподаватели.РаспределеноПоДоговоруГПХ</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Часов</v8:content>
+														</v8:item>
+													</Title>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ПреподавателиРаспределеноПоДоговоруГПХКонтекстноеМеню" id="520"/>
+													<ExtendedTooltip name="ПреподавателиРаспределеноПоДоговоруГПХРасширеннаяПодсказка" id="521"/>
+												</InputField>
+												<InputField name="ПреподавателиИтогФакт" id="122">
+													<DataPath>Объект.Преподаватели.ИтогФакт</DataPath>
+													<TitleFont ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<HorizontalAlign>Left</HorizontalAlign>
+													<EditMode>EnterOnInput</EditMode>
+													<Width>1</Width>
+													<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+													<ContextMenu name="ПреподавателиИтогФактКонтекстноеМеню" id="123"/>
+													<ExtendedTooltip name="ПреподавателиИтогФактРасширеннаяПодсказка" id="281"/>
+												</InputField>
+											</ChildItems>
+										</ColumnGroup>
+										<ColumnGroup name="ГруппаНормаПоДолжности" id="528">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Норма по должности</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Нормы по должности пропорционально ставкам</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ExtendedTooltip name="ГруппаНормаПоДолжностиРасширеннаяПодсказка" id="529"/>
+											<ChildItems>
+												<InputField name="ПреподавателиШтатныйНормаДолжности" id="530">
+													<DataPath>Объект.Преподаватели.ШтатныйНормаДолжности</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Часы по норме для должности пропорционально ставке</v8:content>
+														</v8:item>
+													</ToolTip>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ПреподавателиШтатныйНормаДолжностиКонтекстноеМеню" id="531"/>
+													<ExtendedTooltip name="ПреподавателиШтатныйНормаДолжностиРасширеннаяПодсказка" id="532"/>
+												</InputField>
+												<InputField name="ПреподавателиВнутреннийНормаДолжности" id="533">
+													<DataPath>Объект.Преподаватели.ВнутреннийНормаДолжности</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<ToolTip>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Часы по норме для должности пропорционально ставке</v8:content>
+														</v8:item>
+													</ToolTip>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ПреподавателиВнутреннийНормаДолжностиКонтекстноеМеню" id="534"/>
+													<ExtendedTooltip name="ПреподавателиВнутреннийНормаДолжностиРасширеннаяПодсказка" id="535"/>
+												</InputField>
+												<InputField name="ПреподавателиВнешнийНормаДолжности" id="536">
+													<DataPath>Объект.Преподаватели.ВнешнийНормаДолжности</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ПреподавателиВнешнийНормаДолжностиКонтекстноеМеню" id="537"/>
+													<ExtendedTooltip name="ПреподавателиВнешнийНормаДолжностиРасширеннаяПодсказка" id="538"/>
+												</InputField>
+												<InputField name="ПреподавателиПочасовикНормаДолжности" id="539">
+													<DataPath>Объект.Преподаватели.ПочасовикНормаДолжности</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ПреподавателиПочасовикНормаДолжностиКонтекстноеМеню" id="540"/>
+													<ExtendedTooltip name="ПреподавателиПочасовикНормаДолжностиРасширеннаяПодсказка" id="541"/>
+												</InputField>
+												<InputField name="ПреподавателиПоДоговоруГПХНормаДолжности" id="542">
+													<DataPath>Объект.Преподаватели.ПоДоговоруГПХНормаДолжности</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ПреподавателиПоДоговоруГПХНормаДолжностиКонтекстноеМеню" id="543"/>
+													<ExtendedTooltip name="ПреподавателиПоДоговоруГПХНормаДолжностиРасширеннаяПодсказка" id="544"/>
+												</InputField>
+												<InputField name="ПреподавателиИтогНормаДолжности" id="545">
+													<DataPath>Объект.Преподаватели.ИтогНормаДолжности</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<EditMode>EnterOnInput</EditMode>
+													<ContextMenu name="ПреподавателиИтогНормаДолжностиКонтекстноеМеню" id="546"/>
+													<ExtendedTooltip name="ПреподавателиИтогНормаДолжностиРасширеннаяПодсказка" id="547"/>
+												</InputField>
+											</ChildItems>
+										</ColumnGroup>
+										<CheckBoxField name="ПреподавателиШтатныйЧислится" id="112">
+											<DataPath>Объект.Преподаватели.ШтатныйЧислится</DataPath>
+											<Visible>false</Visible>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПреподавателиШтатныйЧислитсяКонтекстноеМеню" id="113"/>
+											<ExtendedTooltip name="ПреподавателиШтатныйЧислитсяРасширеннаяПодсказка" id="282"/>
+										</CheckBoxField>
+										<CheckBoxField name="ПреподавателиПочасовикЧислится" id="114">
+											<DataPath>Объект.Преподаватели.ПочасовикЧислится</DataPath>
+											<Visible>false</Visible>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПреподавателиПочасовикЧислитсяКонтекстноеМеню" id="115"/>
+											<ExtendedTooltip name="ПреподавателиПочасовикЧислитсяРасширеннаяПодсказка" id="283"/>
+										</CheckBoxField>
+										<CheckBoxField name="ПреподавателиВнутреннийСовместительЧислится" id="116">
+											<DataPath>Объект.Преподаватели.ВнутреннийСовместительЧислится</DataPath>
+											<Visible>false</Visible>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПреподавателиВнутреннийСовместительЧислитсяКонтекстноеМеню" id="117"/>
+											<ExtendedTooltip name="ПреподавателиВнутреннийСовместительЧислитсяРасширеннаяПодсказка" id="284"/>
+										</CheckBoxField>
+										<CheckBoxField name="ПреподавателиВнешнийСовместительЧислится" id="118">
+											<DataPath>Объект.Преподаватели.ВнешнийСовместительЧислится</DataPath>
+											<Visible>false</Visible>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПреподавателиВнешнийСовместительЧислитсяКонтекстноеМеню" id="119"/>
+											<ExtendedTooltip name="ПреподавателиВнешнийСовместительЧислитсяРасширеннаяПодсказка" id="285"/>
+										</CheckBoxField>
+										<CheckBoxField name="ПреподавателиПоДоговоруГПХЧислится" id="525">
+											<DataPath>Объект.Преподаватели.ПоДоговоруГПХЧислится</DataPath>
+											<Visible>false</Visible>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПреподавателиПоДоговоруГПХЧислитсяКонтекстноеМеню" id="526"/>
+											<ExtendedTooltip name="ПреподавателиПоДоговоруГПХЧислитсяРасширеннаяПодсказка" id="527"/>
+										</CheckBoxField>
+										<CheckBoxField name="ПреподавателиВнешнийСовместительЧитаетЭтуНагрузку" id="208">
+											<DataPath>Объект.Преподаватели.ВнешнийСовместительЧитаетЭтуНагрузку</DataPath>
+											<Visible>false</Visible>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПреподавателиВнешнийСовместительЧитаетЭтуНагрузкуКонтекстноеМеню" id="209"/>
+											<ExtendedTooltip name="ПреподавателиВнешнийСовместительЧитаетЭтуНагрузкуРасширеннаяПодсказка" id="286"/>
+										</CheckBoxField>
+										<CheckBoxField name="ПреподавателиВнутреннийСовместительЧитаетЭтуНагрузку" id="210">
+											<DataPath>Объект.Преподаватели.ВнутреннийСовместительЧитаетЭтуНагрузку</DataPath>
+											<Visible>false</Visible>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПреподавателиВнутреннийСовместительЧитаетЭтуНагрузкуКонтекстноеМеню" id="211"/>
+											<ExtendedTooltip name="ПреподавателиВнутреннийСовместительЧитаетЭтуНагрузкуРасширеннаяПодсказка" id="287"/>
+										</CheckBoxField>
+										<CheckBoxField name="ПреподавателиПочасовикЧитаетЭтуНагрузку" id="212">
+											<DataPath>Объект.Преподаватели.ПочасовикЧитаетЭтуНагрузку</DataPath>
+											<Visible>false</Visible>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПреподавателиПочасовикЧитаетЭтуНагрузкуКонтекстноеМеню" id="213"/>
+											<ExtendedTooltip name="ПреподавателиПочасовикЧитаетЭтуНагрузкуРасширеннаяПодсказка" id="288"/>
+										</CheckBoxField>
+										<CheckBoxField name="ПреподавателиШтатныйЧитаетЭтуНагрузку" id="214">
+											<DataPath>Объект.Преподаватели.ШтатныйЧитаетЭтуНагрузку</DataPath>
+											<Visible>false</Visible>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПреподавателиШтатныйЧитаетЭтуНагрузкуКонтекстноеМеню" id="215"/>
+											<ExtendedTooltip name="ПреподавателиШтатныйЧитаетЭтуНагрузкуРасширеннаяПодсказка" id="289"/>
+										</CheckBoxField>
+										<CheckBoxField name="ПреподавателиПоДоговоруГПХЧитаетЭтуНагрузку" id="522">
+											<DataPath>Объект.Преподаватели.ПоДоговоруГПХЧитаетЭтуНагрузку</DataPath>
+											<Visible>false</Visible>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПреподавателиПоДоговоруГПХЧитаетЭтуНагрузкуКонтекстноеМеню" id="523"/>
+											<ExtendedTooltip name="ПреподавателиПоДоговоруГПХЧитаетЭтуНагрузкуРасширеннаяПодсказка" id="524"/>
+										</CheckBoxField>
+									</ChildItems>
+								</Table>
+							</ChildItems>
+						</UsualGroup>
+						<Pages name="Группа7СТраницы" id="369">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа7 с траницы</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа7 с траницы</v8:content>
+								</v8:item>
+							</ToolTip>
+							<PagesRepresentation>TabsOnTop</PagesRepresentation>
+							<ExtendedTooltip name="Группа7СТраницыРасширеннаяПодсказка" id="370"/>
+							<ChildItems>
+								<Page name="АудиторнаяНагрузка" id="107">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Аудиторная нагрузка</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Аудиторная нагрузка</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="АудиторнаяНагрузкаРасширеннаяПодсказка" id="290"/>
+									<ChildItems>
+										<UsualGroup name="ГруппаНагрузка" id="200">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Нераспределенная нагрузка кафедры</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Нераспределенная аудиторная нагрузка кафедры</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<ExtendedTooltip name="ГруппаНагрузкаРасширеннаяПодсказка" id="291"/>
+											<ChildItems>
+												<Table name="Дисциплины" id="11">
+													<Representation>List</Representation>
+													<ChangeRowSet>false</ChangeRowSet>
+													<ChangeRowOrder>false</ChangeRowOrder>
+													<AutoInsertNewRow>true</AutoInsertNewRow>
+													<AutoAddIncomplete>false</AutoAddIncomplete>
+													<EnableStartDrag>true</EnableStartDrag>
+													<EnableDrag>true</EnableDrag>
+													<FileDragMode>AsFile</FileDragMode>
+													<DataPath>Объект.Дисциплины</DataPath>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Нераспределенная нагрузка кафедры</v8:content>
+														</v8:item>
+													</Title>
+													<CommandSet>
+														<ExcludedCommand>Add</ExcludedCommand>
+														<ExcludedCommand>Change</ExcludedCommand>
+														<ExcludedCommand>Copy</ExcludedCommand>
+														<ExcludedCommand>Delete</ExcludedCommand>
+													</CommandSet>
+													<SearchStringLocation>None</SearchStringLocation>
+													<ViewStatusLocation>None</ViewStatusLocation>
+													<SearchControlLocation>None</SearchControlLocation>
+													<RowFilter xsi:nil="true"/>
+													<ContextMenu name="ДисциплиныКонтекстноеМеню" id="12">
+														<ChildItems>
+															<Button name="ДисциплиныКонтекстноеМенюКомандаИнформацияОПотоке" id="202">
+																<Type>CommandBarButton</Type>
+																<Representation>PictureAndText</Representation>
+																<CommandName>Form.Command.КомандаИнформацияОПотоке</CommandName>
+																<ExtendedTooltip name="ДисциплиныКонтекстноеМенюКомандаИнформацияОПотокеРасширеннаяПодсказка" id="292"/>
+															</Button>
+															<Button name="ДисциплиныКонтекстноеМенюКомандаВыделитьВидыСотрудничестваКоторымЭтаНагрузкаОтдана" id="216">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.КомандаВыделитьВидыСотрудничестваКоторымЭтаНагрузкаОтдана</CommandName>
+																<ExtendedTooltip name="ДисциплиныКонтекстноеМенюКомандаВыделитьВидыСотрудничестваКоторымЭтаНагрузкаОтданаРасширеннаяПодсказка" id="293"/>
+															</Button>
+														</ChildItems>
+													</ContextMenu>
+													<AutoCommandBar name="ДисциплиныКоманднаяПанель" id="13">
+														<ChildItems>
+															<Button name="ДисциплиныСортироватьДисциплины" id="483">
+																<Type>CommandBarButton</Type>
+																<Visible>false</Visible>
+																<CommandName>Form.Command.СортироватьДисциплины</CommandName>
+																<ExtendedTooltip name="ДисциплиныСортироватьДисциплиныРасширеннаяПодсказка" id="484"/>
+															</Button>
+															<Popup name="ПодменюФункции" id="229">
+																<Title>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Функции</v8:content>
+																	</v8:item>
+																</Title>
+																<ToolTip>
+																	<v8:item>
+																		<v8:lang>ru</v8:lang>
+																		<v8:content>Подменю функции</v8:content>
+																	</v8:item>
+																</ToolTip>
+																<ExtendedTooltip name="ПодменюФункцииРасширеннаяПодсказка" id="294"/>
+																<ChildItems>
+																	<Button name="ДисциплиныКомандаИнформацияОПотоке" id="201">
+																		<Type>CommandBarButton</Type>
+																		<Representation>PictureAndText</Representation>
+																		<CommandName>Form.Command.КомандаИнформацияОПотоке</CommandName>
+																		<ExtendedTooltip name="ДисциплиныКомандаИнформацияОПотокеРасширеннаяПодсказка" id="296"/>
+																	</Button>
+																	<Button name="ДисциплиныКомандаВыделитьВидыСотрудничестваКоторымЭтаНагрузкаОтдана" id="207">
+																		<Type>CommandBarButton</Type>
+																		<CommandName>Form.Command.КомандаВыделитьВидыСотрудничестваКоторымЭтаНагрузкаОтдана</CommandName>
+																		<ExtendedTooltip name="ДисциплиныКомандаВыделитьВидыСотрудничестваКоторымЭтаНагрузкаОтданаРасширеннаяПодсказка" id="297"/>
+																	</Button>
+																</ChildItems>
+															</Popup>
+															<Button name="ДисциплиныСортироватьДисциплины1" id="508">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.СортироватьДисциплины</CommandName>
+																<ExtendedTooltip name="ДисциплиныСортироватьДисциплины1РасширеннаяПодсказка" id="509"/>
+															</Button>
+														</ChildItems>
+													</AutoCommandBar>
+													<ExtendedTooltip name="ДисциплиныРасширеннаяПодсказка" id="305"/>
+													<SearchStringAddition name="ДисциплиныСтрокаПоиска" id="306">
+														<AdditionSource>
+															<Item>Дисциплины</Item>
+															<Type>SearchStringRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ДисциплиныСтрокаПоискаКонтекстноеМеню" id="307"/>
+														<ExtendedTooltip name="ДисциплиныСтрокаПоискаРасширеннаяПодсказка" id="308"/>
+													</SearchStringAddition>
+													<ViewStatusAddition name="ДисциплиныСостояниеПросмотра" id="309">
+														<AdditionSource>
+															<Item>Дисциплины</Item>
+															<Type>ViewStatusRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ДисциплиныСостояниеПросмотраКонтекстноеМеню" id="310"/>
+														<ExtendedTooltip name="ДисциплиныСостояниеПросмотраРасширеннаяПодсказка" id="311"/>
+													</ViewStatusAddition>
+													<SearchControlAddition name="ДисциплиныУправлениеПоиском" id="312">
+														<AdditionSource>
+															<Item>Дисциплины</Item>
+															<Type>SearchControl</Type>
+														</AdditionSource>
+														<ContextMenu name="ДисциплиныУправлениеПоискомКонтекстноеМеню" id="313"/>
+														<ExtendedTooltip name="ДисциплиныУправлениеПоискомРасширеннаяПодсказка" id="314"/>
+													</SearchControlAddition>
+													<Events>
+														<Event name="BeforeAddRow">ДисциплиныПередНачаломДобавления</Event>
+														<Event name="BeforeDeleteRow">ДисциплиныПередУдалением</Event>
+														<Event name="DragStart">ДисциплиныНачалоПеретаскивания</Event>
+														<Event name="Drag">ДисциплиныПеретаскивание</Event>
+														<Event name="BeforeRowChange">ДисциплиныПередНачаломИзменения</Event>
+													</Events>
+													<ChildItems>
+														<LabelField name="ДисциплиныНомерСтроки" id="124">
+															<DataPath>Объект.Дисциплины.LineNumber</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ДисциплиныНомерСтрокиКонтекстноеМеню" id="125"/>
+															<ExtendedTooltip name="ДисциплиныНомерСтрокиРасширеннаяПодсказка" id="315"/>
+														</LabelField>
+														<InputField name="ДисциплиныКлючСтроки" id="126">
+															<DataPath>Объект.Дисциплины.КлючСтроки</DataPath>
+															<Visible>false</Visible>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ДисциплиныКлючСтрокиКонтекстноеМеню" id="127"/>
+															<ExtendedTooltip name="ДисциплиныКлючСтрокиРасширеннаяПодсказка" id="316"/>
+														</InputField>
+														<InputField name="ДисциплиныДисциплина" id="128">
+															<DataPath>Объект.Дисциплины.Дисциплина</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ДисциплиныДисциплинаКонтекстноеМеню" id="129"/>
+															<ExtendedTooltip name="ДисциплиныДисциплинаРасширеннаяПодсказка" id="317"/>
+														</InputField>
+														<InputField name="ДисциплиныВидЗанятий" id="130">
+															<DataPath>Объект.Дисциплины.ВидЗанятий</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ДисциплиныВидЗанятийКонтекстноеМеню" id="131"/>
+															<ExtendedTooltip name="ДисциплиныВидЗанятийРасширеннаяПодсказка" id="318"/>
+														</InputField>
+														<InputField name="ДисциплиныПоток" id="146">
+															<DataPath>Объект.Дисциплины.Поток</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ДисциплиныПотокКонтекстноеМеню" id="147"/>
+															<ExtendedTooltip name="ДисциплиныПотокРасширеннаяПодсказка" id="319"/>
+														</InputField>
+														<InputField name="ДисциплиныФормаОбучения" id="132">
+															<DataPath>Объект.Дисциплины.ФормаОбучения</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ДисциплиныФормаОбученияКонтекстноеМеню" id="133"/>
+															<ExtendedTooltip name="ДисциплиныФормаОбученияРасширеннаяПодсказка" id="320"/>
+														</InputField>
+														<InputField name="ДисциплиныКурс" id="134">
+															<DataPath>Объект.Дисциплины.Курс</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<Width>1</Width>
+															<HorizontalStretch>false</HorizontalStretch>
+															<ContextMenu name="ДисциплиныКурсКонтекстноеМеню" id="135"/>
+															<ExtendedTooltip name="ДисциплиныКурсРасширеннаяПодсказка" id="321"/>
+														</InputField>
+														<InputField name="ДисциплиныПолугодие" id="136">
+															<DataPath>Объект.Дисциплины.Полугодие</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<Width>1</Width>
+															<HorizontalStretch>false</HorizontalStretch>
+															<ContextMenu name="ДисциплиныПолугодиеКонтекстноеМеню" id="137"/>
+															<ExtendedTooltip name="ДисциплиныПолугодиеРасширеннаяПодсказка" id="322"/>
+														</InputField>
+														<InputField name="ДисциплиныНеРаспределено" id="144">
+															<DataPath>Объект.Дисциплины.НеРаспределено</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ДисциплиныНеРаспределеноКонтекстноеМеню" id="145"/>
+															<ExtendedTooltip name="ДисциплиныНеРаспределеноРасширеннаяПодсказка" id="324"/>
+														</InputField>
+														<InputField name="ДисциплиныКоличествоЧасовПоКафедре" id="138">
+															<DataPath>Объект.Дисциплины.КоличествоЧасовПоКафедре</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ДисциплиныКоличествоЧасовПоКафедреКонтекстноеМеню" id="139"/>
+															<ExtendedTooltip name="ДисциплиныКоличествоЧасовПоКафедреРасширеннаяПодсказка" id="323"/>
+														</InputField>
+														<InputField name="ДисциплиныСпециализация" id="140">
+															<DataPath>Объект.Дисциплины.Специализация</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<Title>
+																<v8:item>
+																	<v8:lang>ru</v8:lang>
+																	<v8:content>Профиль</v8:content>
+																</v8:item>
+															</Title>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ДисциплиныСпециализацияКонтекстноеМеню" id="141"/>
+															<ExtendedTooltip name="ДисциплиныСпециализацияРасширеннаяПодсказка" id="325"/>
+														</InputField>
+														<CheckBoxField name="ДисциплиныГруппаВыходногоДня" id="142">
+															<DataPath>Объект.Дисциплины.ГруппаВыходногоДня</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<CheckBoxType>Auto</CheckBoxType>
+															<ContextMenu name="ДисциплиныГруппаВыходногоДняКонтекстноеМеню" id="143"/>
+															<ExtendedTooltip name="ДисциплиныГруппаВыходногоДняРасширеннаяПодсказка" id="326"/>
+														</CheckBoxField>
+														<CheckBoxField name="ДисциплиныОтображать" id="222">
+															<DataPath>Объект.Дисциплины.Отображать</DataPath>
+															<Visible>false</Visible>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<CheckBoxType>Auto</CheckBoxType>
+															<ContextMenu name="ДисциплиныОтображатьКонтекстноеМеню" id="223"/>
+															<ExtendedTooltip name="ДисциплиныОтображатьРасширеннаяПодсказка" id="327"/>
+														</CheckBoxField>
+													</ChildItems>
+												</Table>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаКнопки" id="188">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа кнопки</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаКнопкиРасширеннаяПодсказка" id="328"/>
+											<ChildItems>
+												<LabelDecoration name="Декорация1" id="190">
+													<HorizontalStretch>true</HorizontalStretch>
+													<ContextMenu name="Декорация1КонтекстноеМеню" id="191"/>
+													<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="329"/>
+												</LabelDecoration>
+												<Button name="КомандаВверх" id="189">
+													<Type>UsualButton</Type>
+													<Representation>Picture</Representation>
+													<CommandName>Form.Command.КомандаВверх</CommandName>
+													<ExtendedTooltip name="КомандаВверхРасширеннаяПодсказка" id="330"/>
+												</Button>
+												<Button name="КомандаВниз" id="196">
+													<Type>UsualButton</Type>
+													<Representation>Picture</Representation>
+													<CommandName>Form.Command.КомандаВниз</CommandName>
+													<ExtendedTooltip name="КомандаВнизРасширеннаяПодсказка" id="331"/>
+												</Button>
+												<LabelDecoration name="Декорация2" id="192">
+													<HorizontalStretch>true</HorizontalStretch>
+													<ContextMenu name="Декорация2КонтекстноеМеню" id="193"/>
+													<ExtendedTooltip name="Декорация2РасширеннаяПодсказка" id="332"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаНагрузкаПреподавателя" id="185">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Аудиторная нагрузка преподавателя</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Аудиторная нагрузка преподавателя</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<ExtendedTooltip name="ГруппаНагрузкаПреподавателяРасширеннаяПодсказка" id="333"/>
+											<ChildItems>
+												<LabelField name="НадписьПреподаватель" id="194">
+													<DataPath>НадписьПреподаватель</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<TitleLocation>None</TitleLocation>
+													<ContextMenu name="НадписьПреподавательКонтекстноеМеню" id="195"/>
+													<ExtendedTooltip name="НадписьПреподавательРасширеннаяПодсказка" id="334"/>
+												</LabelField>
+												<Table name="ЧасыПреподавателя" id="71">
+													<Representation>List</Representation>
+													<AutoInsertNewRow>true</AutoInsertNewRow>
+													<AutoAddIncomplete>false</AutoAddIncomplete>
+													<EnableStartDrag>true</EnableStartDrag>
+													<EnableDrag>true</EnableDrag>
+													<FileDragMode>AsFile</FileDragMode>
+													<DataPath>Объект.ЧасыПреподавателя</DataPath>
+													<CommandSet>
+														<ExcludedCommand>Add</ExcludedCommand>
+														<ExcludedCommand>Change</ExcludedCommand>
+														<ExcludedCommand>Copy</ExcludedCommand>
+														<ExcludedCommand>SortListAsc</ExcludedCommand>
+														<ExcludedCommand>SortListDesc</ExcludedCommand>
+													</CommandSet>
+													<SearchStringLocation>None</SearchStringLocation>
+													<ViewStatusLocation>None</ViewStatusLocation>
+													<SearchControlLocation>None</SearchControlLocation>
+													<RowFilter xsi:nil="true"/>
+													<ContextMenu name="ЧасыПреподавателяКонтекстноеМеню" id="72">
+														<ChildItems>
+															<Button name="ЧасыПреподавателяКонтекстноеМенюКомандаЧасыПрепода" id="204">
+																<Type>CommandBarButton</Type>
+																<Representation>PictureAndText</Representation>
+																<CommandName>Form.Command.КомандаЧасыПреподаИнформацияОПотоке</CommandName>
+																<ExtendedTooltip name="ЧасыПреподавателяКонтекстноеМенюКомандаЧасыПреподаРасширеннаяПодсказка" id="335"/>
+															</Button>
+															<Button name="ЧасыПреподавателяКонтекстноеМенюКомандаКтоЕщеЧитаетЭтуНагрузкуЧасыПрепода" id="218">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.КомандаКтоЕщеЧитаетЭтуНагрузкуЧасыПрепода</CommandName>
+																<ExtendedTooltip name="ЧасыПреподавателяКонтекстноеМенюКомандаКтоЕщеЧитаетЭтуНагрузкуЧасыПреподаРасширеннаяПодсказка" id="336"/>
+															</Button>
+														</ChildItems>
+													</ContextMenu>
+													<AutoCommandBar name="ЧасыПреподавателяКоманднаяПанель" id="73">
+														<ChildItems>
+															<Button name="ЧасыПреподавателяКомандаЧасыПрепода" id="203">
+																<Type>CommandBarButton</Type>
+																<Representation>PictureAndText</Representation>
+																<CommandName>Form.Command.КомандаЧасыПреподаИнформацияОПотоке</CommandName>
+																<ExtendedTooltip name="ЧасыПреподавателяКомандаЧасыПреподаРасширеннаяПодсказка" id="337"/>
+															</Button>
+															<Button name="ЧасыПреподавателяКомандаКтоЕщеЧитаетЭтуНагрузкуЧасыПрепода" id="217">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.КомандаКтоЕщеЧитаетЭтуНагрузкуЧасыПрепода</CommandName>
+																<ExtendedTooltip name="ЧасыПреподавателяКомандаКтоЕщеЧитаетЭтуНагрузкуЧасыПреподаРасширеннаяПодсказка" id="338"/>
+															</Button>
+														</ChildItems>
+													</AutoCommandBar>
+													<ExtendedTooltip name="ЧасыПреподавателяРасширеннаяПодсказка" id="339"/>
+													<SearchStringAddition name="ЧасыПреподавателяСтрокаПоиска" id="340">
+														<AdditionSource>
+															<Item>ЧасыПреподавателя</Item>
+															<Type>SearchStringRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ЧасыПреподавателяСтрокаПоискаКонтекстноеМеню" id="341"/>
+														<ExtendedTooltip name="ЧасыПреподавателяСтрокаПоискаРасширеннаяПодсказка" id="342"/>
+													</SearchStringAddition>
+													<ViewStatusAddition name="ЧасыПреподавателяСостояниеПросмотра" id="343">
+														<AdditionSource>
+															<Item>ЧасыПреподавателя</Item>
+															<Type>ViewStatusRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ЧасыПреподавателяСостояниеПросмотраКонтекстноеМеню" id="344"/>
+														<ExtendedTooltip name="ЧасыПреподавателяСостояниеПросмотраРасширеннаяПодсказка" id="345"/>
+													</ViewStatusAddition>
+													<SearchControlAddition name="ЧасыПреподавателяУправлениеПоиском" id="346">
+														<AdditionSource>
+															<Item>ЧасыПреподавателя</Item>
+															<Type>SearchControl</Type>
+														</AdditionSource>
+														<ContextMenu name="ЧасыПреподавателяУправлениеПоискомКонтекстноеМеню" id="347"/>
+														<ExtendedTooltip name="ЧасыПреподавателяУправлениеПоискомРасширеннаяПодсказка" id="348"/>
+													</SearchControlAddition>
+													<Events>
+														<Event name="DragCheck">ЧасыПреподавателяПроверкаПеретаскивания</Event>
+														<Event name="BeforeAddRow">ЧасыПреподавателяПередНачаломДобавления</Event>
+														<Event name="BeforeDeleteRow">ЧасыПреподавателяПередУдалением</Event>
+														<Event name="OnActivateRow">ЧасыПреподавателяПриАктивизацииСтроки</Event>
+														<Event name="Drag">ЧасыПреподавателяПеретаскивание</Event>
+													</Events>
+													<ChildItems>
+														<InputField name="ЧасыПреподавателяКлючСтроки" id="176">
+															<DataPath>Объект.ЧасыПреподавателя.КлючСтроки</DataPath>
+															<Visible>false</Visible>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ЧасыПреподавателяКлючСтрокиКонтекстноеМеню" id="177"/>
+															<ExtendedTooltip name="ЧасыПреподавателяКлючСтрокиРасширеннаяПодсказка" id="349"/>
+														</InputField>
+														<LabelField name="ЧасыПреподавателяНомерСтроки" id="150">
+															<DataPath>Объект.ЧасыПреподавателя.LineNumber</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ЧасыПреподавателяНомерСтрокиКонтекстноеМеню" id="151"/>
+															<ExtendedTooltip name="ЧасыПреподавателяНомерСтрокиРасширеннаяПодсказка" id="350"/>
+														</LabelField>
+														<InputField name="ЧасыПреподавателяПреподаватель" id="152">
+															<DataPath>Объект.ЧасыПреподавателя.Преподаватель</DataPath>
+															<Visible>false</Visible>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ЧасыПреподавателяПреподавательКонтекстноеМеню" id="153"/>
+															<ExtendedTooltip name="ЧасыПреподавателяПреподавательРасширеннаяПодсказка" id="351"/>
+														</InputField>
+														<InputField name="ЧасыПреподавателяВидСотрудничества" id="154">
+															<DataPath>Объект.ЧасыПреподавателя.ВидСотрудничества</DataPath>
+															<Visible>false</Visible>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ЧасыПреподавателяВидСотрудничестваКонтекстноеМеню" id="155"/>
+															<ExtendedTooltip name="ЧасыПреподавателяВидСотрудничестваРасширеннаяПодсказка" id="352"/>
+														</InputField>
+														<InputField name="ЧасыПреподавателяДолжность" id="205">
+															<DataPath>Объект.ЧасыПреподавателя.Должность</DataPath>
+															<Visible>false</Visible>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ЧасыПреподавателяДолжностьКонтекстноеМеню" id="206"/>
+															<ExtendedTooltip name="ЧасыПреподавателяДолжностьРасширеннаяПодсказка" id="353"/>
+														</InputField>
+														<InputField name="ЧасыПреподавателяДисциплина" id="156">
+															<DataPath>Объект.ЧасыПреподавателя.Дисциплина</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ЧасыПреподавателяДисциплинаКонтекстноеМеню" id="157"/>
+															<ExtendedTooltip name="ЧасыПреподавателяДисциплинаРасширеннаяПодсказка" id="354"/>
+														</InputField>
+														<InputField name="ЧасыПреподавателяВидЗанятий" id="158">
+															<DataPath>Объект.ЧасыПреподавателя.ВидЗанятий</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ЧасыПреподавателяВидЗанятийКонтекстноеМеню" id="159"/>
+															<ExtendedTooltip name="ЧасыПреподавателяВидЗанятийРасширеннаяПодсказка" id="355"/>
+														</InputField>
+														<InputField name="ЧасыПреподавателяПоток" id="174">
+															<DataPath>Объект.ЧасыПреподавателя.Поток</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ЧасыПреподавателяПотокКонтекстноеМеню" id="175"/>
+															<ExtendedTooltip name="ЧасыПреподавателяПотокРасширеннаяПодсказка" id="356"/>
+														</InputField>
+														<InputField name="ЧасыПреподавателяФормаОбучения" id="160">
+															<DataPath>Объект.ЧасыПреподавателя.ФормаОбучения</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ЧасыПреподавателяФормаОбученияКонтекстноеМеню" id="161"/>
+															<ExtendedTooltip name="ЧасыПреподавателяФормаОбученияРасширеннаяПодсказка" id="357"/>
+														</InputField>
+														<InputField name="ЧасыПреподавателяКурс" id="162">
+															<DataPath>Объект.ЧасыПреподавателя.Курс</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<Width>1</Width>
+															<HorizontalStretch>false</HorizontalStretch>
+															<ContextMenu name="ЧасыПреподавателяКурсКонтекстноеМеню" id="163"/>
+															<ExtendedTooltip name="ЧасыПреподавателяКурсРасширеннаяПодсказка" id="358"/>
+														</InputField>
+														<InputField name="ЧасыПреподавателяПолугодие" id="164">
+															<DataPath>Объект.ЧасыПреподавателя.Полугодие</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<Width>1</Width>
+															<HorizontalStretch>false</HorizontalStretch>
+															<ContextMenu name="ЧасыПреподавателяПолугодиеКонтекстноеМеню" id="165"/>
+															<ExtendedTooltip name="ЧасыПреподавателяПолугодиеРасширеннаяПодсказка" id="359"/>
+														</InputField>
+														<InputField name="ЧасыПреподавателяКоличествоЧасовПоКафедре" id="166">
+															<DataPath>Объект.ЧасыПреподавателя.КоличествоЧасовПоКафедре</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ЧасыПреподавателяКоличествоЧасовПоКафедреКонтекстноеМеню" id="167"/>
+															<ExtendedTooltip name="ЧасыПреподавателяКоличествоЧасовПоКафедреРасширеннаяПодсказка" id="360"/>
+															<Events>
+																<Event name="OnChange">ЧасыПреподавателяКоличествоЧасовПоКафедреПриИзменении</Event>
+															</Events>
+														</InputField>
+														<InputField name="ЧасыПреподавателяСпециализация" id="168">
+															<DataPath>Объект.ЧасыПреподавателя.Специализация</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ЧасыПреподавателяСпециализацияКонтекстноеМеню" id="169"/>
+															<ExtendedTooltip name="ЧасыПреподавателяСпециализацияРасширеннаяПодсказка" id="361"/>
+														</InputField>
+														<CheckBoxField name="ЧасыПреподавателяГруппаВыходногоДня" id="172">
+															<DataPath>Объект.ЧасыПреподавателя.ГруппаВыходногоДня</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<CheckBoxType>Auto</CheckBoxType>
+															<ContextMenu name="ЧасыПреподавателяГруппаВыходногоДняКонтекстноеМеню" id="173"/>
+															<ExtendedTooltip name="ЧасыПреподавателяГруппаВыходногоДняРасширеннаяПодсказка" id="362"/>
+														</CheckBoxField>
+													</ChildItems>
+												</Table>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</Page>
+								<Page name="СтраницаВнеаудиторнойНагрузки" id="371">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Внеаудиторная нагрузка</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Внеаудиторной нагрузки</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="СтраницаВнеаудиторнойНагрузкиРасширеннаяПодсказка" id="372"/>
+									<ChildItems>
+										<UsualGroup name="Группа11НераспределеннаяНагрузка" id="433">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Нераспределенная нагрузка</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Нераспределенная нагрузка</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<ExtendedTooltip name="Группа11НераспределеннаяНагрузкаРасширеннаяПодсказка" id="434"/>
+											<ChildItems>
+												<Table name="ВнеаудиторнаяНагрузка" id="435">
+													<ChangeRowSet>false</ChangeRowSet>
+													<ChangeRowOrder>false</ChangeRowOrder>
+													<AutoAddIncomplete>false</AutoAddIncomplete>
+													<EnableStartDrag>true</EnableStartDrag>
+													<EnableDrag>true</EnableDrag>
+													<FileDragMode>AsFile</FileDragMode>
+													<DataPath>Объект.ВнеаудиторнаяНагрузка</DataPath>
+													<RowFilter xsi:nil="true"/>
+													<ContextMenu name="ВнеаудиторнаяНагрузкаКонтекстноеМеню" id="436"/>
+													<AutoCommandBar name="ВнеаудиторнаяНагрузкаКоманднаяПанель" id="437">
+														<ChildItems>
+															<Button name="ВнеаудиторнаяНагрузкаКомандаВыделитьВидыСотрудничестваКоторымЭтотВидРаботОтдан" id="494">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.КомандаВыделитьВидыСотрудничестваКоторымЭтотВидРаботОтдан</CommandName>
+																<ExtendedTooltip name="ВнеаудиторнаяНагрузкаКомандаВыделитьВидыСотрудничестваКоторымЭтотВидРаботОтданРасширеннаяПодсказка" id="495"/>
+															</Button>
+															<Button name="ВнеаудиторнаяНагрузкаСортироватьВидыРабот" id="510">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.СортироватьВидыРабот</CommandName>
+																<ExtendedTooltip name="ВнеаудиторнаяНагрузкаСортироватьВидыРаботРасширеннаяПодсказка" id="511"/>
+															</Button>
+														</ChildItems>
+													</AutoCommandBar>
+													<ExtendedTooltip name="ВнеаудиторнаяНагрузкаРасширеннаяПодсказка" id="438"/>
+													<SearchStringAddition name="ВнеаудиторнаяНагрузкаСтрокаПоиска" id="439">
+														<AdditionSource>
+															<Item>ВнеаудиторнаяНагрузка</Item>
+															<Type>SearchStringRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ВнеаудиторнаяНагрузкаСтрокаПоискаКонтекстноеМеню" id="440"/>
+														<ExtendedTooltip name="ВнеаудиторнаяНагрузкаСтрокаПоискаРасширеннаяПодсказка" id="441"/>
+													</SearchStringAddition>
+													<ViewStatusAddition name="ВнеаудиторнаяНагрузкаСостояниеПросмотра" id="442">
+														<AdditionSource>
+															<Item>ВнеаудиторнаяНагрузка</Item>
+															<Type>ViewStatusRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ВнеаудиторнаяНагрузкаСостояниеПросмотраКонтекстноеМеню" id="443"/>
+														<ExtendedTooltip name="ВнеаудиторнаяНагрузкаСостояниеПросмотраРасширеннаяПодсказка" id="444"/>
+													</ViewStatusAddition>
+													<SearchControlAddition name="ВнеаудиторнаяНагрузкаУправлениеПоиском" id="445">
+														<AdditionSource>
+															<Item>ВнеаудиторнаяНагрузка</Item>
+															<Type>SearchControl</Type>
+														</AdditionSource>
+														<ContextMenu name="ВнеаудиторнаяНагрузкаУправлениеПоискомКонтекстноеМеню" id="446"/>
+														<ExtendedTooltip name="ВнеаудиторнаяНагрузкаУправлениеПоискомРасширеннаяПодсказка" id="447"/>
+													</SearchControlAddition>
+													<Events>
+														<Event name="DragStart">ВнеаудиторнаяНагрузкаНачалоПеретаскивания</Event>
+														<Event name="Drag">ВнеаудиторнаяНагрузкаПеретаскивание</Event>
+														<Event name="BeforeRowChange">ДисциплиныПередНачаломИзменения</Event>
+													</Events>
+													<ChildItems>
+														<LabelField name="ВнеаудиторнаяНагрузкаНомерСтроки" id="448">
+															<DataPath>Объект.ВнеаудиторнаяНагрузка.LineNumber</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаНомерСтрокиКонтекстноеМеню" id="449"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаНомерСтрокиРасширеннаяПодсказка" id="450"/>
+														</LabelField>
+														<InputField name="ВнеаудиторнаяНагрузкаКлючСтроки" id="451">
+															<DataPath>Объект.ВнеаудиторнаяНагрузка.КлючСтроки</DataPath>
+															<Visible>false</Visible>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаКлючСтрокиКонтекстноеМеню" id="452"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаКлючСтрокиРасширеннаяПодсказка" id="453"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаВидРаботы" id="454">
+															<DataPath>Объект.ВнеаудиторнаяНагрузка.ВидРаботы</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаВидРаботыКонтекстноеМеню" id="455"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаВидРаботыРасширеннаяПодсказка" id="456"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаПолугодие" id="457">
+															<DataPath>Объект.ВнеаудиторнаяНагрузка.Полугодие</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаПолугодиеКонтекстноеМеню" id="458"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПолугодиеРасширеннаяПодсказка" id="459"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаКолЕдиницОсталось" id="469">
+															<DataPath>Объект.ВнеаудиторнаяНагрузка.КолЕдиницОсталось</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаКолЕдиницОсталосьКонтекстноеМеню" id="470"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаКолЕдиницОсталосьРасширеннаяПодсказка" id="471"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаЧасовОсталось" id="466">
+															<DataPath>Объект.ВнеаудиторнаяНагрузка.ЧасовОсталось</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаЧасовОсталосьКонтекстноеМеню" id="467"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаЧасовОсталосьРасширеннаяПодсказка" id="468"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаКолЕдиницВсего" id="460">
+															<DataPath>Объект.ВнеаудиторнаяНагрузка.КолЕдиницВсего</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаКолЕдиницВсегоКонтекстноеМеню" id="461"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаКолЕдиницВсегоРасширеннаяПодсказка" id="462"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаЧасовВсего" id="463">
+															<DataPath>Объект.ВнеаудиторнаяНагрузка.ЧасовВсего</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаЧасовВсегоКонтекстноеМеню" id="464"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаЧасовВсегоРасширеннаяПодсказка" id="465"/>
+														</InputField>
+														<CheckBoxField name="ВнеаудиторнаяНагрузкаВсеРаспределено" id="472">
+															<DataPath>Объект.ВнеаудиторнаяНагрузка.ВсеРаспределено</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<CheckBoxType>Auto</CheckBoxType>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаВсеРаспределеноКонтекстноеМеню" id="473"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаВсеРаспределеноРасширеннаяПодсказка" id="474"/>
+														</CheckBoxField>
+													</ChildItems>
+												</Table>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаКнопки1" id="373">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа кнопки</v8:content>
+												</v8:item>
+											</Title>
+											<Group>Horizontal</Group>
+											<Behavior>Usual</Behavior>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="ГруппаКнопки1РасширеннаяПодсказка" id="374"/>
+											<ChildItems>
+												<LabelDecoration name="Декорация3" id="375">
+													<HorizontalStretch>true</HorizontalStretch>
+													<ContextMenu name="Декорация3КонтекстноеМеню" id="376"/>
+													<ExtendedTooltip name="Декорация3РасширеннаяПодсказка" id="377"/>
+												</LabelDecoration>
+												<Button name="КомандаВверхВидыРабот" id="487">
+													<Type>UsualButton</Type>
+													<CommandName>Form.Command.КомандаВверхВидыРабот</CommandName>
+													<ExtendedTooltip name="КомандаВверхВидыРаботРасширеннаяПодсказка" id="488"/>
+												</Button>
+												<Button name="КомандаВнизВидыРабот" id="489">
+													<Type>UsualButton</Type>
+													<CommandName>Form.Command.КомандаВнизВидыРабот</CommandName>
+													<ExtendedTooltip name="КомандаВнизВидыРаботРасширеннаяПодсказка" id="490"/>
+												</Button>
+												<LabelDecoration name="Декорация4" id="382">
+													<HorizontalStretch>true</HorizontalStretch>
+													<ContextMenu name="Декорация4КонтекстноеМеню" id="383"/>
+													<ExtendedTooltip name="Декорация4РасширеннаяПодсказка" id="384"/>
+												</LabelDecoration>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="ГруппаВнеаудиторнаяНагрузкаПреподавателя" id="385">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Внеаудиторная нагрузка преподавателя</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Группа внеаудиторная нагрузка преподавателя</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<Behavior>Usual</Behavior>
+											<ExtendedTooltip name="ГруппаВнеаудиторнаяНагрузкаПреподавателяРасширеннаяПодсказка" id="386"/>
+											<ChildItems>
+												<LabelField name="НадписьПреподаватель1" id="491">
+													<DataPath>НадписьПреподаватель</DataPath>
+													<ReadOnly>true</ReadOnly>
+													<TitleLocation>None</TitleLocation>
+													<ContextMenu name="НадписьПреподаватель1КонтекстноеМеню" id="492"/>
+													<ExtendedTooltip name="НадписьПреподаватель1РасширеннаяПодсказка" id="493"/>
+												</LabelField>
+												<Table name="ВнеаудиторнаяНагрузкаПреподавателя" id="387">
+													<ChangeRowOrder>false</ChangeRowOrder>
+													<AutoAddIncomplete>false</AutoAddIncomplete>
+													<EnableStartDrag>true</EnableStartDrag>
+													<EnableDrag>true</EnableDrag>
+													<FileDragMode>AsFile</FileDragMode>
+													<DataPath>Объект.ВнеаудиторнаяНагрузкаПреподавателя</DataPath>
+													<CommandSet>
+														<ExcludedCommand>Add</ExcludedCommand>
+														<ExcludedCommand>Change</ExcludedCommand>
+														<ExcludedCommand>Copy</ExcludedCommand>
+														<ExcludedCommand>SortListAsc</ExcludedCommand>
+														<ExcludedCommand>SortListDesc</ExcludedCommand>
+													</CommandSet>
+													<RowFilter xsi:nil="true"/>
+													<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяКонтекстноеМеню" id="388"/>
+													<AutoCommandBar name="ВнеаудиторнаяНагрузкаПреподавателяКоманднаяПанель" id="389">
+														<ChildItems>
+															<Button name="ВнеаудиторнаяНагрузкаПреподавателяКомандаКтоЕщеЗанимаетсяЭтимВидомРабот" id="496">
+																<Type>CommandBarButton</Type>
+																<CommandName>Form.Command.КомандаКтоЕщеЗанимаетсяЭтимВидомРабот</CommandName>
+																<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяКомандаКтоЕщеЗанимаетсяЭтимВидомРаботРасширеннаяПодсказка" id="497"/>
+															</Button>
+														</ChildItems>
+													</AutoCommandBar>
+													<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяРасширеннаяПодсказка" id="390"/>
+													<SearchStringAddition name="ВнеаудиторнаяНагрузкаПреподавателяСтрокаПоиска" id="391">
+														<AdditionSource>
+															<Item>ВнеаудиторнаяНагрузкаПреподавателя</Item>
+															<Type>SearchStringRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяСтрокаПоискаКонтекстноеМеню" id="392"/>
+														<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяСтрокаПоискаРасширеннаяПодсказка" id="393"/>
+													</SearchStringAddition>
+													<ViewStatusAddition name="ВнеаудиторнаяНагрузкаПреподавателяСостояниеПросмотра" id="394">
+														<AdditionSource>
+															<Item>ВнеаудиторнаяНагрузкаПреподавателя</Item>
+															<Type>ViewStatusRepresentation</Type>
+														</AdditionSource>
+														<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяСостояниеПросмотраКонтекстноеМеню" id="395"/>
+														<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяСостояниеПросмотраРасширеннаяПодсказка" id="396"/>
+													</ViewStatusAddition>
+													<SearchControlAddition name="ВнеаудиторнаяНагрузкаПреподавателяУправлениеПоиском" id="397">
+														<AdditionSource>
+															<Item>ВнеаудиторнаяНагрузкаПреподавателя</Item>
+															<Type>SearchControl</Type>
+														</AdditionSource>
+														<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяУправлениеПоискомКонтекстноеМеню" id="398"/>
+														<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяУправлениеПоискомРасширеннаяПодсказка" id="399"/>
+													</SearchControlAddition>
+													<Events>
+														<Event name="DragCheck">ВнеаудиторнаяНагрузкаПреподавателяПроверкаПеретаскивания</Event>
+														<Event name="BeforeAddRow">ВнеаудиторнаяНагрузкаПреподавателяПередНачаломДобавления</Event>
+														<Event name="BeforeDeleteRow">ВнеаудиторнаяНагрузкаПреподавателяПередУдалением</Event>
+														<Event name="OnActivateRow">ВнеаудиторнаяНагрузкаПреподавателяПриАктивизацииСтроки</Event>
+														<Event name="Drag">ВнеаудиторнаяНагрузкаПреподавателяПеретаскивание</Event>
+													</Events>
+													<ChildItems>
+														<LabelField name="ВнеаудиторнаяНагрузкаПреподавателяНомерСтроки" id="400">
+															<DataPath>Объект.ВнеаудиторнаяНагрузкаПреподавателя.LineNumber</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяНомерСтрокиКонтекстноеМеню" id="401"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяНомерСтрокиРасширеннаяПодсказка" id="402"/>
+														</LabelField>
+														<InputField name="ВнеаудиторнаяНагрузкаПреподавателяКлючСтроки" id="403">
+															<DataPath>Объект.ВнеаудиторнаяНагрузкаПреподавателя.КлючСтроки</DataPath>
+															<Visible>false</Visible>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяКлючСтрокиКонтекстноеМеню" id="404"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяКлючСтрокиРасширеннаяПодсказка" id="405"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаПреподавателяПреподаватель" id="406">
+															<DataPath>Объект.ВнеаудиторнаяНагрузкаПреподавателя.Преподаватель</DataPath>
+															<Visible>false</Visible>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяПреподавательКонтекстноеМеню" id="407"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяПреподавательРасширеннаяПодсказка" id="408"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаПреподавателяВидСотрудничества" id="409">
+															<DataPath>Объект.ВнеаудиторнаяНагрузкаПреподавателя.ВидСотрудничества</DataPath>
+															<Visible>false</Visible>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяВидСотрудничестваКонтекстноеМеню" id="410"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяВидСотрудничестваРасширеннаяПодсказка" id="411"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаПреподавателяДолжность" id="412">
+															<DataPath>Объект.ВнеаудиторнаяНагрузкаПреподавателя.Должность</DataPath>
+															<Visible>false</Visible>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяДолжностьКонтекстноеМеню" id="413"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяДолжностьРасширеннаяПодсказка" id="414"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаПреподавателяВидРаботы" id="415">
+															<DataPath>Объект.ВнеаудиторнаяНагрузкаПреподавателя.ВидРаботы</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяВидРаботыКонтекстноеМеню" id="416"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяВидРаботыРасширеннаяПодсказка" id="417"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаПреподавателяПолугодие" id="418">
+															<DataPath>Объект.ВнеаудиторнаяНагрузкаПреподавателя.Полугодие</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяПолугодиеКонтекстноеМеню" id="419"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяПолугодиеРасширеннаяПодсказка" id="420"/>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаПреподавателяКолЕдиниц" id="478">
+															<DataPath>Объект.ВнеаудиторнаяНагрузкаПреподавателя.КолЕдиниц</DataPath>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяКолЕдиницКонтекстноеМеню" id="479"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяКолЕдиницРасширеннаяПодсказка" id="480"/>
+															<Events>
+																<Event name="OnChange">ВнеаудиторнаяНагрузкаПреподавателяКолЕдиницПриИзменении</Event>
+															</Events>
+														</InputField>
+														<InputField name="ВнеаудиторнаяНагрузкаПреподавателяЧасов" id="475">
+															<DataPath>Объект.ВнеаудиторнаяНагрузкаПреподавателя.Часов</DataPath>
+															<ReadOnly>true</ReadOnly>
+															<EditMode>EnterOnInput</EditMode>
+															<ContextMenu name="ВнеаудиторнаяНагрузкаПреподавателяЧасовКонтекстноеМеню" id="476"/>
+															<ExtendedTooltip name="ВнеаудиторнаяНагрузкаПреподавателяЧасовРасширеннаяПодсказка" id="477"/>
+														</InputField>
+													</ChildItems>
+												</Table>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</Page>
+							</ChildItems>
+						</Pages>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.РаспределениеНагрузкиНаПреподавателей</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+			<Columns>
+				<AdditionalColumns table="Объект.Преподаватели">
+					<Column name="ШтатныйЧитаетЭтуНагрузку" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Штатный читает эту нагрузку</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+					<Column name="ПочасовикЧитаетЭтуНагрузку" id="2">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Почасовик читает эту нагрузку</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+					<Column name="ВнутреннийСовместительЧитаетЭтуНагрузку" id="3">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Внутренний совместитель читает эту нагрузку</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+					<Column name="ВнешнийСовместительЧитаетЭтуНагрузку" id="4">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Внешний совместитель читает эту нагрузку</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+					<Column name="ФлагОбновления" id="5">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Флаг обновления</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:decimal</v8:Type>
+							<v8:NumberQualifiers>
+								<v8:Digits>1</v8:Digits>
+								<v8:FractionDigits>0</v8:FractionDigits>
+								<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+							</v8:NumberQualifiers>
+						</Type>
+					</Column>
+					<Column name="ПоДоговоруГПХЧитаетЭтуНагрузку" id="6">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>По договору ГПХ читает эту нагрузку</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+					<Column name="ШтатныйНормаДолжности" id="7">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>По норме должности</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>20</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+					<Column name="ВнутреннийНормаДолжности" id="8">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>По норме должности</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>20</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+					<Column name="ВнешнийНормаДолжности" id="9">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>По норме должности</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>20</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+					<Column name="ПочасовикНормаДолжности" id="10">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>  </v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>5</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+					<Column name="ПоДоговоруГПХНормаДолжности" id="11">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>  </v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>5</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+					<Column name="ИтогНормаДолжности" id="12">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>  </v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:string</v8:Type>
+							<v8:StringQualifiers>
+								<v8:Length>5</v8:Length>
+								<v8:AllowedLength>Variable</v8:AllowedLength>
+							</v8:StringQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+				<AdditionalColumns table="Объект.Дисциплины">
+					<Column name="ФлагОбновления" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Флаг обновления</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:decimal</v8:Type>
+							<v8:NumberQualifiers>
+								<v8:Digits>1</v8:Digits>
+								<v8:FractionDigits>0</v8:FractionDigits>
+								<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+							</v8:NumberQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+				<AdditionalColumns table="Объект.ВнеаудиторнаяНагрузка">
+					<Column name="ФлагОбновления" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Флаг обновления</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:decimal</v8:Type>
+							<v8:NumberQualifiers>
+								<v8:Digits>1</v8:Digits>
+								<v8:FractionDigits>0</v8:FractionDigits>
+								<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+							</v8:NumberQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="СкрыватьРаспределенные" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Скрывать распределенные</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>СкрыватьРаспределенные</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ВидыСотрудничества" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Виды сотрудничества</v8:content>
+				</v8:item>
+			</Title>
+			<Type/>
+		</Attribute>
+		<Attribute name="ТекущееЗначениеКолЧасов" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущее значение кол часов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="НадписьПреподаватель" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Надпись преподаватель</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СЗИменФлагов" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>СЗИмен флагов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription">
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Settings>
+		</Attribute>
+		<Attribute name="ОтображатьВидНагрузкиПоПреподавателю" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отображать виды нагрузки по преподавателю</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<Save>
+				<Field>ОтображатьВидНагрузкиПоПреподавателю</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="МассивСохраненныхНастроекСортировкиТЧДисциплин" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Массив сохраненных настроек сортировки ТЧДисциплин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>МассивСохраненныхНастроекСортировкиТЧДисциплин</Field>
+			</Save>
+			<Columns>
+				<Column name="ПолеСортировки" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поле сортировки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПорядокСортировки" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Порядок сортировки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="МассивСохраненныхНастроекСортировкиТЧВидыРабот" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Массив сохраненных настроек сортировки ТЧ виды работ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>МассивСохраненныхНастроекСортировкиТЧВидыРабот</Field>
+			</Save>
+			<Columns>
+				<Column name="ПолеСортировки" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поле сортировки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПорядокСортировки" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Порядок сортировки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТекущееЗначениеКолЧасовВН" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущее значение кол часов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекущееЗначениеЕдиниц" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущее значение кол часов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДропИзДисциплин" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дроп из дисциплин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ДропИзВидовРабот" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дроп из дисциплин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="МассивСохраненныхНастроекСортировкиПреподавателей" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Массив сохраненных настроек сортировки нагрузки преподавателя</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>МассивСохраненныхНастроекСортировкиПреподавателей</Field>
+			</Save>
+			<Columns>
+				<Column name="ПолеСортировки" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поле сортировки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПорядокСортировки" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Порядок сортировки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиШтатный</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиШтатныйЧислится</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ШтатныйЧислится</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C0C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="xs:string">Не числится</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПочасовикЧислится</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПочасовик</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ПочасовикЧислится</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C0C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="xs:string">Не числится</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнутреннийСовместительЧислится</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнутреннийСовместитель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ВнутреннийСовместительЧислится</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C0C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="xs:string">Не числится</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнешнийСовместительЧислится</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнешнийСовместитель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ВнешнийСовместительЧислится</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C0C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="xs:string">Не числится</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПоДоговоруГПХЧислится</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПоДоговоруГПХ</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ПоДоговоруГПХЧислится</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C0C0C0</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Текст</dcscor:parameter>
+						<dcscor:value xsi:type="xs:string">Не числится</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Дисциплины</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Дисциплины.НеРаспределено</dcsset:left>
+						<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:Field">Объект.Дисциплины.КоличествоЧасовПоКафедре</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C0C0C0</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Дисциплины</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Дисциплины.НеРаспределено</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#339966</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Дисциплины</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Дисциплины.КоличествоЧасовПоКафедре</dcsset:left>
+							<dcsset:comparisonType>Less</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:Field">Объект.Дисциплины.НеРаспределено</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Дисциплины.НеРаспределено</dcsset:left>
+							<dcsset:comparisonType>Less</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FE0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноШтатный</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиШтатный</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноШтатный</dcsset:left>
+						<dcsset:comparisonType>Greater</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#0000FF</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноПочасовик</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПочасовик</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноПочасовик</dcsset:left>
+						<dcsset:comparisonType>Greater</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#0000FF</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноПоДоговоруГПХ</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПоДоговоруГПХ</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноПоДоговоруГПХ</dcsset:left>
+						<dcsset:comparisonType>Greater</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#0000FF</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноВнутреннийСовместитель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнутреннийСовместитель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноВнутреннийСовместитель</dcsset:left>
+						<dcsset:comparisonType>Greater</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#0000FF</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноВнешнийСовместитель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнешнийСовместитель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноВнешнийСовместитель</dcsset:left>
+						<dcsset:comparisonType>Greater</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#0000FF</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноШтатный</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиШтатный</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноШтатный</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:Field">Объект.Преподаватели.Штатный</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноШтатный</dcsset:left>
+							<dcsset:comparisonType>Greater</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#008000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноПочасовик</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПочасовик</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноПочасовик</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:Field">Объект.Преподаватели.Почасовик</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноПочасовик</dcsset:left>
+							<dcsset:comparisonType>Greater</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#008000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноПоДоговоруГПХ</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПоДоговоруГПХ</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноПоДоговоруГПХ</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:Field">Объект.Преподаватели.ПоДоговоруГПХ</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноПоДоговоруГПХ</dcsset:left>
+							<dcsset:comparisonType>Greater</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#008000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноВнутреннийСовместитель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнутреннийСовместитель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноВнутреннийСовместитель</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:Field">Объект.Преподаватели.ВнутреннийСовместитель</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноВнутреннийСовместитель</dcsset:left>
+							<dcsset:comparisonType>Greater</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#008000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноВнешнийСовместитель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнешнийСовместитель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>AndGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноВнешнийСовместитель</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:Field">Объект.Преподаватели.ВнешнийСовместитель</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноВнешнийСовместитель</dcsset:left>
+							<dcsset:comparisonType>Greater</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#008000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноШтатный</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиШтатный</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноШтатный</dcsset:left>
+						<dcsset:comparisonType>Greater</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:Field">Объект.Преподаватели.Штатный</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноПочасовик</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПочасовик</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноПочасовик</dcsset:left>
+						<dcsset:comparisonType>Greater</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:Field">Объект.Преподаватели.Почасовик</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноВнутреннийСовместитель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнутреннийСовместитель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноВнутреннийСовместитель</dcsset:left>
+						<dcsset:comparisonType>Greater</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:Field">Объект.Преподаватели.ВнутреннийСовместитель</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноВнешнийСовместитель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнешнийСовместитель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноВнешнийСовместитель</dcsset:left>
+						<dcsset:comparisonType>Greater</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:Field">Объект.Преподаватели.ВнешнийСовместитель</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноПоДоговоруГПХ</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПоДоговоруГПХ</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.РаспределеноПоДоговоруГПХ</dcsset:left>
+						<dcsset:comparisonType>Greater</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:Field">Объект.Преподаватели.ПоДоговоруГПХ</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиШтатный</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноШтатный</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПреподаватель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиДолжность</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ШтатныйЧитаетЭтуНагрузку</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПочасовик</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноПочасовик</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПреподаватель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиДолжность</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ПочасовикЧитаетЭтуНагрузку</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнутреннийСовместитель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноВнутреннийСовместитель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПреподаватель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиДолжность</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ВнутреннийСовместительЧитаетЭтуНагрузку</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиВнешнийСовместитель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноВнешнийСовместитель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПреподаватель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиДолжность</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ВнешнийСовместительЧитаетЭтуНагрузку</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПоДоговоруГПХ</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиРаспределеноПоДоговоруГПХ</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПреподаватель</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиДолжность</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ПоДоговоруГПХЧитаетЭтуНагрузку</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВнеаудиторнаяНагрузка</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВнеаудиторнаяНагрузка.КолЕдиницОсталось</dcsset:left>
+						<dcsset:comparisonType>NotEqual</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:Field">Объект.ВнеаудиторнаяНагрузка.КолЕдиницВсего</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C0C0C0</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВнеаудиторнаяНагрузка</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВнеаудиторнаяНагрузка.КолЕдиницОсталось</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#339966</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВнеаудиторнаяНагрузка</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemGroup">
+						<dcsset:groupType>OrGroup</dcsset:groupType>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ВнеаудиторнаяНагрузка.КолЕдиницВсего</dcsset:left>
+							<dcsset:comparisonType>Less</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:Field">Объект.ВнеаудиторнаяНагрузка.КолЕдиницОсталось</dcsset:right>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Объект.ВнеаудиторнаяНагрузка.КолЕдиницОсталось</dcsset:left>
+							<dcsset:comparisonType>Less</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FE0000</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПреподаватель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ФлагОбновления</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">1</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#800080</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ПреподавателиПреподаватель</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Преподаватели.ФлагОбновления</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">2</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFFF99</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF6600</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Дисциплины</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Дисциплины.ФлагОбновления</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">1</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#339966</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#800080</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>Дисциплины</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.Дисциплины.ФлагОбновления</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">2</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#339966</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF6600</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВнеаудиторнаяНагрузка</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВнеаудиторнаяНагрузка.ФлагОбновления</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">1</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#339966</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#800080</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ВнеаудиторнаяНагрузка</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.ВнеаудиторнаяНагрузка.ФлагОбновления</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:decimal">2</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:use>false</dcscor:use>
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#339966</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF6600</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="КомандаЗаполнитьПреподавателей" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполняет список преподавателей, при этом, если список преподавателей не пуст, то по преподавателям, по которым нет изменений, нагрузка не будет сброшена.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаЗаполнитьПреподавателей</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаЗаполнитьНагрузку" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить нагрузку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполняет нагрузку, при этом, если какая-то строка нагрузки уже отдана преподавателю и не изменилась, то она останется нетронутой</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаЗаполнитьНагрузку</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаВверх" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять нагрузку с преподавателя</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять нагрузку с преподавателя</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.MoveUp</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>КомандаВверх</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаВниз" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрепить за преподавателем</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрепить за преподавателем</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.MoveDown</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>КомандаВниз</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаИнформацияОПотоке" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Информация о потоке</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отобразить информация о потоке</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.УдалитьИнформация</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
+			<Action>КомандаИнформацияОПотоке</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаЧасыПреподаИнформацияОПотоке" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Информация о потоке</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать информацию о потоке</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.УдалитьИнформация</xr:Ref>
+				<xr:LoadTransparent>false</xr:LoadTransparent>
+			</Picture>
+			<Action>КомандаЧасыПреподаИнформацияОПотоке</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаВыделитьВидыСотрудничестваКоторымЭтаНагрузкаОтдана" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кто уже читает эту нагрузку?</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выделить виды сотрудничества которым эта нагрузка отдана</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаВыделитьВидыСотрудничестваКоторымЭтаНагрузкаОтдана</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаКтоЕщеЧитаетЭтуНагрузкуЧасыПрепода" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кто еще читает эту нагрузку?</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кто еще читает эту нагрузку?</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаКтоЕщеЧитаетЭтуНагрузкуЧасыПрепода</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СортироватьДисциплины" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сортировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сортировать дисциплины</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SortListAsc</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СортироватьДисциплины</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаВверхВидыРабот" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять нагрузку с преподавателя</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять нагрузку с преподавателя</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.MoveUp</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>КомандаВверхВидыРабот</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаВнизВидыРабот" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрепить за преподавателем</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрепить за преподавателем</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.MoveDown</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>КомандаВнизВидыРабот</Action>
+			<Representation>Picture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаВыделитьВидыСотрудничестваКоторымЭтотВидРаботОтдан" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кто уже читает эту нагрузку?</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выделить виды сотрудничества которым этот вид работы отдана</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаВыделитьВидыСотрудничестваКоторымЭтотВидРаботОтдан</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="КомандаКтоЕщеЗанимаетсяЭтимВидомРабот" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кто еще занят этой нагрузкой?</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кто еще занят этой нагрузкой?</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаКтоЕщеЗанимаетсяЭтимВидомРабот</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СортироватьПреподавателей" id="19">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сортировать преподавателей</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сортировать преподавателей</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СортироватьПреподавателей</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СортироватьВидыРабот" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сортировать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сортировать внеаудиторную нагрузку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SortListAsc</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СортироватьВидыРабот</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

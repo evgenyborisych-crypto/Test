@@ -1,0 +1,186 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://university.sm.msr.com/schemas/incoming">
+	<property xmlns:d2p1="http://university.sm.msr.com/schemas/incoming" name="file" type="d2p1:file"/>
+	<objectType name="Address" ordered="false" sequenced="true">
+		<property name="addressText" type="xs:string" lowerBound="0"/>
+		<property name="countryName" type="xs:string" lowerBound="0"/>
+		<property name="countryCode" type="xs:int" lowerBound="0"/>
+		<property name="regionName" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="regionCode" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="districtName" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="districtCode" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="cityName" type="xs:string" lowerBound="0"/>
+		<property name="cityCode" type="xs:string" lowerBound="0"/>
+		<property name="placeName" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="placeCode" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="streetName" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="streetCode" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="extraName" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="extraCode" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="childExtraName" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="childExtraCode" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="index" lowerBound="0" nillable="true">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic">
+				<pattern>\d+</pattern>
+			</typeDef>
+		</property>
+		<property name="house" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="building" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="corp" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="flat" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ClientInfo">
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/incoming" name="name" type="d3p1:Name"/>
+		<property name="dateOfBirth" type="xs:date"/>
+		<property name="sex">
+			<typeDef xsi:type="ValueType" base="xs:int" variety="Atomic">
+				<enumeration>1</enumeration>
+				<enumeration>2</enumeration>
+			</typeDef>
+		</property>
+		<property name="citizenship" type="xs:int" lowerBound="0"/>
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/incoming" name="document" type="d3p1:Document"/>
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/incoming" name="registrationAddress" type="d3p1:Address" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/incoming" name="residenceAddress" type="d3p1:Address" lowerBound="0" nillable="true"/>
+		<property name="photo" type="xs:base64Binary" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/incoming" name="contacts" type="d3p1:Contacts" lowerBound="0" nillable="true"/>
+		<property name="insuranceNumber" lowerBound="0" nillable="true">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic">
+				<pattern>\d{3}-\d{3}-\d{3} \d{2}</pattern>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="Contacts">
+		<property name="phone" lowerBound="0" nillable="true">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic">
+				<pattern>((\+7)|(8))?\d{10}</pattern>
+			</typeDef>
+		</property>
+		<property name="mobilePhone" lowerBound="0" nillable="true">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic">
+				<pattern>((\+7)|(8))?\d{10}</pattern>
+			</typeDef>
+		</property>
+		<property name="email" lowerBound="0" nillable="true">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic">
+				<pattern>[^@]+@[^\.]+\..+</pattern>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="Document">
+		<property name="code">
+			<typeDef xsi:type="ValueType" base="xs:int" variety="Atomic">
+				<enumeration>3</enumeration>
+				<enumeration>4</enumeration>
+				<enumeration>7</enumeration>
+				<enumeration>10</enumeration>
+				<enumeration>11</enumeration>
+				<enumeration>12</enumeration>
+				<enumeration>13</enumeration>
+				<enumeration>14</enumeration>
+				<enumeration>15</enumeration>
+				<enumeration>21</enumeration>
+				<enumeration>23</enumeration>
+				<enumeration>91</enumeration>
+			</typeDef>
+		</property>
+		<property name="series" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="number" type="xs:string"/>
+		<property name="issueDate" type="xs:date" lowerBound="0" nillable="true"/>
+		<property name="issuedBy" type="xs:string"/>
+		<property name="unitCode" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="file">
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/incoming" name="fileInfo" type="d3p1:FileInfo"/>
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/incoming" name="recordList" type="d3p1:RecordList"/>
+	</objectType>
+	<objectType name="FileInfo">
+		<property name="fileSender">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic" minLength="1" maxLength="12"/>
+		</property>
+		<property name="version">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic">
+				<enumeration>1.1</enumeration>
+				<enumeration>1.1.1</enumeration>
+				<enumeration xsi:type="xs:string">1.1.4</enumeration>
+				<enumeration>1.1.5</enumeration>
+				<enumeration>1.1.6</enumeration>
+			</typeDef>
+		</property>
+		<property name="recordCount">
+			<typeDef xsi:type="ValueType" base="xs:int" variety="Atomic" minInclusive="1" maxInclusive="99999"/>
+		</property>
+	</objectType>
+	<objectType name="Name">
+		<property name="lastName" type="xs:string"/>
+		<property name="firstName" type="xs:string"/>
+		<property name="middleName" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="OrderInfo">
+		<property name="number" type="xs:string"/>
+		<property name="date" type="xs:date"/>
+		<property name="type">
+			<typeDef xsi:type="ValueType" base="xs:unsignedShort" variety="Atomic">
+				<enumeration>1</enumeration>
+				<enumeration>2</enumeration>
+				<enumeration>3</enumeration>
+				<enumeration>4</enumeration>
+				<enumeration>5</enumeration>
+				<enumeration>6</enumeration>
+				<enumeration>7</enumeration>
+				<enumeration>8</enumeration>
+				<enumeration>9</enumeration>
+				<enumeration>10</enumeration>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="Record">
+		<property name="recordId">
+			<typeDef xsi:type="ValueType" base="xs:int" variety="Atomic" minInclusive="1" maxInclusive="99999"/>
+		</property>
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/incoming" name="clientInfo" type="d3p1:ClientInfo"/>
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/incoming" name="universityInfo" type="d3p1:UniversityInfo"/>
+	</objectType>
+	<objectType name="RecordList">
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/incoming" name="record" type="d3p1:Record" upperBound="-1"/>
+	</objectType>
+	<objectType name="UniversityInfo">
+		<property name="universityCode" type="xs:string"/>
+		<property name="facultyCode" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="facultyName" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="studentCardNumber" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="status">
+			<typeDef xsi:type="ObjectType">
+				<property name="code" type="xs:unsignedInt"/>
+				<property name="date" type="xs:date"/>
+			</typeDef>
+		</property>
+		<property name="startDate" type="xs:date"/>
+		<property name="course">
+			<typeDef xsi:type="ValueType" base="xs:unsignedInt" variety="Atomic" minInclusive="1" maxInclusive="10"/>
+		</property>
+		<property name="educationType">
+			<typeDef xsi:type="ValueType" base="xs:string" variety="Atomic">
+				<enumeration>DAYTIME</enumeration>
+				<enumeration>EVENING_TIME</enumeration>
+				<enumeration>DISTANT</enumeration>
+				<enumeration>DISTANT_ONLINE</enumeration>
+				<enumeration xsi:type="xs:string">EXTERNAL</enumeration>
+			</typeDef>
+		</property>
+		<property xmlns:d3p1="http://university.sm.msr.com/schemas/incoming" name="order" type="d3p1:OrderInfo" lowerBound="0" upperBound="-1" nillable="true"/>
+		<property name="studentId" type="xs:string" lowerBound="0"/>
+		<property name="educationProgram">
+			<typeDef xsi:type="ValueType" base="xs:unsignedShort" variety="Atomic">
+				<enumeration xsi:type="xs:string">1</enumeration>
+				<enumeration>2</enumeration>
+				<enumeration>3</enumeration>
+				<enumeration>4</enumeration>
+				<enumeration>5</enumeration>
+				<enumeration>6</enumeration>
+				<enumeration>7</enumeration>
+				<enumeration>8</enumeration>
+			</typeDef>
+		</property>
+		<property name="locationUniversity" type="xs:unsignedShort" lowerBound="0" upperBound="1" nillable="false"/>
+	</objectType>
+</package>

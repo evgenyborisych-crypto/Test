@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидФинансирования</dataPath>
+			<field>ВидФинансирования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГодНабораПотока</dataPath>
+			<field>ГодНабораПотока</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГруппаВыходногоДня</dataPath>
+			<field>ГруппаВыходногоДня</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Допущено</dataPath>
+			<field>Допущено</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Всего допущено к защите</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоОценок</dataPath>
+			<field>КоличествоОценок</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерКурса</dataPath>
+			<field>НомерКурса</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Оценка</dataPath>
+			<field>Оценка</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрограммаОбучения</dataPath>
+			<field>ПрограммаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сдавало</dataPath>
+			<field>Сдавало</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Защищало дипломные работы</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специализация</dataPath>
+			<field>Специализация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специальность</dataPath>
+			<field>Специальность</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СрокОбучения</dataPath>
+			<field>СрокОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УровеньОбразования</dataPath>
+			<field>УровеньОбразования</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Факультет</dataPath>
+			<field>Факультет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Филиал</dataPath>
+			<field>Филиал</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ДопускиСтудентаСрезПоследних.Студент) КАК Допущено,
+	ОбучениеСрезПоследних.Факультет КАК Факультет,
+	ОбучениеСрезПоследних.Специальность КАК Специальность,
+	ОбучениеСрезПоследних.Специализация КАК Специализация,
+	ОбучениеСрезПоследних.ПрограммаОбучения КАК ПрограммаОбучения,
+	ОбучениеСрезПоследних.ФормаОбучения КАК ФормаОбучения,
+	ОбучениеСрезПоследних.ГруппаВыходногоДня КАК ГруппаВыходногоДня,
+	ОбучениеСрезПоследних.ВидФинансирования КАК ВидФинансирования,
+	ОбучениеСрезПоследних.УровеньОбразования КАК УровеньОбразования,
+	ГодНабораПотокаСтудентаСрезПоследних.ГодНабораПотока КАК ГодНабораПотока,
+	ОбучениеСрезПоследних.НомерКурса КАК НомерКурса,
+	ОбучениеСрезПоследних.СрокОбучения КАК СрокОбучения,
+	ОбучениеСрезПоследних.Филиал КАК Филиал
+ПОМЕСТИТЬ Допуски
+ИЗ
+	РегистрСведений.ДопускиСтудента.СрезПоследних(, ) КАК ДопускиСтудентаСрезПоследних
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.Обучение.СрезПоследних(, ) КАК ОбучениеСрезПоследних
+		ПО ДопускиСтудентаСрезПоследних.Студент = ОбучениеСрезПоследних.Студент
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ГодНабораПотокаСтудента.СрезПоследних(, ) КАК ГодНабораПотокаСтудентаСрезПоследних
+		ПО (ГодНабораПотокаСтудентаСрезПоследних.Студент = ОбучениеСрезПоследних.Студент)
+			И ДопускиСтудентаСрезПоследних.ГодНабораПотока = ГодНабораПотокаСтудентаСрезПоследних.ГодНабораПотока
+ГДЕ
+	ДопускиСтудентаСрезПоследних.ВидНагрузки = ЗНАЧЕНИЕ(Перечисление.ВидыНагрузкиУчебногоПлана.Диплом)
+	И ДопускиСтудентаСрезПоследних.Допуск = ИСТИНА
+
+СГРУППИРОВАТЬ ПО
+	ОбучениеСрезПоследних.Факультет,
+	ОбучениеСрезПоследних.Специальность,
+	ОбучениеСрезПоследних.Специализация,
+	ОбучениеСрезПоследних.ПрограммаОбучения,
+	ОбучениеСрезПоследних.ФормаОбучения,
+	ОбучениеСрезПоследних.ГруппаВыходногоДня,
+	ОбучениеСрезПоследних.ВидФинансирования,
+	ОбучениеСрезПоследних.УровеньОбразования,
+	ГодНабораПотокаСтудентаСрезПоследних.ГодНабораПотока,
+	ОбучениеСрезПоследних.НомерКурса,
+	ОбучениеСрезПоследних.СрокОбучения,
+	ОбучениеСрезПоследних.Филиал
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ УспеваемостьСрезПоследних.Студент) КАК Сдавало,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ УспеваемостьСрезПоследних.Оценка) КАК КоличествоОценок,
+	УспеваемостьСрезПоследних.Оценка КАК Оценка
+ПОМЕСТИТЬ ВложенныйЗапрос
+ИЗ
+	РегистрСведений.Успеваемость.СрезПоследних(, ) КАК УспеваемостьСрезПоследних
+ГДЕ
+	УспеваемостьСрезПоследних.ВидНагрузки = ЗНАЧЕНИЕ(Перечисление.ВидыНагрузкиУчебногоПлана.Диплом)
+
+СГРУППИРОВАТЬ ПО
+	УспеваемостьСрезПоследних.Оценка
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	Допуски.Допущено,
+	ВложенныйЗапрос.Сдавало,
+	ВложенныйЗапрос.Оценка,
+	ВложенныйЗапрос.КоличествоОценок
+ИЗ
+	Допуски КАК Допуски,
+	ВложенныйЗапрос КАК ВложенныйЗапрос
+{ГДЕ
+	Допуски.Факультет.*,
+	Допуски.Специальность.*,
+	Допуски.Специализация.*,
+	Допуски.ПрограммаОбучения.*,
+	Допуски.ФормаОбучения.*,
+	Допуски.ГруппаВыходногоДня,
+	Допуски.ВидФинансирования.*,
+	Допуски.УровеньОбразования.*,
+	Допуски.ГодНабораПотока.*,
+	Допуски.НомерКурса.*,
+	Допуски.СрокОбучения.*,
+	Допуски.Филиал.*}</query>
+	</dataSet>
+	<totalField>
+		<dataPath>Допущено</dataPath>
+		<expression>Допущено</expression>
+		<group>Оценка</group>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоОценок</dataPath>
+		<expression>КоличествоОценок</expression>
+		<group>Оценка</group>
+	</totalField>
+	<totalField>
+		<dataPath>Сдавало</dataPath>
+		<expression>Сдавало</expression>
+		<group>Оценка</group>
+	</totalField>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Результаты защиты дипломов</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Допущено</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Сдавало</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>КоличествоОценокГруппа</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КоличествоОценок</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КоличествоОценок.ПроцентВГруппе</dcsset:field>
+					</dcsset:item>
+					<dcsset:placement>Auto</dcsset:placement>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ГодНабораПотока</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>5d7194d5-d7c8-4abf-a119-e549288e9b16</dcsset:userSettingID>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Период</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>4d3d226b-cd8c-4df5-aa99-29746b1410b8</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Оценка.Балл</dcsset:field>
+					<dcsset:orderType>Desc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Оценка</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

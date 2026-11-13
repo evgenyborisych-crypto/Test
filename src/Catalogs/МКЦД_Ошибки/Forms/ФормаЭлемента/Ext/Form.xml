@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<Enabled>false</Enabled>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ВариантыИсправления" id="7">
+			<DataPath>Объект.ВариантыИсправления</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ВариантыИсправленияКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ВариантыИсправленияРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<InputField name="ПолноеНаименование" id="10">
+			<DataPath>Объект.ПолноеНаименование</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ПолноеНаименованиеКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ПолноеНаименованиеРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<CheckBoxField name="АвтоИсправление" id="13">
+			<DataPath>Объект.АвтоИсправление</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="АвтоИсправлениеКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="АвтоИсправлениеРасширеннаяПодсказка" id="15"/>
+		</CheckBoxField>
+		<InputField name="ИмяОбъектаФормируюшегоОшибку" id="16">
+			<DataPath>Объект.ИмяОбъектаФормируюшегоОшибку</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ИмяОбъектаФормируюшегоОшибкуКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ИмяОбъектаФормируюшегоОшибкуРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<Table name="ВидыОшибки" id="19">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.ВидыОшибки</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ВидыОшибкиКонтекстноеМеню" id="20"/>
+			<AutoCommandBar name="ВидыОшибкиКоманднаяПанель" id="21"/>
+			<ExtendedTooltip name="ВидыОшибкиРасширеннаяПодсказка" id="22"/>
+			<SearchStringAddition name="ВидыОшибкиСтрокаПоиска" id="23">
+				<AdditionSource>
+					<Item>ВидыОшибки</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыОшибкиСтрокаПоискаКонтекстноеМеню" id="24"/>
+				<ExtendedTooltip name="ВидыОшибкиСтрокаПоискаРасширеннаяПодсказка" id="25"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ВидыОшибкиСостояниеПросмотра" id="26">
+				<AdditionSource>
+					<Item>ВидыОшибки</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыОшибкиСостояниеПросмотраКонтекстноеМеню" id="27"/>
+				<ExtendedTooltip name="ВидыОшибкиСостояниеПросмотраРасширеннаяПодсказка" id="28"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ВидыОшибкиУправлениеПоиском" id="29">
+				<AdditionSource>
+					<Item>ВидыОшибки</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыОшибкиУправлениеПоискомКонтекстноеМеню" id="30"/>
+				<ExtendedTooltip name="ВидыОшибкиУправлениеПоискомРасширеннаяПодсказка" id="31"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ВидыОшибкиНомерСтроки" id="32">
+					<DataPath>Объект.ВидыОшибки.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ВидыОшибкиНомерСтрокиКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ВидыОшибкиНомерСтрокиРасширеннаяПодсказка" id="34"/>
+				</LabelField>
+				<InputField name="ВидыОшибкиВидОшибки" id="35">
+					<DataPath>Объект.ВидыОшибки.ВидОшибки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ВидыОшибкиВидОшибкиКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ВидыОшибкиВидОшибкиРасширеннаяПодсказка" id="37"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.МКЦД_Ошибки</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

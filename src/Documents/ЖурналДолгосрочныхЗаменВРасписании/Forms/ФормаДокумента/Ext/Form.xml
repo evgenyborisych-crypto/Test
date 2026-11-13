@@ -1,0 +1,393 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа3" id="27">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="55"/>
+			<ChildItems>
+				<UsualGroup name="Группа1" id="25">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="56"/>
+					<ChildItems>
+						<InputField name="Номер" id="1">
+							<DataPath>Объект.Number</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="57"/>
+						</InputField>
+						<InputField name="Расписание" id="5">
+							<DataPath>Объект.Расписание</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ContextMenu name="РасписаниеКонтекстноеМеню" id="6"/>
+							<ExtendedTooltip name="РасписаниеРасширеннаяПодсказка" id="58"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<UsualGroup name="Группа4" id="93">
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="94"/>
+							<ChildItems>
+								<InputField name="Полугодие" id="90">
+									<DataPath>Объект.Полугодие</DataPath>
+									<ContextMenu name="ПолугодиеКонтекстноеМеню" id="91"/>
+									<ExtendedTooltip name="ПолугодиеРасширеннаяПодсказка" id="92"/>
+									<Events>
+										<Event name="OnChange">РасписаниеПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="Пара" id="21">
+									<DataPath>Объект.Пара</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПараКонтекстноеМеню" id="22"/>
+									<ExtendedTooltip name="ПараРасширеннаяПодсказка" id="59"/>
+									<Events>
+										<Event name="OnChange">РасписаниеПриИзменении</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ДатаВремяНачалаПервогоЗанятия" id="23">
+							<DataPath>Объект.ДатаВремяНачалаПервогоЗанятия</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаВремяНачалаПервогоЗанятияКонтекстноеМеню" id="24"/>
+							<ExtendedTooltip name="ДатаВремяНачалаПервогоЗанятияРасширеннаяПодсказка" id="60"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ВидЗанятий" id="15">
+							<DataPath>Объект.ВидЗанятий</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ВидЗанятийКонтекстноеМеню" id="16"/>
+							<ExtendedTooltip name="ВидЗанятийРасширеннаяПодсказка" id="61"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ПотокГруппа" id="13">
+							<DataPath>Объект.ПотокГруппа</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ПотокГруппаКонтекстноеМеню" id="14"/>
+							<ExtendedTooltip name="ПотокГруппаРасширеннаяПодсказка" id="62"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ПреподавательСтарый" id="7">
+							<DataPath>Объект.ПреподавательСтарый</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ПреподавательСтарыйКонтекстноеМеню" id="8"/>
+							<ExtendedTooltip name="ПреподавательСтарыйРасширеннаяПодсказка" id="63"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="КолДней" id="53">
+							<DataPath>Объект.КолДней</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ContextMenu name="КолДнейКонтекстноеМеню" id="54"/>
+							<ExtendedTooltip name="КолДнейРасширеннаяПодсказка" id="64"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа2" id="26">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="65"/>
+					<ChildItems>
+						<InputField name="Дата" id="3">
+							<DataPath>Объект.Date</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Дата документа</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="66"/>
+						</InputField>
+						<InputField name="ПланЗвонков" id="19">
+							<DataPath>Объект.ПланЗвонков</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<QuickChoice>true</QuickChoice>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ПланЗвонковКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="ПланЗвонковРасширеннаяПодсказка" id="67"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Дисциплина" id="11">
+							<DataPath>Объект.Дисциплина</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ДисциплинаКонтекстноеМеню" id="12"/>
+							<ExtendedTooltip name="ДисциплинаРасширеннаяПодсказка" id="68"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ДатаВремяНачалаПоследнегоЗанятия" id="38">
+							<DataPath>Объект.ДатаВремяНачалаПоследнегоЗанятия</DataPath>
+							<ContextMenu name="ДатаВремяНачалаПоследнегоЗанятияКонтекстноеМеню" id="39"/>
+							<ExtendedTooltip name="ДатаВремяНачалаПоследнегоЗанятияРасширеннаяПодсказка" id="69"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="ВидНагрузки" id="17">
+							<DataPath>Объект.ВидНагрузки</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ListChoiceMode>true</ListChoiceMode>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ВидНагрузкиКонтекстноеМеню" id="18"/>
+							<ExtendedTooltip name="ВидНагрузкиРасширеннаяПодсказка" id="70"/>
+							<Events>
+								<Event name="OnChange">РасписаниеПриИзменении</Event>
+							</Events>
+						</InputField>
+						<InputField name="Аудитория" id="32">
+							<DataPath>Объект.Аудитория</DataPath>
+							<ClearButton>true</ClearButton>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="АудиторияКонтекстноеМеню" id="33"/>
+							<ExtendedTooltip name="АудиторияРасширеннаяПодсказка" id="71"/>
+							<Events>
+								<Event name="StartChoice">АудиторияНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="ПреподавательНовый" id="9">
+							<DataPath>Объект.ПреподавательНовый</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ClearButton>true</ClearButton>
+							<ChooseType>false</ChooseType>
+							<ContextMenu name="ПреподавательНовыйКонтекстноеМеню" id="10"/>
+							<ExtendedTooltip name="ПреподавательНовыйРасширеннаяПодсказка" id="72"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаСписокДней" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список дней</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список дней</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ГруппаСписокДнейРасширеннаяПодсказка" id="73"/>
+			<ChildItems>
+				<Table name="СписокДнейЗанятий" id="41">
+					<ChangeRowOrder>false</ChangeRowOrder>
+					<RowSelectionMode>Row</RowSelectionMode>
+					<AutoAddIncomplete>false</AutoAddIncomplete>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<FileDragMode>AsFile</FileDragMode>
+					<DataPath>Объект.СписокДнейЗанятий</DataPath>
+					<CommandSet>
+						<ExcludedCommand>Add</ExcludedCommand>
+						<ExcludedCommand>Change</ExcludedCommand>
+						<ExcludedCommand>Copy</ExcludedCommand>
+						<ExcludedCommand>MoveDown</ExcludedCommand>
+						<ExcludedCommand>MoveUp</ExcludedCommand>
+						<ExcludedCommand>SortListAsc</ExcludedCommand>
+						<ExcludedCommand>SortListDesc</ExcludedCommand>
+					</CommandSet>
+					<SearchStringLocation>None</SearchStringLocation>
+					<ViewStatusLocation>None</ViewStatusLocation>
+					<SearchControlLocation>None</SearchControlLocation>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="СписокДнейЗанятийКонтекстноеМеню" id="42"/>
+					<AutoCommandBar name="СписокДнейЗанятийКоманднаяПанель" id="43"/>
+					<ExtendedTooltip name="СписокДнейЗанятийРасширеннаяПодсказка" id="74"/>
+					<SearchStringAddition name="СписокДнейЗанятийСтрокаПоиска" id="75">
+						<AdditionSource>
+							<Item>СписокДнейЗанятий</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокДнейЗанятийСтрокаПоискаКонтекстноеМеню" id="76"/>
+						<ExtendedTooltip name="СписокДнейЗанятийСтрокаПоискаРасширеннаяПодсказка" id="77"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="СписокДнейЗанятийСостояниеПросмотра" id="78">
+						<AdditionSource>
+							<Item>СписокДнейЗанятий</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокДнейЗанятийСостояниеПросмотраКонтекстноеМеню" id="79"/>
+						<ExtendedTooltip name="СписокДнейЗанятийСостояниеПросмотраРасширеннаяПодсказка" id="80"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="СписокДнейЗанятийУправлениеПоиском" id="81">
+						<AdditionSource>
+							<Item>СписокДнейЗанятий</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокДнейЗанятийУправлениеПоискомКонтекстноеМеню" id="82"/>
+						<ExtendedTooltip name="СписокДнейЗанятийУправлениеПоискомРасширеннаяПодсказка" id="83"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="BeforeAddRow">СписокДнейЗанятийПередНачаломДобавления</Event>
+						<Event name="BeforeDeleteRow">СписокДнейЗанятийПередУдалением</Event>
+					</Events>
+					<ChildItems>
+						<LabelField name="СписокДнейЗанятийНомерСтроки" id="44">
+							<DataPath>Объект.СписокДнейЗанятий.LineNumber</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СписокДнейЗанятийНомерСтрокиКонтекстноеМеню" id="45"/>
+							<ExtendedTooltip name="СписокДнейЗанятийНомерСтрокиРасширеннаяПодсказка" id="84"/>
+						</LabelField>
+						<InputField name="СписокДнейЗанятийДатаВремяНачалаЗанятия" id="46">
+							<DataPath>Объект.СписокДнейЗанятий.ДатаВремяНачалаЗанятия</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СписокДнейЗанятийДатаВремяНачалаЗанятияКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="СписокДнейЗанятийДатаВремяНачалаЗанятияРасширеннаяПодсказка" id="85"/>
+						</InputField>
+						<InputField name="СписокДнейЗанятийДатаВремяОкончанияЗанятия" id="48">
+							<DataPath>Объект.СписокДнейЗанятий.ДатаВремяОкончанияЗанятия</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="СписокДнейЗанятийДатаВремяОкончанияЗанятияКонтекстноеМеню" id="49"/>
+							<ExtendedTooltip name="СписокДнейЗанятийДатаВремяОкончанияЗанятияРасширеннаяПодсказка" id="86"/>
+						</InputField>
+						<CheckBoxField name="СписокДнейЗанятийЗанятиеУдаленоИзРасписания" id="50">
+							<DataPath>Объект.СписокДнейЗанятий.ЗанятиеУдаленоИзРасписания</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="СписокДнейЗанятийЗанятиеУдаленоИзРасписанияКонтекстноеМеню" id="51"/>
+							<ExtendedTooltip name="СписокДнейЗанятийЗанятиеУдаленоИзРасписанияРасширеннаяПодсказка" id="87"/>
+						</CheckBoxField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ПричинаЗамены" id="36">
+			<DataPath>Объект.ПричинаЗамены</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>4</Height>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="ПричинаЗаменыКонтекстноеМеню" id="37"/>
+			<ExtendedTooltip name="ПричинаЗаменыРасширеннаяПодсказка" id="88"/>
+		</InputField>
+		<InputField name="Ответсвенный" id="34">
+			<DataPath>Объект.Ответственный</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветсвенныйКонтекстноеМеню" id="35"/>
+			<ExtendedTooltip name="ОтветсвенныйРасширеннаяПодсказка" id="89"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ЖурналДолгосрочныхЗаменВРасписании</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+			<Columns>
+				<AdditionalColumns table="Объект.СписокДнейЗанятий">
+					<Column name="ЗанятиеУдаленоИзРасписания" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Занятие удалено из расписания</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:boolean</v8:Type>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="СписокВыбораАудиторий" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список выбора аудиторий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription">
+				<v8:Type>cfg:CatalogRef.Помещения</v8:Type>
+			</Settings>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СписокДнейЗанятий</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">Объект.СписокДнейЗанятий.ЗанятиеУдаленоИзРасписания</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FF0000</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>Шрифт</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Font" ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+</Form>

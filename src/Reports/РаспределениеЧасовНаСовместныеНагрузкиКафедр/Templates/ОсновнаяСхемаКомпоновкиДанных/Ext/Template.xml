@@ -1,0 +1,536 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Специализация</dataPath>
+			<field>Специализация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГруппаВыходногоДня</dataPath>
+			<field>ГруппаВыходногоДня</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ГВД</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидЗанятия</dataPath>
+			<field>ВидЗанятия</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидНагрузки</dataPath>
+			<field>ВидНагрузки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Дисциплина</dataPath>
+			<field>Дисциплина</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗначениеВидаЗанятия</dataPath>
+			<field>ЗначениеВидаЗанятия</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кол. ч. нагрузки на кафедре</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Кафедра</dataPath>
+			<field>Кафедра</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоЧасовПоУчебномуПлану</dataPath>
+			<field>КоличествоЧасовПоУчебномуПлану</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кол. ч. по учеб. плану</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КолКафедр</dataPath>
+			<field>КолКафедр</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кол. кафедр</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Курс</dataPath>
+			<field>Курс</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Поток</dataPath>
+			<field>Поток</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДисциплинаДляГруппировки</dataPath>
+			<field>ДисциплинаДляГруппировки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дисциплина</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КурсДляГруппировки</dataPath>
+			<field>КурсДляГруппировки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Курс</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбученияДляГруппировки</dataPath>
+			<field>ФормаОбученияДляГруппировки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма обучения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КолПотоков</dataPath>
+			<field>КолПотоков</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кол. потоков</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	УстановкаВидовЗанятийПоКафедре.Кафедра,
+	УстановкаВидовЗанятийПоКафедре.ФормаОбучения,
+	УстановкаВидовЗанятийПоКафедре.Курс,
+	УстановкаВидовЗанятийПоКафедре.Дисциплина,
+	УстановкаВидовЗанятийПоКафедре.ВидЗанятия,
+	УстановкаВидовЗанятийПоКафедре.Поток,
+	УстановкаВидовЗанятийПоКафедре.Специализация,
+	УстановкаВидовЗанятийПоКафедре.ГруппаВыходногоДня,
+	УстановкаВидовЗанятийПоКафедре.ЗначениеВидаЗанятия,
+	ПотокиИДисциплины.КоличествоЧасов КАК КоличествоЧасовПоУчебномуПлану,
+	ПотокиИДисциплины.ВидНагрузки
+ПОМЕСТИТЬ Нагрузка
+ИЗ
+	РегистрСведений.УстановкаВидовЗанятийПоКафедре КАК УстановкаВидовЗанятийПоКафедре
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрСведений.ПотокиИДисциплины КАК ПотокиИДисциплины
+		ПО УстановкаВидовЗанятийПоКафедре.ВидДокумента = ПотокиИДисциплины.ВидДокумента
+			И УстановкаВидовЗанятийПоКафедре.НомерСеместраУчГода = ПотокиИДисциплины.НомерСеместраУчГода
+			И УстановкаВидовЗанятийПоКафедре.УчебныйГод = ПотокиИДисциплины.УчебныйГод
+			И УстановкаВидовЗанятийПоКафедре.Дисциплина = ПотокиИДисциплины.Дисциплина
+			И УстановкаВидовЗанятийПоКафедре.Поток = ПотокиИДисциплины.ПотокГруппа
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ВидыЗанятий КАК ВидыЗанятий
+		ПО УстановкаВидовЗанятийПоКафедре.ВидЗанятия = ВидыЗанятий.Ссылка
+ГДЕ
+	УстановкаВидовЗанятийПоКафедре.ВидДокумента = &amp;ВидДокумента
+	И УстановкаВидовЗанятийПоКафедре.УчебныйГод = &amp;УчебныйГод
+	И УстановкаВидовЗанятийПоКафедре.НомерСеместраУчГода = &amp;Полугодие
+	И УстановкаВидовЗанятийПоКафедре.Поток &lt;&gt; ЗНАЧЕНИЕ(Справочник.ПотокиИГруппы.ПустаяСсылка)
+	И ВидыЗанятий.ВидНагрузкиУчебногоПлана = ПотокиИДисциплины.ВидНагрузки
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ Нагрузка.Кафедра) КАК КолКафедр,
+	Нагрузка.ФормаОбучения,
+	Нагрузка.Курс,
+	Нагрузка.Дисциплина,
+	Нагрузка.ВидЗанятия,
+	Нагрузка.Поток,
+	Нагрузка.Специализация,
+	Нагрузка.ГруппаВыходногоДня,
+	Нагрузка.ВидНагрузки
+ПОМЕСТИТЬ НагрузкаСКолКафедр
+ИЗ
+	Нагрузка КАК Нагрузка
+
+СГРУППИРОВАТЬ ПО
+	Нагрузка.ВидЗанятия,
+	Нагрузка.Дисциплина,
+	Нагрузка.Курс,
+	Нагрузка.ФормаОбучения,
+	Нагрузка.ГруппаВыходногоДня,
+	Нагрузка.Поток,
+	Нагрузка.Специализация,
+	Нагрузка.ВидНагрузки
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	Нагрузка.Кафедра,
+	Нагрузка.ФормаОбучения,
+	Нагрузка.Курс,
+	Нагрузка.Дисциплина,
+	Нагрузка.ВидЗанятия,
+	Нагрузка.Поток,
+	Нагрузка.Специализация,
+	Нагрузка.ГруппаВыходногоДня,
+	Нагрузка.ВидНагрузки,
+	Нагрузка.ЗначениеВидаЗанятия,
+	Нагрузка.КоличествоЧасовПоУчебномуПлану,
+	НагрузкаСКолКафедр.КолКафедр,
+	Нагрузка.Дисциплина КАК ДисциплинаДляГруппировки,
+	Нагрузка.ФормаОбучения КАК ФормаОбученияДляГруппировки,
+	Нагрузка.Курс КАК КурсДляГруппировки,
+	1 КАК КолПотоков
+ИЗ
+	Нагрузка КАК Нагрузка
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ НагрузкаСКолКафедр КАК НагрузкаСКолКафедр
+		ПО Нагрузка.ФормаОбучения = НагрузкаСКолКафедр.ФормаОбучения
+			И Нагрузка.Курс = НагрузкаСКолКафедр.Курс
+			И Нагрузка.Дисциплина = НагрузкаСКолКафедр.Дисциплина
+			И Нагрузка.ВидЗанятия = НагрузкаСКолКафедр.ВидЗанятия
+			И Нагрузка.Поток = НагрузкаСКолКафедр.Поток
+			И Нагрузка.Специализация = НагрузкаСКолКафедр.Специализация
+			И Нагрузка.ГруппаВыходногоДня = НагрузкаСКолКафедр.ГруппаВыходногоДня
+			И Нагрузка.ВидНагрузки = НагрузкаСКолКафедр.ВидНагрузки
+ГДЕ
+	НагрузкаСКолКафедр.КолКафедр &gt; 1</query>
+	</dataSet>
+	<totalField>
+		<dataPath>КолКафедр</dataPath>
+		<expression>Максимум(КолКафедр)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>КоличествоЧасовПоУчебномуПлану</dataPath>
+		<expression>Максимум(КоличествоЧасовПоУчебномуПлану)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ЗначениеВидаЗанятия</dataPath>
+		<expression>Сумма(ЗначениеВидаЗанятия)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Поток</dataPath>
+		<expression>Количество(Поток)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Дисциплина</dataPath>
+		<expression>Количество(Дисциплина)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Курс</dataPath>
+		<expression>Максимум(Курс)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ФормаОбучения</dataPath>
+		<expression>Максимум(ФормаОбучения)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ВидЗанятия</dataPath>
+		<expression>Максимум(ВидЗанятия)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ВидНагрузки</dataPath>
+		<expression>Максимум(ВидНагрузки)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ГруппаВыходногоДня</dataPath>
+		<expression>Максимум(ГруппаВыходногоДня)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Специализация</dataPath>
+		<expression>Максимум(Специализация)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>КолПотоков</dataPath>
+		<expression>Максимум(КолПотоков)</expression>
+	</totalField>
+	<parameter>
+		<name>УчебныйГод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Учебный год</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.УчебныеГоды</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.УчебныеГоды.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ВидДокумента</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Вид документа</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидДокументаПотокиГруппы</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>Полугодие</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Полугодие</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:decimal</v8:Type>
+			<v8:NumberQualifiers>
+				<v8:Digits>1</v8:Digits>
+				<v8:FractionDigits>0</v8:FractionDigits>
+				<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+			</v8:NumberQualifiers>
+		</valueType>
+		<value xsi:type="xs:decimal">0</value>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>РаспределениеЧасовНаСовместныеНагрузкиКафедр</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Распределение часов на совместные нагрузки кафедр</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ФормаОбучения</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.ФормыОбучения.Очная</dcsset:right>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ГруппаВыходногоДня</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Курс</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Специализация</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Поток</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Дисциплина</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидНагрузки</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">ВидЗанятия</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>УчебныйГод</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Справочник.УчебныеГоды.ПустаяСсылка</dcscor:value>
+					<dcsset:userSettingID>9af17e26-db3b-461b-969b-9c2146f4e3ba</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВидДокумента</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Перечисление.ВидДокументаПотокиГруппы.ПлановыйДляНагрузки</dcscor:value>
+					<dcsset:userSettingID>d7aeb696-b6e9-45e7-a5b0-91c7b0acb0f8</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Полугодие</dcscor:parameter>
+					<dcscor:value xsi:type="xs:decimal">1</dcscor:value>
+					<dcsset:userSettingID>74fbc857-e23e-4c97-a766-62bce4279cf6</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ФормаОбученияДляГруппировки</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КолКафедр</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КолПотоков</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ЗначениеВидаЗанятия</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>КоличествоЧасовПоУчебномуПлану</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>КурсДляГруппировки</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>КолКафедр</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>КолПотоков</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ЗначениеВидаЗанятия</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>КоличествоЧасовПоУчебномуПлану</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ДисциплинаДляГруппировки</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>КолКафедр</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>КолПотоков</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>ЗначениеВидаЗанятия</dcsset:field>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:SelectedItemField">
+								<dcsset:field>КоличествоЧасовПоУчебномуПлану</dcsset:field>
+							</dcsset:item>
+						</dcsset:selection>
+						<dcsset:item xsi:type="dcsset:StructureItemGroup">
+							<dcsset:order>
+								<dcsset:item xsi:type="dcsset:OrderItemField">
+									<dcsset:field>Дисциплина</dcsset:field>
+									<dcsset:orderType>Asc</dcsset:orderType>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:OrderItemField">
+									<dcsset:field>ВидНагрузки</dcsset:field>
+									<dcsset:orderType>Asc</dcsset:orderType>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:OrderItemField">
+									<dcsset:field>ВидЗанятия</dcsset:field>
+									<dcsset:orderType>Asc</dcsset:orderType>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:OrderItemField">
+									<dcsset:field>Поток</dcsset:field>
+									<dcsset:orderType>Asc</dcsset:orderType>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:OrderItemField">
+									<dcsset:field>Кафедра</dcsset:field>
+									<dcsset:orderType>Asc</dcsset:orderType>
+								</dcsset:item>
+							</dcsset:order>
+							<dcsset:selection>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>ФормаОбучения</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>ГруппаВыходногоДня</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>Курс</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>Специализация</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>Дисциплина</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>ВидЗанятия</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>ВидНагрузки</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>Поток</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>Кафедра</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>КолКафедр</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>КолПотоков</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>ЗначениеВидаЗанятия</dcsset:field>
+								</dcsset:item>
+								<dcsset:item xsi:type="dcsset:SelectedItemField">
+									<dcsset:field>КоличествоЧасовПоУчебномуПлану</dcsset:field>
+								</dcsset:item>
+							</dcsset:selection>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

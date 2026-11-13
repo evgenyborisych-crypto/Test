@@ -1,0 +1,309 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОбновить" id="97">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.StandardCommand.Refresh</CommandName>
+				<LocationInCommandBar>InCommandBarAndInAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="ФормаОбновитьРасширеннаяПодсказка" id="104"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="Список" id="1">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="2">
+				<ChildItems>
+					<Button name="СписокКонтекстноеМенюУдалитьНавсегда" id="129">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.УдалитьНавсегда</CommandName>
+						<ExtendedTooltip name="СписокКонтекстноеМенюУдалитьНавсегдаРасширеннаяПодсказка" id="130"/>
+					</Button>
+				</ChildItems>
+			</ContextMenu>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="105"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="106">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="107"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="108"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="109">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="110"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="111"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="112">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="113"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="114"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="Дата" id="20">
+					<DataPath>Список.Date</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="115"/>
+				</LabelField>
+				<LabelField name="Номер" id="23">
+					<DataPath>Список.Number</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="116"/>
+				</LabelField>
+				<LabelField name="НомерПриказа" id="71">
+					<DataPath>Список.НомерПриказа</DataPath>
+					<ContextMenu name="НомерПриказаКонтекстноеМеню" id="72"/>
+					<ExtendedTooltip name="НомерПриказаРасширеннаяПодсказка" id="117"/>
+				</LabelField>
+				<LabelField name="ДатаПриказа" id="74">
+					<DataPath>Список.ДатаПриказа</DataPath>
+					<ContextMenu name="ДатаПриказаКонтекстноеМеню" id="75"/>
+					<ExtendedTooltip name="ДатаПриказаРасширеннаяПодсказка" id="118"/>
+				</LabelField>
+				<LabelField name="НазначениеПриказа" id="26">
+					<DataPath>Список.НазначениеПриказа</DataPath>
+					<ContextMenu name="НазначениеПриказаКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="НазначениеПриказаРасширеннаяПодсказка" id="119"/>
+				</LabelField>
+				<LabelField name="Статус" id="95">
+					<DataPath>Список.Статус</DataPath>
+					<ContextMenu name="СтатусКонтекстноеМеню" id="96"/>
+					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="120"/>
+				</LabelField>
+				<LabelField name="ДатаНачалаДействия" id="65">
+					<DataPath>Список.ДатаНачалаДействия</DataPath>
+					<ContextMenu name="ДатаНачалаДействияКонтекстноеМеню" id="66"/>
+					<ExtendedTooltip name="ДатаНачалаДействияРасширеннаяПодсказка" id="121"/>
+				</LabelField>
+				<LabelField name="ДатаОкончанияДействия" id="68">
+					<DataPath>Список.ДатаОкончанияДействия</DataPath>
+					<ContextMenu name="ДатаОкончанияДействияКонтекстноеМеню" id="69"/>
+					<ExtendedTooltip name="ДатаОкончанияДействияРасширеннаяПодсказка" id="122"/>
+				</LabelField>
+				<LabelField name="Комментарий" id="59">
+					<DataPath>Список.Комментарий</DataPath>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="60"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="123"/>
+				</LabelField>
+				<LabelField name="Ответственный" id="62">
+					<DataPath>Список.Ответственный</DataPath>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="63"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="124"/>
+				</LabelField>
+				<LabelField name="Кафедра" id="98">
+					<DataPath>Список.Кафедра</DataPath>
+					<ContextMenu name="КафедраКонтекстноеМеню" id="99"/>
+					<ExtendedTooltip name="КафедраРасширеннаяПодсказка" id="125"/>
+				</LabelField>
+				<LabelField name="Факультет" id="100">
+					<DataPath>Список.Факультет</DataPath>
+					<ContextMenu name="ФакультетКонтекстноеМеню" id="101"/>
+					<ExtendedTooltip name="ФакультетРасширеннаяПодсказка" id="126"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	ДокументПриказПоСлушателям.Ссылка,
+	ДокументПриказПоСлушателям.ПометкаУдаления,
+	ДокументПриказПоСлушателям.Номер,
+	ДокументПриказПоСлушателям.Дата,
+	ДокументПриказПоСлушателям.Проведен,
+	ДокументПриказПоСлушателям.НомерПриказа,
+	ДокументПриказПоСлушателям.ДатаПриказа,
+	ДокументПриказПоСлушателям.НазначениеПриказа,
+	ДокументПриказПоСлушателям.Ответственный,
+	ДокументПриказПоСлушателям.Факультет,
+	ДокументПриказПоСлушателям.Кафедра,
+	ДокументПриказПоСлушателям.УчебныйГод,
+	ДокументПриказПоСлушателям.ЦиклДПО,
+	ДокументПриказПоСлушателям.ДатаНачалаДействия,
+	ДокументПриказПоСлушателям.ДатаОкончанияДействия,
+	ДокументПриказПоСлушателям.ФлажокФакультет,
+	ДокументПриказПоСлушателям.ФлажокФормаОбучения,
+	ДокументПриказПоСлушателям.ФлажокКафедра,
+	ДокументПриказПоСлушателям.ФлажокКурс,
+	ДокументПриказПоСлушателям.ФлажокЭтап,
+	ДокументПриказПоСлушателям.ФлажокСостояние,
+	ДокументПриказПоСлушателям.ФлажокПричина,
+	ДокументПриказПоСлушателям.ФлажокФИО,
+	ДокументПриказПоСлушателям.ФлажокГруппа,
+	ДокументПриказПоСлушателям.ОтменяемыйПриказ,
+	ДокументПриказПоСлушателям.ОснованиеОтмены,
+	ДокументПриказПоСлушателям.Статус,
+	ДокументПриказПоСлушателям.КодВЭврике,
+	ДокументПриказПоСлушателям.Комментарий,
+	ДокументПриказПоСлушателям.ФлажокПрограмма,
+	ДокументПриказПоСлушателям.ФлажокВидФинансирования,
+	ДокументПриказПоСлушателям.Слушатели.(
+		Ссылка,
+		НомерСтроки,
+		Слушатель,
+		Договор,
+		ВидФинансирования,
+		ЦиклДПО,
+		Факультет,
+		Кафедра,
+		ФормаОбучения,
+		Курс,
+		Этап,
+		Состояние,
+		ПричинаОтчисления,
+		Фамилия,
+		Имя,
+		Отчество,
+		Группа,
+		ДатаНачалаДействия,
+		ДатаОкончанияДействия
+	),
+	ДокументПриказПоСлушателям.Основания.(
+		Ссылка,
+		НомерСтроки,
+		Основание,
+		ОснованиеТекст
+	),
+	ДокументПриказПоСлушателям.ПроектВносит.(
+		Ссылка,
+		НомерСтроки,
+		Сотрудник
+	),
+	ДокументПриказПоСлушателям.Исполнитель.(
+		Ссылка,
+		НомерСтроки,
+		Сотрудник
+	),
+	ДокументПриказПоСлушателям.Согласовано.(
+		Ссылка,
+		НомерСтроки,
+		Сотрудник
+	),
+	ДокументПриказПоСлушателям.ДополнительныеРеквизитыСлушателей.(
+		Ссылка,
+		НомерСтроки,
+		Слушатель,
+		Реквизит,
+		Значение
+	),
+	ДокументПриказПоСлушателям.ДополнительныеПункты.(
+		Ссылка,
+		НомерСтроки,
+		Пункт,
+		ПунктТекст
+	),
+	ДокументПриказПоСлушателям.табУтверждение.(
+		Ссылка,
+		НомерСтроки,
+		ФизЛицо,
+		Должность,
+		Виза,
+		ФактическийПодписант,
+		Дата,
+		Комментарий,
+		Утверждающий
+	),
+	ДокументПриказПоСлушателям.МоментВремени,
+	ГОД(ДокументПриказПоСлушателям.ДатаПриказа) КАК Год
+ИЗ
+	Документ.ПриказПоСлушателям КАК ДокументПриказПоСлушателям</QueryText>
+				<MainTable>Document.ПриказПоСлушателям</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="УдалитьНавсегда" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить навсегда</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УдалитьНавсегда</Action>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>Document.ПриказПоСлушателям.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

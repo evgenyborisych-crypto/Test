@@ -1,0 +1,1417 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<ButtonGroup name="ФормаГруппа1" id="190">
+				<GroupHorizontalAlign>Left</GroupHorizontalAlign>
+				<ExtendedTooltip name="ФормаГруппа1РасширеннаяПодсказка" id="191"/>
+				<ChildItems>
+					<Button name="ЗаполнитьСписок" id="22">
+						<Type>CommandBarButton</Type>
+						<Representation>PictureAndText</Representation>
+						<CommandName>Form.Command.ЗаполнитьСписок</CommandName>
+						<ExtendedTooltip name="ЗаполнитьСписокРасширеннаяПодсказка" id="23"/>
+					</Button>
+					<Button name="ВыбратьОсновноеФизЛицо" id="24">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<Representation>PictureAndText</Representation>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.ВыбратьОсновноеФизЛицо</CommandName>
+						<ExtendedTooltip name="ВыбратьОсновноеФизЛицоРасширеннаяПодсказка" id="25"/>
+					</Button>
+					<Button name="ВыбратьФизЛицоДубль" id="112">
+						<Type>CommandBarButton</Type>
+						<Visible>false</Visible>
+						<Representation>PictureAndText</Representation>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.ВыбратьФизЛицоДубль</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Выбрать дубль</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ВыбратьФизЛицоДубльРасширеннаяПодсказка" id="113"/>
+					</Button>
+					<Button name="ОбъединитьДубли" id="183">
+						<Type>CommandBarButton</Type>
+						<Representation>PictureAndText</Representation>
+						<Enabled>false</Enabled>
+						<CommandName>Form.Command.ОбъединитьДубли</CommandName>
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Объединить</v8:content>
+							</v8:item>
+						</Title>
+						<ExtendedTooltip name="ОбъединитьДублиРасширеннаяПодсказка" id="184"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа8" id="188">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа8РасширеннаяПодсказка" id="189"/>
+			<ChildItems>
+				<UsualGroup name="Группа4" id="26">
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа4РасширеннаяПодсказка" id="27"/>
+				</UsualGroup>
+				<Table name="ДублиФизЛиц" id="30">
+					<Representation>Tree</Representation>
+					<ReadOnly>true</ReadOnly>
+					<ChangeRowSet>false</ChangeRowSet>
+					<Height>5</Height>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>ДублиФизЛиц</DataPath>
+					<ContextMenu name="ДублиФизЛицКонтекстноеМеню" id="31"/>
+					<AutoCommandBar name="ДублиФизЛицКоманднаяПанель" id="32">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ДублиФизЛицРасширеннаяПодсказка" id="33"/>
+					<SearchStringAddition name="ДублиФизЛицСтрокаПоиска" id="34">
+						<AdditionSource>
+							<Item>ДублиФизЛиц</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ДублиФизЛицСтрокаПоискаКонтекстноеМеню" id="35"/>
+						<ExtendedTooltip name="ДублиФизЛицСтрокаПоискаРасширеннаяПодсказка" id="36"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ДублиФизЛицСостояниеПросмотра" id="37">
+						<AdditionSource>
+							<Item>ДублиФизЛиц</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ДублиФизЛицСостояниеПросмотраКонтекстноеМеню" id="38"/>
+						<ExtendedTooltip name="ДублиФизЛицСостояниеПросмотраРасширеннаяПодсказка" id="39"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ДублиФизЛицУправлениеПоиском" id="40">
+						<AdditionSource>
+							<Item>ДублиФизЛиц</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ДублиФизЛицУправлениеПоискомКонтекстноеМеню" id="41"/>
+						<ExtendedTooltip name="ДублиФизЛицУправлениеПоискомРасширеннаяПодсказка" id="42"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="Selection">ДублиФизЛицВыбор</Event>
+						<Event name="BeforeAddRow">ДублиФизЛицПередНачаломДобавления</Event>
+						<Event name="OnActivateRow">ДублиФизЛицПриАктивизацииСтроки</Event>
+					</Events>
+					<ChildItems>
+						<InputField name="ДублиФизЛицДубли" id="43">
+							<DataPath>ДублиФизЛиц.Дубли</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДублиФизЛицДублиКонтекстноеМеню" id="44"/>
+							<ExtendedTooltip name="ДублиФизЛицДублиРасширеннаяПодсказка" id="45"/>
+						</InputField>
+						<InputField name="ДублиФизЛицФизЛицо" id="46">
+							<DataPath>ДублиФизЛиц.ФизЛицо</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДублиФизЛицФизЛицоКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="ДублиФизЛицФизЛицоРасширеннаяПодсказка" id="48"/>
+						</InputField>
+						<InputField name="ДублиФизЛицКод" id="49">
+							<DataPath>ДублиФизЛиц.Код</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДублиФизЛицКодКонтекстноеМеню" id="50"/>
+							<ExtendedTooltip name="ДублиФизЛицКодРасширеннаяПодсказка" id="51"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+				<UsualGroup name="Группа11" id="208">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ExtendedTooltip name="Группа11РасширеннаяПодсказка" id="209"/>
+				</UsualGroup>
+				<UsualGroup name="Группа13" id="212">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа13РасширеннаяПодсказка" id="213"/>
+					<ChildItems>
+						<UsualGroup name="Группа1" id="1">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Искать дубли:</v8:content>
+								</v8:item>
+							</Title>
+							<Behavior>Usual</Behavior>
+							<Representation>StrongSeparation</Representation>
+							<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="2"/>
+							<ChildItems>
+								<UsualGroup name="Группа2" id="3">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="4"/>
+									<ChildItems>
+										<CheckBoxField name="ОтборПоФИО" id="10">
+											<DataPath>Объект.ОтборПоФИО</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>по ФИО</v8:content>
+												</v8:item>
+											</Title>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ОтборПоФИОКонтекстноеМеню" id="11"/>
+											<ExtendedTooltip name="ОтборПоФИОРасширеннаяПодсказка" id="12"/>
+											<Events>
+												<Event name="OnChange">ОтборПоФИОПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+										<CheckBoxField name="ОтборПоДатеРождения" id="7">
+											<DataPath>Объект.ОтборПоДатеРождения</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>по дате рождения</v8:content>
+												</v8:item>
+											</Title>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ОтборПоДатеРожденияКонтекстноеМеню" id="8"/>
+											<ExtendedTooltip name="ОтборПоДатеРожденияРасширеннаяПодсказка" id="9"/>
+										</CheckBoxField>
+										<CheckBoxField name="ОтборПоСНИЛС" id="13">
+											<DataPath>Объект.ОтборПоСНИЛС</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>по СНИЛС</v8:content>
+												</v8:item>
+											</Title>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ОтборПоСНИЛСКонтекстноеМеню" id="14"/>
+											<ExtendedTooltip name="ОтборПоСНИЛСРасширеннаяПодсказка" id="15"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="Группа3" id="5">
+									<Group>Vertical</Group>
+									<Behavior>Usual</Behavior>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа3РасширеннаяПодсказка" id="6"/>
+									<ChildItems>
+										<CheckBoxField name="ОтборПоПаспорту" id="16">
+											<DataPath>Объект.ОтборПоПаспорту</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>по паспорту</v8:content>
+												</v8:item>
+											</Title>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ОтборПоПаспортуКонтекстноеМеню" id="17"/>
+											<ExtendedTooltip name="ОтборПоПаспортуРасширеннаяПодсказка" id="18"/>
+										</CheckBoxField>
+										<CheckBoxField name="ОтборПоАттестату" id="19">
+											<DataPath>Объект.ОтборПоАттестату</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>по аттестату</v8:content>
+												</v8:item>
+											</Title>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ОтборПоАттестатуКонтекстноеМеню" id="20"/>
+											<ExtendedTooltip name="ОтборПоАттестатуРасширеннаяПодсказка" id="21"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа12" id="210">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Отбор по ФИО</v8:content>
+								</v8:item>
+							</Title>
+							<Behavior>Usual</Behavior>
+							<ExtendedTooltip name="Группа12РасширеннаяПодсказка" id="211"/>
+							<ChildItems>
+								<InputField name="ФИОДляОтбора" id="205">
+									<DataPath>Объект.ФИОДляОтбора</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>24</MaxWidth>
+									<DropListButton>false</DropListButton>
+									<ChoiceButton>false</ChoiceButton>
+									<ClearButton>true</ClearButton>
+									<SpinButton>false</SpinButton>
+									<CreateButton>false</CreateButton>
+									<ContextMenu name="ФИОДляОтбораКонтекстноеМеню" id="206"/>
+									<ExtendedTooltip name="ФИОДляОтбораРасширеннаяПодсказка" id="207"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа5" id="28">
+			<Group>AlwaysHorizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа5РасширеннаяПодсказка" id="29"/>
+			<ChildItems>
+				<UsualGroup name="Группа6" id="52">
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа6РасширеннаяПодсказка" id="53"/>
+					<ChildItems>
+						<UsualGroup name="Группа9" id="192">
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа9РасширеннаяПодсказка" id="193"/>
+							<ChildItems>
+								<InputField name="ОсновноеФизЛицо" id="56">
+									<DataPath>Объект.ОсновноеФизЛицо</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Основное физ. лицо</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ОсновноеФизЛицоКонтекстноеМеню" id="57"/>
+									<ExtendedTooltip name="ОсновноеФизЛицоРасширеннаяПодсказка" id="58"/>
+								</InputField>
+								<LabelField name="ОсновноеФизЛицоКод" id="217">
+									<DataPath>Объект.ОсновноеФизЛицо.Code</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>10</MaxWidth>
+									<ContextMenu name="ОсновноеФизЛицоКодКонтекстноеМеню" id="218"/>
+									<ExtendedTooltip name="ОсновноеФизЛицоКодРасширеннаяПодсказка" id="219"/>
+								</LabelField>
+								<LabelField name="УИДОсновноеФизЛицо" id="194">
+									<DataPath>УИДОсновноеФизЛицо</DataPath>
+									<Visible>false</Visible>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>УИД</v8:content>
+										</v8:item>
+									</Title>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>20</MaxWidth>
+									<ContextMenu name="УИДОсновноеФизЛицоКонтекстноеМеню" id="195"/>
+									<ExtendedTooltip name="УИДОсновноеФизЛицоРасширеннаяПодсказка" id="196"/>
+								</LabelField>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="ДокументыОсн" id="87">
+							<Representation>List</Representation>
+							<ReadOnly>true</ReadOnly>
+							<ChangeRowSet>false</ChangeRowSet>
+							<Height>5</Height>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>ДокументыОсн</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ДокументыОснКонтекстноеМеню" id="88"/>
+							<AutoCommandBar name="ДокументыОснКоманднаяПанель" id="89">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ДокументыОснРасширеннаяПодсказка" id="90"/>
+							<SearchStringAddition name="ДокументыОснСтрокаПоиска" id="91">
+								<AdditionSource>
+									<Item>ДокументыОсн</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДокументыОснСтрокаПоискаКонтекстноеМеню" id="92"/>
+								<ExtendedTooltip name="ДокументыОснСтрокаПоискаРасширеннаяПодсказка" id="93"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ДокументыОснСостояниеПросмотра" id="94">
+								<AdditionSource>
+									<Item>ДокументыОсн</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДокументыОснСостояниеПросмотраКонтекстноеМеню" id="95"/>
+								<ExtendedTooltip name="ДокументыОснСостояниеПросмотраРасширеннаяПодсказка" id="96"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ДокументыОснУправлениеПоиском" id="97">
+								<AdditionSource>
+									<Item>ДокументыОсн</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ДокументыОснУправлениеПоискомКонтекстноеМеню" id="98"/>
+								<ExtendedTooltip name="ДокументыОснУправлениеПоискомРасширеннаяПодсказка" id="99"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">ДокументыОснВыбор</Event>
+								<Event name="OnActivateRow">ДокументыОснПриАктивизацииСтроки</Event>
+							</Events>
+							<ChildItems>
+								<InputField name="ДокументыОснВидДокумента" id="100">
+									<DataPath>ДокументыОсн.ТипОбъекта</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыОснВидДокументаКонтекстноеМеню" id="101"/>
+									<ExtendedTooltip name="ДокументыОснВидДокументаРасширеннаяПодсказка" id="102"/>
+								</InputField>
+								<InputField name="ДокументыОснДокумент" id="103">
+									<DataPath>ДокументыОсн.Документ</DataPath>
+									<Visible>false</Visible>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыОснДокументКонтекстноеМеню" id="104"/>
+									<ExtendedTooltip name="ДокументыОснДокументРасширеннаяПодсказка" id="105"/>
+								</InputField>
+								<InputField name="ДокументыОснОсновнойПризнак" id="106">
+									<DataPath>ДокументыОсн.ОсновнойПризнак</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыОснОсновнойПризнакКонтекстноеМеню" id="107"/>
+									<ExtendedTooltip name="ДокументыОснОсновнойПризнакРасширеннаяПодсказка" id="108"/>
+								</InputField>
+								<InputField name="ДокументыОснПриемнаяКампания" id="229">
+									<DataPath>ДокументыОсн.ПриемнаяКампания</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыОснПриемнаяКампанияКонтекстноеМеню" id="230"/>
+									<ExtendedTooltip name="ДокументыОснПриемнаяКампанияРасширеннаяПодсказка" id="231"/>
+								</InputField>
+								<InputField name="ДокументыОснСпособПодачи" id="223">
+									<DataPath>ДокументыОсн.СпособПодачи</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыОснСпособПодачиКонтекстноеМеню" id="224"/>
+									<ExtendedTooltip name="ДокументыОснСпособПодачиРасширеннаяПодсказка" id="225"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+						<Table name="РеквизитыДокументаОсн" id="114">
+							<Representation>List</Representation>
+							<ReadOnly>true</ReadOnly>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>РеквизитыДокументаОсн</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="РеквизитыДокументаОснКонтекстноеМеню" id="115"/>
+							<AutoCommandBar name="РеквизитыДокументаОснКоманднаяПанель" id="116">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="РеквизитыДокументаОснРасширеннаяПодсказка" id="117"/>
+							<SearchStringAddition name="РеквизитыДокументаОснСтрокаПоиска" id="118">
+								<AdditionSource>
+									<Item>РеквизитыДокументаОсн</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыДокументаОснСтрокаПоискаКонтекстноеМеню" id="119"/>
+								<ExtendedTooltip name="РеквизитыДокументаОснСтрокаПоискаРасширеннаяПодсказка" id="120"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="РеквизитыДокументаОснСостояниеПросмотра" id="121">
+								<AdditionSource>
+									<Item>РеквизитыДокументаОсн</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыДокументаОснСостояниеПросмотраКонтекстноеМеню" id="122"/>
+								<ExtendedTooltip name="РеквизитыДокументаОснСостояниеПросмотраРасширеннаяПодсказка" id="123"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="РеквизитыДокументаОснУправлениеПоиском" id="124">
+								<AdditionSource>
+									<Item>РеквизитыДокументаОсн</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыДокументаОснУправлениеПоискомКонтекстноеМеню" id="125"/>
+								<ExtendedTooltip name="РеквизитыДокументаОснУправлениеПоискомРасширеннаяПодсказка" id="126"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="РеквизитыДокументаОснРеквизит" id="127">
+									<DataPath>РеквизитыДокументаОсн.Реквизит</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Реквизиты документа</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РеквизитыДокументаОснРеквизитКонтекстноеМеню" id="128"/>
+									<ExtendedTooltip name="РеквизитыДокументаОснРеквизитРасширеннаяПодсказка" id="129"/>
+								</InputField>
+								<InputField name="РеквизитыДокументаОснЗначение" id="130">
+									<DataPath>РеквизитыДокументаОсн.Значение</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РеквизитыДокументаОснЗначениеКонтекстноеМеню" id="131"/>
+									<ExtendedTooltip name="РеквизитыДокументаОснЗначениеРасширеннаяПодсказка" id="132"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="Группа7" id="54">
+					<Behavior>Usual</Behavior>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="Группа7РасширеннаяПодсказка" id="55"/>
+					<ChildItems>
+						<UsualGroup name="Группа10" id="197">
+							<Group>AlwaysHorizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа10РасширеннаяПодсказка" id="198"/>
+							<ChildItems>
+								<CheckBoxField name="УИДОбъединятьУИД" id="220">
+									<DataPath>УИДОбъединятьУИД</DataPath>
+									<Visible>false</Visible>
+									<TitleLocation>None</TitleLocation>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Объединять УИД</v8:content>
+										</v8:item>
+									</ToolTip>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="УИДОбъединятьУИДКонтекстноеМеню" id="221"/>
+									<ExtendedTooltip name="УИДОбъединятьУИДРасширеннаяПодсказка" id="222"/>
+								</CheckBoxField>
+								<LabelField name="УИДФизЛицоДубль" id="199">
+									<DataPath>УИДФизЛицоДубль</DataPath>
+									<Visible>false</Visible>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>УИД</v8:content>
+										</v8:item>
+									</Title>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>20</MaxWidth>
+									<ContextMenu name="УИДФизЛицоДубльКонтекстноеМеню" id="200"/>
+									<ExtendedTooltip name="УИДФизЛицоДубльРасширеннаяПодсказка" id="201"/>
+								</LabelField>
+								<Button name="ПеренестиСканы" id="232">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ПеренестиСканы</CommandName>
+									<ExtendedTooltip name="ПеренестиСканыРасширеннаяПодсказка" id="233"/>
+								</Button>
+								<InputField name="ФизЛицоДубль" id="59">
+									<DataPath>Объект.ФизЛицоДубль</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Физ. лицо дубль</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ФизЛицоДубльКонтекстноеМеню" id="60"/>
+									<ExtendedTooltip name="ФизЛицоДубльРасширеннаяПодсказка" id="61"/>
+								</InputField>
+								<LabelField name="ФизЛицоДубльКод" id="214">
+									<DataPath>Объект.ФизЛицоДубль.Code</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>10</MaxWidth>
+									<ContextMenu name="ФизЛицоДубльКодКонтекстноеМеню" id="215"/>
+									<ExtendedTooltip name="ФизЛицоДубльКодРасширеннаяПодсказка" id="216"/>
+								</LabelField>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="ДокументыДубль" id="62">
+							<Representation>List</Representation>
+							<ChangeRowSet>false</ChangeRowSet>
+							<Height>5</Height>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>ДокументыДубль</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ДокументыДубльКонтекстноеМеню" id="63"/>
+							<AutoCommandBar name="ДокументыДубльКоманднаяПанель" id="64">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ДокументыДубльРасширеннаяПодсказка" id="65"/>
+							<SearchStringAddition name="ДокументыДубльСтрокаПоиска" id="66">
+								<AdditionSource>
+									<Item>ДокументыДубль</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДокументыДубльСтрокаПоискаКонтекстноеМеню" id="67"/>
+								<ExtendedTooltip name="ДокументыДубльСтрокаПоискаРасширеннаяПодсказка" id="68"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ДокументыДубльСостояниеПросмотра" id="69">
+								<AdditionSource>
+									<Item>ДокументыДубль</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ДокументыДубльСостояниеПросмотраКонтекстноеМеню" id="70"/>
+								<ExtendedTooltip name="ДокументыДубльСостояниеПросмотраРасширеннаяПодсказка" id="71"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ДокументыДубльУправлениеПоиском" id="72">
+								<AdditionSource>
+									<Item>ДокументыДубль</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ДокументыДубльУправлениеПоискомКонтекстноеМеню" id="73"/>
+								<ExtendedTooltip name="ДокументыДубльУправлениеПоискомРасширеннаяПодсказка" id="74"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">ДокументыДубльВыбор</Event>
+								<Event name="OnActivateRow">ДокументыДубльПриАктивизацииСтроки</Event>
+							</Events>
+							<ChildItems>
+								<PictureField name="ДокументыКартинкаОбъединять" id="202">
+									<DataPath>ДокументыДубль.КартинкаОбъединять</DataPath>
+									<Enabled>false</Enabled>
+									<ReadOnly>true</ReadOnly>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыКартинкаОбъединятьКонтекстноеМеню" id="203"/>
+									<ExtendedTooltip name="ДокументыКартинкаОбъединятьРасширеннаяПодсказка" id="204"/>
+								</PictureField>
+								<CheckBoxField name="ДокументыДубльОбъединять" id="84">
+									<DataPath>ДокументыДубль.Объединять</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ThreeState>true</ThreeState>
+									<ContextMenu name="ДокументыДубльОбъединятьКонтекстноеМеню" id="85"/>
+									<ExtendedTooltip name="ДокументыДубльОбъединятьРасширеннаяПодсказка" id="86"/>
+									<Events>
+										<Event name="OnChange">ДокументыДубльОбъединятьПриИзменении</Event>
+									</Events>
+								</CheckBoxField>
+								<PictureField name="ДокументыДубльНаличиеФайлов" id="234">
+									<DataPath>ДокументыДубль.НаличиеФайлов</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыДубльНаличиеФайловКонтекстноеМеню" id="235"/>
+									<ExtendedTooltip name="ДокументыДубльНаличиеФайловРасширеннаяПодсказка" id="236"/>
+								</PictureField>
+								<InputField name="ДокументыДубльВидДокумента" id="75">
+									<DataPath>ДокументыДубль.ТипОбъекта</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыДубльВидДокументаКонтекстноеМеню" id="76"/>
+									<ExtendedTooltip name="ДокументыДубльВидДокументаРасширеннаяПодсказка" id="77"/>
+								</InputField>
+								<InputField name="ДокументыДубльДокумент" id="78">
+									<DataPath>ДокументыДубль.Документ</DataPath>
+									<Visible>false</Visible>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыДубльДокументКонтекстноеМеню" id="79"/>
+									<ExtendedTooltip name="ДокументыДубльДокументРасширеннаяПодсказка" id="80"/>
+								</InputField>
+								<InputField name="ДокументыДубльОсновнойПризнак" id="81">
+									<DataPath>ДокументыДубль.ОсновнойПризнак</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыДубльОсновнойПризнакКонтекстноеМеню" id="82"/>
+									<ExtendedTooltip name="ДокументыДубльОсновнойПризнакРасширеннаяПодсказка" id="83"/>
+								</InputField>
+								<InputField name="ДокументыДубльПриёмнаяКампания" id="109">
+									<DataPath>ДокументыДубль.ПриемнаяКампания</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыДубльПриёмнаяКампанияКонтекстноеМеню" id="110"/>
+									<ExtendedTooltip name="ДокументыДубльПриёмнаяКампанияРасширеннаяПодсказка" id="111"/>
+								</InputField>
+								<InputField name="ДокументыДубльОсновнойДокумент" id="185">
+									<DataPath>ДокументыДубль.ОсновнойДокумент</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ClearButton>true</ClearButton>
+									<ListChoiceMode>true</ListChoiceMode>
+									<ContextMenu name="ДокументыДубльОсновнойДокументКонтекстноеМеню" id="186"/>
+									<ExtendedTooltip name="ДокументыДубльОсновнойДокументРасширеннаяПодсказка" id="187"/>
+									<Events>
+										<Event name="OnChange">ДокументыДубльОсновнойДокументПриИзменении</Event>
+										<Event name="StartChoice">ДокументыДубльОсновнойДокументНачалоВыбора</Event>
+									</Events>
+								</InputField>
+								<InputField name="ДокументыДубльСпособПодачи" id="226">
+									<DataPath>ДокументыДубль.СпособПодачи</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ДокументыДубльСпособПодачиКонтекстноеМеню" id="227"/>
+									<ExtendedTooltip name="ДокументыДубльСпособПодачиРасширеннаяПодсказка" id="228"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+						<Table name="РеквизитыДокументаДубль" id="133">
+							<Representation>List</Representation>
+							<ChangeRowSet>false</ChangeRowSet>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>РеквизитыДокументаДубль</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="РеквизитыДокументаДубльКонтекстноеМеню" id="134"/>
+							<AutoCommandBar name="РеквизитыДокументаДубльКоманднаяПанель" id="135">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="РеквизитыДокументаДубльРасширеннаяПодсказка" id="136"/>
+							<SearchStringAddition name="РеквизитыДокументаДубльСтрокаПоиска" id="137">
+								<AdditionSource>
+									<Item>РеквизитыДокументаДубль</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыДокументаДубльСтрокаПоискаКонтекстноеМеню" id="138"/>
+								<ExtendedTooltip name="РеквизитыДокументаДубльСтрокаПоискаРасширеннаяПодсказка" id="139"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="РеквизитыДокументаДубльСостояниеПросмотра" id="140">
+								<AdditionSource>
+									<Item>РеквизитыДокументаДубль</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыДокументаДубльСостояниеПросмотраКонтекстноеМеню" id="141"/>
+								<ExtendedTooltip name="РеквизитыДокументаДубльСостояниеПросмотраРасширеннаяПодсказка" id="142"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="РеквизитыДокументаДубльУправлениеПоиском" id="143">
+								<AdditionSource>
+									<Item>РеквизитыДокументаДубль</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="РеквизитыДокументаДубльУправлениеПоискомКонтекстноеМеню" id="144"/>
+								<ExtendedTooltip name="РеквизитыДокументаДубльУправлениеПоискомРасширеннаяПодсказка" id="145"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="BeforeAddRow">РеквизитыДокументаДубльПередНачаломДобавления</Event>
+							</Events>
+							<ChildItems>
+								<InputField name="РеквизитыДокументаДубльДокумент" id="180">
+									<DataPath>РеквизитыДокументаДубль.Документ</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РеквизитыДокументаДубльДокументКонтекстноеМеню" id="181"/>
+									<ExtendedTooltip name="РеквизитыДокументаДубльДокументРасширеннаяПодсказка" id="182"/>
+								</InputField>
+								<CheckBoxField name="РеквизитыДокументаДубльОбъединить" id="146">
+									<DataPath>РеквизитыДокументаДубль.Объединить</DataPath>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Объединять отдельные реквизиты если заполнен основной документ </v8:content>
+										</v8:item>
+									</ToolTip>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="РеквизитыДокументаДубльОбъединитьКонтекстноеМеню" id="147"/>
+									<ExtendedTooltip name="РеквизитыДокументаДубльОбъединитьРасширеннаяПодсказка" id="148"/>
+								</CheckBoxField>
+								<InputField name="РеквизитыДокументаДубльРеквизит" id="149">
+									<DataPath>РеквизитыДокументаДубль.Реквизит</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Реквизиты документа</v8:content>
+										</v8:item>
+									</Title>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РеквизитыДокументаДубльРеквизитКонтекстноеМеню" id="150"/>
+									<ExtendedTooltip name="РеквизитыДокументаДубльРеквизитРасширеннаяПодсказка" id="151"/>
+								</InputField>
+								<InputField name="РеквизитыДокументаДубльЗначение" id="152">
+									<DataPath>РеквизитыДокументаДубль.Значение</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="РеквизитыДокументаДубльЗначениеКонтекстноеМеню" id="153"/>
+									<ExtendedTooltip name="РеквизитыДокументаДубльЗначениеРасширеннаяПодсказка" id="154"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПомощникОбъединенияДублейФизЛиц</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ДублиФизЛиц" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дубли физ лиц</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTree</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Дубли" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дубли</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ФизЛицо" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Физ лицо</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Код" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ДокументыОсн" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документы осн</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ТипОбъекта" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип объекта</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Документ" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:TypeSet>cfg:AnyIBRef</v8:TypeSet>
+					</Type>
+				</Column>
+				<Column name="ОсновнойПризнак" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основной признак</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:TypeSet>cfg:AnyIBRef</v8:TypeSet>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПриемнаяКампания" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приёмная кампания</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ПриемныеКампании</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СпособПодачи" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Способ подачи</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ИсточникиДанныхВнешнихСистем</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ДокументыДубль" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документы дубль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ТипОбъекта" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип объекта</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Документ" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:TypeSet>cfg:AnyIBRef</v8:TypeSet>
+					</Type>
+				</Column>
+				<Column name="ОсновнойПризнак" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основной признак</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:TypeSet>cfg:AnyIBRef</v8:TypeSet>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Объединять" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Объединять</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>1</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПриемнаяКампания" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приёмная кампания</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ПриемныеКампании</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ОсновнойДокумент" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Основной документ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ДокументыФизическихЛиц</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КартинкаОбъединять" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Картинка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8ui:Picture</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СпособПодачи" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Способ подачи</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ИсточникиДанныхВнешнихСистем</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НаличиеФайлов" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наличие файлов</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>v8ui:Picture</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ПредставлениеДубль" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Представление дубль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПредставлениеОсновное" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Представление основное</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="РеквизитыДокументаОсн" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Реквизиты документа осн</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Реквизит" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Реквизит</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:ChartOfCharacteristicTypesRef.РеквизитыДокументов</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Значение" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:TypeSet>cfg:AnyIBRef</v8:TypeSet>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Документ" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ДокументыФизическихЛиц</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="РеквизитыДокументаДубль" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Реквизиты документа дубль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Объединить" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Объединить</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Реквизит" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Реквизит</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:ChartOfCharacteristicTypesRef.РеквизитыДокументов</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Значение" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Значение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:TypeSet>cfg:AnyIBRef</v8:TypeSet>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Документ" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ДокументыФизическихЛиц</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СтрокаДубль" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Строка дубль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="УИДОсновноеФизЛицо" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>УИД Основное физ. лицо</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>42</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="УИДФизЛицоДубль" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>УИД физ. лицо дубль</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>42</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="УИДОбъединятьУИД" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объединять УИД</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:use>false</dcsset:use>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльОбъединять</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльВидДокумента</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльДокумент</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльОсновнойПризнак</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльПриёмнаяКампания</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльОсновнойДокумент</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДокументыДубль.Объединять</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">false</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFC8C8</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:use>false</dcsset:use>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльОбъединять</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльВидДокумента</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльДокумент</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльОсновнойПризнак</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльПриёмнаяКампания</dcsset:field>
+					</dcsset:item>
+					<dcsset:item>
+						<dcsset:field>ДокументыДубльОсновнойДокумент</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">ДокументыДубль.Объединять</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#C8FFC8</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаполнитьСписок" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить список</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить список</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Reread</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ЗаполнитьСписок</Action>
+		</Command>
+		<Command name="ВыбратьОсновноеФизЛицо" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать основное физ. лицо</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать основное физ лицо</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UserWithAuthentication</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыбратьОсновноеФизЛицо</Action>
+		</Command>
+		<Command name="ВыбратьФизЛицоДубль" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать физ. лицо дубль</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать физ лицо дубль</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UserWithoutNecessaryProperties</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыбратьФизЛицоДубль</Action>
+		</Command>
+		<Command name="ОбъединитьДубли" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объединить дубли</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объединить дубли</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Write</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОбъединитьДубли</Action>
+		</Command>
+		<Command name="ПеренестиСканы" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перенести сканы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перенести сканы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПеренестиСканы</Action>
+		</Command>
+	</Commands>
+</Form>

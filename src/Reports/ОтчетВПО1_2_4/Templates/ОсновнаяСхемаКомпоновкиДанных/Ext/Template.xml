@@ -1,0 +1,639 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрограммаМагистратуры</dataPath>
+			<field>ПрограммаМагистратуры</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Программы магистратуры</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрограммаБакалаврита</dataPath>
+			<field>ПрограммаБакалаврита</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Программы бакалаврита</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФизЛицо</dataPath>
+			<field>ФизЛицо</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НаименованиеПоказателя</dataPath>
+			<field>НаименованиеПоказателя</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Наименование показателей</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПрограммаСпециалитета</dataPath>
+			<field>ПрограммаСпециалитета</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Программы специалитета</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерСтроки</dataPath>
+			<field>НомерСтроки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>№ строки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Филиал</dataPath>
+			<field>Филиал</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>УровеньОбразования</dataPath>
+			<field>УровеньОбразования</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Уровень образования</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФормаОбучения</dataPath>
+			<field>ФормаОбучения</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма обучения</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидФинансированияРасширенное</dataPath>
+			<field>ВидФинансированияРасширенное</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид финансирования расширенное</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	АбитуриентыСрезПоследних.Заявление КАК Заявление,
+	АбитуриентыСрезПоследних.ФизЛицо КАК Абитуриент
+ПОМЕСТИТЬ СписокЗаявлений
+ИЗ
+	РегистрСведений.Абитуриенты.СрезПоследних(
+			&amp;ПериодОтчетаПо,
+			(ФизЛицо, Заявление) В
+				(ВЫБРАТЬ
+					РСАбитуриенты.ФизЛицо КАК ФизЛицо,
+					РСАбитуриенты.Заявление КАК Заявление
+				ИЗ
+					РегистрСведений.Абитуриенты КАК РСАбитуриенты
+						ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.ПриказОЗачислении КАК ПриказОЗачислении
+						ПО
+							РСАбитуриенты.Состояние = ЗНАЧЕНИЕ(Перечисление.СостояниеАбитуриента.Зачислен)
+								И РСАбитуриенты.Регистратор = ПриказОЗачислении.Ссылка
+								И (ПриказОЗачислении.ДатаНачалаДействия МЕЖДУ &amp;ПериодОтчетаС И &amp;ПериодОтчетаПо)
+								И (ПриказОЗачислении.СпособПубликацииПриказа = ЗНАЧЕНИЕ(Перечисление.СпособыПубликацийПриказа.НеПубликоватьСайт)
+									ИЛИ ПриказОЗачислении.СпособПубликацииПриказа = ЗНАЧЕНИЕ(Перечисление.СпособыПубликацийПриказа.ПубликоватьВезде))) {(Заявление.Филиал).* КАК Филиал, (Заявление.УровеньОбразования).* КАК УровеньОбразования, (Заявление.ФормаОбучения).* КАК ФормаОбучения, (Заявление.ВидФинансированияРасширенное).* КАК ВидФинансированияРасширенное}) КАК АбитуриентыСрезПоследних
+ГДЕ
+	АбитуриентыСрезПоследних.Состояние = ЗНАЧЕНИЕ(Перечисление.СостояниеАбитуриента.Зачислен)
+
+ИНДЕКСИРОВАТЬ ПО
+	Заявление
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	СписокЗаявлений.Абитуриент КАК Абитуриент
+ПОМЕСТИТЬ СписокАбитуриентов
+ИЗ
+	СписокЗаявлений КАК СписокЗаявлений
+
+СГРУППИРОВАТЬ ПО
+	СписокЗаявлений.Абитуриент
+
+ИНДЕКСИРОВАТЬ ПО
+	Абитуриент
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	СписокЗаявлений.Заявление КАК Заявление,
+	СписокЗаявлений.Абитуриент КАК Абитуриент,
+	ЗаявлениеДок.КонкурснаяГруппа КАК КонкурснаяГруппа,
+	КонкурсныеГруппы.УровеньОбразования КАК УровеньОбразования,
+	КонкурсныеГруппы.ПриемнаяКампания КАК ПриемнаяКампания,
+	КонкурсныеГруппы.ФормаОбучения КАК ФормаОбучения,
+	КонкурсныеГруппы.Филиал КАК Филиал,
+	ЗаявлениеДок.ЛичноеДело КАК БИТС_ЛичноеДело,
+	КонкурсныеГруппы.ВидФинансирования КАК ВидФинансирования,
+	КонкурсныеГруппы.УровеньБюджета КАК УровеньБюджета
+ПОМЕСТИТЬ СписокЗаявлений4
+ИЗ
+	СписокЗаявлений КАК СписокЗаявлений
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.Заявление КАК ЗаявлениеДок
+		ПО СписокЗаявлений.Заявление = ЗаявлениеДок.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.КонкурсныеГруппы КАК КонкурсныеГруппы
+		ПО (ЗаявлениеДок.КонкурснаяГруппа = КонкурсныеГруппы.Ссылка)
+
+ИНДЕКСИРОВАТЬ ПО
+	Заявление
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	СписокЗаявлений4.Абитуриент КАК ФизЛицо,
+	СписокЗаявлений4.Заявление КАК Заявление,
+	СписокЗаявлений4.ВидФинансирования КАК ВидФинансирования,
+	СписокЗаявлений4.КонкурснаяГруппа КАК КонкурснаяГруппа,
+	ДокументыФизическихЛиц.ТипДокумента КАК ТипДокумента,
+	СписокЗаявлений4.УровеньОбразования КАК УровеньОбразования,
+	СписокЗаявлений4.УровеньБюджета КАК УровеньБюджета,
+	ВЫБОР
+		КОГДА СписокЗаявлений4.УровеньОбразования = ЗНАЧЕНИЕ(Справочник.УровеньОбразования.Бакалавр)
+			ТОГДА СписокЗаявлений4.Заявление
+	КОНЕЦ КАК ПрограммаБакалаврита,
+	ВЫБОР
+		КОГДА СписокЗаявлений4.УровеньОбразования = ЗНАЧЕНИЕ(Справочник.УровеньОбразования.Специалист)
+			ТОГДА СписокЗаявлений4.Заявление
+	КОНЕЦ КАК ПрограммаСпециалитета,
+	ВЫБОР
+		КОГДА СписокЗаявлений4.УровеньОбразования = ЗНАЧЕНИЕ(Справочник.УровеньОбразования.Магистр)
+			ТОГДА СписокЗаявлений4.Заявление
+	КОНЕЦ КАК ПрограммаМагистратуры,
+	1 КАК ПринятоВсего,
+	ДокументыФизическихЛицВидДокументаОбОбразовании.Значение КАК ВидДокументаОбОбразовании,
+	ВЫБОР
+		КОГДА СписокЗаявлений4.УровеньОбразования = ЗНАЧЕНИЕ(Справочник.УровеньОбразования.Бакалавр)
+				И (ДокументыФизическихЛицВидДокументаОбОбразовании.Значение = ЗНАЧЕНИЕ(Перечисление.ВидДокументаОбОбразовании.Аттестат)
+					ИЛИ ДокументыФизическихЛицВидДокументаОбОбразовании.Значение = ЗНАЧЕНИЕ(Перечисление.ВидДокументаОбОбразовании.Диплом)
+					ИЛИ СпрБазовоеОбразование.УровеньОбразования = ЗНАЧЕНИЕ(Справочник.УровеньОбразования.НачальноеПрофессиональное))
+			ТОГДА 1
+		КОГДА СписокЗаявлений4.УровеньОбразования = ЗНАЧЕНИЕ(Справочник.УровеньОбразования.Бакалавр)
+			ТОГДА 2
+		КОГДА СписокЗаявлений4.УровеньОбразования = ЗНАЧЕНИЕ(Справочник.УровеньОбразования.Специалист)
+				И (ДокументыФизическихЛицВидДокументаОбОбразовании.Значение = ЗНАЧЕНИЕ(Перечисление.ВидДокументаОбОбразовании.Аттестат)
+					ИЛИ ДокументыФизическихЛицВидДокументаОбОбразовании.Значение = ЗНАЧЕНИЕ(Перечисление.ВидДокументаОбОбразовании.Диплом)
+					ИЛИ СпрБазовоеОбразование.УровеньОбразования = ЗНАЧЕНИЕ(Справочник.УровеньОбразования.НачальноеПрофессиональное))
+			ТОГДА 1
+		КОГДА СписокЗаявлений4.УровеньОбразования = ЗНАЧЕНИЕ(Справочник.УровеньОбразования.Специалист)
+			ТОГДА 2
+		КОГДА СписокЗаявлений4.УровеньОбразования = ЗНАЧЕНИЕ(Справочник.УровеньОбразования.Магистр)
+				И ТипыДокументовФизическихЛиц.Наименование = "Диплом бакалавра"
+			ТОГДА 1
+		КОГДА СписокЗаявлений4.УровеньОбразования = ЗНАЧЕНИЕ(Справочник.УровеньОбразования.Магистр)
+			ТОГДА 2
+		ИНАЧЕ 0
+	КОНЕЦ КАК ВысшееОбразование,
+	ДОБАВИТЬКДАТЕ(ФизическиеЛица.ДатаРождения, ГОД, 18) &lt; &amp;ТекущаяДата КАК Совершеннолетний
+ПОМЕСТИТЬ ТЗДанных
+ИЗ
+	СписокЗаявлений4 КАК СписокЗаявлений4
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ЛичныеДелаАбитуриентов КАК БИТС_ЛичныеДела
+			ЛЕВОЕ СОЕДИНЕНИЕ Документ.ДокументыФизическихЛиц КАК ДокументыФизическихЛиц
+				ЛЕВОЕ СОЕДИНЕНИЕ Документ.ДокументыФизическихЛиц.Реквизиты КАК ДокументыФизическихЛицВидДокументаОбОбразовании
+				ПО ДокументыФизическихЛиц.Ссылка = ДокументыФизическихЛицВидДокументаОбОбразовании.Ссылка
+					И (ДокументыФизическихЛицВидДокументаОбОбразовании.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДокументов.ВидДокументаОбОбразовании))
+				ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ТипыДокументовФизическихЛиц КАК ТипыДокументовФизическихЛиц
+				ПО ДокументыФизическихЛиц.ТипДокумента = ТипыДокументовФизическихЛиц.Ссылка
+				ЛЕВОЕ СОЕДИНЕНИЕ Документ.ДокументыФизическихЛиц.Реквизиты КАК ДокументыФизическихЛицБазовоеОбразование
+					ЛЕВОЕ СОЕДИНЕНИЕ Справочник.БазовоеОбразование КАК СпрБазовоеОбразование
+					ПО ДокументыФизическихЛицБазовоеОбразование.Значение = СпрБазовоеОбразование.Ссылка
+				ПО ДокументыФизическихЛиц.Ссылка = ДокументыФизическихЛицБазовоеОбразование.Ссылка
+					И (ДокументыФизическихЛицБазовоеОбразование.Реквизит = ЗНАЧЕНИЕ(ПланВидовХарактеристик.РеквизитыДокументов.БазовоеОбразование))
+			ПО БИТС_ЛичныеДела.ДокументОбОбразовании = ДокументыФизическихЛиц.Ссылка
+		ПО СписокЗаявлений4.БИТС_ЛичноеДело = БИТС_ЛичныеДела.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ФизическиеЛица КАК ФизическиеЛица
+		ПО СписокЗаявлений4.Абитуриент = ФизическиеЛица.Ссылка
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.Заявление КАК докЗаявление
+		ПО СписокЗаявлений4.Заявление = докЗаявление.Ссылка
+ГДЕ
+	(&amp;ПриемнаяКампания = ЗНАЧЕНИЕ(Справочник.ПриемныеКампании.ПустаяСсылка)
+			ИЛИ СписокЗаявлений4.ПриемнаяКампания = &amp;ПриемнаяКампания)
+	И СписокЗаявлений4.Филиал = &amp;Филиал
+	И СписокЗаявлений4.ФормаОбучения = &amp;ФормаОбучения
+	И (&amp;ЗаявленияМогутБытьПоданыВнеПериода
+			ИЛИ СписокЗаявлений4.Заявление.Дата МЕЖДУ &amp;ПериодОтчетаС И &amp;ПериодОтчетаПо)
+	И НЕ докЗаявление.ВидФинансированияРасширенное = ЗНАЧЕНИЕ(Справочник.ВидыМест.ИностранцыБюджет)
+	И докЗаявление.ВидФинансирования = ЗНАЧЕНИЕ(Перечисление.ВидыФинансирования.СОплатойОбучения)
+	И НЕ докЗаявление.ЗаявлениеОтклонено
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	"Студенты, обучающиеся по договорам об оказании платных образовательных услуг - всего (сумма строк 02 - 04, 05, 06)" КАК НаименованиеПоказателя,
+	"01" КАК НомерСтроки,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ТЗДанных.ПрограммаБакалаврита) КАК ПрограммаБакалаврита,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ТЗДанных.ПрограммаСпециалитета) КАК ПрограммаСпециалитета,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ТЗДанных.ПрограммаМагистратуры) КАК ПрограммаМагистратуры
+ПОМЕСТИТЬ ПерваяПоловинаОтчета
+ИЗ
+	ТЗДанных КАК ТЗДанных
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВЫБОР
+		КОГДА НЕ ТЗДанных.Совершеннолетний
+			ТОГДА "за счет средств: лиц, зачисляемых на обучение(родителей (законных представителей) несовершеннодетних обучающихся)"
+		ИНАЧЕ "за счет средств: иных физических лиц"
+	КОНЕЦ КАК НаименованиеПоказателя,
+	ВЫБОР
+		КОГДА НЕ ТЗДанных.Совершеннолетний
+			ТОГДА "02"
+		ИНАЧЕ "03"
+	КОНЕЦ КАК НомерСтроки,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ТЗДанных.ПрограммаБакалаврита) КАК ПрограммаБакалаврита,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ТЗДанных.ПрограммаСпециалитета) КАК ПрограммаСпециалитета,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ТЗДанных.ПрограммаМагистратуры) КАК ПрограммаМагистратуры
+ПОМЕСТИТЬ ВтораяЧастьОтчета
+ИЗ
+	ТЗДанных КАК ТЗДанных
+ГДЕ
+	(ТЗДанных.ПрограммаБакалаврита &lt;&gt; 0
+			ИЛИ ТЗДанных.ПрограммаСпециалитета &lt;&gt; 0
+			ИЛИ ТЗДанных.ПрограммаМагистратуры &lt;&gt; 0)
+
+СГРУППИРОВАТЬ ПО
+	ВЫБОР
+		КОГДА НЕ ТЗДанных.Совершеннолетний
+			ТОГДА "02"
+		ИНАЧЕ "03"
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА НЕ ТЗДанных.Совершеннолетний
+			ТОГДА "за счет средств: лиц, зачисляемых на обучение(родителей (законных представителей) несовершеннодетних обучающихся)"
+		ИНАЧЕ "за счет средств: иных физических лиц"
+	КОНЕЦ
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТЗДанных.ВысшееОбразование КАК ВысшееОбразование,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ТЗДанных.ПрограммаБакалаврита) КАК ПрограммаБакалаврита,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ТЗДанных.ПрограммаСпециалитета) КАК ПрограммаСпециалитета,
+	КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ТЗДанных.ПрограммаМагистратуры) КАК ПрограммаМагистратуры
+ПОМЕСТИТЬ ТЗПорядокВысшегоОбразования
+ИЗ
+	ТЗДанных КАК ТЗДанных
+ГДЕ
+	(ТЗДанных.ПрограммаБакалаврита &lt;&gt; 0
+			ИЛИ ТЗДанных.ПрограммаСпециалитета &lt;&gt; 0
+			ИЛИ ТЗДанных.ПрограммаМагистратуры &lt;&gt; 0)
+
+СГРУППИРОВАТЬ ПО
+	ТЗДанных.ВысшееОбразование
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВЫБОР
+		КОГДА ТЗПорядокВысшегоОбразования.ВысшееОбразование = 1
+			ТОГДА "получают первое высшее образование"
+		КОГДА ТЗПорядокВысшегоОбразования.ВысшееОбразование = 2
+			ТОГДА "получают второе и последующее высшее образование"
+		ИНАЧЕ "не определен порядок высшего образования"
+	КОНЕЦ КАК НаименованиеПоказателя,
+	ВЫБОР
+		КОГДА ТЗПорядокВысшегоОбразования.ВысшееОбразование = 1
+			ТОГДА "05"
+		КОГДА ТЗПорядокВысшегоОбразования.ВысшееОбразование = 2
+			ТОГДА "06"
+		ИНАЧЕ "10"
+	КОНЕЦ КАК НомерСтроки,
+	ТЗПорядокВысшегоОбразования.ПрограммаБакалаврита КАК ПрограммаБакалаврита,
+	ТЗПорядокВысшегоОбразования.ПрограммаСпециалитета КАК ПрограммаСпециалитета,
+	ТЗПорядокВысшегоОбразования.ПрограммаМагистратуры КАК ПрограммаМагистратуры
+ПОМЕСТИТЬ ТретьяПоловинаОтчета
+ИЗ
+	ТЗПорядокВысшегоОбразования КАК ТЗПорядокВысшегоОбразования
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ПерваяПоловинаОтчета.НаименованиеПоказателя КАК НаименованиеПоказателя,
+	ПерваяПоловинаОтчета.НомерСтроки КАК НомерСтроки,
+	ПерваяПоловинаОтчета.ПрограммаБакалаврита КАК ПрограммаБакалаврита,
+	ПерваяПоловинаОтчета.ПрограммаСпециалитета КАК ПрограммаСпециалитета,
+	ПерваяПоловинаОтчета.ПрограммаМагистратуры КАК ПрограммаМагистратуры
+ИЗ
+	ПерваяПоловинаОтчета КАК ПерваяПоловинаОтчета
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ВтораяЧастьОтчета.НаименованиеПоказателя,
+	ВтораяЧастьОтчета.НомерСтроки,
+	ВтораяЧастьОтчета.ПрограммаБакалаврита,
+	ВтораяЧастьОтчета.ПрограммаСпециалитета,
+	ВтораяЧастьОтчета.ПрограммаМагистратуры
+ИЗ
+	ВтораяЧастьОтчета КАК ВтораяЧастьОтчета
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ТретьяПоловинаОтчета.НаименованиеПоказателя,
+	ТретьяПоловинаОтчета.НомерСтроки,
+	ТретьяПоловинаОтчета.ПрограммаБакалаврита,
+	ТретьяПоловинаОтчета.ПрограммаСпециалитета,
+	ТретьяПоловинаОтчета.ПрограммаМагистратуры
+ИЗ
+	ТретьяПоловинаОтчета КАК ТретьяПоловинаОтчета
+
+УПОРЯДОЧИТЬ ПО
+	НомерСтроки</query>
+	</dataSet>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;ПериодОтчета.ДатаОкончания</expression>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ПериодОтчета</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период отчета</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<value xsi:type="v8:StandardPeriod">
+			<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+			<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+			<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+		</value>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ПериодОтчетаС</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период отчета С</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;ПериодОтчета.ДатаНачала</expression>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ПериодОтчетаПо</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период отчета по</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;ПериодОтчета.ДатаОкончания</expression>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ТекущаяДата</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Текущая дата</v8:content>
+			</v8:item>
+		</title>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+		<expression>ТекущаяДатаСеанса()</expression>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ЗаявленияМогутБытьПоданыВнеПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Заявления могут быть поданы вне периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>false</useRestriction>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ПриемнаяКампания</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Приемная кампания</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ПриемныеКампании</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ПриемныеКампании.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>Филиал</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Филиал</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Филиалы</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.Филиалы.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>ФормаОбучения</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Форма обучения</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ФормыОбучения</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.ФормыОбучения.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+		<denyIncompleteValues>true</denyIncompleteValues>
+		<use>Always</use>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Форма 2.4</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НаименованиеПоказателя</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НомерСтроки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПрограммаБакалаврита</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПрограммаСпециалитета</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ПрограммаМагистратуры</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ПериодОтчета</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">ThisYear</v8:variant>
+					</dcscor:value>
+					<dcsset:userSettingID>459688d5-c2ce-441d-b200-39c6861b0d46</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ЗаявленияМогутБытьПоданыВнеПериода</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">false</dcscor:value>
+					<dcsset:userSettingID>76630bad-9520-42df-9f14-d5cc1505987f</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ПриемнаяКампания</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Справочник.ПриемныеКампании.ПустаяСсылка</dcscor:value>
+					<dcsset:userSettingID>c98cefb6-113f-4206-b94f-576d778f8c99</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Филиал</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Справочник.Филиалы.ПустаяСсылка</dcscor:value>
+					<dcsset:userSettingID>f9331a51-c35a-459f-b0c8-46a34a203bfb</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ФормаОбучения</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Справочник.ФормыОбучения.ПустаяСсылка</dcscor:value>
+					<dcsset:userSettingID>8779dbcb-9abb-46c1-a16d-9f614331deac</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection/>
+					<dcsset:filter/>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветТекста</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">#000000</dcscor:value>
+						</dcscor:item>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>Шрифт</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Font" ref="style:LargeTextFont" kind="StyleItem"/>
+						</dcscor:item>
+					</dcsset:appearance>
+					<dcsset:useInGroup>DontUse</dcsset:useInGroup>
+					<dcsset:useInHierarchicalGroup>DontUse</dcsset:useInHierarchicalGroup>
+					<dcsset:useInOverall>DontUse</dcsset:useInOverall>
+					<dcsset:useInFieldsHeader>DontUse</dcsset:useInFieldsHeader>
+					<dcsset:useInParameters>DontUse</dcsset:useInParameters>
+					<dcsset:useInFilter>DontUse</dcsset:useInFilter>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>РасположениеПолейГруппировки</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionGroupFieldsPlacement">Separately</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>РасположениеРеквизитов</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionAttributesPlacement">Separately</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Output</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>2.4. Обучение по договорам об оказании платных образовательных услуг</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

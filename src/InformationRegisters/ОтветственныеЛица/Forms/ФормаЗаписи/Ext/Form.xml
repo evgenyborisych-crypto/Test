@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<ChildItems>
+		<InputField name="Период" id="10">
+			<DataPath>Запись.Period</DataPath>
+			<ContextMenu name="ПериодКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="Филиал" id="16">
+			<DataPath>Запись.Филиал</DataPath>
+			<ContextMenu name="ФилиалКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="18"/>
+		</InputField>
+		<InputField name="Должность" id="1">
+			<DataPath>Запись.Должность</DataPath>
+			<ChoiceParameters>
+				<app:item name="Отбор.Предопределенный">
+					<app:value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="xs:boolean">true</Value>
+					</app:value>
+				</app:item>
+				<app:item name="Отбор.Ссылка">
+					<app:value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation/>
+						<Value xsi:type="v8:FixedArray">
+							<v8:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Catalog.Должности.ПервыйПроректор</Value>
+							</v8:Value>
+						</Value>
+					</app:value>
+				</app:item>
+			</ChoiceParameters>
+			<ContextMenu name="ДолжностьКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="ДолжностьРасширеннаяПодсказка" id="5"/>
+		</InputField>
+		<InputField name="Сотрудник" id="3">
+			<DataPath>Запись.Сотрудник</DataPath>
+			<ContextMenu name="СотрудникКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="СотрудникРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ДолжностьВПриказах" id="13">
+			<DataPath>Запись.ДолжностьВПриказах</DataPath>
+			<ContextMenu name="ДолжностьВПриказахКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ДолжностьВПриказахРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="Основание" id="7">
+			<DataPath>Запись.Основание</DataPath>
+			<ContextMenu name="ОснованиеКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ОснованиеРасширеннаяПодсказка" id="9"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Запись" id="1">
+			<Type>
+				<v8:Type>cfg:InformationRegisterRecordManager.ОтветственныеЛица</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

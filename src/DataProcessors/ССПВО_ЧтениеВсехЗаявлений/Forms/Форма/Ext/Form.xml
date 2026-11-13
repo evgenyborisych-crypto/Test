@@ -1,0 +1,1858 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="ГруппаСтраницы" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="10"/>
+			<ChildItems>
+				<Page name="ИмпортДанных" id="53">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Импорт данных</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Импорт данных</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ИмпортДанныхРасширеннаяПодсказка" id="54"/>
+					<ChildItems>
+						<InputField name="ПутьКФайлу" id="1">
+							<DataPath>ПутьКФайлу</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Путь к файлу</v8:content>
+								</v8:item>
+							</Title>
+							<Width>1</Width>
+							<HorizontalStretch>true</HorizontalStretch>
+							<ChoiceButton>true</ChoiceButton>
+							<ContextMenu name="ПутьКФайлуКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="ПутьКФайлуРасширеннаяПодсказка" id="3"/>
+							<Events>
+								<Event name="StartChoice">ПутьКФайлуНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<CheckBoxField name="ДобавитьКСуществующим" id="6">
+							<DataPath>ДобавитьКСуществующим</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ДобавитьКСуществующимКонтекстноеМеню" id="7"/>
+							<ExtendedTooltip name="ДобавитьКСуществующимРасширеннаяПодсказка" id="8"/>
+						</CheckBoxField>
+						<Button name="Прочитать" id="4">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.Прочитать</CommandName>
+							<ExtendedTooltip name="ПрочитатьРасширеннаяПодсказка" id="5"/>
+						</Button>
+						<Button name="ПерепроверитьСоответствия" id="186">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПерепроверитьСоответствия</CommandName>
+							<ExtendedTooltip name="ПерепроверитьСоответствияРасширеннаяПодсказка" id="187"/>
+						</Button>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаОтсутствующиеВСистеме" id="188">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отсутствующие в системе</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница отсутствующие в системе</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаОтсутствующиеВСистемеРасширеннаяПодсказка" id="189"/>
+					<ChildItems>
+						<Table name="СверкаНайденныхОбъектов" id="190">
+							<Representation>List</Representation>
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<DataPath>СверкаНайденныхОбъектов</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СверкаНайденныхОбъектовКонтекстноеМеню" id="191"/>
+							<AutoCommandBar name="СверкаНайденныхОбъектовКоманднаяПанель" id="192">
+								<ChildItems>
+									<Button name="СверкаНайденныхОбъектовСверкаНайденныхОбъектов_ЗаполнитьСписок" id="221">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СверкаНайденныхОбъектов_ЗаполнитьСписок</CommandName>
+										<ExtendedTooltip name="СверкаНайденныхОбъектовСверкаНайденныхОбъектов_ЗаполнитьСписокРасширеннаяПодсказка" id="222"/>
+									</Button>
+									<Button name="СверкаНайденныхОбъектовСверкаНайденныхОбъектов_ЗаписатьIDДляНайденногоЗаявления" id="442">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СверкаНайденныхОбъектов_ЗаписатьIDДляНайденногоЗаявления</CommandName>
+										<ExtendedTooltip name="СверкаНайденныхОбъектовСверкаНайденныхОбъектов_ЗаписатьIDДляНайденногоЗаявленияРасширеннаяПодсказка" id="443"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СверкаНайденныхОбъектовРасширеннаяПодсказка" id="193"/>
+							<SearchStringAddition name="СверкаНайденныхОбъектовСтрокаПоиска" id="194">
+								<AdditionSource>
+									<Item>СверкаНайденныхОбъектов</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаНайденныхОбъектовСтрокаПоискаКонтекстноеМеню" id="195"/>
+								<ExtendedTooltip name="СверкаНайденныхОбъектовСтрокаПоискаРасширеннаяПодсказка" id="196"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СверкаНайденныхОбъектовСостояниеПросмотра" id="197">
+								<AdditionSource>
+									<Item>СверкаНайденныхОбъектов</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаНайденныхОбъектовСостояниеПросмотраКонтекстноеМеню" id="198"/>
+								<ExtendedTooltip name="СверкаНайденныхОбъектовСостояниеПросмотраРасширеннаяПодсказка" id="199"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СверкаНайденныхОбъектовУправлениеПоиском" id="200">
+								<AdditionSource>
+									<Item>СверкаНайденныхОбъектов</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаНайденныхОбъектовУправлениеПоискомКонтекстноеМеню" id="201"/>
+								<ExtendedTooltip name="СверкаНайденныхОбъектовУправлениеПоискомРасширеннаяПодсказка" id="202"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<CheckBoxField name="СверкаНайденныхОбъектовВыделено" id="439">
+									<DataPath>СверкаНайденныхОбъектов.Выделено</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СверкаНайденныхОбъектовВыделеноКонтекстноеМеню" id="440"/>
+									<ExtendedTooltip name="СверкаНайденныхОбъектовВыделеноРасширеннаяПодсказка" id="441"/>
+								</CheckBoxField>
+								<InputField name="СверкаНайденныхОбъектовIdЗаявление" id="203">
+									<DataPath>СверкаНайденныхОбъектов.IdЗаявление</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаНайденныхОбъектовIdЗаявлениеКонтекстноеМеню" id="204"/>
+									<ExtendedTooltip name="СверкаНайденныхОбъектовIdЗаявлениеРасширеннаяПодсказка" id="205"/>
+								</InputField>
+								<InputField name="СверкаНайденныхОбъектовIdКонкурснаяГруппаЗаявления" id="206">
+									<DataPath>СверкаНайденныхОбъектов.IdКонкурснаяГруппаЗаявления</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаНайденныхОбъектовIdКонкурснаяГруппаЗаявленияКонтекстноеМеню" id="207"/>
+									<ExtendedTooltip name="СверкаНайденныхОбъектовIdКонкурснаяГруппаЗаявленияРасширеннаяПодсказка" id="208"/>
+								</InputField>
+								<InputField name="СверкаНайденныхОбъектовIdКонкурс" id="229">
+									<DataPath>СверкаНайденныхОбъектов.IdПрофиль</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаНайденныхОбъектовIdКонкурсКонтекстноеМеню" id="230"/>
+									<ExtendedTooltip name="СверкаНайденныхОбъектовIdКонкурсРасширеннаяПодсказка" id="231"/>
+								</InputField>
+								<ColumnGroup name="СверкаНайденныхОбъектовГруппа4" id="432">
+									<ExtendedTooltip name="СверкаНайденныхОбъектовГруппа4РасширеннаяПодсказка" id="433"/>
+									<ChildItems>
+										<InputField name="СверкаНайденныхОбъектовЗаявление" id="209">
+											<DataPath>СверкаНайденныхОбъектов.Заявление</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаНайденныхОбъектовЗаявлениеКонтекстноеМеню" id="210"/>
+											<ExtendedTooltip name="СверкаНайденныхОбъектовЗаявлениеРасширеннаяПодсказка" id="211"/>
+										</InputField>
+										<InputField name="СверкаНайденныхОбъектовНайденноеЗаявление" id="434">
+											<DataPath>СверкаНайденныхОбъектов.НайденноеЗаявление</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаНайденныхОбъектовНайденноеЗаявлениеКонтекстноеМеню" id="435"/>
+											<ExtendedTooltip name="СверкаНайденныхОбъектовНайденноеЗаявлениеРасширеннаяПодсказка" id="436"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="СверкаНайденныхОбъектовГруппа1" id="244">
+									<ExtendedTooltip name="СверкаНайденныхОбъектовГруппа1РасширеннаяПодсказка" id="245"/>
+									<ChildItems>
+										<CheckBoxField name="СверкаНайденныхОбъектовЕстьВПакете_КонкурснаяГруппаЗаявления" id="232">
+											<DataPath>СверкаНайденныхОбъектов.ЕстьВПакете_КонкурснаяГруппаЗаявления</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаНайденныхОбъектовЕстьВПакете_КонкурснаяГруппаЗаявленияКонтекстноеМеню" id="233"/>
+											<ExtendedTooltip name="СверкаНайденныхОбъектовЕстьВПакете_КонкурснаяГруппаЗаявленияРасширеннаяПодсказка" id="234"/>
+										</CheckBoxField>
+										<CheckBoxField name="СверкаНайденныхОбъектовПакетСОшибкой_КонкурснаяГруппаЗаявления" id="235">
+											<DataPath>СверкаНайденныхОбъектов.ПакетСОшибкой_КонкурснаяГруппаЗаявления</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаНайденныхОбъектовПакетСОшибкой_КонкурснаяГруппаЗаявленияКонтекстноеМеню" id="236"/>
+											<ExtendedTooltip name="СверкаНайденныхОбъектовПакетСОшибкой_КонкурснаяГруппаЗаявленияРасширеннаяПодсказка" id="237"/>
+										</CheckBoxField>
+									</ChildItems>
+								</ColumnGroup>
+								<InputField name="СверкаНайденныхОбъектовЕдиноеЗаявление" id="212">
+									<DataPath>СверкаНайденныхОбъектов.ЕдиноеЗаявление</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаНайденныхОбъектовЕдиноеЗаявлениеКонтекстноеМеню" id="213"/>
+									<ExtendedTooltip name="СверкаНайденныхОбъектовЕдиноеЗаявлениеРасширеннаяПодсказка" id="214"/>
+								</InputField>
+								<ColumnGroup name="СверкаНайденныхОбъектовГруппа2" id="246">
+									<ExtendedTooltip name="СверкаНайденныхОбъектовГруппа2РасширеннаяПодсказка" id="247"/>
+									<ChildItems>
+										<CheckBoxField name="СверкаНайденныхОбъектовЕстьВПакете_Заявление" id="223">
+											<DataPath>СверкаНайденныхОбъектов.ЕстьВПакете_Заявление</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаНайденныхОбъектовЕстьВПакете_ЗаявлениеКонтекстноеМеню" id="224"/>
+											<ExtendedTooltip name="СверкаНайденныхОбъектовЕстьВПакете_ЗаявлениеРасширеннаяПодсказка" id="225"/>
+										</CheckBoxField>
+										<CheckBoxField name="СверкаНайденныхОбъектовПакетСОшибкой_Заявление" id="226">
+											<DataPath>СверкаНайденныхОбъектов.ПакетСОшибкой_Заявление</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаНайденныхОбъектовПакетСОшибкой_ЗаявлениеКонтекстноеМеню" id="227"/>
+											<ExtendedTooltip name="СверкаНайденныхОбъектовПакетСОшибкой_ЗаявлениеРасширеннаяПодсказка" id="228"/>
+										</CheckBoxField>
+									</ChildItems>
+								</ColumnGroup>
+								<InputField name="СверкаНайденныхОбъектовАбитуриент" id="215">
+									<DataPath>СверкаНайденныхОбъектов.Абитуриент</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаНайденныхОбъектовАбитуриентКонтекстноеМеню" id="216"/>
+									<ExtendedTooltip name="СверкаНайденныхОбъектовАбитуриентРасширеннаяПодсказка" id="217"/>
+								</InputField>
+								<ColumnGroup name="СверкаНайденныхОбъектовГруппа3" id="248">
+									<ExtendedTooltip name="СверкаНайденныхОбъектовГруппа3РасширеннаяПодсказка" id="249"/>
+									<ChildItems>
+										<CheckBoxField name="СверкаНайденныхОбъектовЕстьВПакете_Профиль" id="238">
+											<DataPath>СверкаНайденныхОбъектов.ЕстьВПакете_Профиль</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаНайденныхОбъектовЕстьВПакете_ПрофильКонтекстноеМеню" id="239"/>
+											<ExtendedTooltip name="СверкаНайденныхОбъектовЕстьВПакете_ПрофильРасширеннаяПодсказка" id="240"/>
+										</CheckBoxField>
+										<CheckBoxField name="СверкаНайденныхОбъектовПакетСОшибкой_Профиль" id="241">
+											<DataPath>СверкаНайденныхОбъектов.ПакетСОшибкой_Профиль</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаНайденныхОбъектовПакетСОшибкой_ПрофильКонтекстноеМеню" id="242"/>
+											<ExtendedTooltip name="СверкаНайденныхОбъектовПакетСОшибкой_ПрофильРасширеннаяПодсказка" id="243"/>
+										</CheckBoxField>
+									</ChildItems>
+								</ColumnGroup>
+								<InputField name="СверкаНайденныхОбъектовКонкурс" id="218">
+									<DataPath>СверкаНайденныхОбъектов.Конкурс</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаНайденныхОбъектовКонкурсКонтекстноеМеню" id="219"/>
+									<ExtendedTooltip name="СверкаНайденныхОбъектовКонкурсРасширеннаяПодсказка" id="220"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаСверкаПриоритетов" id="250">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сверка приоритетов</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница сверка приоритетов</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаСверкаПриоритетовРасширеннаяПодсказка" id="251"/>
+					<ChildItems>
+						<Table name="СверкаРазличияПриоритетов" id="252">
+							<Representation>List</Representation>
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<DataPath>СверкаРазличияПриоритетов</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СверкаРазличияПриоритетовКонтекстноеМеню" id="253"/>
+							<AutoCommandBar name="СверкаРазличияПриоритетовКоманднаяПанель" id="254">
+								<ChildItems>
+									<Button name="СверкаРазличияПриоритетовСверкаРазличияПриоритетов_ЗаполнитьСписок" id="283">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СверкаРазличияПриоритетов_ЗаполнитьСписок</CommandName>
+										<ExtendedTooltip name="СверкаРазличияПриоритетовСверкаРазличияПриоритетов_ЗаполнитьСписокРасширеннаяПодсказка" id="284"/>
+									</Button>
+									<ButtonGroup name="СверкаРазличияПриоритетовГруппа1" id="287">
+										<ExtendedTooltip name="СверкаРазличияПриоритетовГруппа1РасширеннаяПодсказка" id="288"/>
+										<ChildItems>
+											<Button name="СверкаРазличияПриоритетовВыделитьВсе" id="289">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ВыделитьВсе</CommandName>
+												<ExtendedTooltip name="СверкаРазличияПриоритетовВыделитьВсеРасширеннаяПодсказка" id="290"/>
+											</Button>
+											<Button name="СверкаРазличияПриоритетовСнятьВыделение" id="291">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.СнятьВыделение</CommandName>
+												<ExtendedTooltip name="СверкаРазличияПриоритетовСнятьВыделениеРасширеннаяПодсказка" id="292"/>
+											</Button>
+										</ChildItems>
+									</ButtonGroup>
+									<Button name="СверкаРазличияПриоритетовСверкаРазличияПриоритетов_ЗаписатьИнформациюИзЕПГУ" id="285">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СверкаРазличияПриоритетов_ЗаписатьИнформациюИзЕПГУ</CommandName>
+										<ExtendedTooltip name="СверкаРазличияПриоритетовСверкаРазличияПриоритетов_ЗаписатьИнформациюИзЕПГУРасширеннаяПодсказка" id="286"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СверкаРазличияПриоритетовРасширеннаяПодсказка" id="255"/>
+							<SearchStringAddition name="СверкаРазличияПриоритетовСтрокаПоиска" id="256">
+								<AdditionSource>
+									<Item>СверкаРазличияПриоритетов</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаРазличияПриоритетовСтрокаПоискаКонтекстноеМеню" id="257"/>
+								<ExtendedTooltip name="СверкаРазличияПриоритетовСтрокаПоискаРасширеннаяПодсказка" id="258"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СверкаРазличияПриоритетовСостояниеПросмотра" id="259">
+								<AdditionSource>
+									<Item>СверкаРазличияПриоритетов</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаРазличияПриоритетовСостояниеПросмотраКонтекстноеМеню" id="260"/>
+								<ExtendedTooltip name="СверкаРазличияПриоритетовСостояниеПросмотраРасширеннаяПодсказка" id="261"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СверкаРазличияПриоритетовУправлениеПоиском" id="262">
+								<AdditionSource>
+									<Item>СверкаРазличияПриоритетов</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаРазличияПриоритетовУправлениеПоискомКонтекстноеМеню" id="263"/>
+								<ExtendedTooltip name="СверкаРазличияПриоритетовУправлениеПоискомРасширеннаяПодсказка" id="264"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<CheckBoxField name="СверкаРазличияПриоритетовВыделено" id="280">
+									<DataPath>СверкаРазличияПриоритетов.Выделено</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СверкаРазличияПриоритетовВыделеноКонтекстноеМеню" id="281"/>
+									<ExtendedTooltip name="СверкаРазличияПриоритетовВыделеноРасширеннаяПодсказка" id="282"/>
+								</CheckBoxField>
+								<ColumnGroup name="СверкаРазличияПриоритетовГруппа2" id="335">
+									<ExtendedTooltip name="СверкаРазличияПриоритетовГруппа2РасширеннаяПодсказка" id="336"/>
+									<ChildItems>
+										<InputField name="СверкаРазличияПриоритетовIdЗаявление" id="265">
+											<DataPath>СверкаРазличияПриоритетов.IdЗаявление</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаРазличияПриоритетовIdЗаявлениеКонтекстноеМеню" id="266"/>
+											<ExtendedTooltip name="СверкаРазличияПриоритетовIdЗаявлениеРасширеннаяПодсказка" id="267"/>
+										</InputField>
+										<InputField name="СверкаРазличияПриоритетовIdКонкурснаяГруппаЗаявления" id="268">
+											<DataPath>СверкаРазличияПриоритетов.IdКонкурснаяГруппаЗаявления</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаРазличияПриоритетовIdКонкурснаяГруппаЗаявленияКонтекстноеМеню" id="269"/>
+											<ExtendedTooltip name="СверкаРазличияПриоритетовIdКонкурснаяГруппаЗаявленияРасширеннаяПодсказка" id="270"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<InputField name="СверкаРазличияПриоритетовЗаявление" id="271">
+									<DataPath>СверкаРазличияПриоритетов.Заявление</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаРазличияПриоритетовЗаявлениеКонтекстноеМеню" id="272"/>
+									<ExtendedTooltip name="СверкаРазличияПриоритетовЗаявлениеРасширеннаяПодсказка" id="273"/>
+								</InputField>
+								<InputField name="СверкаРазличияПриоритетовПриоритет_ПК" id="274">
+									<DataPath>СверкаРазличияПриоритетов.Приоритет_ПК</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаРазличияПриоритетовПриоритет_ПККонтекстноеМеню" id="275"/>
+									<ExtendedTooltip name="СверкаРазличияПриоритетовПриоритет_ПКРасширеннаяПодсказка" id="276"/>
+								</InputField>
+								<InputField name="СверкаРазличияПриоритетовПриоритет_ЕПГУ" id="277">
+									<DataPath>СверкаРазличияПриоритетов.Приоритет_ЕПГУ</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаРазличияПриоритетовПриоритет_ЕПГУКонтекстноеМеню" id="278"/>
+									<ExtendedTooltip name="СверкаРазличияПриоритетовПриоритет_ЕПГУРасширеннаяПодсказка" id="279"/>
+								</InputField>
+								<InputField name="СверкаРазличияПриоритетовКонкурснаяГруппа" id="337">
+									<DataPath>СверкаРазличияПриоритетов.КонкурснаяГруппа</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаРазличияПриоритетовКонкурснаяГруппаКонтекстноеМеню" id="338"/>
+									<ExtendedTooltip name="СверкаРазличияПриоритетовКонкурснаяГруппаРасширеннаяПодсказка" id="339"/>
+								</InputField>
+								<InputField name="СверкаРазличияПриоритетовАбитуриент" id="340">
+									<DataPath>СверкаРазличияПриоритетов.Абитуриент</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаРазличияПриоритетовАбитуриентКонтекстноеМеню" id="341"/>
+									<ExtendedTooltip name="СверкаРазличияПриоритетовАбитуриентРасширеннаяПодсказка" id="342"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаСверкаСтатусов" id="293">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сверка статусов</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница сверка статусов</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаСверкаСтатусовРасширеннаяПодсказка" id="294"/>
+					<ChildItems>
+						<Table name="СверкаСтатусовЗаявлений" id="295">
+							<Representation>List</Representation>
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<DataPath>СверкаСтатусовЗаявлений</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СверкаСтатусовЗаявленийКонтекстноеМеню" id="296"/>
+							<AutoCommandBar name="СверкаСтатусовЗаявленийКоманднаяПанель" id="297">
+								<ChildItems>
+									<Button name="СверкаСтатусовЗаявленийСверкаСтатусовЗаявлений_ЗаполнитьСписок" id="351">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СверкаСтатусовЗаявлений_ЗаполнитьСписок</CommandName>
+										<ExtendedTooltip name="СверкаСтатусовЗаявленийСверкаСтатусовЗаявлений_ЗаполнитьСписокРасширеннаяПодсказка" id="352"/>
+									</Button>
+									<ButtonGroup name="СверкаСтатусовЗаявленийГруппа2" id="349">
+										<ExtendedTooltip name="СверкаСтатусовЗаявленийГруппа2РасширеннаяПодсказка" id="350"/>
+										<ChildItems>
+											<Button name="СверкаСтатусовЗаявленийВыделитьВсе" id="345">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ВыделитьВсе</CommandName>
+												<ExtendedTooltip name="СверкаСтатусовЗаявленийВыделитьВсеРасширеннаяПодсказка" id="346"/>
+											</Button>
+											<Button name="СверкаСтатусовЗаявленийСнятьВыделение" id="347">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.СнятьВыделение</CommandName>
+												<ExtendedTooltip name="СверкаСтатусовЗаявленийСнятьВыделениеРасширеннаяПодсказка" id="348"/>
+											</Button>
+										</ChildItems>
+									</ButtonGroup>
+									<Button name="СверкаСтатусовЗаявленийСверкаСтатусовЗаявлений_ЗаписатьИнформаицюИзЕПГУ" id="353">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СверкаСтатусовЗаявлений_ЗаписатьИнформаицюИзЕПГУ</CommandName>
+										<ExtendedTooltip name="СверкаСтатусовЗаявленийСверкаСтатусовЗаявлений_ЗаписатьИнформаицюИзЕПГУРасширеннаяПодсказка" id="354"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СверкаСтатусовЗаявленийРасширеннаяПодсказка" id="298"/>
+							<SearchStringAddition name="СверкаСтатусовЗаявленийСтрокаПоиска" id="299">
+								<AdditionSource>
+									<Item>СверкаСтатусовЗаявлений</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаСтатусовЗаявленийСтрокаПоискаКонтекстноеМеню" id="300"/>
+								<ExtendedTooltip name="СверкаСтатусовЗаявленийСтрокаПоискаРасширеннаяПодсказка" id="301"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СверкаСтатусовЗаявленийСостояниеПросмотра" id="302">
+								<AdditionSource>
+									<Item>СверкаСтатусовЗаявлений</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаСтатусовЗаявленийСостояниеПросмотраКонтекстноеМеню" id="303"/>
+								<ExtendedTooltip name="СверкаСтатусовЗаявленийСостояниеПросмотраРасширеннаяПодсказка" id="304"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СверкаСтатусовЗаявленийУправлениеПоиском" id="305">
+								<AdditionSource>
+									<Item>СверкаСтатусовЗаявлений</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаСтатусовЗаявленийУправлениеПоискомКонтекстноеМеню" id="306"/>
+								<ExtendedTooltip name="СверкаСтатусовЗаявленийУправлениеПоискомРасширеннаяПодсказка" id="307"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<CheckBoxField name="СверкаСтатусовЗаявленийВыделено" id="332">
+									<DataPath>СверкаСтатусовЗаявлений.Выделено</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СверкаСтатусовЗаявленийВыделеноКонтекстноеМеню" id="333"/>
+									<ExtendedTooltip name="СверкаСтатусовЗаявленийВыделеноРасширеннаяПодсказка" id="334"/>
+								</CheckBoxField>
+								<ColumnGroup name="СверкаСтатусовЗаявленийГруппа1" id="343">
+									<ExtendedTooltip name="СверкаСтатусовЗаявленийГруппа1РасширеннаяПодсказка" id="344"/>
+									<ChildItems>
+										<InputField name="СверкаСтатусовЗаявленийIdЗаявление" id="308">
+											<DataPath>СверкаСтатусовЗаявлений.IdЗаявление</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаСтатусовЗаявленийIdЗаявлениеКонтекстноеМеню" id="309"/>
+											<ExtendedTooltip name="СверкаСтатусовЗаявленийIdЗаявлениеРасширеннаяПодсказка" id="310"/>
+										</InputField>
+										<InputField name="СверкаСтатусовЗаявленийIdКонкурснаяГруппаЗаявления" id="311">
+											<DataPath>СверкаСтатусовЗаявлений.IdКонкурснаяГруппаЗаявления</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаСтатусовЗаявленийIdКонкурснаяГруппаЗаявленияКонтекстноеМеню" id="312"/>
+											<ExtendedTooltip name="СверкаСтатусовЗаявленийIdКонкурснаяГруппаЗаявленияРасширеннаяПодсказка" id="313"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<InputField name="СверкаСтатусовЗаявленийЗаявление" id="314">
+									<DataPath>СверкаСтатусовЗаявлений.Заявление</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаСтатусовЗаявленийЗаявлениеКонтекстноеМеню" id="315"/>
+									<ExtendedTooltip name="СверкаСтатусовЗаявленийЗаявлениеРасширеннаяПодсказка" id="316"/>
+								</InputField>
+								<ColumnGroup name="СверкаСтатусовЗаявленийГруппа4" id="363">
+									<ExtendedTooltip name="СверкаСтатусовЗаявленийГруппа4РасширеннаяПодсказка" id="364"/>
+									<ChildItems>
+										<InputField name="СверкаСтатусовЗаявленийСтатус_ПК" id="317">
+											<DataPath>СверкаСтатусовЗаявлений.Статус_ПК</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаСтатусовЗаявленийСтатус_ПККонтекстноеМеню" id="318"/>
+											<ExtendedTooltip name="СверкаСтатусовЗаявленийСтатус_ПКРасширеннаяПодсказка" id="319"/>
+										</InputField>
+										<InputField name="СверкаСтатусовЗаявленийСтатус_ЕПГУ" id="320">
+											<DataPath>СверкаСтатусовЗаявлений.Статус_ЕПГУ</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаСтатусовЗаявленийСтатус_ЕПГУКонтекстноеМеню" id="321"/>
+											<ExtendedTooltip name="СверкаСтатусовЗаявленийСтатус_ЕПГУРасширеннаяПодсказка" id="322"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<CheckBoxField name="СверкаСтатусовЗаявленийСтатусПодтвержден" id="329">
+									<DataPath>СверкаСтатусовЗаявлений.СтатусПодтвержден</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СверкаСтатусовЗаявленийСтатусПодтвержденКонтекстноеМеню" id="330"/>
+									<ExtendedTooltip name="СверкаСтатусовЗаявленийСтатусПодтвержденРасширеннаяПодсказка" id="331"/>
+								</CheckBoxField>
+								<ColumnGroup name="СверкаСтатусовЗаявленийГруппа3" id="361">
+									<ExtendedTooltip name="СверкаСтатусовЗаявленийГруппа3РасширеннаяПодсказка" id="362"/>
+									<ChildItems>
+										<CheckBoxField name="СверкаСтатусовЗаявленийАктуальность_ПК" id="355">
+											<DataPath>СверкаСтатусовЗаявлений.Актуальность_ПК</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаСтатусовЗаявленийАктуальность_ПККонтекстноеМеню" id="356"/>
+											<ExtendedTooltip name="СверкаСтатусовЗаявленийАктуальность_ПКРасширеннаяПодсказка" id="357"/>
+										</CheckBoxField>
+										<CheckBoxField name="СверкаСтатусовЗаявленийАктуальность_ЕПГУ" id="358">
+											<DataPath>СверкаСтатусовЗаявлений.Актуальность_ЕПГУ</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаСтатусовЗаявленийАктуальность_ЕПГУКонтекстноеМеню" id="359"/>
+											<ExtendedTooltip name="СверкаСтатусовЗаявленийАктуальность_ЕПГУРасширеннаяПодсказка" id="360"/>
+										</CheckBoxField>
+									</ChildItems>
+								</ColumnGroup>
+								<InputField name="СверкаСтатусовЗаявленийАбитуриент" id="326">
+									<DataPath>СверкаСтатусовЗаявлений.Абитуриент</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаСтатусовЗаявленийАбитуриентКонтекстноеМеню" id="327"/>
+									<ExtendedTooltip name="СверкаСтатусовЗаявленийАбитуриентРасширеннаяПодсказка" id="328"/>
+								</InputField>
+								<InputField name="СверкаСтатусовЗаявленийКонкурснаяГруппа" id="323">
+									<DataPath>СверкаСтатусовЗаявлений.КонкурснаяГруппа</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаСтатусовЗаявленийКонкурснаяГруппаКонтекстноеМеню" id="324"/>
+									<ExtendedTooltip name="СверкаСтатусовЗаявленийКонкурснаяГруппаРасширеннаяПодсказка" id="325"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаСверкаСогласий" id="365">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сверка согласий</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница сверка согласий</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СтраницаСверкаСогласийРасширеннаяПодсказка" id="366"/>
+					<ChildItems>
+						<Table name="СверкаСогласий" id="367">
+							<Representation>List</Representation>
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<DataPath>СверкаСогласий</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СверкаСогласийКонтекстноеМеню" id="368"/>
+							<AutoCommandBar name="СверкаСогласийКоманднаяПанель" id="369">
+								<ChildItems>
+									<Button name="СверкаСогласийСверкаСогласий_ЗаполнитьСписок" id="403">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СверкаСогласий_ЗаполнитьСписок</CommandName>
+										<ExtendedTooltip name="СверкаСогласийСверкаСогласий_ЗаполнитьСписокРасширеннаяПодсказка" id="404"/>
+									</Button>
+									<ButtonGroup name="СверкаСогласийГруппа2" id="411">
+										<ExtendedTooltip name="СверкаСогласийГруппа2РасширеннаяПодсказка" id="412"/>
+										<ChildItems>
+											<Button name="СверкаСогласийВыделитьВсе" id="407">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ВыделитьВсе</CommandName>
+												<ExtendedTooltip name="СверкаСогласийВыделитьВсеРасширеннаяПодсказка" id="408"/>
+											</Button>
+											<Button name="СверкаСогласийСнятьВыделение" id="409">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.СнятьВыделение</CommandName>
+												<ExtendedTooltip name="СверкаСогласийСнятьВыделениеРасширеннаяПодсказка" id="410"/>
+											</Button>
+										</ChildItems>
+									</ButtonGroup>
+									<Button name="СверкаСогласийСверкаСогласий_ЗаписатьИнформациюИзЕПГУ" id="430">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СверкаСогласий_ЗаписатьИнформациюИзЕПГУ</CommandName>
+										<ExtendedTooltip name="СверкаСогласийСверкаСогласий_ЗаписатьИнформациюИзЕПГУРасширеннаяПодсказка" id="431"/>
+									</Button>
+									<Button name="СверкаСогласийСформироватьПакеты_Согласий" id="460">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.СформироватьПакеты_Согласий</CommandName>
+										<ExtendedTooltip name="СверкаСогласийСформироватьПакеты_СогласийРасширеннаяПодсказка" id="461"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СверкаСогласийРасширеннаяПодсказка" id="370"/>
+							<SearchStringAddition name="СверкаСогласийСтрокаПоиска" id="371">
+								<AdditionSource>
+									<Item>СверкаСогласий</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаСогласийСтрокаПоискаКонтекстноеМеню" id="372"/>
+								<ExtendedTooltip name="СверкаСогласийСтрокаПоискаРасширеннаяПодсказка" id="373"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СверкаСогласийСостояниеПросмотра" id="374">
+								<AdditionSource>
+									<Item>СверкаСогласий</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаСогласийСостояниеПросмотраКонтекстноеМеню" id="375"/>
+								<ExtendedTooltip name="СверкаСогласийСостояниеПросмотраРасширеннаяПодсказка" id="376"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СверкаСогласийУправлениеПоиском" id="377">
+								<AdditionSource>
+									<Item>СверкаСогласий</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СверкаСогласийУправлениеПоискомКонтекстноеМеню" id="378"/>
+								<ExtendedTooltip name="СверкаСогласийУправлениеПоискомРасширеннаяПодсказка" id="379"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<CheckBoxField name="СверкаСогласийВыделено" id="395">
+									<DataPath>СверкаСогласий.Выделено</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<EditMode>EnterOnInput</EditMode>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СверкаСогласийВыделеноКонтекстноеМеню" id="396"/>
+									<ExtendedTooltip name="СверкаСогласийВыделеноРасширеннаяПодсказка" id="397"/>
+								</CheckBoxField>
+								<ColumnGroup name="СверкаСогласийГруппа5" id="462">
+									<Width>3</Width>
+									<ExtendedTooltip name="СверкаСогласийГруппа5РасширеннаяПодсказка" id="463"/>
+									<ChildItems>
+										<InputField name="СверкаСогласийУникальныйКодПоступающего" id="464">
+											<DataPath>СверкаСогласий.УникальныйКодПоступающего</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаСогласийУникальныйКодПоступающегоКонтекстноеМеню" id="465"/>
+											<ExtendedTooltip name="СверкаСогласийУникальныйКодПоступающегоРасширеннаяПодсказка" id="466"/>
+										</InputField>
+										<InputField name="СверкаСогласийIdEntrant" id="467">
+											<DataPath>СверкаСогласий.IdEntrant</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаСогласийIdEntrantКонтекстноеМеню" id="468"/>
+											<ExtendedTooltip name="СверкаСогласийIdEntrantРасширеннаяПодсказка" id="469"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<InputField name="СверкаСогласийАбитуриент" id="386">
+									<DataPath>СверкаСогласий.Абитуриент</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаСогласийАбитуриентКонтекстноеМеню" id="387"/>
+									<ExtendedTooltip name="СверкаСогласийАбитуриентРасширеннаяПодсказка" id="388"/>
+								</InputField>
+								<InputField name="СверкаСогласийУровеньОбразования" id="392">
+									<DataPath>СверкаСогласий.УровеньОбразования</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="СверкаСогласийУровеньОбразованияКонтекстноеМеню" id="393"/>
+									<ExtendedTooltip name="СверкаСогласийУровеньОбразованияРасширеннаяПодсказка" id="394"/>
+								</InputField>
+								<ColumnGroup name="СверкаСогласийГруппа1" id="398">
+									<ExtendedTooltip name="СверкаСогласийГруппа1РасширеннаяПодсказка" id="399"/>
+									<ChildItems>
+										<InputField name="СверкаСогласийВидОригинала_ЕПГУ" id="413">
+											<DataPath>СверкаСогласий.ВидСогласия_ЕПГУ</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаСогласийВидОригинала_ЕПГУКонтекстноеМеню" id="414"/>
+											<ExtendedTooltip name="СверкаСогласийВидОригинала_ЕПГУРасширеннаяПодсказка" id="415"/>
+										</InputField>
+										<InputField name="СверкаСогласийВидОригинала_ПК" id="416">
+											<DataPath>СверкаСогласий.ВидСогласия_ПК</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+											<ContextMenu name="СверкаСогласийВидОригинала_ПККонтекстноеМеню" id="417"/>
+											<ExtendedTooltip name="СверкаСогласийВидОригинала_ПКРасширеннаяПодсказка" id="418"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="СверкаСогласийГруппа3" id="444">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сверка согласий группа3</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сверка согласий группа3</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="СверкаСогласийГруппа3РасширеннаяПодсказка" id="445"/>
+									<ChildItems>
+										<CheckBoxField name="СверкаСогласийЕстьВЕПГУ" id="448">
+											<DataPath>СверкаСогласий.ЕстьВЕПГУ</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаСогласийЕстьВЕПГУКонтекстноеМеню" id="449"/>
+											<ExtendedTooltip name="СверкаСогласийЕстьВЕПГУРасширеннаяПодсказка" id="450"/>
+										</CheckBoxField>
+										<CheckBoxField name="СверкаСогласийЕстьВПК" id="451">
+											<DataPath>СверкаСогласий.ЕстьВПК</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаСогласийЕстьВПККонтекстноеМеню" id="452"/>
+											<ExtendedTooltip name="СверкаСогласийЕстьВПКРасширеннаяПодсказка" id="453"/>
+										</CheckBoxField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="СверкаСогласийГруппа4" id="446">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сверка согласий группа4</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сверка согласий группа4</v8:content>
+										</v8:item>
+									</ToolTip>
+									<ExtendedTooltip name="СверкаСогласийГруппа4РасширеннаяПодсказка" id="447"/>
+									<ChildItems>
+										<CheckBoxField name="СверкаСогласийРазныйВидСогласий" id="454">
+											<DataPath>СверкаСогласий.РазныйВидСогласий</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаСогласийРазныйВидСогласийКонтекстноеМеню" id="455"/>
+											<ExtendedTooltip name="СверкаСогласийРазныйВидСогласийРасширеннаяПодсказка" id="456"/>
+										</CheckBoxField>
+										<CheckBoxField name="СверкаСогласийБумажногоНетВЕПГУ" id="457">
+											<DataPath>СверкаСогласий.БумажногоНетВЕПГУ</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СверкаСогласийБумажногоНетВЕПГУКонтекстноеМеню" id="458"/>
+											<ExtendedTooltip name="СверкаСогласийБумажногоНетВЕПГУРасширеннаяПодсказка" id="459"/>
+										</CheckBoxField>
+									</ChildItems>
+								</ColumnGroup>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ССПВО_ЧтениеВсехЗаявлений</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ПутьКФайлу" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Путь к файлу</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<SavedData>true</SavedData>
+			<Save>
+				<Field>ПутьКФайлу</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="РасширениеФайла" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расширение файла</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>5</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресВХ" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес ВХ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДобавитьКСуществующим" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Это обновление данных</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СверкаНайденныхОбъектов" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка найденных объектов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="IdЗаявление" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID Заявление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="IdКонкурснаяГруппаЗаявления" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID Конкурсная группа заявления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Заявление" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заявление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.Заявление</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЕдиноеЗаявление" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Единое заявление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ЕдиноеЗаявлениеАбитуриента</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Абитуриент" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Абитуриент</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Конкурс" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Конкурс</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КонкурсныеГруппы</v8:Type>
+					</Type>
+				</Column>
+				<Column name="IdПрофиль" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID Профиль</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЕстьВПакете_Заявление" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Есть в пакете (Единое заявление)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ПакетСОшибкой_Заявление" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Пакет с ошибкой (Единое заявление)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЕстьВПакете_КонкурснаяГруппаЗаявления" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Есть в пакете (Заявление)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ПакетСОшибкой_КонкурснаяГруппаЗаявления" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Пакет с ошибкой (Заявление)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЕстьВПакете_Профиль" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Есть в пакете (Абитуриент)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ПакетСОшибкой_Профиль" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Пакет с ошибкой (Абитуриент)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НайденноеЗаявление" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Найденное заявление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.Заявление</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Выделено" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выделено</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СверкаРазличияПриоритетов" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка различия приоритетов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="IdЗаявление" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID Заявление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="IdКонкурснаяГруппаЗаявления" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID Конкурсная группа заявления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Заявление" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заявление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.Заявление</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Приоритет_ПК" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приоритет (ПК)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>3</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Приоритет_ЕПГУ" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приоритет (ЕПГУ)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>5</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Выделено" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выделено</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КонкурснаяГруппа" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Конкурсная группа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КонкурсныеГруппы</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Абитуриент" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Абитуриент</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СверкаСтатусовЗаявлений" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка статусов заявлений</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="IdЗаявление" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID Заявление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="IdКонкурснаяГруппаЗаявления" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID Конкурсная группа заявления</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Заявление" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заявление</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.Заявление</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Статус_ПК" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус (ПК)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ССПВО_СтатусыКонкурсныхГруппЗаявлений</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Статус_ЕПГУ" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус (ЕПГУ)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ССПВО_СтатусыКонкурсныхГруппЗаявлений</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КонкурснаяГруппа" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Конкурсная группа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.КонкурсныеГруппы</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Абитуриент" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Абитуриент</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+				<Column name="СтатусПодтвержден" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус подтвержден</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Выделено" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выделено</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Актуальность_ПК" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Актуальность (ПК)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Актуальность_ЕПГУ" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Актуальность (ЕПГУ)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СверкаСогласий" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка согласий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Абитуриент" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Абитуриент</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+					</Type>
+				</Column>
+				<Column name="УровеньОбразования" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Уровень образования</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.УровеньОбразования</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Выделено" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выделено</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВидСогласия_ЕПГУ" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид согласия (ЕПГУ)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ВидОригинала</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ВидСогласия_ПК" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид согласия (ПК)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ВидОригинала</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЕстьВЕПГУ" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Есть в ЕПГУ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЕстьВПК" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Есть в ПК</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="РазныйВидСогласий" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Разный вид согласий</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="БумажногоНетВЕПГУ" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Бумажного нет в ЕПГУ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="IdEntrant" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID Entrant</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>36</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="УникальныйКодПоступающего" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Уникальный код</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>36</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТекущаяПК" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текущая ПК</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ПриемныеКампании</v8:Type>
+			</Type>
+		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СверкаНайденныхОбъектовЗаявление</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СверкаНайденныхОбъектов.Заявление</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Документ.Заявление.ПустаяСсылка</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFC7CE</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#9C0006</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СверкаНайденныхОбъектовЕдиноеЗаявление</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СверкаНайденныхОбъектов.ЕдиноеЗаявление</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Документ.ЕдиноеЗаявлениеАбитуриента.ПустаяСсылка</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFC7CE</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#9C0006</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СверкаНайденныхОбъектовАбитуриент</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СверкаНайденныхОбъектов.Абитуриент</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.ФизическиеЛица.ПустаяСсылка</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFC7CE</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#9C0006</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>СверкаНайденныхОбъектовКонкурс</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">СверкаНайденныхОбъектов.Конкурс</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.КонкурсныеГруппы.ПустаяСсылка</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветФона</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFC7CE</dcscor:value>
+					</dcscor:item>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ЦветТекста</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#9C0006</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
+	</Attributes>
+	<Commands>
+		<Command name="Прочитать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прочитать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прочитать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Прочитать</Action>
+		</Command>
+		<Command name="ПерепроверитьСоответствия" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить связь объектов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перепроверить соответствия</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПерепроверитьСоответствия</Action>
+		</Command>
+		<Command name="СверкаНайденныхОбъектов_ЗаполнитьСписок" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить список</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка найденных объектов заполнить список</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаНайденныхОбъектов_ЗаполнитьСписок</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="СверкаРазличияПриоритетов_ЗаполнитьСписок" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить список</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка различия приоритетов заполнить список</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаРазличияПриоритетов_ЗаполнитьСписок</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="СверкаРазличияПриоритетов_ЗаписатьИнформациюИзЕПГУ" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать информацию из ЕПГУ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка различия приоритетов записать информацию из ЕПГУ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Write</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаРазличияПриоритетов_ЗаписатьИнформациюИзЕПГУ</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="ВыделитьВсе" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выделить все</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выделить все</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыделитьВсе</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="СнятьВыделение" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять выделение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять выделение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СнятьВыделение</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="СверкаСтатусовЗаявлений_ЗаполнитьСписок" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить список</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка статусов заявлений заполнить список</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаСтатусовЗаявлений_ЗаполнитьСписок</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="СверкаСтатусовЗаявлений_ЗаписатьИнформаицюИзЕПГУ" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать информацию из ЕПГУ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка статусов заявлений записать информаицю из ЕПГУ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Write</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаСтатусовЗаявлений_ЗаписатьИнформаицюИзЕПГУ</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="СверкаСогласий_ЗаполнитьСписок" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить список</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка согласий заполнить список</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Refresh</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаСогласий_ЗаполнитьСписок</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="СверкаСогласий_ЗаписатьИнформациюИзЕПГУ" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать информацию из ЕПГУ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка согласий записать информацию из ЕПГУ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Write</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаСогласий_ЗаписатьИнформациюИзЕПГУ</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="СверкаНайденныхОбъектов_ЗаписатьIDДляНайденногоЗаявления" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать ID для найденного заявления</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сверка найденных объектов записать IDДля найденного заявления</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.Write</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СверкаНайденныхОбъектов_ЗаписатьIDДляНайденногоЗаявления</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+		<Command name="СформироватьПакеты_Согласий" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать пакеты (Согласий)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать пакеты согласий</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CreateListItem</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СформироватьПакеты_Согласий</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
+	</Commands>
+</Form>

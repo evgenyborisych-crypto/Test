@@ -1,0 +1,259 @@
+﻿<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://localhost/wsspravinfo">
+	<objectType name="ФиксированныйЭлемент">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUID" type="xs:string"/>
+	</objectType>
+	<objectType name="Язык">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDЯзыка" type="xs:string"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="УдаленПолностью" type="xs:boolean"/>
+	</objectType>
+	<objectType name="Специальность">
+		<property name="Наименование" type="xs:string"/>
+		<property name="КодСпециальности" type="xs:string"/>
+		<property name="GUIDСпециальности" type="xs:string"/>
+	</objectType>
+	<objectType name="Дисциплина">
+		<property name="Наименование" type="xs:string"/>
+		<property name="НаименованиеДляДиплома" type="xs:string"/>
+		<property name="GUIDДисциплины" type="xs:string"/>
+	</objectType>
+	<objectType name="УчебнаяГруппа">
+		<property name="Наименование" type="xs:string"/>
+		<property name="НаименованиеДляПечати" type="xs:string"/>
+		<property name="GUIDУчебнойГруппы" type="xs:string"/>
+	</objectType>
+	<objectType name="Студент">
+		<property name="Фамилия" type="xs:string"/>
+		<property name="Имя" type="xs:string"/>
+		<property name="Отчество" type="xs:string"/>
+		<property name="Пол" type="xs:string"/>
+		<property name="GUIDСтудента" type="xs:string"/>
+		<property name="ДатаРождения" type="xs:date" nillable="true"/>
+		<property name="GUIDАУП" type="xs:string"/>
+	</objectType>
+	<objectType name="ФакультетСтудента">
+		<property name="Наименование" type="xs:string"/>
+		<property name="НаименованиеПолное" type="xs:string"/>
+		<property name="GUIDФакультетаСтудента" type="xs:string"/>
+	</objectType>
+	<objectType name="СпециальностьСтудента">
+		<property name="Наименование" type="xs:string"/>
+		<property name="КодСпециальности" type="xs:string"/>
+		<property name="GUIDСпециальностиСтудента" type="xs:string"/>
+	</objectType>
+	<objectType name="СпециализацияСтудента">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDСпециализацииСтудента" type="xs:string"/>
+	</objectType>
+	<objectType name="ПрограммаОбученияСтудента">
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="ФормаОбученияСтудента">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDФормыОбученияСтудента" type="xs:string"/>
+	</objectType>
+	<objectType name="ГруппаВыходногоДняСтудента">
+		<property name="Значение" type="xs:boolean"/>
+	</objectType>
+	<objectType name="ВидФинансированияСтудента">
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="УровеньОбразованияСтудента">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDУровняОбразованияСтудента" type="xs:string"/>
+	</objectType>
+	<objectType name="ГодНабораСтудента">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDГодаНабораСтудента" type="xs:string"/>
+	</objectType>
+	<objectType name="НомерКурсаСтудента">
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="НомерЗачетнойКнижкиСтудента">
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="Факультет">
+		<property name="Наименование" type="xs:string"/>
+		<property name="НаименованиеПолное" type="xs:string"/>
+		<property name="GUIDФакультета" type="xs:string"/>
+	</objectType>
+	<objectType name="Кафедра">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDКафедры" type="xs:string"/>
+	</objectType>
+	<objectType name="Преподаватель">
+		<property name="Фамилия" type="xs:string"/>
+		<property name="Имя" type="xs:string"/>
+		<property name="Отчество" type="xs:string"/>
+		<property name="Пол" type="xs:string"/>
+		<property name="GUIDПреподавателя" type="xs:string"/>
+	</objectType>
+	<objectType name="ОбразованиеПреподавателя">
+		<property name="Наименование" type="xs:string"/>
+		<property name="НаименованиеПолное" type="xs:string"/>
+		<property name="GUIDОбразованияПреподавателя" type="xs:string"/>
+	</objectType>
+	<objectType name="КафедраПреподавателя">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDКафедрыПреподавателя" type="xs:string"/>
+	</objectType>
+	<objectType name="ДолжностьПреподавателя">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDДолжностиПреподавателя" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаСпискаСпециальностей">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Специальность" type="d3p1:Специальность"/>
+	</objectType>
+	<objectType name="СписокСпециальностей">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаСпискаСпециальностей" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаСпискаДисциплин">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Дисциплина" type="d3p1:Дисциплина"/>
+	</objectType>
+	<objectType name="СписокДисциплин">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаСпискаДисциплин" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаСпискаУчебныхГрупп">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="УчебнаяГруппа" type="d3p1:УчебнаяГруппа"/>
+	</objectType>
+	<objectType name="СписокУчебныхГрупп">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаСпискаУчебныхГрупп" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыСтудентов">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Студент" type="d3p1:Студент"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ФакультетСтудента" type="d3p1:ФакультетСтудента"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="СпециальностьСтудента" type="d3p1:СпециальностьСтудента"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="СпециализацияСтудента" type="d3p1:СпециализацияСтудента"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ПрограммаОбученияСтудента" type="d3p1:ПрограммаОбученияСтудента"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ФормаОбученияСтудента" type="d3p1:ФормаОбученияСтудента"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ГруппаВыходногоДняСтудента" type="d3p1:ГруппаВыходногоДняСтудента"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ВидФинансированияСтудента" type="d3p1:ВидФинансированияСтудента"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="УровеньОбразованияСтудента" type="d3p1:УровеньОбразованияСтудента"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ГодНабораСтудента" type="d3p1:ГодНабораСтудента"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="НомерКурсаСтудента" type="d3p1:НомерКурсаСтудента"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="НомерЗачетнойКнижкиСтудента" type="d3p1:НомерЗачетнойКнижкиСтудента"/>
+	</objectType>
+	<objectType name="ТаблицаСтудентов">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаТаблицыСтудентов" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаСпискаКафедр">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Кафедра" type="d3p1:Кафедра"/>
+	</objectType>
+	<objectType name="СписокКафедр">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаСпискаКафедр" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаСпискаФакультетов">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Факультет" type="d3p1:Факультет"/>
+	</objectType>
+	<objectType name="СписокФакультетов">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаСпискаФакультетов" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтрокаСпискаПреподавателей">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Преподаватель" type="d3p1:Преподаватель"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ОбразованиеПреподавателя" type="d3p1:ОбразованиеПреподавателя"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="КафедраПреподавателя" type="d3p1:КафедраПреподавателя"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ДолжностьПреподавателя" type="d3p1:ДолжностьПреподавателя"/>
+	</objectType>
+	<objectType name="СписокПреподавателей">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаСпискаПреподавателей" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтудентДляСвязи">
+		<property name="Фамилия" type="xs:string"/>
+		<property name="Имя" type="xs:string"/>
+		<property name="Отчество" type="xs:string"/>
+		<property name="GUIDСтудентаДляСвязи" type="xs:string"/>
+	</objectType>
+	<objectType name="ГруппаСтудентаДляСвязи">
+		<property name="Наименование" type="xs:string"/>
+		<property name="НаименованиеДляПечати" type="xs:string"/>
+		<property name="GUIDГруппыДляСвязи" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыСтудентовГрупп">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="СтудентДляСвязи" type="d3p1:СтудентДляСвязи"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ГруппаСтудентаДляСвязи" type="d3p1:ГруппаСтудентаДляСвязи"/>
+	</objectType>
+	<objectType name="ТаблицаСтудентовГрупп">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаТаблицыСтудентовГрупп" upperBound="-1"/>
+	</objectType>
+	<objectType name="ПреподавательДляСвязи">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDПреподавателяДляСвязи" type="xs:string"/>
+	</objectType>
+	<objectType name="ПрограммаОбученияДляСвязи">
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыПреподавателяПО">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ПреподавательДляСвязи" type="d3p1:ПреподавательДляСвязи"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ПрограммаОбученияДляСвязи" type="d3p1:ПрограммаОбученияДляСвязи"/>
+	</objectType>
+	<objectType name="ТаблицаПреподавателяПО">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаТаблицыПреподавателяПО" upperBound="-1"/>
+	</objectType>
+	<objectType name="ПреподавательДляСвязиФ">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDПреподавателяДляСвязиФ" type="xs:string"/>
+	</objectType>
+	<objectType name="ФакультетДляСвязиФ">
+		<property name="Наименование" type="xs:string"/>
+		<property name="НаименованиеПолное" type="xs:string"/>
+		<property name="GUIDФакультетаДляСвязиФ" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыПреподавателяФакультета">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ПреподавательДляСвязиФ" type="d3p1:ПреподавательДляСвязиФ"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ФакультетДляСвязиФ" type="d3p1:ФакультетДляСвязиФ"/>
+	</objectType>
+	<objectType name="ТаблицаПреподавателяФакультета">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаТаблицыПреподавателяФакультета" upperBound="-1"/>
+	</objectType>
+	<objectType name="КафедраДляСвязиК">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDКафедрыДляСвязиК" type="xs:string"/>
+	</objectType>
+	<objectType name="ФакультетДляСвязиК">
+		<property name="Наименование" type="xs:string"/>
+		<property name="НаименованиеПолное" type="xs:string"/>
+		<property name="GUIDФакультетаДляСвязиК" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаТаблицыКафедрыФакультета">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="КафедраДляСвязиК" type="d3p1:КафедраДляСвязиК"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ФакультетДляСвязиК" type="d3p1:ФакультетДляСвязиК"/>
+	</objectType>
+	<objectType name="ТаблицаКафедрыФакультета">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаТаблицыКафедрыФакультета" upperBound="-1"/>
+	</objectType>
+	<objectType name="ГодНабораДляСписка">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDГодаНабораДляСписка" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаСпискаГодовНабора">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="ГодНабораДляСписка" type="d3p1:ГодНабораДляСписка"/>
+	</objectType>
+	<objectType name="СписокГодовНабора">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаСпискаГодовНабора" upperBound="-1"/>
+	</objectType>
+	<objectType name="СтудентДляТекСем">
+		<property name="Наименование" type="xs:string"/>
+		<property name="GUIDСтудентаДляТекСем" type="xs:string"/>
+	</objectType>
+	<objectType name="СеместрДляТекСем">
+		<property name="Наименование" type="xs:string"/>
+	</objectType>
+	<objectType name="СтрокаСпискаСтудентовСеместров">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="СтудентДляТекСем" type="d3p1:СтудентДляТекСем"/>
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="СеместрДляТекСем" type="d3p1:СеместрДляТекСем"/>
+	</objectType>
+	<objectType name="СписокСтудентовСеместров">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:СтрокаСпискаСтудентовСеместров" upperBound="-1"/>
+	</objectType>
+	<objectType name="СписокЯзыковПреподавания">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="Состав" type="d3p1:Язык" upperBound="-1"/>
+	</objectType>
+	<objectType name="СписокСсылок">
+		<property name="Ссылки" type="xs:string" upperBound="-1"/>
+	</objectType>
+	<objectType name="ФиксированныйСписок">
+		<property xmlns:d3p1="http://localhost/wsspravinfo" name="СписокФиксированныхЭлементов" type="d3p1:ФиксированныйЭлемент" upperBound="-1"/>
+	</objectType>
+</package>

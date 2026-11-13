@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="ПапкаДляВыгрузкиДанных" id="3">
+			<DataPath>ПапкаДляВыгрузкиДанных</DataPath>
+			<ChoiceButton>true</ChoiceButton>
+			<ChooseType>false</ChooseType>
+			<TextEdit>false</TextEdit>
+			<ContextMenu name="ПапкаДляВыгрузкиДанныхКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="ПапкаДляВыгрузкиДанныхРасширеннаяПодсказка" id="5"/>
+			<Events>
+				<Event name="StartChoice">ПапкаДляВыгрузкиДанныхНачалоВыбора</Event>
+			</Events>
+		</InputField>
+		<LabelDecoration name="Декорация1" id="6">
+			<TextColor>#0000FF</TextColor>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Путь к этой папке Вам необходимо указать в QlikView на вкладке "Настройка параметров"</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="Декорация1КонтекстноеМеню" id="7"/>
+			<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="8"/>
+		</LabelDecoration>
+		<UsualGroup name="ГруппаРасписания" id="30">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расписания для выгрузки данных</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Расписания для выгрузки данных</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<ExtendedTooltip name="ГруппаРасписанияРасширеннаяПодсказка" id="31"/>
+			<ChildItems>
+				<Table name="ТЗРасписание" id="14">
+					<Representation>List</Representation>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<FileDragMode>AsFile</FileDragMode>
+					<DataPath>ТЗРасписание</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ТЗРасписаниеКонтекстноеМеню" id="15"/>
+					<AutoCommandBar name="ТЗРасписаниеКоманднаяПанель" id="16">
+						<ChildItems>
+							<Button name="ТЗРасписаниеЗаполнитьРасписания" id="32">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ЗаполнитьРасписания</CommandName>
+								<ExtendedTooltip name="ТЗРасписаниеЗаполнитьРасписанияРасширеннаяПодсказка" id="33"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ТЗРасписаниеРасширеннаяПодсказка" id="17"/>
+					<SearchStringAddition name="ТЗРасписаниеСтрокаПоиска" id="18">
+						<AdditionSource>
+							<Item>ТЗРасписание</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗРасписаниеСтрокаПоискаКонтекстноеМеню" id="19"/>
+						<ExtendedTooltip name="ТЗРасписаниеСтрокаПоискаРасширеннаяПодсказка" id="20"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ТЗРасписаниеСостояниеПросмотра" id="21">
+						<AdditionSource>
+							<Item>ТЗРасписание</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗРасписаниеСостояниеПросмотраКонтекстноеМеню" id="22"/>
+						<ExtendedTooltip name="ТЗРасписаниеСостояниеПросмотраРасширеннаяПодсказка" id="23"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ТЗРасписаниеУправлениеПоиском" id="24">
+						<AdditionSource>
+							<Item>ТЗРасписание</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ТЗРасписаниеУправлениеПоискомКонтекстноеМеню" id="25"/>
+						<ExtendedTooltip name="ТЗРасписаниеУправлениеПоискомРасширеннаяПодсказка" id="26"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="ТЗРасписаниеРасписание" id="27">
+							<DataPath>ТЗРасписание.Расписание</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТЗРасписаниеРасписаниеКонтекстноеМеню" id="28"/>
+							<ExtendedTooltip name="ТЗРасписаниеРасписаниеРасширеннаяПодсказка" id="29"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<Button name="ФормаВыгрузитьТаблицыРасписания" id="1">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.ВыгрузитьТаблицыРасписания</CommandName>
+			<ExtendedTooltip name="ФормаВыгрузитьТаблицыРасписанияРасширеннаяПодсказка" id="2"/>
+		</Button>
+		<Button name="СохранитьDemoПроектQlikView" id="9">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.СохранитьDemoПроектQlikView</CommandName>
+			<ExtendedTooltip name="СохранитьDemoПроектQlikViewРасширеннаяПодсказка" id="10"/>
+		</Button>
+		<InputField name="ОписаниеПроекта" id="11">
+			<DataPath>ОписаниеПроекта</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<TitleLocation>None</TitleLocation>
+			<Height>4</Height>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="ОписаниеПроектаКонтекстноеМеню" id="12"/>
+			<ExtendedTooltip name="ОписаниеПроектаРасширеннаяПодсказка" id="13"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="ПапкаДляВыгрузкиДанных" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Папка для выгрузки данных</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+			<Save>
+				<Field>ПапкаДляВыгрузкиДанных</Field>
+			</Save>
+		</Attribute>
+		<Attribute name="ОписаниеПроекта" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Описание проекта</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТЗРасписание" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ТЗРасписание</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Save>
+				<Field>ТЗРасписание</Field>
+			</Save>
+			<Columns>
+				<Column name="Расписание" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Расписание</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Расписание</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ВыгрузитьТаблицыРасписания" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить таблицы расписания</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить таблицы расписания</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ЗаполнитьФорму</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ВыгрузитьТаблицыРасписания</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СохранитьDemoПроектQlikView" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить demo проект QlikView</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить demo проект qlik view</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.SaveFile</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СохранитьDemoПроектQlikView</Action>
+			<Representation>TextPicture</Representation>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ЗаполнитьРасписания" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить расписания</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить расписания</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьРасписания</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

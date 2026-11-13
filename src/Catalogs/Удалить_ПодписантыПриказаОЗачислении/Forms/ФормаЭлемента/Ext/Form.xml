@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeWriteAtServer">ПередЗаписьюНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Подписант" id="4">
+			<DataPath>Объект.Подписант</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ПодписантКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="ПодписантРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="Роль" id="7">
+			<DataPath>Объект.Роль</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="РольКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="РольРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<PictureField name="Факсимиле" id="10">
+			<DataPath>Факсимиле</DataPath>
+			<PictureSize>Proportionally</PictureSize>
+			<ContextMenu name="ФаксимилеКонтекстноеМеню" id="11">
+				<ChildItems>
+					<Button name="ФаксимилеКонтекстноеМенюЗагрузитьФаксимиле" id="17">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ЗагрузитьФаксимиле</CommandName>
+						<ExtendedTooltip name="ФаксимилеКонтекстноеМенюЗагрузитьФаксимилеРасширеннаяПодсказка" id="18"/>
+					</Button>
+					<Button name="ФаксимилеКонтекстноеМенюОчиститьФаксимиле" id="15">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОчиститьФаксимиле</CommandName>
+						<ExtendedTooltip name="ФаксимилеКонтекстноеМенюОчиститьФаксимилеРасширеннаяПодсказка" id="16"/>
+					</Button>
+				</ChildItems>
+			</ContextMenu>
+			<ExtendedTooltip name="ФаксимилеРасширеннаяПодсказка" id="12"/>
+		</PictureField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.Удалить_ПодписантыПриказаОЗачислении</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="Факсимиле" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Факсимиле</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ФаксимилеИзменено" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Факсимиле изменено</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗагрузитьФаксимиле" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить факсимиле</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить факсимиле</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗагрузитьФаксимиле</Action>
+		</Command>
+		<Command name="ОчиститьФаксимиле" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить факсимиле</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить факсимиле</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОчиститьФаксимиле</Action>
+		</Command>
+	</Commands>
+</Form>

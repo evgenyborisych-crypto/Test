@@ -1,0 +1,218 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Номер" id="1">
+			<DataPath>Объект.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="25"/>
+		</InputField>
+		<InputField name="Дата" id="3">
+			<DataPath>Объект.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+			<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="26"/>
+		</InputField>
+		<InputField name="Филиал" id="19">
+			<DataPath>Объект.Филиал</DataPath>
+			<ContextMenu name="ФилиалКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="ФилиалРасширеннаяПодсказка" id="27"/>
+		</InputField>
+		<Table name="ВидыЗанятий" id="7">
+			<Representation>List</Representation>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Объект.ВидыЗанятий</DataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ВидыЗанятийКонтекстноеМеню" id="8"/>
+			<AutoCommandBar name="ВидыЗанятийКоманднаяПанель" id="9">
+				<ChildItems>
+					<Button name="ВидыЗанятийКомандаЗаполнить" id="16">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.КомандаЗаполнить</CommandName>
+						<ExtendedTooltip name="ВидыЗанятийКомандаЗаполнитьРасширеннаяПодсказка" id="28"/>
+					</Button>
+					<Button name="ВидыЗанятийОтметитьВсе" id="23">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОтметитьВсе</CommandName>
+						<ExtendedTooltip name="ВидыЗанятийОтметитьВсеРасширеннаяПодсказка" id="29"/>
+					</Button>
+					<Button name="ВидыЗанятийСнятьОтметкиСоВсех" id="24">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.СнятьОтметкиСоВсех</CommandName>
+						<ExtendedTooltip name="ВидыЗанятийСнятьОтметкиСоВсехРасширеннаяПодсказка" id="30"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
+			<ExtendedTooltip name="ВидыЗанятийРасширеннаяПодсказка" id="31"/>
+			<SearchStringAddition name="ВидыЗанятийСтрокаПоиска" id="32">
+				<AdditionSource>
+					<Item>ВидыЗанятий</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыЗанятийСтрокаПоискаКонтекстноеМеню" id="33"/>
+				<ExtendedTooltip name="ВидыЗанятийСтрокаПоискаРасширеннаяПодсказка" id="34"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ВидыЗанятийСостояниеПросмотра" id="35">
+				<AdditionSource>
+					<Item>ВидыЗанятий</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыЗанятийСостояниеПросмотраКонтекстноеМеню" id="36"/>
+				<ExtendedTooltip name="ВидыЗанятийСостояниеПросмотраРасширеннаяПодсказка" id="37"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ВидыЗанятийУправлениеПоиском" id="38">
+				<AdditionSource>
+					<Item>ВидыЗанятий</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ВидыЗанятийУправлениеПоискомКонтекстноеМеню" id="39"/>
+				<ExtendedTooltip name="ВидыЗанятийУправлениеПоискомРасширеннаяПодсказка" id="40"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeDeleteRow">ВидыЗанятийПередУдалением</Event>
+			</Events>
+			<ChildItems>
+				<LabelField name="ВидыЗанятийНомерСтроки" id="10">
+					<DataPath>Объект.ВидыЗанятий.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ВидыЗанятийНомерСтрокиКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="ВидыЗанятийНомерСтрокиРасширеннаяПодсказка" id="41"/>
+				</LabelField>
+				<InputField name="ВидыЗанятийВидЗанятий" id="12">
+					<DataPath>Объект.ВидыЗанятий.ВидЗанятий</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ВидыЗанятийВидЗанятийКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ВидыЗанятийВидЗанятийРасширеннаяПодсказка" id="42"/>
+					<Events>
+						<Event name="StartChoice">ВидыЗанятийВидЗанятийНачалоВыбора</Event>
+						<Event name="ChoiceProcessing">ВидыЗанятийВидЗанятийОбработкаВыбора</Event>
+					</Events>
+				</InputField>
+				<CheckBoxField name="ВидыЗанятийЯвляетсяИсточникомФактическойНагрузки" id="21">
+					<DataPath>Объект.ВидыЗанятий.ЯвляетсяИсточникомФактическойНагрузки</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ВидыЗанятийЯвляетсяИсточникомФактическойНагрузкиКонтекстноеМеню" id="22"/>
+					<ExtendedTooltip name="ВидыЗанятийЯвляетсяИсточникомФактическойНагрузкиРасширеннаяПодсказка" id="43"/>
+				</CheckBoxField>
+				<CheckBoxField name="ВидыЗанятийИспользуетсяВАвтоматчиескомСоставленииРасписания" id="48">
+					<DataPath>Объект.ВидыЗанятий.ИспользуетсяВАвтоматчиескомСоставленииРасписания</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ВидыЗанятийИспользуетсяВАвтоматчиескомСоставленииРасписанияКонтекстноеМеню" id="49"/>
+					<ExtendedTooltip name="ВидыЗанятийИспользуетсяВАвтоматчиескомСоставленииРасписанияРасширеннаяПодсказка" id="50"/>
+				</CheckBoxField>
+				<CheckBoxField name="ВидыЗанятийСоздаватьАВ" id="51">
+					<DataPath>Объект.ВидыЗанятий.СоздаватьАВ</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ВидыЗанятийСоздаватьАВКонтекстноеМеню" id="52"/>
+					<ExtendedTooltip name="ВидыЗанятийСоздаватьАВРасширеннаяПодсказка" id="53"/>
+				</CheckBoxField>
+				<CheckBoxField name="ВидыЗанятийСоздаватьВедомостиПосещаемости" id="54">
+					<DataPath>Объект.ВидыЗанятий.СоздаватьВедомостиПосещаемости</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ВидыЗанятийСоздаватьВедомостиПосещаемостиКонтекстноеМеню" id="55"/>
+					<ExtendedTooltip name="ВидыЗанятийСоздаватьВедомостиПосещаемостиРасширеннаяПодсказка" id="56"/>
+				</CheckBoxField>
+			</ChildItems>
+		</Table>
+		<InputField name="Ответственный" id="5">
+			<DataPath>Объект.Ответственный</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="ОтветственныйКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="44"/>
+		</InputField>
+		<InputField name="Комментарий" id="45">
+			<DataPath>Объект.Комментарий</DataPath>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="46"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="47"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.УстановкаВидовЗанятийРасписания</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="КомандаЗаполнить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КомандаЗаполнить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОтметитьВсе" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить все</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить все</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.CheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>ОтметитьВсе</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СнятьОтметкиСоВсех" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметки со всех</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметки со всех</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>СнятьОтметкиСоВсех</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

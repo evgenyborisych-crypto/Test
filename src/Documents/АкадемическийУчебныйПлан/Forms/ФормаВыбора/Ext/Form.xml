@@ -1,0 +1,683 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="КнопкаОтключитьОтбор" id="44">
+				<Type>CommandBarButton</Type>
+				<Representation>Picture</Representation>
+				<CommandName>Form.Command.ОтключитьОтбор</CommandName>
+				<Picture>
+					<xr:Ref>StdPicture.ClearFilter</xr:Ref>
+					<xr:LoadTransparent>true</xr:LoadTransparent>
+				</Picture>
+				<ExtendedTooltip name="КнопкаОтключитьОтборРасширеннаяПодсказка" id="45"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="Список" id="1">
+			<Representation>List</Representation>
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<ChoiceMode>true</ChoiceMode>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<InitialListView>Beginning</InitialListView>
+			<InitialTreeView>ExpandTopLevel</InitialTreeView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3">
+				<Autofill>false</Autofill>
+			</AutoCommandBar>
+			<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="46"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="47">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="48"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="49"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="50">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="51"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="52"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="53">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="54"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="55"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="Дата" id="4">
+					<DataPath>Список.Дата</DataPath>
+					<DefaultItem>true</DefaultItem>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="56"/>
+				</LabelField>
+				<LabelField name="Номер" id="6">
+					<DataPath>Список.Номер</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="57"/>
+				</LabelField>
+				<LabelField name="ВидУчебногоПланаФГОС3" id="36">
+					<DataPath>Список.ВидУчебногоПланаФГОС3</DataPath>
+					<ContextMenu name="ВидУчебногоПланаФГОС3КонтекстноеМеню" id="37"/>
+					<ExtendedTooltip name="ВидУчебногоПланаФГОС3РасширеннаяПодсказка" id="58"/>
+				</LabelField>
+				<LabelField name="СтандартАУП" id="34">
+					<DataPath>Список.СтандартАУП</DataPath>
+					<ContextMenu name="СтандартАУПКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="СтандартАУПРасширеннаяПодсказка" id="59"/>
+				</LabelField>
+				<LabelField name="ГодНабораПотока" id="16">
+					<DataPath>Список.ГодНабораПотока</DataPath>
+					<ContextMenu name="ГодНабораПотокаКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ГодНабораПотокаРасширеннаяПодсказка" id="60"/>
+				</LabelField>
+				<LabelField name="Факультет" id="8">
+					<DataPath>Список.Факультет</DataPath>
+					<ContextMenu name="ФакультетКонтекстноеМеню" id="9"/>
+					<ExtendedTooltip name="ФакультетРасширеннаяПодсказка" id="61"/>
+				</LabelField>
+				<LabelField name="ФормаОбучения" id="18">
+					<DataPath>Список.ФормаОбучения</DataPath>
+					<ContextMenu name="ФормаОбученияКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="ФормаОбученияРасширеннаяПодсказка" id="62"/>
+				</LabelField>
+				<CheckBoxField name="ГруппаВыходногоДня" id="20">
+					<DataPath>Список.ГруппаВыходногоДня</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ГВД</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ГруппаВыходногоДняКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ГруппаВыходногоДняРасширеннаяПодсказка" id="63"/>
+				</CheckBoxField>
+				<CheckBoxField name="ДОТ" id="75">
+					<DataPath>Список.ДОТ</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ДОТКонтекстноеМеню" id="76"/>
+					<ExtendedTooltip name="ДОТРасширеннаяПодсказка" id="77"/>
+				</CheckBoxField>
+				<LabelField name="Специальность" id="10">
+					<DataPath>Список.Специальность</DataPath>
+					<ContextMenu name="СпециальностьКонтекстноеМеню" id="11"/>
+					<ExtendedTooltip name="СпециальностьРасширеннаяПодсказка" id="64"/>
+				</LabelField>
+				<LabelField name="БазовоеОбразование" id="12">
+					<DataPath>Список.БазовоеОбразование</DataPath>
+					<ContextMenu name="БазовоеОбразованиеКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="БазовоеОбразованиеРасширеннаяПодсказка" id="65"/>
+				</LabelField>
+				<LabelField name="УровеньОбразования" id="14">
+					<DataPath>Список.УровеньОбразования</DataPath>
+					<ContextMenu name="УровеньОбразованияКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="УровеньОбразованияРасширеннаяПодсказка" id="66"/>
+				</LabelField>
+				<LabelField name="СрокОбучения" id="24">
+					<DataPath>Список.СрокОбучения</DataPath>
+					<ContextMenu name="СрокОбученияКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="СрокОбученияРасширеннаяПодсказка" id="67"/>
+				</LabelField>
+				<LabelField name="Ответственный" id="40">
+					<DataPath>Список.Ответственный</DataPath>
+					<ContextMenu name="ОтветственныйКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="ОтветственныйРасширеннаяПодсказка" id="68"/>
+				</LabelField>
+				<CheckBoxField name="Индивидуальный" id="22">
+					<DataPath>Список.Индивидуальный</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ИндивидуальныйКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ИндивидуальныйРасширеннаяПодсказка" id="69"/>
+				</CheckBoxField>
+				<LabelField name="ПрограммаОбучения" id="38">
+					<DataPath>Список.ПрограммаОбучения</DataPath>
+					<ContextMenu name="ПрограммаОбученияКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ПрограммаОбученияРасширеннаяПодсказка" id="70"/>
+				</LabelField>
+				<LabelField name="Квалификация" id="26">
+					<DataPath>Список.Квалификация</DataPath>
+					<ContextMenu name="КвалификацияКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="КвалификацияРасширеннаяПодсказка" id="71"/>
+				</LabelField>
+				<CheckBoxField name="ЕстьНулевойСеместр" id="28">
+					<DataPath>~Список.ЕстьНулевойСеместр</DataPath>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЕстьНулевойСеместрКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ЕстьНулевойСеместрРасширеннаяПодсказка" id="72"/>
+				</CheckBoxField>
+				<LabelField name="СрокОсвоенияС" id="78">
+					<DataPath>Список.СрокОсвоенияС</DataPath>
+					<ContextMenu name="СрокОсвоенияСКонтекстноеМеню" id="79"/>
+					<ExtendedTooltip name="СрокОсвоенияСРасширеннаяПодсказка" id="80"/>
+				</LabelField>
+				<LabelField name="СрокОсвоенияПо" id="81">
+					<DataPath>Список.СрокОсвоенияПо</DataPath>
+					<ContextMenu name="СрокОсвоенияПоКонтекстноеМеню" id="82"/>
+					<ExtendedTooltip name="СрокОсвоенияПоРасширеннаяПодсказка" id="83"/>
+				</LabelField>
+				<LabelField name="Набор" id="32">
+					<DataPath>Список.Набор</DataPath>
+					<ContextMenu name="НаборКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="НаборРасширеннаяПодсказка" id="73"/>
+				</LabelField>
+				<LabelField name="ЯзыкПреподавания" id="84">
+					<DataPath>Список.ЯзыкПреподавания</DataPath>
+					<ContextMenu name="ЯзыкПреподаванияКонтекстноеМеню" id="85"/>
+					<ExtendedTooltip name="ЯзыкПреподаванияРасширеннаяПодсказка" id="86"/>
+				</LabelField>
+				<LabelField name="Комментарий" id="42">
+					<DataPath>Список.Комментарий</DataPath>
+					<ContextMenu name="КомментарийКонтекстноеМеню" id="43"/>
+					<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="74"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	ГруппированныеАУП.ГодНабораПотока КАК ГодНабораПотока,
+	ГруппированныеАУП.Факультет КАК Факультет,
+	ГруппированныеАУП.Специальность КАК Специальность,
+	ГруппированныеАУП.БазовоеОбразование КАК БазовоеОбразование,
+	ГруппированныеАУП.УровеньОбразования КАК УровеньОбразования,
+	ГруппированныеАУП.ФормаОбучения КАК ФормаОбучения,
+	ГруппированныеАУП.ГруппаВыходногоДня КАК ГруппаВыходногоДня,
+	ГруппированныеАУП.Индивидуальный КАК Индивидуальный,
+	ГруппированныеАУП.СрокОбучения КАК СрокОбучения,
+	ГруппированныеАУП.Квалификация КАК Квалификация,
+	ГруппированныеАУП.НомерПротокола КАК НомерПротокола,
+	ГруппированныеАУП.ДатаПротокола КАК ДатаПротокола,
+	ГруппированныеАУП.Набор КАК Набор,
+	ГруппированныеАУП.Ответственный КАК Ответственный,
+	ГруппированныеАУП.ОсновнаяКафедра КАК ОсновнаяКафедра,
+	ГруппированныеАУП.СтандартАУП КАК СтандартАУП,
+	ГруппированныеАУП.ВидУчебногоПланаФГОС3 КАК ВидУчебногоПланаФГОС3,
+	ГруппированныеАУП.ПрограммаОбучения КАК ПрограммаОбучения,
+	ГруппированныеАУП.КолСтудентов КАК КолСтудентов,
+	ГруппированныеАУП.КолГрупп КАК КолГрупп,
+	ГруппированныеАУП.КолРУП КАК КолРУП,
+	ГруппированныеАУП.ДатаНачалаГодаНабора КАК ДатаНачалаГодаНабора,
+	АкадемическийУчебныйПлан.Комментарий КАК Комментарий,
+	АкадемическийУчебныйПлан.Ссылка КАК Ссылка,
+	АкадемическийУчебныйПлан.Дата КАК Дата,
+	АкадемическийУчебныйПлан.Номер КАК Номер,
+	АкадемическийУчебныйПлан.ПометкаУдаления КАК ПометкаУдаления,
+	АкадемическийУчебныйПлан.ВерсияДанных КАК ВерсияДанных,
+	АкадемическийУчебныйПлан.Проведен КАК Проведен,
+	АкадемическийУчебныйПлан.ДистанционныеОбразовательныеТехнологии КАК ДОТ,
+	АкадемическийУчебныйПлан.СрокОсвоенияС КАК СрокОсвоенияС,
+	АкадемическийУчебныйПлан.СрокОсвоенияПо КАК СрокОсвоенияПо,
+	АкадемическийУчебныйПлан.ЯзыкПреподавания КАК ЯзыкПреподавания
+ИЗ
+	Документ.АкадемическийУчебныйПлан КАК АкадемическийУчебныйПлан
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			ДокументАкадемическийУчебныйПлан.Ссылка КАК Ссылка,
+			ДокументАкадемическийУчебныйПлан.Номер КАК Номер,
+			ДокументАкадемическийУчебныйПлан.Дата КАК Дата,
+			ДокументАкадемическийУчебныйПлан.ГодНабораПотока КАК ГодНабораПотока,
+			ДокументАкадемическийУчебныйПлан.Факультет КАК Факультет,
+			ДокументАкадемическийУчебныйПлан.Специальность КАК Специальность,
+			ДокументАкадемическийУчебныйПлан.БазовоеОбразование КАК БазовоеОбразование,
+			ДокументАкадемическийУчебныйПлан.УровеньОбразования КАК УровеньОбразования,
+			ДокументАкадемическийУчебныйПлан.ФормаОбучения КАК ФормаОбучения,
+			ДокументАкадемическийУчебныйПлан.ГруппаВыходногоДня КАК ГруппаВыходногоДня,
+			ДокументАкадемическийУчебныйПлан.Индивидуальный КАК Индивидуальный,
+			ДокументАкадемическийУчебныйПлан.СрокОбучения КАК СрокОбучения,
+			ДокументАкадемическийУчебныйПлан.Квалификация КАК Квалификация,
+			ДокументАкадемическийУчебныйПлан.НомерПротокола КАК НомерПротокола,
+			ДокументАкадемическийУчебныйПлан.ДатаПротокола КАК ДатаПротокола,
+			ДокументАкадемическийУчебныйПлан.Набор КАК Набор,
+			ДокументАкадемическийУчебныйПлан.Ответственный КАК Ответственный,
+			ДокументАкадемическийУчебныйПлан.ОсновнаяКафедра КАК ОсновнаяКафедра,
+			ДокументАкадемическийУчебныйПлан.СтандартАУП КАК СтандартАУП,
+			ДокументАкадемическийУчебныйПлан.ВидУчебногоПланаФГОС3 КАК ВидУчебногоПланаФГОС3,
+			ДокументАкадемическийУчебныйПлан.ПрограммаОбучения КАК ПрограммаОбучения,
+			КОЛИЧЕСТВО(РАЗЛИЧНЫЕ УчебныйПланСтудентаСрезПоследних.Студент) КАК КолСтудентов,
+			КОЛИЧЕСТВО(РАЗЛИЧНЫЕ ГруппаСтудентаСрезПоследних.Группа) КАК КолГрупп,
+			КОЛИЧЕСТВО(РАЗЛИЧНЫЕ РабочийУчебныйПлан.Ссылка) КАК КолРУП,
+			УчебныеГоды.ДатаНачала КАК ДатаНачалаГодаНабора
+		ИЗ
+			Документ.АкадемическийУчебныйПлан КАК ДокументАкадемическийУчебныйПлан
+				ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.УчебныйПланСтудента.СрезПоследних(&amp;Дата, ) КАК УчебныйПланСтудентаСрезПоследних
+					ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ГруппаСтудента.СрезПоследних(&amp;Дата, ) КАК ГруппаСтудентаСрезПоследних
+					ПО УчебныйПланСтудентаСрезПоследних.Студент = ГруппаСтудентаСрезПоследних.Студент
+				ПО ДокументАкадемическийУчебныйПлан.Ссылка = УчебныйПланСтудентаСрезПоследних.УчебныйПлан
+				ЛЕВОЕ СОЕДИНЕНИЕ Документ.РабочийУчебныйПлан КАК РабочийУчебныйПлан
+				ПО ДокументАкадемическийУчебныйПлан.Ссылка = РабочийУчебныйПлан.АкадемическийУчебныйПлан
+				ЛЕВОЕ СОЕДИНЕНИЕ Справочник.УчебныеГоды КАК УчебныеГоды
+				ПО ДокументАкадемическийУчебныйПлан.ГодНабораПотока = УчебныеГоды.Ссылка
+		
+		СГРУППИРОВАТЬ ПО
+			ДокументАкадемическийУчебныйПлан.Ссылка,
+			ДокументАкадемическийУчебныйПлан.Номер,
+			ДокументАкадемическийУчебныйПлан.Дата,
+			ДокументАкадемическийУчебныйПлан.Факультет,
+			ДокументАкадемическийУчебныйПлан.Специальность,
+			ДокументАкадемическийУчебныйПлан.БазовоеОбразование,
+			ДокументАкадемическийУчебныйПлан.УровеньОбразования,
+			ДокументАкадемическийУчебныйПлан.ФормаОбучения,
+			ДокументАкадемическийУчебныйПлан.ГруппаВыходногоДня,
+			ДокументАкадемическийУчебныйПлан.Индивидуальный,
+			ДокументАкадемическийУчебныйПлан.СрокОбучения,
+			ДокументАкадемическийУчебныйПлан.Квалификация,
+			ДокументАкадемическийУчебныйПлан.НомерПротокола,
+			ДокументАкадемическийУчебныйПлан.ДатаПротокола,
+			ДокументАкадемическийУчебныйПлан.Набор,
+			ДокументАкадемическийУчебныйПлан.Ответственный,
+			ДокументАкадемическийУчебныйПлан.ОсновнаяКафедра,
+			ДокументАкадемическийУчебныйПлан.СтандартАУП,
+			ДокументАкадемическийУчебныйПлан.ВидУчебногоПланаФГОС3,
+			ДокументАкадемическийУчебныйПлан.ПрограммаОбучения,
+			ДокументАкадемическийУчебныйПлан.ГодНабораПотока,
+			УчебныеГоды.ДатаНачала) КАК ГруппированныеАУП
+		ПО (ГруппированныеАУП.Ссылка = АкадемическийУчебныйПлан.Ссылка)</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НормативныйСрокОбученияПоОчнойФорме</dcssch:dataPath>
+					<dcssch:field>НормативныйСрокОбученияПоОчнойФорме</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КурсовыеРаботыНеПредусмотрены</dcssch:dataPath>
+					<dcssch:field>КурсовыеРаботыНеПредусмотрены</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПланУчебногоПроцесса</dcssch:dataPath>
+					<dcssch:field>ПланУчебногоПроцесса</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВыпускнаяКвалификационнаяРаботаНеПредусмотрена</dcssch:dataPath>
+					<dcssch:field>ВыпускнаяКвалификационнаяРаботаНеПредусмотрена</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СрокОсвоенияПо</dcssch:dataPath>
+					<dcssch:field>СрокОсвоенияПо</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДистанционныеОбразовательныеТехнологии</dcssch:dataPath>
+					<dcssch:field>ДистанционныеОбразовательныеТехнологии</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Студент</dcssch:dataPath>
+					<dcssch:field>Студент</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ИтоговыеГосударственныеЭкзаменыНеПредусмотрены</dcssch:dataPath>
+					<dcssch:field>ИтоговыеГосударственныеЭкзаменыНеПредусмотрены</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГГУ_ДисциплиныКомпетенций</dcssch:dataPath>
+					<dcssch:field>ГГУ_ДисциплиныКомпетенций</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрактикиНеПредусмотрены</dcssch:dataPath>
+					<dcssch:field>ПрактикиНеПредусмотрены</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Специализации</dcssch:dataPath>
+					<dcssch:field>Специализации</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ОсновнаяКафедра</dcssch:dataPath>
+					<dcssch:field>ОсновнаяКафедра</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СрокОбучения</dcssch:dataPath>
+					<dcssch:field>СрокОбучения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПараметрыЗЕТ</dcssch:dataPath>
+					<dcssch:field>ПараметрыЗЕТ</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВидУчебногоПланаФГОС3</dcssch:dataPath>
+					<dcssch:field>ВидУчебногоПланаФГОС3</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Филиал</dcssch:dataPath>
+					<dcssch:field>Филиал</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПометкаУдаления</dcssch:dataPath>
+					<dcssch:field>ПометкаУдаления</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГрафикУчебногоПроцесса</dcssch:dataPath>
+					<dcssch:field>ГрафикУчебногоПроцесса</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДисциплиныГАК</dcssch:dataPath>
+					<dcssch:field>ДисциплиныГАК</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Компетенции</dcssch:dataPath>
+					<dcssch:field>Компетенции</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГодаОбучения</dcssch:dataPath>
+					<dcssch:field>ГодаОбучения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДОТ</dcssch:dataPath>
+					<dcssch:field>ДОТ</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДОТ</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВерсияДанных</dcssch:dataPath>
+					<dcssch:field>ВерсияДанных</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СеместрыУчебногоПлана</dcssch:dataPath>
+					<dcssch:field>СеместрыУчебногоПлана</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГруппаВыходногоДня</dcssch:dataPath>
+					<dcssch:field>ГруппаВыходногоДня</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КурсыУчебногоПлана</dcssch:dataPath>
+					<dcssch:field>КурсыУчебногоПлана</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Семестры</dcssch:dataPath>
+					<dcssch:field>Семестры</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СтандартАУП</dcssch:dataPath>
+					<dcssch:field>СтандартАУП</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СписокДисциплинГАК</dcssch:dataPath>
+					<dcssch:field>СписокДисциплинГАК</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КолРУП</dcssch:dataPath>
+					<dcssch:field>КолРУП</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Кол РУП</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДисциплиныПоВыбору</dcssch:dataPath>
+					<dcssch:field>ДисциплиныПоВыбору</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Номер</dcssch:dataPath>
+					<dcssch:field>Номер</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЦиклыGosInsp</dcssch:dataPath>
+					<dcssch:field>ЦиклыGosInsp</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Специальность</dcssch:dataPath>
+					<dcssch:field>Специальность</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>РассредоточенныеПрактики</dcssch:dataPath>
+					<dcssch:field>РассредоточенныеПрактики</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрактикиИИГА</dcssch:dataPath>
+					<dcssch:field>ПрактикиИИГА</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ответственный</dcssch:dataPath>
+					<dcssch:field>Ответственный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГГУ_КомпетенцииПлана</dcssch:dataPath>
+					<dcssch:field>ГГУ_КомпетенцииПлана</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Проведен</dcssch:dataPath>
+					<dcssch:field>Проведен</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>МоментВремени</dcssch:dataPath>
+					<dcssch:field>МоментВремени</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ГодНабораПотока</dcssch:dataPath>
+					<dcssch:field>ГодНабораПотока</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Факультет</dcssch:dataPath>
+					<dcssch:field>Факультет</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>БазовоеОбразование</dcssch:dataPath>
+					<dcssch:field>БазовоеОбразование</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>УровеньОбразования</dcssch:dataPath>
+					<dcssch:field>УровеньОбразования</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФормаОбучения</dcssch:dataPath>
+					<dcssch:field>ФормаОбучения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Индивидуальный</dcssch:dataPath>
+					<dcssch:field>Индивидуальный</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Ссылка</dcssch:dataPath>
+					<dcssch:field>Ссылка</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Квалификация</dcssch:dataPath>
+					<dcssch:field>Квалификация</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>НомерПротокола</dcssch:dataPath>
+					<dcssch:field>НомерПротокола</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаПротокола</dcssch:dataPath>
+					<dcssch:field>ДатаПротокола</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Набор</dcssch:dataPath>
+					<dcssch:field>Набор</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаУтвержденияГОСВПО</dcssch:dataPath>
+					<dcssch:field>ДатаУтвержденияГОСВПО</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Дата</dcssch:dataPath>
+					<dcssch:field>Дата</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ПрограммаОбучения</dcssch:dataPath>
+					<dcssch:field>ПрограммаОбучения</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КолСтудентов</dcssch:dataPath>
+					<dcssch:field>КолСтудентов</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Кол студентов</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>КолГрупп</dcssch:dataPath>
+					<dcssch:field>КолГрупп</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Кол групп</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ДатаНачалаГодаНабора</dcssch:dataPath>
+					<dcssch:field>ДатаНачалаГодаНабора</dcssch:field>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата начала года набора</v8:content>
+						</v8:item>
+					</dcssch:title>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>Комментарий</dcssch:dataPath>
+					<dcssch:field>Комментарий</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>СрокОсвоенияС</dcssch:dataPath>
+					<dcssch:field>СрокОсвоенияС</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ЯзыкПреподавания</dcssch:dataPath>
+					<dcssch:field>ЯзыкПреподавания</dcssch:field>
+				</Field>
+				<Parameter>
+					<dcssch:name>Период</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</dcssch:valueType>
+					<dcssch:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcssch:value>
+					<dcssch:useRestriction>false</dcssch:useRestriction>
+				</Parameter>
+				<Parameter>
+					<dcssch:name>Дата</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</dcssch:valueType>
+					<dcssch:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcssch:value>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
+				<MainTable>Document.АкадемическийУчебныйПлан</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>ПометкаУдаления</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>ДатаНачалаГодаНабора</dcsset:field>
+							<dcsset:orderType>Desc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Факультет</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>ФормаОбучения</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>УровеньОбразования</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>Номер</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОтключитьОтбор" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отключить отбор</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отключить отбор</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтключитьОтбор</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>
