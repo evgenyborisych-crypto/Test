@@ -1,0 +1,947 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаОбновитьПриказы" id="1">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОбновитьПриказы</CommandName>
+				<ExtendedTooltip name="ФормаОбновитьПриказыРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="ФормаСформироватьСлушателей" id="3">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.СформироватьСлушателей</CommandName>
+				<ExtendedTooltip name="ФормаСформироватьСлушателейРасширеннаяПодсказка" id="4"/>
+			</Button>
+			<Button name="ФормаСоздатьДокументы" id="5">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.СоздатьДокументы</CommandName>
+				<ExtendedTooltip name="ФормаСоздатьДокументыРасширеннаяПодсказка" id="6"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаПериод" id="10">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаПериодРасширеннаяПодсказка" id="11"/>
+			<ChildItems>
+				<InputField name="ПериодНачала" id="12">
+					<DataPath>ПериодНачала</DataPath>
+					<ContextMenu name="ПериодНачалаКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ПериодНачалаРасширеннаяПодсказка" id="14"/>
+					<Events>
+						<Event name="OnChange">ПериодНачалаПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ПериодОкончания" id="15">
+					<DataPath>ПериодОкончания</DataPath>
+					<ContextMenu name="ПериодОкончанияКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ПериодОкончанияРасширеннаяПодсказка" id="17"/>
+					<Events>
+						<Event name="OnChange">ПериодОкончанияПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаПриказы" id="20">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>1. Приказы</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ГруппаПриказыРасширеннаяПодсказка" id="21"/>
+			<ChildItems>
+				<Table name="ТаблицаПриказов" id="22">
+					<Representation>List</Representation>
+					<ChangeRowSet>false</ChangeRowSet>
+					<ChangeRowOrder>false</ChangeRowOrder>
+					<Height>8</Height>
+					<DataPath>ТаблицаПриказов</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ТаблицаПриказовКонтекстноеМеню" id="23"/>
+					<AutoCommandBar name="ТаблицаПриказовКоманднаяПанель" id="24">
+						<Autofill>false</Autofill>
+						<ChildItems>
+							<Button name="ТаблицаПриказовВыделитьВсеПриказы" id="26">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ВыделитьВсеПриказы</CommandName>
+								<ExtendedTooltip name="ТаблицаПриказовВыделитьВсеПриказыРасширеннаяПодсказка" id="27"/>
+							</Button>
+							<Button name="ТаблицаПриказовСнятьВыделениеВсехПриказов" id="28">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.СнятьВыделениеВсехПриказов</CommandName>
+								<ExtendedTooltip name="ТаблицаПриказовСнятьВыделениеВсехПриказовРасширеннаяПодсказка" id="29"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ТаблицаПриказовРасширеннаяПодсказка" id="25"/>
+					<SearchStringAddition name="ТаблицаПриказовСтрокаПоиска" id="111">
+						<AdditionSource>
+							<Item>ТаблицаПриказов</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаПриказовСтрокаПоискаКонтекстноеМеню" id="112"/>
+						<ExtendedTooltip name="ТаблицаПриказовСтрокаПоискаРасширеннаяПодсказка" id="113"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ТаблицаПриказовСостояниеПросмотра" id="114">
+						<AdditionSource>
+							<Item>ТаблицаПриказов</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаПриказовСостояниеПросмотраКонтекстноеМеню" id="115"/>
+						<ExtendedTooltip name="ТаблицаПриказовСостояниеПросмотраРасширеннаяПодсказка" id="116"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ТаблицаПриказовУправлениеПоиском" id="117">
+						<AdditionSource>
+							<Item>ТаблицаПриказов</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаПриказовУправлениеПоискомКонтекстноеМеню" id="118"/>
+						<ExtendedTooltip name="ТаблицаПриказовУправлениеПоискомРасширеннаяПодсказка" id="119"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<CheckBoxField name="ТаблицаПриказовВыбран" id="30">
+							<DataPath>ТаблицаПриказов.Выбран</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ТаблицаПриказовВыбранКонтекстноеМеню" id="31"/>
+							<ExtendedTooltip name="ТаблицаПриказовВыбранРасширеннаяПодсказка" id="32"/>
+						</CheckBoxField>
+						<InputField name="ТаблицаПриказовНомерПриказа" id="33">
+							<DataPath>ТаблицаПриказов.НомерПриказа</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаПриказовНомерПриказаКонтекстноеМеню" id="34"/>
+							<ExtendedTooltip name="ТаблицаПриказовНомерПриказаРасширеннаяПодсказка" id="35"/>
+						</InputField>
+						<InputField name="ТаблицаПриказовДатаПриказа" id="36">
+							<DataPath>ТаблицаПриказов.ДатаПриказа</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаПриказовДатаПриказаКонтекстноеМеню" id="37"/>
+							<ExtendedTooltip name="ТаблицаПриказовДатаПриказаРасширеннаяПодсказка" id="38"/>
+						</InputField>
+						<InputField name="ТаблицаПриказовНазначениеПриказа" id="39">
+							<DataPath>ТаблицаПриказов.НазначениеПриказа</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаПриказовНазначениеПриказаКонтекстноеМеню" id="40"/>
+							<ExtendedTooltip name="ТаблицаПриказовНазначениеПриказаРасширеннаяПодсказка" id="41"/>
+						</InputField>
+						<InputField name="ТаблицаПриказовКоличествоСлушателей" id="42">
+							<DataPath>ТаблицаПриказов.КоличествоСлушателей</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаПриказовКоличествоСлушателейКонтекстноеМеню" id="43"/>
+							<ExtendedTooltip name="ТаблицаПриказовКоличествоСлушателейРасширеннаяПодсказка" id="44"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаСлушатели" id="50">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>2. Слушатели</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ГруппаСлушателиРасширеннаяПодсказка" id="51"/>
+			<ChildItems>
+				<Table name="ТаблицаСлушателей" id="52">
+					<Representation>List</Representation>
+					<ChangeRowSet>false</ChangeRowSet>
+					<ChangeRowOrder>false</ChangeRowOrder>
+					<Height>10</Height>
+					<DataPath>ТаблицаСлушателей</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ТаблицаСлушателейКонтекстноеМеню" id="53"/>
+					<AutoCommandBar name="ТаблицаСлушателейКоманднаяПанель" id="54">
+						<Autofill>false</Autofill>
+						<ChildItems>
+							<Button name="ТаблицаСлушателейВыделитьВсех" id="56">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ВыделитьВсех</CommandName>
+								<ExtendedTooltip name="ТаблицаСлушателейВыделитьВсехРасширеннаяПодсказка" id="57"/>
+							</Button>
+							<Button name="ТаблицаСлушателейСнятьВыделениеВсех" id="58">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.СнятьВыделениеВсех</CommandName>
+								<ExtendedTooltip name="ТаблицаСлушателейСнятьВыделениеВсехРасширеннаяПодсказка" id="59"/>
+							</Button>
+							<Button name="ТаблицаСлушателейВыделитьОтмеченных" id="60">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ВыделитьОтмеченных</CommandName>
+								<ExtendedTooltip name="ТаблицаСлушателейВыделитьОтмеченныхРасширеннаяПодсказка" id="61"/>
+							</Button>
+							<Button name="ТаблицаСлушателейСнятьВыделениеОтмеченных" id="62">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.СнятьВыделениеОтмеченных</CommandName>
+								<ExtendedTooltip name="ТаблицаСлушателейСнятьВыделениеОтмеченныхРасширеннаяПодсказка" id="63"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ТаблицаСлушателейРасширеннаяПодсказка" id="55"/>
+					<SearchStringAddition name="ТаблицаСлушателейСтрокаПоиска" id="120">
+						<AdditionSource>
+							<Item>ТаблицаСлушателей</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаСлушателейСтрокаПоискаКонтекстноеМеню" id="121"/>
+						<ExtendedTooltip name="ТаблицаСлушателейСтрокаПоискаРасширеннаяПодсказка" id="122"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ТаблицаСлушателейСостояниеПросмотра" id="123">
+						<AdditionSource>
+							<Item>ТаблицаСлушателей</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаСлушателейСостояниеПросмотраКонтекстноеМеню" id="124"/>
+						<ExtendedTooltip name="ТаблицаСлушателейСостояниеПросмотраРасширеннаяПодсказка" id="125"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ТаблицаСлушателейУправлениеПоиском" id="126">
+						<AdditionSource>
+							<Item>ТаблицаСлушателей</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаСлушателейУправлениеПоискомКонтекстноеМеню" id="127"/>
+						<ExtendedTooltip name="ТаблицаСлушателейУправлениеПоискомРасширеннаяПодсказка" id="128"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<CheckBoxField name="ТаблицаСлушателейВыбран" id="64">
+							<DataPath>ТаблицаСлушателей.Выбран</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ТаблицаСлушателейВыбранКонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="ТаблицаСлушателейВыбранРасширеннаяПодсказка" id="66"/>
+						</CheckBoxField>
+						<InputField name="ТаблицаСлушателейФИО" id="67">
+							<DataPath>ТаблицаСлушателей.ФИО</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаСлушателейФИОКонтекстноеМеню" id="68"/>
+							<ExtendedTooltip name="ТаблицаСлушателейФИОРасширеннаяПодсказка" id="69"/>
+						</InputField>
+						<InputField name="ТаблицаСлушателейПрограмма" id="70">
+							<DataPath>ТаблицаСлушателей.Программа</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаСлушателейПрограммаКонтекстноеМеню" id="71"/>
+							<ExtendedTooltip name="ТаблицаСлушателейПрограммаРасширеннаяПодсказка" id="72"/>
+						</InputField>
+						<InputField name="ТаблицаСлушателейВидДокумента" id="73">
+							<DataPath>ТаблицаСлушателей.ВидДокумента</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаСлушателейВидДокументаКонтекстноеМеню" id="74"/>
+							<ExtendedTooltip name="ТаблицаСлушателейВидДокументаРасширеннаяПодсказка" id="75"/>
+						</InputField>
+						<InputField name="ТаблицаСлушателейНомерАвто" id="76">
+							<DataPath>ТаблицаСлушателей.НомерАвто</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<TitleLocation>None</TitleLocation>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаСлушателейНомерАвтоКонтекстноеМеню" id="77"/>
+							<ExtendedTooltip name="ТаблицаСлушателейНомерАвтоРасширеннаяПодсказка" id="78"/>
+						</InputField>
+						<InputField name="ТаблицаСлушателейНомерДокумента" id="79">
+							<DataPath>ТаблицаСлушателей.НомерДокумента</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаСлушателейНомерДокументаКонтекстноеМеню" id="80"/>
+							<ExtendedTooltip name="ТаблицаСлушателейНомерДокументаРасширеннаяПодсказка" id="81"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаВыходныеДокументы" id="90">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>3. Выходные документы</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ГруппаВыходныеДокументыРасширеннаяПодсказка" id="91"/>
+			<ChildItems>
+				<Table name="ТаблицаВыходныхДокументов" id="92">
+					<Representation>List</Representation>
+					<ChangeRowSet>false</ChangeRowSet>
+					<ChangeRowOrder>false</ChangeRowOrder>
+					<Height>8</Height>
+					<DataPath>ТаблицаВыходныхДокументов</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ТаблицаВыходныхДокументовКонтекстноеМеню" id="93"/>
+					<AutoCommandBar name="ТаблицаВыходныхДокументовКоманднаяПанель" id="94">
+						<Autofill>false</Autofill>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ТаблицаВыходныхДокументовРасширеннаяПодсказка" id="95"/>
+					<SearchStringAddition name="ТаблицаВыходныхДокументовСтрокаПоиска" id="129">
+						<AdditionSource>
+							<Item>ТаблицаВыходныхДокументов</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаВыходныхДокументовСтрокаПоискаКонтекстноеМеню" id="130"/>
+						<ExtendedTooltip name="ТаблицаВыходныхДокументовСтрокаПоискаРасширеннаяПодсказка" id="131"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ТаблицаВыходныхДокументовСостояниеПросмотра" id="132">
+						<AdditionSource>
+							<Item>ТаблицаВыходныхДокументов</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаВыходныхДокументовСостояниеПросмотраКонтекстноеМеню" id="133"/>
+						<ExtendedTooltip name="ТаблицаВыходныхДокументовСостояниеПросмотраРасширеннаяПодсказка" id="134"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ТаблицаВыходныхДокументовУправлениеПоиском" id="135">
+						<AdditionSource>
+							<Item>ТаблицаВыходныхДокументов</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ТаблицаВыходныхДокументовУправлениеПоискомКонтекстноеМеню" id="136"/>
+						<ExtendedTooltip name="ТаблицаВыходныхДокументовУправлениеПоискомРасширеннаяПодсказка" id="137"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<InputField name="ТаблицаВыходныхДокументовНомерДокумента" id="96">
+							<DataPath>ТаблицаВыходныхДокументов.НомерДокумента</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаВыходныхДокументовНомерДокументаКонтекстноеМеню" id="97"/>
+							<ExtendedTooltip name="ТаблицаВыходныхДокументовНомерДокументаРасширеннаяПодсказка" id="98"/>
+						</InputField>
+						<InputField name="ТаблицаВыходныхДокументовДата" id="99">
+							<DataPath>ТаблицаВыходныхДокументов.Дата</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаВыходныхДокументовДатаКонтекстноеМеню" id="100"/>
+							<ExtendedTooltip name="ТаблицаВыходныхДокументовДатаРасширеннаяПодсказка" id="101"/>
+						</InputField>
+						<InputField name="ТаблицаВыходныхДокументовФИО" id="102">
+							<DataPath>ТаблицаВыходныхДокументов.ФИО</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаВыходныхДокументовФИОКонтекстноеМеню" id="103"/>
+							<ExtendedTooltip name="ТаблицаВыходныхДокументовФИОРасширеннаяПодсказка" id="104"/>
+						</InputField>
+						<InputField name="ТаблицаВыходныхДокументовВидДокумента" id="105">
+							<DataPath>ТаблицаВыходныхДокументов.ВидДокумента</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаВыходныхДокументовВидДокументаКонтекстноеМеню" id="106"/>
+							<ExtendedTooltip name="ТаблицаВыходныхДокументовВидДокументаРасширеннаяПодсказка" id="107"/>
+						</InputField>
+						<InputField name="ТаблицаВыходныхДокументовПрограмма" id="108">
+							<DataPath>ТаблицаВыходныхДокументов.Программа</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТаблицаВыходныхДокументовПрограммаКонтекстноеМеню" id="109"/>
+							<ExtendedTooltip name="ТаблицаВыходныхДокументовПрограммаРасширеннаяПодсказка" id="110"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.бит_СозданиеИПодписаниеВыходныхДокументов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="ПериодНачала" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Приказы за период с</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПериодОкончания" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>по</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТаблицаПриказов" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблица приказов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Выбран" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выбран</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Приказ" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приказ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ПриказПоСлушателям</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НомерПриказа" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаПриказа" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="НазначениеПриказа" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Назначение</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>150</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоСлушателей" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Окончили</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТаблицаСлушателей" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблица слушателей</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Выбран" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выбран</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Слушатель" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Слушатель</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.СлушателиКурсов</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Фамилия" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Фамилия</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>100</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Имя" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Имя</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>100</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Отчество" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отчество</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>100</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ФИО" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ФИО</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЦиклДПО" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Цикл ДПО</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.ЦиклыДПО</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Программа" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Программа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>250</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Префикс" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Префикс</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>1</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВидДокумента" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид документа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НомерАвто" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер авто</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>20</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НомерДокумента" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер документа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>20</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ОбъемЧасов" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Объем, ч</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="НачалоОбучения" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Начало обучения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ОкончаниеОбучения" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Окончание обучения</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТаблицаВыходныхДокументов" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблица выходных документов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Ссылка" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ссылка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ВыходнойДокументДПО</v8:Type>
+					</Type>
+				</Column>
+				<Column name="НомерДокумента" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер документа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>20</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Дата" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ФИО" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ФИО</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>200</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВидДокумента" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид документа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>50</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Программа" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Программа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>250</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОбновитьПриказы" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список приказов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список приказов за выбранный период</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьПриказы</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СформироватьСлушателей" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать слушателей</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать список слушателей по отмеченным приказам</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СформироватьСлушателей</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СоздатьДокументы" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать документы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать выходные документы по отмеченным слушателям</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьДокументы</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ВыделитьВсеПриказы" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить все приказы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить все приказы в таблице</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыделитьВсеПриказы</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СнятьВыделениеВсехПриказов" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметку со всех приказов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметку со всех приказов в таблице</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СнятьВыделениеВсехПриказов</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ВыделитьВсех" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить всех</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить всех слушателей</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыделитьВсех</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СнятьВыделениеВсех" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметку со всех</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметку со всех слушателей</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СнятьВыделениеВсех</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ВыделитьОтмеченных" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить выделенные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить слушателей в выделенных строках таблицы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыделитьОтмеченных</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="СнятьВыделениеОтмеченных" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметку с выделенных</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять отметку со слушателей в выделенных строках таблицы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СнятьВыделениеОтмеченных</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>
