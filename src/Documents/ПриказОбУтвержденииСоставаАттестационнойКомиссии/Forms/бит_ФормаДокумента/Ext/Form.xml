@@ -8,6 +8,7 @@
 	<Events>
 		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
 		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -293,6 +294,7 @@
 					<ExtendedTooltip name="ГруппаКомиссииРасширеннаяПодсказка" id="187"/>
 					<ChildItems>
 						<Table name="бит_АттестационныеКомиссии" id="151">
+							<Width>50</Width>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
 							<EnableStartDrag>true</EnableStartDrag>
 							<EnableDrag>true</EnableDrag>
@@ -314,6 +316,13 @@
 										<CommandName>Form.Command.СоздатьИДобавитьКомиссию</CommandName>
 										<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
 										<ExtendedTooltip name="бит_АттестационныеКомиссииСоздатьИДобавитьКомиссиюРасширеннаяПодсказка" id="179"/>
+									</Button>
+									<Button name="бит_АттестационныеКомиссииУдалить" id="188">
+										<Type>CommandBarButton</Type>
+										<Representation>Picture</Representation>
+										<CommandName>Form.Item.бит_АттестационныеКомиссии.StandardCommand.Delete</CommandName>
+										<LocationInCommandBar>InCommandBar</LocationInCommandBar>
+										<ExtendedTooltip name="бит_АттестационныеКомиссииУдалитьРасширеннаяПодсказка" id="189"/>
 									</Button>
 								</ChildItems>
 							</AutoCommandBar>
@@ -344,6 +353,7 @@
 							</SearchControlAddition>
 							<Events>
 								<Event name="Selection">бит_АттестационныеКомиссииВыбор</Event>
+								<Event name="BeforeAddRow">бит_АттестационныеКомиссииПередНачаломДобавления</Event>
 							</Events>
 							<ChildItems>
 								<LabelField name="НомерСтроки" id="164">
@@ -358,6 +368,7 @@
 									<OpenButton>true</OpenButton>
 									<CreateButton>false</CreateButton>
 									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<AutoChoiceIncomplete>false</AutoChoiceIncomplete>
 									<ContextMenu name="АттестационнаяКомиссияКонтекстноеМеню" id="168"/>
 									<ExtendedTooltip name="АттестационнаяКомиссияРасширеннаяПодсказка" id="169"/>
 								</InputField>
@@ -445,7 +456,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Подобрать комиссии</v8:content>
+					<v8:content>Подобрать</v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -465,7 +476,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Создать и добавить комиссию</v8:content>
+					<v8:content>Создать и добавить </v8:content>
 				</v8:item>
 			</Title>
 			<ToolTip>
@@ -498,5 +509,15 @@
 				<DefaultVisible>false</DefaultVisible>
 			</Item>
 		</NavigationPanel>
+		<CommandBar>
+			<Item>
+				<Command>Document.ПриказОбУтвержденииСоставаАттестационнойКомиссии.Command.ПечатьПриказа</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
 	</CommandInterface>
 </Form>

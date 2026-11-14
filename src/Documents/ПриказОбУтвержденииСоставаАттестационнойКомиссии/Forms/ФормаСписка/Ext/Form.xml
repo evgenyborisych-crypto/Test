@@ -2,6 +2,9 @@
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
 	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
 	<ChildItems>
 		<Table name="Список" id="1">
 			<Representation>List</Representation>
@@ -59,6 +62,9 @@
 				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="42"/>
 				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="43"/>
 			</SearchControlAddition>
+			<Events>
+				<Event name="OnActivateRow">СписокПриАктивизацииСтроки</Event>
+			</Events>
 			<ChildItems>
 				<LabelField name="Дата" id="6">
 					<DataPath>Список.Date</DataPath>
@@ -78,31 +84,37 @@
 				</LabelField>
 				<LabelField name="Основание" id="16">
 					<DataPath>Список.Основание</DataPath>
+					<Visible>false</Visible>
 					<ContextMenu name="ОснованиеКонтекстноеМеню" id="17"/>
 					<ExtendedTooltip name="ОснованиеРасширеннаяПодсказка" id="47"/>
 				</LabelField>
 				<LabelField name="Председатель" id="18">
 					<DataPath>Список.Председатель</DataPath>
+					<Visible>false</Visible>
 					<ContextMenu name="ПредседательКонтекстноеМеню" id="19"/>
 					<ExtendedTooltip name="ПредседательРасширеннаяПодсказка" id="48"/>
 				</LabelField>
 				<LabelField name="ПрограммаОбучения" id="20">
 					<DataPath>Список.ПрограммаОбучения</DataPath>
+					<Visible>false</Visible>
 					<ContextMenu name="ПрограммаОбученияКонтекстноеМеню" id="21"/>
 					<ExtendedTooltip name="ПрограммаОбученияРасширеннаяПодсказка" id="49"/>
 				</LabelField>
 				<LabelField name="Факультет" id="22">
 					<DataPath>Список.Факультет</DataPath>
+					<Visible>false</Visible>
 					<ContextMenu name="ФакультетКонтекстноеМеню" id="23"/>
 					<ExtendedTooltip name="ФакультетРасширеннаяПодсказка" id="50"/>
 				</LabelField>
 				<LabelField name="ПредседательИнформация" id="26">
 					<DataPath>Список.ПредседательИнформация</DataPath>
+					<Visible>false</Visible>
 					<ContextMenu name="ПредседательИнформацияКонтекстноеМеню" id="27"/>
 					<ExtendedTooltip name="ПредседательИнформацияРасширеннаяПодсказка" id="52"/>
 				</LabelField>
 				<LabelField name="Секретарь" id="28">
 					<DataPath>Список.Секретарь</DataPath>
+					<Visible>false</Visible>
 					<ContextMenu name="СекретарьКонтекстноеМеню" id="29"/>
 					<ExtendedTooltip name="СекретарьРасширеннаяПодсказка" id="53"/>
 				</LabelField>
@@ -175,4 +187,16 @@
 			</Settings>
 		</Attribute>
 	</Attributes>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>Document.ПриказОбУтвержденииСоставаАттестационнойКомиссии.Command.ПечатьПриказа</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
 </Form>
