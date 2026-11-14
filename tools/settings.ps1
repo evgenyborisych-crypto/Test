@@ -1,4 +1,4 @@
-# Shared settings for the 1C helper scripts.
+﻿# Shared settings for the 1C helper scripts.
 # Edit the defaults below, or override them with script parameters.
 # All paths are plain data, so Cyrillic paths are fine.
 
@@ -10,7 +10,9 @@ $Settings = @{
 
     # File infobase: folder containing 1Cv8.1CD.
     # For a client-server base leave this empty and set ServerBase instead.
-    BasePath = "D:\Bases\MyBase"
+    # NOTE: this file must stay UTF-8 with BOM, otherwise PowerShell 5.1
+    # reads the Cyrillic path below as ANSI and the path breaks.
+    BasePath = "D:\BASES\МГПУ\conf"
 
     # Client-server base, e.g. "srv-1c\MyBase". Used when BasePath is empty.
     ServerBase = ""

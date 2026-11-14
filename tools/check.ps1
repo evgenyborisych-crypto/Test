@@ -46,8 +46,11 @@ if ($ExtendedModulesCheck) { $v8Args += "-ExtendedModulesCheck" }
 $v8Args += @("/DisableStartupMessages", "/Out$logPath")
 
 Write-Host "Checking modules..." -ForegroundColor Cyan
-& $Settings.V8Path @v8Args
-$code = $LASTEXITCODE
+
+# 1cv8.exe is a GUI application: "& $exe" does not wait and leaves $LASTEXITCODE empty,
+# so the exit code has to come from Start-Process.
+$process = Start-Process -FilePath $Settings.V8Path -ArgumentList $v8Args -Wait -PassThru -WindowStyle Hidden
+$code = $process.ExitCode
 
 Show-Log $logPath
 
