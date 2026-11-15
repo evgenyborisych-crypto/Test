@@ -179,7 +179,13 @@ function Test-DumpNoise {
     }
 
     # Добавлены только стандартные реквизиты (платформа новее, чем выгрузка).
-    if (@($added | Where-Object { $_ -notmatch '<xr:StandardAttribute|<xr:TypeId>|<xr:ValueId>|^\s*<xr:|^\s*</xr:StandardAttributes>' }).Count -eq 0) {
+    # xr:Item с MDObjectRef - это ссылка в Content подсистемы, а не реквизит,
+    # поэтому такие строки шумом не считаются.
+    $notStandard = @($added | Where-Object {
+        $_ -notmatch '<xr:StandardAttribute|<xr:TypeId>|<xr:ValueId>' -and
+        -not ($_ -match '^\s*</?xr:' -and $_ -notmatch '<xr:Item|xr:MDObjectRef')
+    })
+    if ($notStandard.Count -eq 0) {
         return "добавлены стандартные реквизиты платформы"
     }
 
