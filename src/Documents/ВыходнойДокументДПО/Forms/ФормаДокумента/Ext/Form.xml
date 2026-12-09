@@ -6,8 +6,24 @@
 	<RepostOnWrite>true</RepostOnWrite>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
+			<Popup name="ГруппаПечать" id="553">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Группа печать</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Группа печать</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="ГруппаПечатьРасширеннаяПодсказка" id="554"/>
+			</Popup>
 			<Button name="Заполнить" id="227">
 				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
 				<CommandName>Form.Command.ЗаполнитьФорму</CommandName>
 				<Title>
 					<v8:item>
@@ -17,9 +33,19 @@
 				</Title>
 				<ExtendedTooltip name="ЗаполнитьРасширеннаяПодсказка" id="455"/>
 			</Button>
+			<Button name="СформироватьПечатнуюФорму" id="548">
+				<Type>CommandBarButton</Type>
+				<Representation>PictureAndText</Representation>
+				<CommandName>Form.Command.бит_СформироватьПечатнуюФорму</CommandName>
+				<Parameter xsi:type="xr:MDObjectRef">Document.ВыходнойДокументДПО</Parameter>
+				<ExtendedTooltip name="СформироватьПечатнуюФормуРасширеннаяПодсказка" id="549"/>
+			</Button>
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnReadAtServer">ПриЧтенииНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
 	</Events>
 	<ChildItems>
@@ -93,6 +119,20 @@
 			<Behavior>Usual</Behavior>
 			<ExtendedTooltip name="РеквизитыРасширеннаяПодсказка" id="460"/>
 			<ChildItems>
+				<LabelField name="бит_НомерБланкаДиплома" id="550">
+					<DataPath>Объект.бит_НомерБланкаДиплома</DataPath>
+					<TitleFont ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+					<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+					<Format>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ЧЦ=12; ЧВН=; ЧГ=0</v8:content>
+						</v8:item>
+					</Format>
+					<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+					<ContextMenu name="бит_НомерБланкаДипломаКонтекстноеМеню" id="551"/>
+					<ExtendedTooltip name="бит_НомерБланкаДипломаРасширеннаяПодсказка" id="552"/>
+				</LabelField>
 				<UsualGroup name="Группа1" id="83">
 					<Group>Horizontal</Group>
 					<Behavior>Usual</Behavior>
@@ -170,6 +210,13 @@
 							<ChildItems>
 								<InputField name="РегистрационныйНомер" id="16">
 									<DataPath>Объект.РегистрационныйНомер</DataPath>
+									<WarningOnEditRepresentation>Show</WarningOnEditRepresentation>
+									<WarningOnEdit>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Данное поле заполняется автоматически. Продолжить редактирование?</v8:content>
+										</v8:item>
+									</WarningOnEdit>
 									<EditMode>EnterOnInput</EditMode>
 									<ContextMenu name="РегистрационныйНомерКонтекстноеМеню" id="17"/>
 									<ExtendedTooltip name="РегистрационныйНомерРасширеннаяПодсказка" id="469"/>
@@ -179,6 +226,7 @@
 								</InputField>
 								<InputField name="Город" id="19">
 									<DataPath>Объект.Город</DataPath>
+									<Visible>false</Visible>
 									<EditMode>EnterOnInput</EditMode>
 									<ContextMenu name="ГородКонтекстноеМеню" id="20"/>
 									<ExtendedTooltip name="ГородРасширеннаяПодсказка" id="470"/>
@@ -192,6 +240,7 @@
 				</UsualGroup>
 				<InputField name="НаименованиеОрганизации" id="22">
 					<DataPath>Объект.НаименованиеОрганизации</DataPath>
+					<Visible>false</Visible>
 					<EditMode>EnterOnInput</EditMode>
 					<ContextMenu name="НаименованиеОрганизацииКонтекстноеМеню" id="23"/>
 					<ExtendedTooltip name="НаименованиеОрганизацииРасширеннаяПодсказка" id="471"/>
@@ -291,7 +340,7 @@
 									<ContextMenu name="ПрограммаОбученияКонтекстноеМеню" id="11"/>
 									<ExtendedTooltip name="ПрограммаОбученияРасширеннаяПодсказка" id="480"/>
 									<Events>
-										<Event name="OnChange">СобытиеИзмененияДанныхПоля</Event>
+										<Event name="OnChange">ПрограммаОбученияПриИзменении</Event>
 									</Events>
 								</InputField>
 								<Button name="ЗаполнитьПрограмму" id="229">
@@ -305,7 +354,7 @@
 									</Title>
 									<ExtendedTooltip name="ЗаполнитьПрограммуРасширеннаяПодсказка" id="481"/>
 								</Button>
-								<InputField name="ВидДокумента" id="80">
+								<LabelField name="ВидДокумента" id="80">
 									<DataPath>Объект.ВидДокумента</DataPath>
 									<Title>
 										<v8:item>
@@ -319,7 +368,7 @@
 									<Events>
 										<Event name="OnChange">СобытиеИзмененияДанныхПоля</Event>
 									</Events>
-								</InputField>
+								</LabelField>
 							</ChildItems>
 						</UsualGroup>
 						<UsualGroup name="Группа4" id="214">
@@ -373,45 +422,88 @@
 								</InputField>
 							</ChildItems>
 						</UsualGroup>
-						<InputField name="СфераДеятельности" id="138">
-							<DataPath>Объект.СфераДеятельности</DataPath>
-							<ContextMenu name="СфераДеятельностиКонтекстноеМеню" id="139"/>
-							<ExtendedTooltip name="СфераДеятельностиРасширеннаяПодсказка" id="487"/>
-							<Events>
-								<Event name="OnChange">СобытиеИзмененияДанныхПоля</Event>
-							</Events>
-						</InputField>
-						<InputField name="КвалификацияСлушателя" id="170">
-							<DataPath>Объект.Квалификация</DataPath>
+						<UsualGroup name="бит_Группа7" id="557">
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Присваеваемая квалификация</v8:content>
+									<v8:content>Бит группа7</v8:content>
 								</v8:item>
 							</Title>
-							<ContextMenu name="КвалификацияСлушателяКонтекстноеМеню" id="171"/>
-							<ExtendedTooltip name="КвалификацияСлушателяРасширеннаяПодсказка" id="488"/>
-							<Events>
-								<Event name="OnChange">СобытиеИзмененияДанныхПоля</Event>
-							</Events>
-						</InputField>
-						<InputField name="Стажировка" id="92">
-							<DataPath>Объект.Стажировка</DataPath>
-							<Title>
+							<ToolTip>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Стажировка</v8:content>
+									<v8:content>Бит группа7</v8:content>
 								</v8:item>
-							</Title>
-							<MultiLine>true</MultiLine>
-							<ContextMenu name="СтажировкаКонтекстноеМеню" id="93"/>
-							<ExtendedTooltip name="СтажировкаРасширеннаяПодсказка" id="489"/>
-							<Events>
-								<Event name="OnChange">СобытиеИзмененияДанныхПоля</Event>
-							</Events>
-						</InputField>
+							</ToolTip>
+							<Group>AlwaysHorizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="бит_Группа7РасширеннаяПодсказка" id="558"/>
+							<ChildItems>
+								<UsualGroup name="бит_Группа6" id="555">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Бит группа6</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Бит группа6</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="бит_Группа6РасширеннаяПодсказка" id="556"/>
+									<ChildItems>
+										<InputField name="СфераДеятельности" id="138">
+											<DataPath>Объект.СфераДеятельности</DataPath>
+											<ContextMenu name="СфераДеятельностиКонтекстноеМеню" id="139"/>
+											<ExtendedTooltip name="СфераДеятельностиРасширеннаяПодсказка" id="487"/>
+											<Events>
+												<Event name="OnChange">СобытиеИзмененияДанныхПоля</Event>
+											</Events>
+										</InputField>
+										<InputField name="КвалификацияСлушателя" id="170">
+											<DataPath>Объект.Квалификация</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Присваеваемая квалификация</v8:content>
+												</v8:item>
+											</Title>
+											<ContextMenu name="КвалификацияСлушателяКонтекстноеМеню" id="171"/>
+											<ExtendedTooltip name="КвалификацияСлушателяРасширеннаяПодсказка" id="488"/>
+											<Events>
+												<Event name="OnChange">СобытиеИзмененияДанныхПоля</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<InputField name="Стажировка" id="92">
+									<DataPath>Объект.Стажировка</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Стажировка</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>Left</TitleLocation>
+									<Height>3</Height>
+									<MultiLine>true</MultiLine>
+									<ContextMenu name="СтажировкаКонтекстноеМеню" id="93"/>
+									<ExtendedTooltip name="СтажировкаРасширеннаяПодсказка" id="489"/>
+									<Events>
+										<Event name="OnChange">СобытиеИзмененияДанныхПоля</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
 						<InputField name="Практика" id="211">
 							<DataPath>Объект.Практика</DataPath>
+							<Visible>false</Visible>
 							<MultiLine>true</MultiLine>
 							<ContextMenu name="ПрактикаКонтекстноеМеню" id="212"/>
 							<ExtendedTooltip name="ПрактикаРасширеннаяПодсказка" id="490"/>
@@ -749,6 +841,7 @@
 					</ChildItems>
 				</Page>
 				<Page name="ГруппаДополнительно" id="343">
+					<Visible>false</Visible>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -798,7 +891,82 @@
 					</ToolTip>
 					<ExtendedTooltip name="МакетыРасширеннаяПодсказка" id="525"/>
 					<ChildItems>
+						<Table name="бит_ПечатныеФормы" id="559">
+							<CommandBarLocation>None</CommandBarLocation>
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<UseAlternationRowColor>true</UseAlternationRowColor>
+							<DataPath>бит_ПечатныеФормы</DataPath>
+							<RowPictureDataPath>бит_ПечатныеФормы.DefaultPicture</RowPictureDataPath>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="бит_ПечатныеФормыКонтекстноеМеню" id="560"/>
+							<AutoCommandBar name="бит_ПечатныеФормыКоманднаяПанель" id="561"/>
+							<ExtendedTooltip name="бит_ПечатныеФормыРасширеннаяПодсказка" id="562"/>
+							<SearchStringAddition name="бит_ПечатныеФормыСтрокаПоиска" id="563">
+								<AdditionSource>
+									<Item>бит_ПечатныеФормы</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="бит_ПечатныеФормыСтрокаПоискаКонтекстноеМеню" id="564"/>
+								<ExtendedTooltip name="бит_ПечатныеФормыСтрокаПоискаРасширеннаяПодсказка" id="565"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="бит_ПечатныеФормыСостояниеПросмотра" id="566">
+								<AdditionSource>
+									<Item>бит_ПечатныеФормы</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="бит_ПечатныеФормыСостояниеПросмотраКонтекстноеМеню" id="567"/>
+								<ExtendedTooltip name="бит_ПечатныеФормыСостояниеПросмотраРасширеннаяПодсказка" id="568"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="бит_ПечатныеФормыУправлениеПоиском" id="569">
+								<AdditionSource>
+									<Item>бит_ПечатныеФормы</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="бит_ПечатныеФормыУправлениеПоискомКонтекстноеМеню" id="570"/>
+								<ExtendedTooltip name="бит_ПечатныеФормыУправлениеПоискомРасширеннаяПодсказка" id="571"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">бит_ПечатныеФормыВыбор</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="бит_ПечатныеФормыТипПечатнойФормы" id="581">
+									<DataPath>бит_ПечатныеФормы.ТипПечатнойФормы</DataPath>
+									<ContextMenu name="бит_ПечатныеФормыТипПечатнойФормыКонтекстноеМеню" id="582"/>
+									<ExtendedTooltip name="бит_ПечатныеФормыТипПечатнойФормыРасширеннаяПодсказка" id="583"/>
+								</LabelField>
+								<LabelField name="бит_ПечатныеФормыФайлОригинала" id="572">
+									<DataPath>бит_ПечатныеФормы.ФайлОригинала</DataPath>
+									<ContextMenu name="бит_ПечатныеФормыФайлОригиналаКонтекстноеМеню" id="573"/>
+									<ExtendedTooltip name="бит_ПечатныеФормыФайлОригиналаРасширеннаяПодсказка" id="574"/>
+								</LabelField>
+								<LabelField name="бит_ПечатныеФормыФайлСоШтампом" id="575">
+									<DataPath>бит_ПечатныеФормы.ФайлСоШтампом</DataPath>
+									<ContextMenu name="бит_ПечатныеФормыФайлСоШтампомКонтекстноеМеню" id="576"/>
+									<ExtendedTooltip name="бит_ПечатныеФормыФайлСоШтампомРасширеннаяПодсказка" id="577"/>
+								</LabelField>
+								<LabelField name="бит_ПечатныеФормыФайлЭлектроннойПодписи" id="578">
+									<DataPath>бит_ПечатныеФормы.ФайлЭлектроннойПодписи</DataPath>
+									<ContextMenu name="бит_ПечатныеФормыФайлЭлектроннойПодписиКонтекстноеМеню" id="579"/>
+									<ExtendedTooltip name="бит_ПечатныеФормыФайлЭлектроннойПодписиРасширеннаяПодсказка" id="580"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
 						<Table name="Документы" id="297">
+							<Visible>false</Visible>
 							<ChangeRowSet>false</ChangeRowSet>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
 							<EnableStartDrag>true</EnableStartDrag>
@@ -1040,6 +1208,96 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="бит_ПечатныеФормы" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Печатные формы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	бит_СформированныеФайлыВыходныхДокументов.ТипПечатнойФормы КАК ТипПечатнойФормы,
+	бит_СформированныеФайлыВыходныхДокументов.ФайлОригинала КАК ФайлОригинала,
+	бит_СформированныеФайлыВыходныхДокументов.ФайлСоШтампом КАК ФайлСоШтампом,
+	бит_СформированныеФайлыВыходныхДокументов.ФайлЭлектроннойПодписи КАК ФайлЭлектроннойПодписи
+ИЗ
+	РегистрСведений.бит_СформированныеФайлыВыходныхДокументов КАК бит_СформированныеФайлыВыходныхДокументов
+ГДЕ
+	бит_СформированныеФайлыВыходныхДокументов.ВыходнойДокумент = &amp;Ссылка</QueryText>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ТипПечатнойФормы</dcssch:dataPath>
+					<dcssch:field>ТипПечатнойФормы</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФайлОригинала</dcssch:dataPath>
+					<dcssch:field>ФайлОригинала</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФайлСоШтампом</dcssch:dataPath>
+					<dcssch:field>ФайлСоШтампом</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФайлЭлектроннойПодписи</dcssch:dataPath>
+					<dcssch:field>ФайлЭлектроннойПодписи</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ФайлОригиналаMXL</dcssch:dataPath>
+					<dcssch:field>ФайлОригиналаMXL</dcssch:field>
+				</Field>
+				<Field xsi:type="dcssch:DataSetFieldField">
+					<dcssch:dataPath>ВыходнойДокумент</dcssch:dataPath>
+					<dcssch:field>ВыходнойДокумент</dcssch:field>
+				</Field>
+				<Parameter>
+					<dcssch:name>Ссылка</dcssch:name>
+					<dcssch:title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ссылка</v8:content>
+						</v8:item>
+					</dcssch:title>
+					<dcssch:valueType>
+						<v8:Type>cfg:DocumentRef.ВыходнойДокументДПО</v8:Type>
+					</dcssch:valueType>
+					<dcssch:value xsi:nil="true"/>
+					<dcssch:useRestriction>true</dcssch:useRestriction>
+				</Parameter>
+				<MainTable>InformationRegister.бит_СформированныеФайлыВыходныхДокументов</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="бит_ЭтоУдостоверение" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Бит это удостоверение</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ЗаполнитьФорму" id="1">
@@ -1142,5 +1400,65 @@
 			<Action>СохранитьИзмененияДокумента</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
 		</Command>
+		<Command name="бит_СформироватьПечатнуюФорму" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать печатную форму</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сформировать печатную форму</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ФорматPDF</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>бит_СформироватьПечатнуюФорму</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
 	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>InformationRegister.бит_СформированныеФайлыВыходныхДокументов.StandardCommand.OpenByValue.ВыходнойДокумент</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>1</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.ПрисоединенныеФайлы</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>2</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>InformationRegister.бит_ВыходныеДокументыДПОПоСлушателям.StandardCommand.OpenByRecorder</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+			</Item>
+		</NavigationPanel>
+		<CommandBar>
+			<Item>
+				<Command>Document.ВыходнойДокументДПО.StandardCommand.CreateBasedOn</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarCreateBasedOn</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
 </Form>

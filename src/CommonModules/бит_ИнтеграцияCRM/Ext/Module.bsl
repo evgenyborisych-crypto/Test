@@ -691,6 +691,10 @@
 	//			"programName": "наименование программы ДПО",
 	//			"programUID": "значение идентификатора в CRM"
 	//		},
+	//		"group": {
+	//			"groupName": "наименование группы",
+	//			"groupUID": "значение идентификатора в CRM"
+	//		},
 	//		"date": "2025-11-25T11:17:36",
 	//		"userSiteId": 654,
 	//		"user": "listener_demo@it-sfera.ru",

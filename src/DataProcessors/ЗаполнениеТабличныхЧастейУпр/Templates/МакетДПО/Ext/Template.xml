@@ -137,6 +137,16 @@
 				</v8:item>
 			</title>
 		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТипВыдаваемогоДокумента</dataPath>
+			<field>ТипВыдаваемогоДокумента</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тип выдаваемого документа</v8:content>
+				</v8:item>
+			</title>
+		</field>
 		<dataSource>ИсточникДанных1</dataSource>
 		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
 	СлушателиКурсов.Ссылка КАК Слушатель,
@@ -205,14 +215,14 @@
 			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ДПО_ИсторияСтатусовЗаявокДПО.СрезПоследних КАК ДПО_ИсторияСтатусовЗаявокДПОСрезПоследних
 			ПО ДокЗаявкаДПО.Ссылка = ДПО_ИсторияСтатусовЗаявокДПОСрезПоследних.ЗаявкаДПО
 				И (ДПО_ИсторияСтатусовЗаявокДПОСрезПоследних.Статус = ЗНАЧЕНИЕ(Перечисление.ДПО_СтатусыЗаявокДПО.Принята))
-		ПО СлушателиКурсов.Ссылка = ДокЗаявкаДПО.Слушатель
-		    ИЛИ СлушателиКурсов.Ссылка В
-                (ВЫБРАТЬ
-                    бит_Данные.Слушатель
-                ИЗ
-                    РегистрСведений.бит_ДанныеФизическихЛицВЗаявкахДПО КАК бит_Данные
-                ГДЕ
-                    бит_Данные.ЗаявкаДПО = ДокЗаявкаДПО.Ссылка)
+		ПО (СлушателиКурсов.Ссылка = ДокЗаявкаДПО.Слушатель
+				ИЛИ СлушателиКурсов.Ссылка В
+					(ВЫБРАТЬ
+						бит_Данные.Слушатель
+					ИЗ
+						РегистрСведений.бит_ДанныеФизическихЛицВЗаявкахДПО КАК бит_Данные
+					ГДЕ
+						бит_Данные.ЗаявкаДПО = ДокЗаявкаДПО.Ссылка))
 ;
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -231,9 +241,14 @@
 	Итоговая.ДатаЗачисления КАК ДатаЗачисления,
 	Итоговая.ДатаОкончанияДоговора КАК ДатаОкончанияДоговора,
 	Итоговая.ДатаЗаключенияДоговора КАК ДатаЗаключенияДоговора,
-	Итоговая.ЗаявкаДПО КАК ЗаявкаДПО
+	Итоговая.ЗаявкаДПО КАК ЗаявкаДПО,
+	ВидыДопОбразования.бит_ТипВыдаваемогоДокумента КАК ТипВыдаваемогоДокумента
 ИЗ
 	Итоговая КАК Итоговая
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ЦиклыДПО КАК ЦиклыДПО
+			ЛЕВОЕ СОЕДИНЕНИЕ Справочник.ВидыДопОбразования КАК ВидыДопОбразования
+			ПО ЦиклыДПО.ВидПрограммы = ВидыДопОбразования.Ссылка
+		ПО Итоговая.ЦиклДПО = ЦиклыДПО.Ссылка
 {ГДЕ
 	Итоговая.Слушатель,
 	Итоговая.Договор.*,
@@ -310,14 +325,22 @@
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>ДатаЗаключенияДоговора</dcsset:field>
 				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ТипВыдаваемогоДокумента</dcsset:field>
+				</dcsset:item>
 			</dcsset:selection>
 			<dcsset:filter>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
 					<dcsset:left xsi:type="dcscor:Field">ДатаЗачисления</dcsset:left>
 					<dcsset:comparisonType>Equal</dcsset:comparisonType>
 					<dcsset:right xsi:type="v8:StandardBeginningDate">
 						<v8:variant xsi:type="v8:StandardBeginningDateVariant">BeginningOfThisDay</v8:variant>
 					</dcsset:right>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:left xsi:type="dcscor:Field">ТипВыдаваемогоДокумента</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:FilterItemComparison">
 					<dcsset:use>false</dcsset:use>

@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
 	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<ScalingMode>Compact</ScalingMode>
 	<AutoTime>CurrentOrLast</AutoTime>
 	<UsePostingMode>Auto</UsePostingMode>
 	<RepostOnWrite>true</RepostOnWrite>
@@ -196,6 +197,16 @@
 													<Events>
 														<Event name="OnChange">НазначениеПриказаПриИзменении</Event>
 														<Event name="ChoiceProcessing">НазначениеПриказаОбработкаВыбора</Event>
+													</Events>
+												</InputField>
+												<InputField name="бит_ТипВыдаваемыхДокументов" id="1178">
+													<DataPath>Объект.бит_ТипВыдаваемыхДокументов</DataPath>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<AutoMarkIncomplete>true</AutoMarkIncomplete>
+													<ContextMenu name="бит_ТипВыдаваемыхДокументовКонтекстноеМеню" id="1179"/>
+													<ExtendedTooltip name="бит_ТипВыдаваемыхДокументовРасширеннаяПодсказка" id="1180"/>
+													<Events>
+														<Event name="OnChange">бит_ТипВыдаваемыхДокументовПриИзменении</Event>
 													</Events>
 												</InputField>
 												<InputField name="бит_ОснованиеПриказа" id="1151">
@@ -570,6 +581,13 @@
 									<ContextMenu name="СлушателиКонтекстноеМеню" id="24"/>
 									<AutoCommandBar name="СлушателиКоманднаяПанель" id="25">
 										<ChildItems>
+											<Button name="бит_СлушателиСоздатьВыходныеДокументы" id="1181">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.бит_СоздатьВыходныеДокументы</CommandName>
+												<BackColor>style:ДобавленныйРеквизитФон</BackColor>
+												<Font ref="style:TextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+												<ExtendedTooltip name="бит_СлушателиСоздатьВыходныеДокументыРасширеннаяПодсказка" id="1182"/>
+											</Button>
 											<Popup name="ЗаполнитьСписок" id="1088">
 												<Title>
 													<v8:item>
@@ -658,8 +676,11 @@
 										<ExtendedTooltip name="СлушателиУправлениеПоискомРасширеннаяПодсказка" id="925"/>
 									</SearchControlAddition>
 									<Events>
+										<Event name="Selection">СлушателиВыбор</Event>
+										<Event name="BeforeEditEnd">СлушателиПередОкончаниемРедактирования</Event>
 										<Event name="OnActivateRow">СлушателиПриАктивизацииСтроки</Event>
 										<Event name="OnStartEdit">СлушателиПриНачалеРедактирования</Event>
+										<Event name="NewWriteProcessing">СлушателиОбработкаЗаписиНового</Event>
 									</Events>
 									<ChildItems>
 										<LabelField name="СлушателиНомерСтроки" id="26">
@@ -691,6 +712,34 @@
 											<ContextMenu name="Слушателибит_НомерИзменяемойСтрокиПриказаКонтекстноеМеню" id="1168"/>
 											<ExtendedTooltip name="Слушателибит_НомерИзменяемойСтрокиПриказаРасширеннаяПодсказка" id="1169"/>
 										</InputField>
+										<ColumnGroup name="бит_НомераБланков" id="1173">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Бит номера бланков</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Бит номера бланков</v8:content>
+												</v8:item>
+											</ToolTip>
+											<ExtendedTooltip name="бит_НомераБланковРасширеннаяПодсказка" id="1174"/>
+											<ChildItems>
+												<InputField name="бит_НомерБланкаДиплома" id="1170">
+													<DataPath>Объект.Слушатели.бит_НомерБланкаДиплома</DataPath>
+													<TitleBackColor>style:ToolTipBackColor</TitleBackColor>
+													<EditMode>EnterOnInput</EditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<ContextMenu name="бит_НомерБланкаДипломаКонтекстноеМеню" id="1171"/>
+													<ExtendedTooltip name="бит_НомерБланкаДипломаРасширеннаяПодсказка" id="1172"/>
+													<Events>
+														<Event name="TextEditEnd">бит_НомерБланкаДипломаОкончаниеВводаТекста</Event>
+													</Events>
+												</InputField>
+											</ChildItems>
+										</ColumnGroup>
 										<ColumnGroup name="СлушателиГруппа1" id="344">
 											<ExtendedTooltip name="СлушателиГруппа1РасширеннаяПодсказка" id="927"/>
 											<ChildItems>
@@ -706,6 +755,7 @@
 															<ExtendedTooltip name="СлушателиСлушательРасширеннаяПодсказка" id="929"/>
 															<Events>
 																<Event name="OnChange">СлушателиСлушательПриИзменении</Event>
+																<Event name="ChoiceProcessing">СлушателиСлушательОбработкаВыбора</Event>
 															</Events>
 														</InputField>
 														<LabelField name="СлушателиСлушательКод" id="867">
@@ -972,6 +1022,14 @@
 													<EditMode>EnterOnInput</EditMode>
 													<ContextMenu name="СлушателиСостояниеКонтекстноеМеню" id="274"/>
 													<ExtendedTooltip name="СлушателиСостояниеРасширеннаяПодсказка" id="946"/>
+												</InputField>
+												<InputField name="бит_СлушателиВыдаваемыйДокумент" id="1175">
+													<DataPath>Объект.Слушатели.бит_ВыдаваемыйДокумент</DataPath>
+													<EditMode>EnterOnInput</EditMode>
+													<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+													<TextEdit>false</TextEdit>
+													<ContextMenu name="бит_СлушателиВыдаваемыйДокументКонтекстноеМеню" id="1176"/>
+													<ExtendedTooltip name="бит_СлушателиВыдаваемыйДокументРасширеннаяПодсказка" id="1177"/>
 												</InputField>
 											</ChildItems>
 										</ColumnGroup>
@@ -2329,6 +2387,17 @@
 				<v8:Type>cfg:EnumRef.бит_СтатусыСогласованияПриказовПоСлушателям</v8:Type>
 			</Type>
 		</Attribute>
+		<Attribute name="бит_ЭтоПриказОбОкончании" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Это приказ об окончании</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="СвернутьРазвернутьДопРеквизиты" id="1">
@@ -2535,12 +2604,34 @@
 			<Action>бит_СогласованиеПриказаПоСлушателям_Далее</Action>
 			<Representation>TextPicture</Representation>
 		</Command>
+		<Command name="бит_СоздатьВыходныеДокументы" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать выходные документы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать выходные документы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>StdPicture.DataCompositionSettingsWizard</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
+			<Action>бит_СоздатьВыходныеДокументы</Action>
+			<Representation>TextPicture</Representation>
+		</Command>
 	</Commands>
 	<CommandInterface>
 		<NavigationPanel>
 			<Item>
 				<Command>InformationRegister.СлушателиКурсов.StandardCommand.OpenByRecorder</Command>
 				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>5</Index>
 				<DefaultVisible>false</DefaultVisible>
 			</Item>
 			<Item>
@@ -2551,17 +2642,57 @@
 			<Item>
 				<Command>InformationRegister.ГруппаСлушателя.StandardCommand.OpenByRecorder</Command>
 				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
 				<DefaultVisible>false</DefaultVisible>
 			</Item>
 			<Item>
 				<Command>InformationRegister.ОтмененныеПриказыДПО.StandardCommand.OpenByRecorder</Command>
 				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>3</Index>
 				<DefaultVisible>false</DefaultVisible>
 			</Item>
 			<Item>
 				<Command>InformationRegister.ПриказыПоСлушателям.StandardCommand.OpenByRecorder</Command>
 				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>4</Index>
 				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>InformationRegister.бит_ВыходныеДокументыДПО.StandardCommand.OpenByValue.ПриказПоСлушателям</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>7</Index>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>InformationRegister.бит_ВыходныеДокументыДПО.StandardCommand.OpenByRecorder</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>6</Index>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+			<Item>
+				<Command>InformationRegister.бит_ИсторияСтатусовСогласованияПриказовПоСлушателям.StandardCommand.OpenByValue.Объект</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>1</Index>
+			</Item>
+			<Item>
+				<Command>FilterCriterion.ДокументыПоСлушателю.StandardCommand.OpenByValue</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>2</Index>
+			</Item>
+			<Item>
+				<Command>CommonCommand.ПрисоединенныеФайлы</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+				<Index>8</Index>
 			</Item>
 		</NavigationPanel>
 		<CommandBar>

@@ -181,6 +181,10 @@
 									<EditMode>EnterOnInput</EditMode>
 									<ContextMenu name="ВидПрограммыКонтекстноеМеню" id="10"/>
 									<ExtendedTooltip name="ВидПрограммыРасширеннаяПодсказка" id="468"/>
+									<Events>
+										<Event name="Clearing">ВидПрограммыОчистка</Event>
+										<Event name="ChoiceProcessing">ВидПрограммыОбработкаВыбора</Event>
+									</Events>
 								</InputField>
 								<CheckBoxField name="ПрограммаMoodle" id="832">
 									<DataPath>Объект.ПрограммаMoodle</DataPath>
@@ -318,8 +322,17 @@
 						<InputField name="ВыдаваемыйДокумент" id="344">
 							<DataPath>Объект.ВыдаваемыйДокумент</DataPath>
 							<AutoMaxWidth>false</AutoMaxWidth>
+							<ChoiceButtonRepresentation>ShowInInputField</ChoiceButtonRepresentation>
+							<CreateButton>false</CreateButton>
+							<AutoChoiceIncomplete>false</AutoChoiceIncomplete>
+							<TextEdit>false</TextEdit>
+							<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
 							<ContextMenu name="ВыдаваемыйДокументКонтекстноеМеню" id="345"/>
 							<ExtendedTooltip name="ВыдаваемыйДокументРасширеннаяПодсказка" id="479"/>
+							<Events>
+								<Event name="OnChange">ВыдаваемыйДокументПриИзменении</Event>
+								<Event name="StartChoice">ВыдаваемыйДокументНачалоВыбора</Event>
+							</Events>
 						</InputField>
 						<UsualGroup name="ГруппаОбучениеОбщее" id="212">
 							<Title>

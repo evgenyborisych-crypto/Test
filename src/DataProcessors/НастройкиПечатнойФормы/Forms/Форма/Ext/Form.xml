@@ -117,6 +117,88 @@
 							<ContextMenu name="НаименованиеКонтекстноеМеню" id="8"/>
 							<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="73"/>
 						</InputField>
+						<UsualGroup name="ГруппаФоноваяКартинка" id="104">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Фоновая картинка макета</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа фоновая картинка</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>NormalSeparation</Representation>
+							<ExtendedTooltip name="ГруппаФоноваяКартинкаРасширеннаяПодсказка" id="105"/>
+							<ChildItems>
+								<CheckBoxField name="ИспользоватьФоновуюКартинку" id="108">
+									<DataPath>Объект.бит_ИспользоватьФоновуюКартинку</DataPath>
+									<CheckBoxType>Switcher</CheckBoxType>
+									<ContextMenu name="ИспользоватьФоновуюКартинкуКонтекстноеМеню" id="109"/>
+									<ExtendedTooltip name="ИспользоватьФоновуюКартинкуРасширеннаяПодсказка" id="110"/>
+								</CheckBoxField>
+								<UsualGroup name="Группа2" id="111">
+									<Behavior>Usual</Behavior>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="112"/>
+									<ChildItems>
+										<Button name="ЗагрузитьФоновокуюКартинку" id="100">
+											<Type>UsualButton</Type>
+											<Representation>PictureAndText</Representation>
+											<CommandName>Form.Command.ЗагрузитьФоновуюКартинку</CommandName>
+											<Picture>
+												<xr:Ref>StdPicture.OpenFile</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</Picture>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Загрузить</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="ЗагрузитьФоновокуюКартинкуРасширеннаяПодсказка" id="101"/>
+										</Button>
+										<Button name="СохранитьФоновуюКартинку" id="102">
+											<Type>UsualButton</Type>
+											<Representation>PictureAndText</Representation>
+											<CommandName>Form.Command.СохранитьФоновуюКартинку</CommandName>
+											<Picture>
+												<xr:Ref>StdPicture.SaveFile</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</Picture>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Сохранить</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="СохранитьФоновуюКартинкуРасширеннаяПодсказка" id="103"/>
+										</Button>
+										<Button name="УдалитьФоновуюКартинку" id="106">
+											<Type>UsualButton</Type>
+											<Representation>PictureAndText</Representation>
+											<CommandName>Form.Command.УдалитьФоновуюКартинку</CommandName>
+											<Picture>
+												<xr:Ref>StdPicture.Delete</xr:Ref>
+												<xr:LoadTransparent>true</xr:LoadTransparent>
+											</Picture>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Удалить</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="УдалитьФоновуюКартинкуРасширеннаяПодсказка" id="107"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
 						<InputField name="Коментарий" id="23">
 							<DataPath>Объект.Комментарий</DataPath>
 							<MultiLine>true</MultiLine>
@@ -424,6 +506,21 @@
 			</Title>
 			<Type/>
 		</Attribute>
+		<Attribute name="ПутьКФайлуФоновойКартинки" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Путь к файлу фоновой картинки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="РедактироватьШаблон" id="1">
@@ -521,6 +618,51 @@
 			</ToolTip>
 			<Action>ВыгрузитьНастройки</Action>
 			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ЗагрузитьФоновуюКартинку" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить фоновую картинку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить фоновую картинку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗагрузитьФоновуюКартинку</Action>
+		</Command>
+		<Command name="СохранитьФоновуюКартинку" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить фоновую картинку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить фоновую картинку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СохранитьФоновуюКартинку</Action>
+		</Command>
+		<Command name="УдалитьФоновуюКартинку" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить фоновую картинку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить фоновую картинку</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УдалитьФоновуюКартинку</Action>
 		</Command>
 	</Commands>
 </Form>

@@ -289,6 +289,7 @@
 		</ChildItems>
 	</AutoCommandBar>
 	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
 		<Event name="ChoiceProcessing">ОбработкаВыбора</Event>
 		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="BeforeWrite">ПередЗаписью</Event>
@@ -638,6 +639,9 @@
 									</ChoiceList>
 									<ContextMenu name="СостояниеКонтекстноеМеню" id="254"/>
 									<ExtendedTooltip name="СостояниеExtendedTooltip" id="565"/>
+									<Events>
+										<Event name="OnChange">СостояниеПриИзменении</Event>
+									</Events>
 								</InputField>
 								<InputField name="ВидпПриказа" id="425">
 									<DataPath>Объект.ВидПриказа</DataPath>
@@ -647,6 +651,13 @@
 								</InputField>
 							</ChildItems>
 						</UsualGroup>
+						<InputField name="бит_ТипВыдаваемогоДокумента" id="694">
+							<DataPath>1/0:551e1986-f77f-4ef4-8206-f5860ad054b5</DataPath>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<AutoMarkIncomplete>true</AutoMarkIncomplete>
+							<ContextMenu name="бит_ТипВыдаваемогоДокументаКонтекстноеМеню" id="695"/>
+							<ExtendedTooltip name="бит_ТипВыдаваемогоДокументаРасширеннаяПодсказка" id="696"/>
+						</InputField>
 						<InputField name="ПапкаПричины" id="341">
 							<DataPath>Объект.ПапкаПричины</DataPath>
 							<Title>
